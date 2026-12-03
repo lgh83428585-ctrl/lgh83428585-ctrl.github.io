@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>무자본 릴스 공구 — 지하 100m 심층 분석</title>
+<style>
+  :root{
+    --navy:#0f1b2d; --navy2:#16263d; --gold:#c8a24a; --gold-l:#f0e2bd;
+    --ink:#1b1f26; --gray:#6b7280; --line:#e3e6ec; --bg:#f6f7f9;
+    --red:#b3261e; --redbg:#fdeceb; --green:#166534; --greenbg:#e9f5ec;
+    --blue:#1d4ed8; --bluebg:#eef3ff;
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  body{margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+    font-size:15px; line-height:1.62; word-break:keep-all;}
+  .wrap{max-width:760px; margin:0 auto; background:#fff;}
+  header{background:var(--navy); color:#fff; padding:26px 20px 22px;}
+  .kicker{color:var(--gold); font-size:12px; letter-spacing:.14em; font-weight:700;}
+  header h1{margin:8px 0 6px; font-size:25px; line-height:1.3; letter-spacing:-.02em;}
+  header h1 em{font-style:normal; color:var(--gold-l);}
+  header p{margin:6px 0 0; color:#c6cfdd; font-size:13.5px;}
+  main{padding:0 0 40px;}
+  section{padding:24px 20px; border-top:1px solid var(--line);}
+  section:first-of-type{border-top:0;}
+  h2{font-size:18px; margin:0 0 4px; letter-spacing:-.02em;}
+  h2 .num{display:inline-block; background:var(--navy); color:#fff; font-size:11.5px;
+    padding:2px 7px; border-radius:4px; vertical-align:2px; margin-right:7px; letter-spacing:.04em;}
+  .sub{color:var(--gray); font-size:13px; margin:0 0 14px;}
+  h3{font-size:15px; margin:20px 0 8px; padding-left:9px; border-left:3px solid var(--gold);}
+  p{margin:8px 0;}
+  ul,ol{margin:8px 0; padding-left:20px;}
+  li{margin:4px 0;}
+  b,strong{font-weight:700;}
+  .hl{background:linear-gradient(transparent 58%, #ffe9a8 58%); font-weight:700;}
+  .num-line{font-weight:700; color:var(--red);}
+
+  .cards{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:12px 0 4px;}
+  .card{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:11px 12px;}
+  .card .n{font-size:20px; font-weight:800; color:var(--navy); letter-spacing:-.02em; line-height:1.2;}
+  .card .l{font-size:11.5px; color:var(--gray); margin-top:3px; line-height:1.4;}
+  .card.dark{background:var(--navy); border-color:var(--navy);}
+  .card.dark .n{color:var(--gold-l);} .card.dark .l{color:#aab6c8;}
+
+  .scroll{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:10px -4px;}
+  table{border-collapse:collapse; width:100%; min-width:520px; font-size:13px; background:#fff;}
+  th,td{border:1px solid var(--line); padding:8px 9px; text-align:left; vertical-align:top;}
+  th{background:var(--navy); color:#fff; font-weight:600; font-size:12px; white-space:nowrap;}
+  td.k{background:#fafbfc; font-weight:700; white-space:nowrap;}
+  tr:nth-child(even) td{background:#fcfcfd;}
+  tr:nth-child(even) td.k{background:#f6f7f9;}
+  .t-small table{min-width:460px; font-size:12.5px;}
+
+  .box{border-radius:10px; padding:13px 15px; margin:12px 0; font-size:13.5px;}
+  .box .t{font-weight:800; font-size:13px; margin-bottom:4px; letter-spacing:-.01em;}
+  .warn{background:var(--redbg); border:1px solid #f3c9c5;}
+  .warn .t{color:var(--red);}
+  .ok{background:var(--greenbg); border:1px solid #c6e4cf;}
+  .ok .t{color:var(--green);}
+  .info{background:var(--bluebg); border:1px solid #cfdcfb;}
+  .info .t{color:var(--blue);}
+  .quote{background:#fbf8ef; border-left:4px solid var(--gold); padding:11px 14px; margin:12px 0;
+    font-size:13.5px; color:#3b3527;}
+  .quote .who{display:block; font-size:11.5px; color:#8a7b55; margin-top:5px;}
+
+  .step{display:flex; gap:11px; margin:14px 0;}
+  .step .badge{flex:0 0 34px; height:34px; border-radius:50%; background:var(--navy); color:var(--gold-l);
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center;}
+  .step h4{margin:0 0 3px; font-size:14.5px;}
+  .step .when{font-size:11.5px; color:var(--gray);}
+  .step ul{margin:6px 0 0; padding-left:17px; font-size:13.5px;}
+
+  .tag{display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:999px;
+    background:var(--gold-l); color:#6b5316; margin-right:4px;}
+  .tag.r{background:var(--redbg); color:var(--red);}
+  .tag.g{background:var(--greenbg); color:var(--green);}
+
+  footer{background:var(--navy); color:#9fb0c6; padding:22px 20px 30px; font-size:11.5px; line-height:1.7;}
+  footer b{color:#dbe4f0;}
+  footer a{color:#c8d6e8; text-decoration:none; word-break:break-all;}
+  .src{margin:4px 0;}
+  .printbtn{position:fixed; right:14px; bottom:14px; background:var(--navy); color:#fff; border:0;
+    padding:11px 16px; border-radius:999px; font-size:13px; font-weight:700; box-shadow:0 4px 14px rgba(0,0,0,.25);}
+  @media (max-width:420px){
+    header h1{font-size:22px;} .cards{gap:6px;} .card .n{font-size:18px;}
+  }
+  @media print{
+    body{background:#fff; font-size:10.5pt;}
+    .wrap{max-width:none;}
+    .printbtn{display:none;}
+    section{page-break-inside:avoid; padding:14px 0;}
+    header{background:#fff; color:#000; border-bottom:2px solid #000; padding:0 0 10px;}
+    header h1 em{color:#000;} header p,.kicker{color:#444;}
+    th{background:#eee; color:#000;}
+    .card.dark{background:#fff; border:1px solid #999;} .card.dark .n{color:#000;}
+    footer{background:#fff; color:#333; border-top:1px solid #999;}
+    .scroll{overflow:visible;} table{min-width:0;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">지하 100m 심층 분석 · 2026.12.02</div>
+  <h1>"49억"은 한 달이 아니다.<br><em>8년 매출 합계</em>다.<br>진짜 건 3번째 방법이다.</h1>
+  <p>유튜브 「휴대폰 1대만 있으면 누구나 해요」 | 집에서 AI로 49억 번 애 둘 워킹맘 — 안혜빈 (A4NtZAgCes8)</p>
+</header>
+
+<main>
+
+<!-- 0 -->
+<section>
+  <h2><span class="num">결론</span>3줄로 먼저</h2>
+  <p class="sub">영화 같은 숫자는 걷어내고, 대표님이 오늘 써먹을 수 있는 것만.</p>
+  <div class="cards">
+    <div class="card dark"><div class="n">4,900,000,000원</div><div class="l">8년간 한 계좌 누적 입금액<br>순이익 아님 · 강의·책·대행 포함</div></div>
+    <div class="card"><div class="n">2.8%</div><div class="l">쿠팡 링크로 1,800만 원 팔았을 때<br>들어온 수수료 50만 원의 실제 비율</div></div>
+    <div class="card"><div class="n">10~50%</div><div class="l">제조사 직거래 공구 마진<br>쿠팡의 3~17배</div></div>
+    <div class="card"><div class="n">3번째</div><div class="l">대행 — 얼굴 없이 남의 가게 영상만.<br>대표님이 스토리온으로 이미 하는 일</div></div>
+  </div>
+
+  <div class="box ok">
+    <div class="t">대표님에게 실제로 남는 것</div>
+    영상은 "계정을 키워라"고 하지만, 대표님은 <b>인스타를 직접 하지 않는 사람</b>입니다. 그래서 이 영상의 알맹이는
+    <span class="hl">① 공구를 하는 인스타 셀러에게 물건을 대는 공급자</span>,
+    <span class="hl">② 그 셀러의 영상을 만들어 주는 스토리온</span> — 이 두 자리입니다.
+    계정 키우는 자리는 인스타 선수들에게 넘기면 됩니다.
+  </div>
+</section>
+
+<!-- 1 -->
+<section>
+  <h2><span class="num">01</span>영상 완전 해부 — 3가지 방법과 그 끝</h2>
+  <p class="sub">영상 후반부(offset 16,000 이후)까지 전부 읽고 정리했습니다. 표는 옆으로 넘기면 전체가 보입니다.</p>
+
+  <div class="scroll"><table>
+    <tr><th style="width:56px">구분</th><th>하는 일</th><th>그녀가 말한 돈</th><th>실제 조건 · 함정</th></tr>
+    <tr>
+      <td class="k">1. 쿠팡<br>파트너스</td>
+      <td>집안일·청소 영상(비포·애프터)에 상품을 걸고, 댓글 단 사람에게 DM으로 구매 링크 발송. 프로필 링크에도 상품 링크.</td>
+      <td>"1,800만 원어치 팔려 수수료 <b>50만 원</b>"<br>"퍼프 링크로 <b>800만 원</b> 판매"</td>
+      <td>기본 수수료 <b>3%</b>(카테고리 1~10%, 스마트폰 1%, 기프트카드 0%). 클릭 후 <b>24시간</b> 내 구매만. 월 지급 한도 3,000만 원, 최소 1만 원, 지급은 다다음달 15일.</td>
+    </tr>
+    <tr>
+      <td class="k">2. 공구<br>(공동구매)</td>
+      <td>제조사·농가와 직거래해 3~5일 한정 판매. 영상이 24시간 영업사원이 되고, 재고·포장·배송·CS는 공급사가 담당.</td>
+      <td>"최소 월 <b>100~300만 원</b>"<br>"상위는 6개월~1년에 월 <b>1억~1억7천</b>"</td>
+      <td>마진 <b>10~50%</b>. 유일한 관문은 <b>공급처를 직접 뚫는 것</b>. 공급사가 사라지면 CS·환불은 내 몫이 되고, 정산·세무·과대광고 책임도 나에게 붙음.</td>
+    </tr>
+    <tr>
+      <td class="k">3. 대행</td>
+      <td>내 얼굴 없이 <b>남의 가게·전문직 계정</b>의 영상을 제작·관리. "내 계정 키우다 보면 주변에서 '대신 해달라'고 온다" → 인재마켓에 등록해도 됨.</td>
+      <td>"클라이언트당 월 <b>100~300만 원</b>"<br>"나는 300만 원 이상 받는다"</td>
+      <td>그녀의 증거: <b>59세 간호사, 팔로워 16명, 평균 조회 2~3천, 월 80만 원</b>. "영상만 찍어주면 건당 1~2만 원"이라 단가가 낮고, <b>기획력</b>이 단가를 만든다고 말함.</td>
+    </tr>
+  </table></div>
+
+  <h3>실제로 쓰는 AI·툴 (영상에서 직접 보여준 것)</h3>
+  <ul>
+    <li><b>AI</b> — Genspark·Perplexity·Gemini·Claude·GPT·Grok 다 써보고 <b>GPT로 정착</b>. "무료 버전으로도 된다"고 명시.</li>
+    <li><b>프롬프트 구조</b> — 주제 + <b>3초 훅</b> + 핵심 2~3개 + CTA + 전체 길이를 지정. 그냥 "바이럴 릴스 짜줘"라고 하면 3초 안에 이탈하는 긴 도입부가 나온다고 비교 시연.</li>
+    <li><b>CTA</b> — "저장해두고 오늘 한 끼 해먹어보세요". 인스타에서 가장 중요한 지표가 <b>저장·공유</b>, 특히 <b>공유</b>라고 설명.</li>
+    <li><b>이미지</b> — GPT에 "이걸 한 장 이미지로, <b>9:16 비율</b>"로 요청 → 인스타 앱의 <b>오버레이</b> 기능으로 영상 위에 얹어 릴스 완성. 별도 편집앱 불필요.</li>
+    <li><b>편집</b> — 무료 편집앱에 영상 넣고 <b>자동 자막</b> 버튼. "나는 컴맹이고 포토샵도 못 쓴다"고 반복.</li>
+    <li><b>소재 수집</b> — 인스타는 외부 스크래핑을 막아서 GPT·클로드로 긁을 수 없음. 그래서 <b>탐색 탭 검색</b>으로 조회수 높은 릴스를 직접 보며 자기 DB에 쌓는다고 시연. "AI가 24시간 수집한다"는 말은 실제로는 탐색 탭 큐레이션에 가까움.</li>
+  </ul>
+
+  <h3>돈 버는 구조의 끝 — 유료 강의인가?</h3>
+  <div class="box warn">
+    <div class="t">영상 안에 유료 강의 판매는 없습니다. 대신 리드 수집이 있습니다.</div>
+    "프롬프트는 오늘 다 공짜로 드린다" → 마지막에 <b>댓글에 2027년 목표나 응원 한마디를 남기면</b> 66페이지 고급책
+    「브랜딩 코스: 인스타로 식스피겨 버는 법」(<b>원래 15만 원에 판매</b>)을 <b>무료 증정</b>.
+    댓글 = 실명 리드 명단이고, 이후 DM·커뮤니티·강의로 이어지는 표준 퍼널입니다.
+    (영상에서 확인되는 건 책 무료 증정까지. 그 뒤 유료 전환은 영상에 없음 — 추정입니다.)
+  </div>
+  <div class="quote">
+    "6개월~1년 안에 월 1억, 1억6천, 1억7천도 가능하다" — 이건 <b>상위 성공자</b>의 이야기입니다.
+    그녀가 보여준 신규 사례는 3,600팔로워(1개월), 월 80만 원(간호사), 6,000팔로워(2개월)입니다.
+    <span class="who">영상 후반부, 안혜빈</span>
+  </div>
+</section>
+
+<!-- 2 -->
+<section>
+  <h2><span class="num">02</span>같은 1대를 팔아도 — 채널별 실제 돈</h2>
+  <p class="sub">감이 아니라 계산으로. 쿠팡 링크와 공구의 차이를 우리 제품 숫자로.</p>
+
+  <div class="scroll"><table>
+    <tr><th>채널</th><th>파는 방식</th><th>내 몫</th><th>1대(88만 원) 기준</th></tr>
+    <tr><td class="k">쿠팡 파트너스</td><td>링크만 걸고 쿠팡이 판매·배송</td><td>결제액의 3%</td><td><b>약 2.6만 원</b></td></tr>
+    <tr><td class="k">공구 (셀러에게 20% 지급)</td><td>제조사가 배송, 셀러는 영상으로 모집</td><td>88 − 35(제조사) − 17.6(셀러)</td><td><b>약 35.4만 원</b><br><span style="color:#6b7280">PG 4.5% 떼면 31.4만 원</span></td></tr>
+    <tr><td class="k">공구 (직접 판매)</td><td>내가 영상·결제·CS까지</td><td>88 − 35</td><td><b>약 53만 원</b><br><span style="color:#6b7280">PG 4.5% 떼면 49만 원</span></td></tr>
+  </table></div>
+
+  <div class="box info">
+    <div class="t">숫자로 보는 결론</div>
+    같은 1대를 팔아도 <b>쿠팡 링크 2.6만 원 vs 공구 31만 원 — 12배</b>입니다.
+    셀러에게 20%를 떼주고도 남는 게 이 정도라는 뜻이고, 그래서 영상이 "공구가 가장 크게 벌린다"고 말하는 겁니다.
+    단, 이 35.4만 원에는 <b>세금·A/S·반품·배송비</b>가 아직 안 빠져 있습니다.
+  </div>
+</section>
+
+<!-- 3 -->
+<section>
+  <h2><span class="num">03</span>지하 100m ① 정산·세무 — 3가지 구조</h2>
+  <p class="sub">공구는 "누가 결제를 받느냐"로 세금과 신고 의무가 완전히 갈립니다.</p>
+
+  <div class="scroll"><table>
+    <tr><th>구조</th><th>누가 결제받나</th><th>내 매출로 잡히는 것</th><th>필요한 신고</th><th>대표님 상황</th></tr>
+    <tr>
+      <td class="k">A. 링크형<br>(제휴)</td>
+      <td>플랫폼·브랜드</td>
+      <td>받은 <b>수수료만</b></td>
+      <td>비사업자면 <b>3.3% 원천징수</b> 후 5월 종합소득세.<br>반복하면 사업자등록 대상</td>
+      <td>가장 가볍게 시작 가능.<br>쿠팡·링키·셀크루 방식</td>
+    </tr>
+    <tr>
+      <td class="k">B. 수수료형<br>공구</td>
+      <td>브랜드(제조사)</td>
+      <td>받은 <b>수수료만</b></td>
+      <td>3.3% 원천징수 또는 세금계산서.<br>통신판매업은 <b>브랜드 몫</b></td>
+      <td><b>스마트 크린에 가장 맞는 구조.</b><br>로러스리빙이 결제·배송 주체</td>
+    </tr>
+    <tr>
+      <td class="k">C. 직접<br>판매형</td>
+      <td>나</td>
+      <td><b>판매액 전체</b></td>
+      <td>사업자등록(개시 20일 내) + <b>통신판매업 신고</b><br>부가세·현금영수증 의무, 반품·CS 책임</td>
+      <td>지금 88만 원 수기결제가 여기.<br>URL 결제창은 사업자등록증 필요</td>
+    </tr>
+  </table></div>
+
+  <h3>실무 기준선 (2026년 현행)</h3>
+  <ul>
+    <li><b>사업자등록</b> — SNS에서 계속·반복 판매·중개하면 사업. 공구 첫 시작일부터 <b>20일 이내</b>. 늦으면 등록 전 매출의 1%(간이 0.5%) 가산세. 업종코드는 <b>525104(SNS마켓)</b>.</li>
+    <li><b>통신판매업 신고</b> — 직전연도 거래 <b>50회 미만</b>이거나 <b>간이과세자</b>면 면제. 그 외엔 구청 신고 + 등록면허세.</li>
+    <li><b>간이과세</b> — 직전연도 공급대가 <b>1억 400만 원 미만</b>이면 가능. 연 매출 4,800만 원 미만이면 부가세 납부는 없지만 <b>신고는 해야</b> 함.</li>
+    <li><b>3.3%</b> — 소득세 3% + 지방소득세 0.3%. 세금이지 수수료가 아님. 5월에 기납부로 정산.</li>
+    <li><b>현금영수증</b> — 전자상거래는 의무발행업종. 10만 원 이상 현금 거래 시 요청 없어도 발급, 미발급 시 20% 가산세.</li>
+  </ul>
+
+  <h3>기초수급과 부딪히는 지점 — 숫자로만</h3>
+  <div class="box warn">
+    <div class="t">사업자등록 자체로 탈락하지는 않습니다. 소득이 잡히는 게 문제입니다.</div>
+    생계·주거·교육급여 수급자는 <b>근로·사업소득의 30%를 공제</b>한 금액이 소득으로 반영됩니다.
+    2026년 1인 가구 생계급여 기준이 <b>월 820,556원</b>이므로, 단순 계산으로 <b>월 사업소득 약 117만 원</b>까지는
+    소득 반영액이 82만 원 안쪽입니다(재산 환산·다른 소득 제외 시).
+    <br><br>
+    소득이 생기면 주민센터 <b>자진 신고</b>가 의무이고, 숨기면 부정수급으로 환수·추가징수 대상입니다.
+    이건 피할 방법이 아니라 <b>순서를 정하는 문제</b>입니다 — 신용회복위원회 절차가 끝나는 시점과 사업자등록 시점을 맞추는 것.
+  </div>
+
+  <div class="box info">
+    <div class="t">그래서 오늘 정할 것</div>
+    공구를 <b>B구조(제조사가 결제, 나는 수수료)</b>로 설계하면 사업자등록·통신판매업 없이도 매출이 잡히고,
+    정산은 3.3% 원천징수로 깔끔합니다. 반대로 <b>C구조</b>로 가면 사업자등록증이 필요한 순간이 옵니다.
+    스마트 크린을 인스타 공구로 확장하려면 <b>12/4 회장 미팅에서 "공구 정산을 제조사 명의로"</b>를 꺼내는 게 핵심입니다.
+  </div>
+</section>
+
+<!-- 4 -->
+<section>
+  <h2><span class="num">04</span>지하 100m ② 과대광고 — 쓰면 안 되는 말</h2>
+  <p class="sub">비포·애프터가 잘 먹히는 이유가, 동시에 가장 위험한 이유입니다.</p>
+
+  <div class="scroll"><table>
+    <tr><th>품목</th><th>절대 쓰면 안 되는 표현</th><th>안전한 표현</th></tr>
+    <tr>
+      <td class="k">화장품<br>(퍼프·크림 등)</td>
+      <td>미백·주름개선·자외선차단·여드름·탈모·튼살·가려움 개선 (기능성 심사 없이)<br>아토피·살균·소독·항염·디톡스<br>"즉시 주름이 사라진다", "최고·완벽"</td>
+      <td>"발림성", "메이크업 전 피부결 정돈", "사용감", "향"<br>기능성은 <b>심사·보고 범위 안에서만</b></td>
+    </tr>
+    <tr>
+      <td class="k">세척기·생활용품<br>(스마트 크린)</td>
+      <td>"농약 100% 제거", "세균 완전 박멸", "병원균 제거", "식중독 예방", "의료용"<br>시험조건 없이 "99.9%"만 강조</td>
+      <td>"시험성적서 기준 99.9%", "KCL 시험 조건에서", "헹굼 없이 세척"<br><b>시험성적서 범위·조건을 화면에 같이</b></td>
+    </tr>
+    <tr>
+      <td class="k">식품<br>(건강즙·즙·차)</td>
+      <td>질병 예방·치료 효능, "당뇨에 좋다", "암에"<br>건강기능식품 오인</td>
+      <td>원료·산지·섭취 방법. 효능은 <b>건강기능식품 인증 범위</b> 내에서만</td>
+    </tr>
+  </table></div>
+
+  <h3>제재는 얼마나 아픈가</h3>
+  <ul>
+    <li><b>표시광고법</b> — 과징금 <b>관련 매출액의 2% 이하</b>(매출 산정 곤란 시 5억 원 이하), 형사 <b>2년 이하 징역 또는 1.5억 원 이하 벌금</b>. 실증자료는 요청받으면 15일 내 제출.</li>
+    <li><b>화장품법</b> — 기능성 오인 광고는 1년 이하 징역 또는 1,000만 원 이하 벌금 + 업무정지.</li>
+    <li><b>식품표시광고법</b> — 질병 예방·치료 효능 광고는 <b>10년 이하 징역 또는 1억 원 이하 벌금</b>. 가장 무거움.</li>
+    <li><b>대가성 표시</b> — 공구·협찬은 <b>첫 줄·영상 시작과 끝</b>에 "#광고", "수수료를 받고 소개합니다"를 넣어야 함. "체험단", "협찬받음"만 쓰거나 댓글에 적는 건 <b>불충분 예시</b>로 명시돼 있음.</li>
+  </ul>
+
+  <div class="box warn">
+    <div class="t">비포·애프터의 진짜 규칙</div>
+    전후 사진은 <b>그 제품의 효능 범위 안에서, 소비자 오인이 없게</b>만 써야 합니다.
+    화장품은 "사용 전·후 사진은 효능·효과 범위 내에서"이고, <b>실증 책임은 광고한 사람</b>에게 있습니다.
+    세척기는 시험성적서의 <b>시험 조건</b>을 화면에 같이 띄우면 방어가 됩니다 — "KCL 시험 조건에서 99.9%".
+  </div>
+</section>
+
+<!-- 5 -->
+<section>
+  <h2><span class="num">05</span>지하 100m ③ 릴스 알고리즘 & 자동 DM — 팩트체크</h2>
+  <p class="sub">"3주면 터진다", "0원으로 된다"를 하나씩.</p>
+
+  <h3>① 팔로워 0명이 3주 만에 조회수가 나오는가</h3>
+  <p><b>구조적으로는 가능합니다.</b> 릴스는 대부분 <b>팔로우하지 않은 사람</b>에게 노출되고, 인스타가 공개한 순위 신호는
+  <b>시청 시간 · 좋아요 · 전송(공유)</b>입니다. 특히 처음 보는 사람에게 퍼질 때는 <b>도달 대비 전송</b>이 가장 무겁습니다.
+  인스타 CEO 모세리도 "추천 시스템은 작은 크리에이터의 성장을 돕는 데 집중한다"고 공개적으로 말했습니다.</p>
+  <p><b>다만 보장은 없습니다.</b> 그녀가 보여준 3,600팔로워·6,000팔로워 사례는 <b>터진 사람만 모아 보여준 것</b>입니다.
+  같은 방식으로 3주 올리고 아무 일도 안 일어난 사람은 영상에 나오지 않습니다. "3주면 된다"가 아니라
+  <b>"3주는 최소 시험 기간"</b>으로 읽어야 맞습니다.</p>
+  <div class="box info">
+    <div class="t">"메타가 비공개로 알려줬다"는 과장</div>
+    모세리는 공개 인터뷰·Q&A에서 <b>도달 대비 전송이 가장 객관적인 지표</b>라고 여러 번 밝혔습니다.
+    그녀의 결론(공유가 중요하다)은 맞지만, "나만 아는 정보"라는 포장은 과장입니다.
+  </div>
+
+  <h3>② 댓글 → 자동 DM, 진짜 가격</h3>
+  <div class="scroll"><table>
+    <tr><th>도구</th><th>무료 범위</th><th>유료</th><th>메모</th></tr>
+    <tr><td class="k">링키 매니저</td><td><b>0원</b> (크리에이터 전 기능 무료)</td><td>—</td><td>댓글 키워드 자동 DM·상품 카드 발송·게시물별 규칙·통계까지 무료. <b>국내 서비스라 가장 현실적</b></td></tr>
+    <tr><td class="k">인포크 매니저</td><td>7일 체험</td><td><b>월 18,900원</b></td><td>팔로우·댓글·키워드 자동 DM, 프로필 링크·통계 포함</td></tr>
+    <tr><td class="k">소셜비즈</td><td>2주 체험</td><td><b>월 5,000원</b>(200명)</td><td>국내, 저가</td></tr>
+    <tr><td class="k">ManyChat</td><td><b>연락처 1,000명</b>·트리거 4개</td><td><b>월 $14~17</b></td><td>영문, 기능 강함. 1,000명 넘으면 유료</td></tr>
+  </table></div>
+  <ul>
+    <li>인스타 <b>프로페셔널 계정(비즈니스·크리에이터)</b>이어야 연동됩니다.</li>
+    <li>댓글 트리거는 정책상 허용. 하지만 <b>새 팔로워에게 먼저 DM</b>은 불가(상대가 먼저 말을 걸어야 함).</li>
+    <li>같은 답글을 수백 번 반복하면 <b>스팸 제재</b> 가능. 답글 문구를 여러 개로 돌려야 합니다.</li>
+  </ul>
+</section>
+
+<!-- 6 -->
+<section>
+  <h2><span class="num">06</span>공급·매칭 플랫폼 실사</h2>
+  <p class="sub">영상은 이름을 안 밝히고 "공급 플랫폼을 검색해 보라"고만 했습니다. 실제로 있는 곳만.</p>
+
+  <div class="scroll"><table>
+    <tr><th>플랫폼</th><th>무엇인가</th><th>비용·조건</th><th>대표님 용도</th></tr>
+    <tr><td class="k">링키<br>linkie.im</td><td>크리에이터 제휴 + 링크 + 댓글 자동 DM</td><td>크리에이터 <b>0원</b>. 브랜드는 월 39,000원 + 판매 수수료(브랜드 설정) + 정산 4% + 플랫폼 1%. 비사업자 수수료는 <b>3.3% 원천징수</b></td><td>스토리온·스마트 크린 <b>브랜드로 입점</b>하면 셀러들이 알아서 링크를 걺 (사업자 필요)</td></tr>
+    <tr><td class="k">셀크루<br>sellcrew.kr</td><td>공구 캠페인 플랫폼. 셀러는 링크샵 받아 판매, 결제·정산은 플랫폼</td><td>셀러 지원→선정→전용 링크. 회차 단위 마감·발송·정산</td><td>공구 영상만 만들어 줄 <b>셀러 파트너 찾기</b></td></tr>
+    <tr><td class="k">딜로<br>dilo.kr</td><td>공급사↔인플루언서 매칭, KG이니시스 결제·정산 대행</td><td>공급사는 <b>사업자등록+통신판매업 필수</b>. 인플루언서 지급 시 원천징수 의무자는 공급사(개인 3.3%)</td><td>나중에 사업자 만든 뒤 <b>공급사로 입점</b></td></tr>
+    <tr><td class="k">셀러커넥트</td><td>공구커넥트(브랜드가 셀러 선정)·링크커넥트(링크 개방)</td><td>팔로워 수 무관 참여. 판매 전용 URL 발급</td><td>팔로워 없는 셀러도 참여 가능 → <b>셀러 모집 채널</b></td></tr>
+    <tr><td class="k">82market<br>Partners</td><td>인플루언서·공급사 양방향 등록 매칭</td><td>등록 무료, 조건 맞으면 개별 연락. 사이트 표기 누적 공구 23,374건</td><td>공급사로 등록해 <b>셀러에게 먼저 제안</b></td></tr>
+    <tr><td class="k">스타일셀러</td><td>브랜드 B2B 공급가 입점 → 셀러 네트워크가 공구</td><td>브랜드 입점료·프리미엄 매칭 별도. 사이트 주장 40만 셀러</td><td>규모 커진 뒤 대량 유통</td></tr>
+  </table></div>
+
+  <div class="box warn">
+    <div class="t">이름 정정 — 브리프에 있던 곳들</div>
+    <b>두핸즈</b>는 인플루언서 매칭이 아니라 <b>풀필먼트(품고)</b> 회사입니다. <b>공구마켓</b>은 소비자용 공동구매 쇼핑앱이자
+    지그재그의 인플루언서 공구 기능 이름이고, 셀러에게 물건을 대는 B2B 플랫폼이 아닙니다.
+    <b>셀러문</b>은 공개 자료에서 확인되지 않았습니다. 영상도 특정 플랫폼 이름을 말하지 않았습니다.
+  </div>
+</section>
+
+<!-- 7 -->
+<section>
+  <h2><span class="num">07</span>대표님이 10배 유리한 이유 — 그리고 약점</h2>
+
+  <h3><span class="tag g">강점</span> 남들은 3년 걸리는 것을 이미 갖고 있음</h3>
+  <ol>
+    <li><b>제조사 직결</b> — 로러스리빙 회장과의 관계, 12/4 미팅에서 유통·전산 전권 요구 예정. 영상이 말한 "공급처 뚫기"를 이미 통과한 상태.</li>
+    <li><b>숏폼 제작 능력</b> — 스토리온 브랜드, 크몽 1호(#886555)·2호(#886661), 스레드 @yaaho8585, 쇼츠 생성기 7종. 영상의 3번째 방법(대행)이 곧 스토리온.</li>
+    <li><b>영업맨 출신</b> — 셀러 모집 DM·제안서·가격 협상이 본업. 인스타 선수들이 가장 못하는 부분.</li>
+    <li><b>실물 3대</b> — 시연 영상을 직접 찍을 수 있음. 공구 영상의 핵심인 비포·애프터를 제품으로 만들 수 있는 사람은 제조사와 대표님뿐.</li>
+    <li><b>무재고</b> — 소비자 결제 → 제조사 입금 구조. 공구로 100대가 나가도 재고 리스크 0.</li>
+    <li><b>결제 인프라</b> — 서울 PG사 가계약(4.5%·10분 입금) 완료. 영상 속 사람들은 여기서 3개월을 씀.</li>
+  </ol>
+
+  <h3><span class="tag r">약점</span> 정직하게</h3>
+  <ul>
+    <li><b>인스타 계정이 없음</b> — 직접 셀러가 되는 모델은 대표님에게 가장 비효율. 계정 키우기는 인스타 선수에게 맡기는 게 맞습니다.</li>
+    <li><b>88만 원 고가</b> — 공구 시장 주력은 1~3만 원 생활용품. 전환율이 다릅니다. 그래서 "1대 시연 영상"이 필수.</li>
+    <li><b>사업자등록·수급 타이밍</b> — C구조로 가는 순간 신용회복위원회 절차와 부딪힘. B구조 설계가 답.</li>
+    <li><b>오존 방출 성적서 미확보</b> — 살균 99.9%(KCL)는 있지만 오존 방출 기준 성적서는 아직. 공구는 광고 심사가 더 빡빡합니다.</li>
+  </ul>
+</section>
+
+<!-- 8 -->
+<section>
+  <h2><span class="num">08</span>바로 실행하는 1·2·3단계</h2>
+  <p class="sub">돈 안 드는 순서로. 첫 단계는 오늘 시작 가능합니다.</p>
+
+  <div class="step">
+    <div class="badge">1</div>
+    <div>
+      <h4>공구 제안서 1장 + 셀러 30명 리스트</h4>
+      <div class="when">오늘 ~ 12/5 (0원)</div>
+      <ul>
+        <li>A4 1장 제안서: 제품 1줄 소개 / 공구가 / <b>셀러 마진 20~25%</b> / 샘플 제공 / <b>공구 영상 3편 무상 제작</b> / 정산일.</li>
+        <li>인스타에서 <b>#공구중 #리빙공구 #살림공구 #주방공구</b>로 셀러 30명 리스트업 → DM 20명.</li>
+        <li>공구용 릴스 템플릿 3종: ① 기름때 벽 ② 채소 물 색 ③ 행주·도마. 쇼츠 생성기로 제작.</li>
+        <li><b>12/4 회장 미팅 안건 추가</b>: 공구 정산 명의(제조사), 공구가 승인, A/S 창구.</li>
+        <li>크몽 2호에 <b>"공구 릴스 3편"</b> 옵션 추가 — 셀러·브랜드 양쪽에 팔 수 있는 상품.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">2</div>
+    <div>
+      <h4>첫 공구 테스트 — 10대</h4>
+      <div class="when">12/8 ~ 12/20 (첫 현금)</div>
+      <ul>
+        <li>셀러 1~2명과 <b>3일 한정 공구</b>. 목표 10대 = 매출 880만 원, 마진 300만 원대.</li>
+        <li>결제는 <b>제조사 명의 링크</b>(B구조) 또는 수기결제. 정산서 1장(판매·취소·수수료·세금) 반드시 남기기.</li>
+        <li>댓글 자동 DM은 <b>링키 매니저(0원)</b>부터. 반응 보고 인포크(1.89만)로 확장.</li>
+        <li>영상은 <b>3초 훅 + 비포·애프터 1컷 + 저장·공유 CTA</b>. 얼굴 안 나와도 됨.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="badge">3</div>
+    <div>
+      <h4>셀러 10명 네트워크 + 사업자 시점 결정</h4>
+      <div class="when">12월 말 ~ 2월 (구조화)</div>
+      <ul>
+        <li>셀러 10명 → 월 공구 2회 → 월 매출 2,000만 원, 마진 500만 원대(구조상 계산).</li>
+        <li>사업자등록은 <b>PG 계약 명의·크몽 정산·수급 상담</b>이 정리되는 시점에. 서두르지 않음.</li>
+        <li>스토리온 월 구독 상품: <b>공구 영상 4편 + 링크·DM 세팅 = 월 30만 원</b>. 10곳이면 월 300만 원.</li>
+        <li>플랫폼 입점: 셀러로는 무료(셀크루·딜로·셀러커넥트), 브랜드로는 사업자 후(링키·스타일셀러).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 9 -->
+<section>
+  <h2><span class="num">09</span>스마트 크린 · 스토리온 시너지</h2>
+  <p class="sub">영상의 모델을 우리 것으로 바꿔 끼우면 이렇게 됩니다.</p>
+
+  <div class="scroll"><table>
+    <tr><th>영상의 요소</th><th>대표님 버전</th><th>돈</th></tr>
+    <tr><td class="k">쿠팡 링크 3%</td><td>스마트 크린 공구 (제조사 직거래)</td><td>1대당 <b>31~35만 원</b> (셀러 20% 지급 후)</td></tr>
+    <tr><td class="k">공구 셀러 모집</td><td>인스타 공구 셀러 10명</td><td>10대 = <b>300만 원대</b>, 재고 0</td></tr>
+    <tr><td class="k">3번째 방법(대행)</td><td>스토리온 — 공구 영상만 제작</td><td>3편 60만 원 / 월 30만 원 구독</td></tr>
+    <tr><td class="k">59세 간호사 월 80만</td><td>스토리온 영업 근거</td><td>"조회 2~3천으로 월 80만 원 받는 시장"</td></tr>
+  </table></div>
+
+  <div class="box ok">
+    <div class="t">한 문장으로</div>
+    영상은 "계정을 키워서 공구하라"고 하지만, 대표님은 <b>계정을 키운 사람들에게 물건과 영상을 대는 쪽</b>이 훨씬 유리합니다.
+    셀러가 100명이면 대표님은 계정 0개로도 100개의 채널을 쓰는 것과 같습니다.
+  </div>
+</section>
+
+<!-- 10 -->
+<section>
+  <h2><span class="num">10</span>오늘 결정할 것 3개</h2>
+  <ol>
+    <li><b>공구 정산 구조</b> — B(제조사 결제·나 수수료)로 갈지. 12/4 회장 미팅 안건에 넣을지.</li>
+    <li><b>첫 셀러 타깃</b> — 리빙·살림 공구 셀러인지, 지역 소상공인인지. (지역은 스토리온 고객과 겹침)</li>
+    <li><b>공구가</b> — 88만 원 유지인지, 공구 한정가를 따로 둘지. 셀러 마진 20~25%를 얹을 여지.</li>
+  </ol>
+  <div class="box info">
+    <div class="t">하지 말 것</div>
+    강의·책 사서 따라하기(영상이 이미 다 공개함) / 팔로워 0에서 3주면 터진다는 기대 /
+    화장품 전후사진 그대로 베끼기 / 사업자 없이 URL 결제창 열기 / 소득 신고 누락.
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>출처</b>
+  <div class="src">· 유튜브 「"휴대폰 1대만 있으면 누구나 해요" | 집에서 AI로 49억 번 애 둘 워킹맘」 — youtu.be/A4NtZAgCes8 (전체 대본 0~끝)</div>
+  <div class="src">· 공정거래위원회 「통신판매업 신고 면제 기준에 대한 고시」 제2022-4호 / 전자상거래법 제12조</div>
+  <div class="src">· 국세청 자주묻는질문(사업자등록·통신판매) / 주환세무회계·위드세무 공구 세무 정리</div>
+  <div class="src">· 보건복지부 2026년 기초생활보장 사업안내(근로·사업소득 30% 공제) / 서초구 2026 선정기준</div>
+  <div class="src">· 식약처 「화장품 표시·광고 관리 지침」(2025.8·11 개정) / 화장품법 제13·14조</div>
+  <div class="src">· 표시광고법 제3·5·9·17조 / 추천·보증 등에 관한 표시·광고 심사지침(2026.6.1 시행)</div>
+  <div class="src">· 식품 등의 표시·광고에 관한 법률 제8·26조</div>
+  <div class="src">· 인스타그램 공식 블로그 「Instagram Ranking Explained」(2023.5) / Adam Mosseri 공개 Q&A·인터뷰(2025.1)</div>
+  <div class="src">· 링키 linkie.im 요금·약관 / 인포크 멤버십 / ManyChat 요금 / 소셜비즈 요금</div>
+  <div class="src">· 딜로 dilo.kr 가이드 / 셀크루 sellcrew.kr / 셀러커넥트 / 82market Partners / 스타일셀러</div>
+  <div style="margin-top:12px; color:#7d8ea6;">2026.12.02 작성 · 확인된 사실과 추정을 구분해 표기했습니다. 세무·법률 판단은 실행 전 세무사·노무사 확인 권장.</div>
+</footer>
+</div>
+<button class="printbtn" onclick="window.print()">인쇄 / PDF</button>
+</body>
+</html>

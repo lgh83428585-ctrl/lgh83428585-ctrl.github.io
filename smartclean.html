@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스마트 크린 통합 자료방 | 코웰리빙</title>
+<meta name="description" content="스마트 크린(코웰리빙 SC-0000) 전산·홈페이지·번호별 페이지·제안서·전단지·명함·영상·제조사 성적서·회장님 미팅 체크리스트까지 한 방에.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스마트 크린 통합 자료방">
+<meta property="og:description" content="본부 전산부터 홈페이지·번호별 페이지·제안서·전단지·영상·제조사 성적서까지 — 살아 있는 주소만 모았습니다.">
+<meta name="theme-color" content="#08211B">
+<style>
+  :root{
+    --bg:#08211B; --bg2:#0C2A22; --bg3:#10352B;
+    --gold:#C9A227; --gold-l:#EBD48A;
+    --ink:#F3F1E9; --mut:#A8BBB0; --line:rgba(201,162,39,.24);
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:16px; line-height:1.62; word-break:keep-all; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 520px at 50% -200px, rgba(201,162,39,.16), transparent 70%),
+                     radial-gradient(700px 420px at 100% 0%, rgba(60,160,120,.10), transparent 72%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 16px 56px;}
+
+  .top{display:flex; align-items:center; justify-content:space-between; gap:10px;
+       padding:14px 0 10px; position:sticky; top:0; z-index:20;
+       background:var(--bg); box-shadow:0 1px 0 rgba(201,162,39,.14);}
+  .brand{display:flex; align-items:baseline; gap:8px; min-width:0;}
+  .brand b{font-size:15.5px; letter-spacing:.02em; color:var(--gold-l); font-weight:800; white-space:nowrap;}
+  .brand span{font-size:11px; color:var(--mut); white-space:nowrap;}
+  @media(max-width:560px){ .brand span{display:none;} }
+  .qnav{display:flex; gap:6px; flex:0 0 auto;}
+  .qnav a{font-size:12px; color:var(--gold-l); text-decoration:none; border:1px solid var(--line);
+          padding:6px 10px; border-radius:999px; white-space:nowrap; background:rgba(201,162,39,.07);}
+  .qnav a:active{background:rgba(201,162,39,.2);}
+
+  .hero{padding:18px 0 4px;}
+  .eyebrow{margin:0 0 10px; font-size:11.5px; letter-spacing:.14em; color:var(--gold); font-weight:700;}
+  h1{margin:0 0 12px; font-size:clamp(27px,7vw,42px); line-height:1.22; letter-spacing:-.03em; font-weight:800;}
+  h1 em{font-style:normal; color:var(--gold);}
+  .lead{margin:0; color:var(--mut); font-size:14.5px;}
+  .lead b{color:#E9EFE9;}
+
+  .hub{display:grid; grid-template-columns:1fr; gap:8px; margin:18px 0 8px;}
+  @media(min-width:640px){ .hub{grid-template-columns:repeat(3,1fr);} }
+  .hub a{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink);
+         border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:14px; padding:12px 14px;}
+  .hub a:active{background:rgba(201,162,39,.13);}
+  .hub a.pri{background:rgba(201,162,39,.14); border-color:rgba(201,162,39,.5);}
+  .hub .ico{flex:0 0 auto; width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+            background:rgba(201,162,39,.16); color:var(--gold-l); font-size:15px; font-weight:800;}
+  .hub .tx{display:flex; flex-direction:column; min-width:0;}
+  .hub .tx b{font-size:14px; letter-spacing:-.01em;}
+  .hub .tx small{font-size:11.5px; color:var(--mut); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+
+  .jump{display:flex; gap:6px; overflow-x:auto; -webkit-overflow-scrolling:touch; padding:12px 0 2px; margin:0;}
+  .jump a{flex:0 0 auto; font-size:12.5px; color:var(--mut); text-decoration:none; border:1px solid var(--line);
+          border-radius:999px; padding:7px 11px; white-space:nowrap;}
+  .jump a b{color:var(--gold); margin-right:4px;}
+
+  .card{margin-top:14px; border:1px solid var(--line); border-radius:18px; overflow:hidden;
+        background:linear-gradient(180deg, rgba(16,53,43,.94), rgba(12,42,34,.94)); scroll-margin-top:64px;}
+  .card.first{border-color:rgba(201,162,39,.55); box-shadow:0 10px 34px rgba(0,0,0,.28);}
+  .head{display:flex; gap:12px; align-items:flex-start; padding:16px 16px 12px;}
+  .num{flex:0 0 auto; width:34px; height:34px; border-radius:10px; display:grid; place-items:center;
+       background:var(--gold); color:#14180f; font-weight:900; font-size:16px; box-shadow:0 4px 14px rgba(201,162,39,.25);}
+  .head h2{margin:0; font-size:18px; letter-spacing:-.02em; line-height:1.35;}
+  .head .tag{margin:3px 0 0; font-size:12px; color:var(--gold-l); opacity:.85;}
+  .body{padding:0 16px 18px;}
+  @media(min-width:720px){
+    .head{padding:20px 22px 12px;} .body{padding:0 22px 22px;}
+    .head h2{font-size:19.5px;}
+  }
+
+  h3{margin:20px 0 8px; font-size:14px; color:var(--gold-l); letter-spacing:-.01em;
+     display:flex; align-items:center; gap:7px;}
+  h3::before{content:""; width:3px; height:13px; background:var(--gold); border-radius:2px;}
+  h3:first-child{margin-top:2px;}
+  p{margin:8px 0; font-size:14.5px; color:#DDE6DF;}
+  .note{margin:8px 0 0; font-size:12.5px; color:var(--mut);}
+  .note b{color:#E8EFEA;}
+
+  /* live link grid */
+  .live{display:grid; grid-template-columns:1fr; gap:9px; margin-top:10px;}
+  @media(min-width:640px){ .live{grid-template-columns:1fr 1fr; gap:11px;} }
+  .live a{display:flex; align-items:flex-start; gap:11px; text-decoration:none; color:var(--ink);
+          padding:13px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.09);
+          background:rgba(4,18,14,.42); -webkit-tap-highlight-color:transparent;}
+  .live a:active{background:rgba(201,162,39,.13); border-color:rgba(201,162,39,.45);}
+  .live .li{flex:0 0 auto; width:36px; height:36px; border-radius:10px; display:grid; place-items:center;
+            background:rgba(201,162,39,.15); font-size:18px; line-height:1;}
+  .live .lt{min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .live .lt b{font-size:14.5px; letter-spacing:-.02em; color:#fff;}
+  .live .lt small{font-size:12px; color:var(--mut); line-height:1.5; word-break:break-all;}
+  .live .lt .go{margin-top:4px; font-size:10.5px; font-weight:700; color:var(--gold-l); word-break:break-all; line-height:1.35;}
+
+  /* file list */
+  .files{list-style:none; margin:8px 0 0; padding:0; display:grid; gap:7px;}
+  @media(min-width:700px){ .files{grid-template-columns:1fr 1fr; column-gap:10px;} }
+  .files .f{display:flex; align-items:center; gap:9px; text-decoration:none; color:#E8EFEA;
+            padding:10px 12px; border:1px solid rgba(255,255,255,.08); border-radius:11px;
+            background:rgba(4,18,14,.32); font-size:13.5px; line-height:1.4;}
+  .files a.f:active{background:rgba(201,162,39,.13);}
+  .files .f .ic{flex:0 0 auto; font-size:15px;}
+  .files .f .nm{min-width:0; flex:1 1 auto;}
+  .files .f .nm small{display:block; font-size:11px; color:var(--mut); word-break:break-all; margin-top:1px;}
+  .files .f .sz{flex:0 0 auto; font-size:11px; color:var(--mut);}
+  .files .f.off{opacity:.92; border-style:dashed;}
+  .files .f .lb{flex:0 0 auto; font-size:10.5px; font-weight:800; color:#14210f; background:var(--gold-l);
+                border-radius:6px; padding:2px 6px;}
+
+  /* table */
+  .tbl-wrap{margin-top:10px; border-radius:12px; border:1px solid var(--line); overflow:hidden;}
+  table{border-collapse:collapse; width:100%; font-size:12.9px;}
+  th,td{padding:10px 11px; text-align:left; border-bottom:1px solid rgba(255,255,255,.07); vertical-align:top;}
+  thead th{background:rgba(201,162,39,.14); color:var(--gold-l); font-size:11.5px; font-weight:700; white-space:nowrap;}
+  tbody tr:last-child td{border-bottom:0;}
+  td a{color:var(--gold-l); text-decoration:none; border-bottom:1px solid rgba(201,162,39,.45); word-break:break-all;}
+  td.k{font-weight:700; color:#fff; white-space:nowrap;}
+  td .s{font-size:11.5px; color:var(--mut);}
+  @media(max-width:560px){
+    table,thead,tbody,tr,td{display:block; width:100%;}
+    thead{display:none;}
+    tr{padding:11px 12px; border-bottom:1px solid rgba(255,255,255,.08);}
+    tbody tr:last-child{border-bottom:0;}
+    td{border:0; padding:1px 0; font-size:13px;}
+    td.k{font-size:14.5px; margin-bottom:2px; white-space:normal;}
+    td[data-label]::before{content:attr(data-label) " · "; color:var(--gold); font-size:11px; font-weight:700;}
+  }
+
+  /* copy boxes */
+  .copybox{margin:8px 0 0; padding:14px; border-radius:12px; background:rgba(3,15,12,.6);
+           border:1px dashed rgba(201,162,39,.32); font-size:13.5px; line-height:1.72;
+           white-space:pre-wrap; color:#E9F0EB;}
+  .row{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:8px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:7px; text-decoration:none;
+       font-size:13.5px; font-weight:700; padding:10px 15px; border-radius:11px; border:1px solid var(--line);
+       color:var(--gold-l); background:rgba(201,162,39,.09); cursor:pointer; font-family:inherit;
+       -webkit-tap-highlight-color:transparent;}
+  .btn.gold{background:var(--gold); color:#161c10; border-color:var(--gold);}
+  .btn.ok{background:rgba(111,207,151,.18); border-color:rgba(111,207,151,.5); color:#BDF1D2;}
+  .meta{font-size:11.5px; color:var(--mut);}
+
+  .callout{margin:12px 0 0; padding:12px 14px; border-radius:12px; font-size:13.5px;
+           background:rgba(201,162,39,.1); border:1px solid rgba(201,162,39,.3); color:#F5EBC8;}
+  .callout b{color:#fff;}
+  .warn{margin:12px 0 0; padding:12px 14px; border-radius:12px; font-size:13px;
+        background:rgba(214,116,96,.12); border:1px solid rgba(214,116,96,.42); color:#F6D9D2;}
+  .warn b{color:#fff;}
+
+  /* checklist */
+  .chk{display:flex; align-items:flex-start; gap:10px; padding:11px 12px; border:1px solid rgba(255,255,255,.09);
+       border-radius:12px; background:rgba(3,15,12,.34); margin-top:7px; cursor:pointer;}
+  .chk input{margin:3px 0 0; width:18px; height:18px; accent-color:#C9A227; flex:0 0 auto;}
+  .chk span{font-size:14px; color:#E9F0EB;}
+  .chk span small{display:block; color:var(--mut); font-size:11.5px; margin-top:2px;}
+  .chk input:checked + span{color:#9FB2A6; text-decoration:line-through;}
+  .chk input:checked + span small{text-decoration:none;}
+
+  footer{margin-top:26px; padding-top:16px; border-top:1px solid var(--line); color:var(--mut); font-size:12px; line-height:1.85;}
+  footer b{color:var(--gold-l); letter-spacing:.06em;}
+  footer a{color:var(--gold-l); text-decoration:none;}
+
+  .copy-toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); opacity:0; pointer-events:none;
+              background:rgba(201,162,39,.96); color:#141a10; font-weight:800; font-size:13.5px;
+              padding:11px 18px; border-radius:999px; box-shadow:0 10px 30px rgba(0,0,0,.45); transition:.22s; z-index:99;}
+  .copy-toast.on{opacity:1; transform:translate(-50%,0);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><b>스마트 크린 자료방</b><span>코웰리빙 · SC-0000</span></div>
+    <nav class="qnav">
+      <a href="#s1">전산</a>
+      <a href="#s11">미팅</a>
+      <a href="tel:01083428585">☎</a>
+    </nav>
+  </div>
+
+  <section class="hero">
+    <p class="eyebrow">SMART CLEAN 통합 자료방 · 2026.12.02 갱신</p>
+    <h1>스마트 크린<br><em>한 방에</em> 다 열린다</h1>
+    <p class="lead">지금까지 만든 것 전부, 살아 있는 주소만 확인해서 넣었습니다 — <b>웹 주소 31개 전부 HTTP 200</b>, 404는 넣지 않았습니다. 폰에서는 주소를 누르고, 노트북에서는 아래 파일을 그대로 열면 됩니다.</p>
+
+    <div class="hub">
+      <a class="pri" href="https://lgh83428585-ctrl.github.io/smartclean-hq/" target="_blank" rel="noopener">
+        <span class="ico">1</span>
+        <span class="tx"><b>본부 전산 (관리기)</b><small>SC-0000 코웰리빙 본부</small></span>
+      </a>
+      <a href="https://lgh83428585-ctrl.github.io/smartclean-partner/" target="_blank" rel="noopener">
+        <span class="ico">2</span>
+        <span class="tx"><b>파트너 전산 조회</b><small>내 수당·조직도 조회</small></span>
+      </a>
+      <a href="https://lgh83428585-ctrl.github.io/smartclean-home/" target="_blank" rel="noopener">
+        <span class="ico">3</span>
+        <span class="tx"><b>홈페이지 (판매용)</b><small>매달 500만 원 · 번호별 연결</small></span>
+      </a>
+    </div>
+
+    <nav class="jump">
+      <a href="#s1"><b>1</b>본부 전산</a>
+      <a href="#s2"><b>2</b>홈페이지</a>
+      <a href="#s3"><b>3</b>번호별</a>
+      <a href="#s4"><b>4</b>제안서</a>
+      <a href="#s5"><b>5</b>비교</a>
+      <a href="#s6"><b>6</b>인쇄</a>
+      <a href="#s7"><b>7</b>카톡</a>
+      <a href="#s8"><b>8</b>영상</a>
+      <a href="#s9"><b>9</b>생성기</a>
+      <a href="#s10"><b>10</b>제조사</a>
+      <a href="#s11"><b>11</b>미팅</a>
+    </nav>
+  </section>
+
+  <!-- ============ 1. 본부 전산 ============ -->
+  <section class="card first" id="s1">
+    <div class="head">
+      <span class="num">1</span>
+      <div>
+        <h2>본부 전산 · 신청서 · 약관</h2>
+        <p class="tag">맨 먼저 — 등록·코드·수당이 전부 여기서 돌아갑니다</p>
+      </div>
+    </div>
+    <div class="body">
+      <h3>라이브 전산 (지금 바로 열림)</h3>
+      <div class="live">
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-hq/" target="_blank" rel="noopener">
+          <span class="li">🏢</span>
+          <span class="lt"><b>코웰리빙 본부 관리기</b>
+            <small>회원·파트너 등록, 판매 1건 입력 → 수당 자동 계산, 조직도·실적, 엑셀(CSV) 백업</small>
+            <span class="go">github.io/smartclean-hq →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-partner/" target="_blank" rel="noopener">
+          <span class="li">👤</span>
+          <span class="lt"><b>파트너 전산 조회</b>
+            <small>내 영업 코드·회원번호, 내 수당만 조회, 계보도·팀 실적 자동 연산</small>
+            <span class="go">github.io/smartclean-partner →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-apply/" target="_blank" rel="noopener">
+          <span class="li">📝</span>
+          <span class="lt"><b>무료 영업 코드 신청서 (SC-0000)</b>
+            <small>본인 진입 0원 · 추천인 코드 기준 정산 · 첫 유료 1대부터 10만 원</small>
+            <span class="go">github.io/smartclean-apply →</span></span>
+        </a>
+      </div>
+      <p class="note">열자마자 <b>[SC-0000] 코웰리빙 (총괄 본부)</b>가 뜹니다. 새 회원은 <b>SC-0001</b>부터 발급하고, 센터는 <b>SC-C001</b> 체계입니다. 코드 발급·등록은 본부 관리기에서 하고, 파트너는 조회만 합니다.</p>
+
+      <h3>오프라인 원본 — 인터넷 없어도 열림</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">본부 관리기 (단독 실행)<small>스마트크린_본부_관리기.html</small></span><span class="lb">노트북</span><span class="sz">13 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">파트너 전산 조회 (단독 실행)<small>스마트크린_파트너_전산조회.html</small></span><span class="lb">노트북</span><span class="sz">19 KB</span></span></li>
+        <li><span class="f off"><span class="ic">📊</span><span class="nm">자동정산 관리프로그램 (엑셀)<small>스마트크린_자동정산_관리프로그램.xlsx</small></span><span class="lb">노트북</span><span class="sz">9 KB</span></span></li>
+      </ul>
+      <p class="note">단독 실행 파일은 <b>새 회원 명단을 웹에 올리려면</b> 다시 배포해야 하지만, 기존 조회·계산은 노트북에서 영구히 돌아갑니다. 현장 서약서 사진만 보내주면 등록·연동·백업은 제가 대행합니다.</p>
+
+      <h3>신청서 · 약관 · 서식 일체</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">파트너 등록 신청서 + 약관<small>스마트크린_파트너_등록신청서_및_약관.html</small></span><span class="lb">노트북</span><span class="sz">8 KB</span></span></li>
+        <li><span class="f off"><span class="ic">📄</span><span class="nm">등록 신청서 A4 1장 (인쇄·서명용)<small>코웰리빙_파트너_등록신청서_A4.pdf</small></span><span class="lb">노트북</span><span class="sz">3.5 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">등록 신청서 A4 (이미지)<small>코웰리빙_파트너_등록신청서_A4.png</small></span><span class="lb">노트북</span><span class="sz">302 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">회원가입 약관 + 책임이행각서 (통합 1장)<small>스마트크린_회원가입_약관_및_책임이행각서.html</small></span><span class="lb">노트북</span><span class="sz">8 KB</span></span></li>
+      </ul>
+      <div class="callout"><b>서식 규칙</b> — 제1조는 주 단위 마감 정산 후 <b>익주 수요일 지급 원칙</b>. '48시간·익일' 문구는 넣지 않습니다. 구매는 단순 가전이 아니라 <b>독립 파트너 사업권 계약</b>으로 적고, 현장 자필 서명 + 카톡 문구 이중 확인.</div>
+
+      <h3>대리점(팀장) 운영 규정 — 지금 쓰는 구조</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>구분</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td class="k">사업권</td><td>1대 구매 시 사업권 자동 부여 — 구매자는 '홍보원(파트너)'</td></tr>
+          <tr><td class="k">팀장 승급</td><td>파트너 1명 소개하면 팀장 (대외 용어는 '대리점' 대신 <b>팀장</b>)</td></tr>
+          <tr><td class="k">직접 판매</td><td>판매한 파트너에게 대당 <b>10만 원</b></td></tr>
+          <tr><td class="k">팀장 관리</td><td>소속 파트너 판매마다 대당 <b>15만 원</b> (파트너 10만 + 관리 15만 = 팀당 25만)</td></tr>
+          <tr><td class="k">육성(해바라기)</td><td>내 파트너가 팀장으로 독립한 라인 판매마다 대당 <b>10만 원</b>, 머릿수 무제한</td></tr>
+          <tr><td class="k">체험 센터</td><td>기존 사무실·매장이면 지정 — 센터 피 대당 3만 + 소개자 2만</td></tr>
+          <tr><td class="k">정산</td><td>주 단위 마감 → 주급 / 수령 확인 후 다음 날 지급</td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">이 표는 우리가 실제로 쓰는 운영 기준입니다. <b>제조사(로러스리빙) 명의의 공식 지사·대리점 규정 문서는 아직 받은 게 없습니다</b> — 내일 회장님께 문서로 요청할 항목입니다(11번 체크리스트).</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. 홈페이지 ============ -->
+  <section class="card" id="s2">
+    <div class="head">
+      <span class="num">2</span>
+      <div>
+        <h2>홈페이지 (판매 퍼널)</h2>
+        <p class="tag">후킹 → 영상 → 비법 보기 → 전화, 두 갈래 카피</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="live">
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-home/" target="_blank" rel="noopener">
+          <span class="li">🏠</span>
+          <span class="lt"><b>일반 페이지 — 매달 500만 원</b>
+            <small>1번 달마 35.6초 → 2번 해답 51.81초 → '안 팔아도 되는 비법 보기' → 전화 010-8342-8585</small>
+            <span class="go">github.io/smartclean-home →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-dalma/" target="_blank" rel="noopener">
+          <span class="li">🏔️</span>
+          <span class="lt"><b>달마 페이지 — 최소 월 1,000만 원</b>
+            <small>10억을 포기한 달마 · 해답 53.96초 · 어프로치용</small>
+            <span class="go">github.io/smartclean-dalma →</span></span>
+        </a>
+      </div>
+      <p class="note">카톡 표지는 두 곳 모두 <b>‘과일·야채, 이제 농약 안뇽!’ + 제조사 정품 사진</b>으로 통일돼 있습니다. 달마·10억 문구는 미리보기에서 0건.</p>
+      <h3>오프라인 원본</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">일반 홈페이지 (500만 원 판·영상 포함)<small>코웰리빙_스마트크린_홈페이지.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">달마 홈페이지 (1,000만 원 판·영상 포함)<small>코웰리빙_스마트크린_달마_홈페이지.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">돈 먼저 비교용 홈페이지 판 (웹 주소는 내려감·노트북 원본만)<small>코웰리빙_스마트크린_홈페이지_돈먼저비교용.html</small></span><span class="lb">노트북</span><span class="sz">3.6 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">홈페이지 QR<small>스마트크린_홈페이지_QR.png</small></span><span class="lb">노트북</span><span class="sz">30 KB</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3. 번호별 페이지 ============ -->
+  <section class="card" id="s3">
+    <div class="head">
+      <span class="num">3</span>
+      <div>
+        <h2>번호별 개인 페이지</h2>
+        <p class="tag">그 번호로 전화·문자가 걸리는 전용 홈페이지 + 3장 PPT</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>번호</th><th>홈페이지</th><th>3장 PPT</th></tr></thead>
+        <tbody>
+          <tr><td class="k"><a href="tel:01057053218" style="border:0;color:#fff">010-5705-3218</a></td>
+            <td data-label="홈페이지"><a href="https://lgh83428585-ctrl.github.io/smartclean-3218/" target="_blank" rel="noopener">smartclean-3218</a></td>
+            <td data-label="3장 PPT"><a href="https://lgh83428585-ctrl.github.io/smartclean-3218-ppt/" target="_blank" rel="noopener">3218-ppt</a></td></tr>
+          <tr><td class="k"><a href="tel:01068576889" style="border:0;color:#fff">010-6857-6889</a></td>
+            <td data-label="홈페이지"><a href="https://lgh83428585-ctrl.github.io/smartclean-6889/" target="_blank" rel="noopener">smartclean-6889</a></td>
+            <td data-label="3장 PPT"><a href="https://lgh83428585-ctrl.github.io/smartclean-6889-ppt/" target="_blank" rel="noopener">6889-ppt</a></td></tr>
+          <tr><td class="k"><a href="tel:01020121157" style="border:0;color:#fff">010-2012-1157</a></td>
+            <td data-label="홈페이지"><a href="https://lgh83428585-ctrl.github.io/smartclean-1157/" target="_blank" rel="noopener">smartclean-1157</a></td>
+            <td data-label="3장 PPT"><a href="https://lgh83428585-ctrl.github.io/smartclean-1157-ppt/" target="_blank" rel="noopener">1157-ppt</a></td></tr>
+          <tr><td class="k"><a href="tel:01086114740" style="border:0;color:#fff">010-8611-4740</a></td>
+            <td data-label="홈페이지"><a href="https://lgh83428585-ctrl.github.io/smartclean-4740/" target="_blank" rel="noopener">smartclean-4740</a></td>
+            <td data-label="3장 PPT"><a href="https://lgh83428585-ctrl.github.io/smartclean-4740-ppt/" target="_blank" rel="noopener">4740-ppt</a></td></tr>
+          <tr><td class="k"><a href="tel:01024037114" style="border:0;color:#fff">010-2403-7114</a></td>
+            <td data-label="홈페이지"><a href="https://lgh83428585-ctrl.github.io/smartclean-7114/" target="_blank" rel="noopener">smartclean-7114</a></td>
+            <td data-label="3장 PPT"><a href="https://lgh83428585-ctrl.github.io/smartclean-7114/ppt.html" target="_blank" rel="noopener">7114 / ppt.html</a></td></tr>
+          <tr><td class="k"><a href="tel:01036327531" style="border:0;color:#fff">010-3632-7531</a></td>
+            <td data-label="홈페이지"><a href="https://lgh83428585-ctrl.github.io/smartclean-7531/" target="_blank" rel="noopener">smartclean-7531</a></td>
+            <td data-label="3장 PPT"><a href="https://lgh83428585-ctrl.github.io/smartclean-7531/ppt.html" target="_blank" rel="noopener">7531 / ppt.html</a></td></tr>
+          <tr><td class="k"><a href="tel:01030556888" style="border:0;color:#fff">010-3055-6888</a></td>
+            <td data-label="홈페이지"><a href="https://lgh83428585-ctrl.github.io/smartclean-6888/" target="_blank" rel="noopener">smartclean-6888</a></td>
+            <td data-label="3장 PPT"><a href="https://lgh83428585-ctrl.github.io/smartclean-6888/ppt.html" target="_blank" rel="noopener">6888 / ppt.html</a></td></tr>
+        </tbody>
+      </table></div>
+      <p class="note">새 사람은 이름·영업 코드·번호만 주면 1분 내 페이지·3장 PPT·QR을 만들어 드립니다. 개인 사진은 쓰지 않고, 개인화는 <b>그 번호로 걸리는 전화·문자·이름</b>으로만 합니다.</p>
+      <h3>오프라인 원본 (7명 홈페이지 + 3장 PPT)</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">3218 홈페이지<small>코웰리빙_스마트크린_홈페이지_3218.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">3218 3장 PPT<small>코웰리빙_스마트크린_3장_PPT_3218.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">6889 홈페이지<small>코웰리빙_스마트크린_홈페이지_6889.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">6889 3장 PPT<small>코웰리빙_스마트크린_3장_PPT_6889.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">1157 홈페이지<small>코웰리빙_스마트크린_홈페이지_1157.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">1157 3장 PPT<small>코웰리빙_스마트크린_3장_PPT_1157.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">4740 홈페이지<small>코웰리빙_스마트크린_홈페이지_4740.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">4740 3장 PPT<small>코웰리빙_스마트크린_3장_PPT_4740.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">7114 홈페이지<small>코웰리빙_스마트크린_홈페이지_7114.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">7114 3장 PPT<small>코웰리빙_스마트크린_3장_PPT_7114.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">7531 홈페이지<small>코웰리빙_스마트크린_홈페이지_7531.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">7531 3장 PPT<small>코웰리빙_스마트크린_3장_PPT_7531.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">6888 홈페이지<small>코웰리빙_스마트크린_홈페이지_6888.html</small></span><span class="lb">노트북</span><span class="sz">4.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">6888 3장 PPT<small>코웰리빙_스마트크린_3장_PPT_6888.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 4. 제안서·PPT ============ -->
+  <section class="card" id="s4">
+    <div class="head">
+      <span class="num">4</span>
+      <div>
+        <h2>제안서 · PPT</h2>
+        <p class="tag">15장 합본 / 3장 초압축 / 달마판 / 팀장 격자</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="live">
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-open-ppt/" target="_blank" rel="noopener">
+          <span class="li">📊</span>
+          <span class="lt"><b>「왜 스마트 크린 사업인가」 15장 합본</b>
+            <small>제품 → 시장 → 수당 → 팀장 격자 → 클로징</small>
+            <span class="go">github.io/smartclean-open-ppt →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-3p-ppt/" target="_blank" rel="noopener">
+          <span class="li">3️⃣</span>
+          <span class="lt"><b>3장 초압축 PPT (v14)</b>
+            <small>1장 세척기 한계 → 2장 500만 원 → 3장 전화·신청</small>
+            <span class="go">github.io/smartclean-3p-ppt →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-dalma-ppt/" target="_blank" rel="noopener">
+          <span class="li">🏔️</span>
+          <span class="lt"><b>달마 3장 PPT (v3)</b>
+            <small>2장이 '월 1,000만 원 시스템 소득'</small>
+            <span class="go">github.io/smartclean-dalma-ppt →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-grid-ppt/" target="_blank" rel="noopener">
+          <span class="li">🔲</span>
+          <span class="lt"><b>팀장 격자 단독 PPT</b>
+            <small>소개마다 +10만 → 팀장 독립 때 육성 +10만</small>
+            <span class="go">github.io/smartclean-grid-ppt →</span></span>
+        </a>
+      </div>
+      <p class="note">3장 PPT에는 수당·직급 표를 넣지 않습니다. 마지막 훅은 "글로는 다 못 푸는 진짜 비법, 딱 3분 통화로 직접 확인하세요".</p>
+      <h3>오프라인 원본</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">15장 합본 제안서<small>스마트크린_지인제안서_PPT.html</small></span><span class="lb">노트북</span><span class="sz">403 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">수당 구조도 단계별 PPT<small>스마트크린_수당구조도_단계별PPT.html</small></span><span class="lb">노트북</span><span class="sz">47 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">팀장 격자 단독 PPT<small>스마트크린_대리점격자_단독PPT.html</small></span><span class="lb">노트북</span><span class="sz">28 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">3장 초압축 PPT<small>코웰리빙_스마트크린_3장_사업안내_PPT.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">달마 3장 PPT<small>코웰리빙_스마트크린_달마_3장_PPT.html</small></span><span class="lb">노트북</span><span class="sz">84 KB</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 5. 비교 리포트 ============ -->
+  <section class="card" id="s5">
+    <div class="head">
+      <span class="num">5</span>
+      <div>
+        <h2>경쟁 비교 리포트 (이오젠)</h2>
+        <p class="tag">22만 원대 전해수와 4배 차 — 현장 답변 3개</p>
+      </div>
+    </div>
+    <div class="body">
+      <p>웹 주소로 따로 올려 둔 판은 없습니다(주소 확인 결과 404). <b>노트북 원본 파일</b>로만 있습니다.</p>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">📄</span><span class="nm">방식별 비교 분석 리포트 (A4 2장)<small>과일야채세척기_방식별_비교분석_리포트.pdf</small></span><span class="lb">노트북</span><span class="sz">39 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">같은 리포트 웹 원본<small>과일야채세척기_방식별_비교분석_리포트.html</small></span><span class="lb">노트북</span><span class="sz">22 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">1면 이미지<small>과일야채세척기_방식별_비교분석_리포트.png</small></span><span class="lb">노트북</span><span class="sz">289 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">2면 이미지<small>과일야채세척기_방식별_비교분석_리포트_p2.png</small></span><span class="lb">노트북</span><span class="sz">391 KB</span></span></li>
+      </ul>
+      <h3>현장에서 쓰는 답 3개</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>나오는 말</th><th>답</th></tr></thead>
+        <tbody>
+          <tr><td class="k">"22만 원짜리도 있는데"</td><td>담가두는 통 vs <b>주방용 세탁기</b> — 체급이 다르다. 원심 탈수 + 건식살균까지 된다.</td></tr>
+          <tr><td class="k">"전해수도 99%래요"</td><td>광주시 알칼리성 전해수·초음파 <b>43.7~56.3%</b>(수돗물 77%보다 낮음). 숫자 혼용이 많다.</td></tr>
+          <tr><td class="k">"그냥 씻어 먹으면"</td><td>타깃을 바꾼다 — <b>식당·카페·산후조리원</b>의 대용량·탈수.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- ============ 6. 인쇄물·명함 ============ -->
+  <section class="card" id="s6">
+    <div class="head">
+      <span class="num">6</span>
+      <div>
+        <h2>전단지 · 0.1평 · 명함 · CI</h2>
+        <p class="tag">인쇄 넘기면 바로 나오는 파일</p>
+      </div>
+    </div>
+    <div class="body">
+      <h3>개척영업 A4 양면 전단지</h3>
+      <div class="live">
+        <a href="https://lgh83428585-ctrl.github.io/smartclean-flyer/" target="_blank" rel="noopener">
+          <span class="li">📄</span>
+          <span class="lt"><b>전단지 웹 판 (A4 양면 1장)</b>
+            <small>상가·매장 개척영업 공식 전단지</small>
+            <span class="go">github.io/smartclean-flyer →</span></span>
+        </a>
+      </div>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">📄</span><span class="nm">완벽개정본 (여백·워터마크 제거)<small>스마트크린_개척영업_A4전단지_완벽개정본.pdf</small></span><span class="lb">노트북</span><span class="sz">767 KB</span></span></li>
+        <li><span class="f off"><span class="ic">📄</span><span class="nm">공식 전단지 완성본<small>스마트크린_개척영업_공식전단지_완성본.pdf</small></span><span class="lb">노트북</span><span class="sz">338 KB</span></span></li>
+      </ul>
+
+      <h3>0.1평 투트랙 전단지 (매장 카운터용)</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">📄</span><span class="nm">시안 A · 무료홍보형 (A4 300dpi)<small>0.1평_전단지_시안A_무료홍보형.pdf</small></span><span class="lb">노트북</span><span class="sz">335 KB</span></span></li>
+        <li><span class="f off"><span class="ic">📄</span><span class="nm">시안 B · 월세보태기형 (A4 300dpi)<small>0.1평_전단지_시안B_월세보태기형.pdf</small></span><span class="lb">노트북</span><span class="sz">298 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">시안 A 미리보기<small>0.1평_전단지_시안A_미리보기.png</small></span><span class="lb">노트북</span><span class="sz">398 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">시안 B 미리보기<small>0.1평_전단지_시안B_미리보기.png</small></span><span class="lb">노트북</span><span class="sz">345 KB</span></span></li>
+      </ul>
+      <p class="note">후킹 3안(<b>공짜 돈통 / 제 돈 0원 / 옆 가게는 이미 돈 벌고 있습니다</b>) 중 고르시면 인쇄로 넘깁니다. QR은 홈페이지로 연결.</p>
+
+      <h3>명함 · CI</h3>
+      <div class="live">
+        <a href="https://lgh83428585-ctrl.github.io/card.html" target="_blank" rel="noopener">
+          <span class="li">💳</span>
+          <span class="lt"><b>명함 만들기 (3종·300dpi 저장)</b>
+            <small>이름·직함·전화·QR 실시간 편집 → PNG·A4 PDF</small>
+            <span class="go">github.io/card.html →</span></span>
+        </a>
+      </div>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">명함키트 (오프라인 판)<small>코웰리빙_스마트크린_명함키트.html</small></span><span class="lb">노트북</span><span class="sz">1.3 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">명함 1안 앞면 (기업 고급형)<small>코웰리빙_명함_시안A_앞면.png</small></span><span class="lb">노트북</span><span class="sz">117 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">명함 1안 뒷면<small>코웰리빙_명함_시안A_뒷면.png</small></span><span class="lb">노트북</span><span class="sz">73 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">명함 2안 앞면 (제품 친근형)<small>코웰리빙_명함_시안B_앞면.png</small></span><span class="lb">노트북</span><span class="sz">111 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">명함 2안 뒷면<small>코웰리빙_명함_시안B_뒷면.png</small></span><span class="lb">노트북</span><span class="sz">155 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">기업 CI — 딥그린·골드 (확정)<small>코웰리빙_CI_시안1_그린골드.png</small></span><span class="lb">노트북</span><span class="sz">1.0 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">스마트 크린 CI — 물방울 (카톡용)<small>스마트크린_CI_친근1_물방울.png</small></span><span class="lb">노트북</span><span class="sz">1.2 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">카톡 미리보기 9곳 통일 확인<small>카톡미리보기_9곳통일_20261126.png</small></span><span class="lb">노트북</span><span class="sz">143 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">3218 페이지 QR<small>스마트크린_홈페이지_3218_QR.png</small></span><span class="lb">노트북</span><span class="sz">32 KB</span></span></li>
+      </ul>
+
+      <h3>파트너용 홍보 키트</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">스레드 홍보키트 (번호·코드 실시간 치환·복사 버튼)<small>스마트크린_파트너_스레드홍보키트.html</small></span><span class="lb">노트북</span><span class="sz">53 KB</span></span></li>
+        <li><span class="f off"><span class="ic">📄</span><span class="nm">같은 키트 A4 8장 PDF<small>스마트크린_파트너_스레드홍보키트.pdf</small></span><span class="lb">노트북</span><span class="sz">1.1 MB</span></span></li>
+        <li><span class="f off"><span class="ic">📝</span><span class="nm">스레드 글 5종 (복사용)<small>스마트크린_파트너_스레드글5종.txt</small></span><span class="lb">노트북</span><span class="sz">7 KB</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 7. 카톡 문구 ============ -->
+  <section class="card" id="s7">
+    <div class="head">
+      <span class="num">7</span>
+      <div>
+        <h2>카톡 후킹 문구</h2>
+        <p class="tag">후킹 두 줄이 위, 링크가 아래</p>
+      </div>
+    </div>
+    <div class="body">
+      <h3>1번 · 지인 첫 접촉 (후킹)</h3>
+      <div class="copybox" id="copy1">병 걸렸던 달마가 지리산에서 하산한 까닭은?
+
+건강 때문에 굳이 지리산까지 들어가실 필요가 없어요.
+👉 https://lgh83428585-ctrl.github.io/smartclean-home/</div>
+      <div class="row"><button class="btn gold" data-copy="copy1">문구 복사</button><span class="meta">내 번호 페이지가 있으면 링크만 그 주소로 바꿔서</span></div>
+
+      <h3>2번 · 표지 문구 (미리보기 제목)</h3>
+      <div class="copybox" id="copy2">과일·야채, 이제 농약 안뇽!</div>
+      <div class="row"><button class="btn" data-copy="copy2">표지 복사</button></div>
+
+      <h3>3번 · 이미 링크 받은 사람 다시 부르기</h3>
+      <div class="copybox" id="copy3">업로드 됐는데 안 보셨죠?
+가장 중요한 게 돈 버는 게 나왔어요.
+👉 https://lgh83428585-ctrl.github.io/smartclean-home/</div>
+      <div class="row"><button class="btn" data-copy="copy3">복사</button></div>
+
+      <h3>4번 · 15초 클립 보낼 때</h3>
+      <div class="copybox" id="copy4">설마 매달 200만 원씩 팔 수 있어요? 저도 못 해요!
+매달 안 팔아도 돈이 들어오는 방법 — 영상 바로 아래 눌러 보세요.
+👉 https://lgh83428585-ctrl.github.io/smartclean-home/</div>
+      <div class="row"><button class="btn" data-copy="copy4">복사</button></div>
+
+      <div class="warn"><b>쓰지 않는 말</b> — '공짜'·'0원'(제품이 무료로 읽힘), '암'(아픈 사람에게 걸림), '유기농'(법적 인증), 수익 보장("무조건·절대"). 첫 접촉에서 88만 원 가격은 먼저 말하지 않습니다.</div>
+    </div>
+  </section>
+
+  <!-- ============ 8. 영상 ============ -->
+  <section class="card" id="s8">
+    <div class="head">
+      <span class="num">8</span>
+      <div>
+        <h2>영상 (MP4)</h2>
+        <p class="tag">카톡·인스타에 바로 올리는 세로 영상</p>
+      </div>
+    </div>
+    <div class="body">
+      <p><b>1번·2번 영상은 홈페이지에서 바로 재생</b>됩니다. 나머지는 노트북 MP4 파일로 보내드립니다(웹 주소 없음).</p>
+      <p class="note">1번 자리는 현장 피드백(‘배추도사’가 어색하다)으로 <b>글자 경각심 18초 판</b>으로 바꾸는 작업이 예고돼 있습니다. 바뀌면 이 자료방도 같이 갱신합니다.</p>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">1번 후킹 — 달마 10억 1탄 (35.6초)<small>스마트크린_달마10억_1탄_쇼츠.mp4</small></span><span class="lb">노트북</span><span class="sz">22MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">15초 클립 — 200만 원 비법 (15.5초)<small>스마트크린_200만원_비법_클립.mp4</small></span><span class="lb">노트북</span><span class="sz">1MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">글자 경각심 문제편 (18초)<small>스마트크린_글자쇼츠_문제편.mp4</small></span><span class="lb">노트북</span><span class="sz">11MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">자연 음식 (32초)<small>스마트크린_자연음식_30초쇼츠.mp4</small></span><span class="lb">노트북</span><span class="sz">3.4MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">파트너 모집 (31초)<small>스마트크린_파트너모집_30초쇼츠.mp4</small></span><span class="lb">노트북</span><span class="sz">10MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">합리적 소비 (19.5초)<small>스마트크린_합리적소비_20초쇼츠.mp4</small></span><span class="lb">노트북</span><span class="sz">6.5MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">부업 1,000만 원 (25초)<small>스마트크린_부업1000만원_쇼츠.mp4</small></span><span class="lb">노트북</span><span class="sz">23MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">식자재 시스템 1,000만 원 (25.5초)<small>스마트크린_식자재시스템_1000만원_쇼츠.mp4</small></span><span class="lb">노트북</span><span class="sz">26MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">물방울 요정 인포그래픽 (41초)<small>스마트크린_인포그래픽_요정_쇼츠.mp4</small></span><span class="lb">노트북</span><span class="sz">8MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">웹툰 쇼츠 최종 (51.6초)<small>스마트크린_웹툰_쇼츠_최종.mp4</small></span><span class="lb">노트북</span><span class="sz">14MB</span></span></li>
+        <li><span class="f off"><span class="ic">🎬</span><span class="nm">공식 홍보영상 (1분 35초)<small>스마트크린_공식_홍보영상_완성본.mp4</small></span><span class="lb">노트북</span><span class="sz">2.2MB</span></span></li>
+      </ul>
+      <div class="callout"><b>보내는 순서</b> — 카톡은 <b>영상 바로 아래에 링크</b>, 인스타·유튜브는 프로필·고정 댓글에 링크, 홈페이지는 1번 영상 아래 버튼. MP4만 던지면 '밑에 클릭'을 못 찾습니다.</div>
+
+      <h3>이미지 · 웹툰 · 카드</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">웹툰 6컷<small>스마트크린_웹툰_6컷.png</small></span><span class="lb">노트북</span><span class="sz">3.2 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">신뢰성 웹툰 7컷<small>스마트크린_신뢰성_웹툰_7컷.png</small></span><span class="lb">노트북</span><span class="sz">5.8 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">신뢰성 카드 1<small>스마트크린_신뢰성_카드1.png</small></span><span class="lb">노트북</span><span class="sz">1.2 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">신뢰성 카드 2<small>스마트크린_신뢰성_카드2.png</small></span><span class="lb">노트북</span><span class="sz">1.9 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">신뢰성 카드 3<small>스마트크린_신뢰성_카드3.png</small></span><span class="lb">노트북</span><span class="sz">985 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">신뢰성 카드 4<small>스마트크린_신뢰성_카드4.png</small></span><span class="lb">노트북</span><span class="sz">1.8 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">자연 음식 한눈에 카드<small>스마트크린_자연음식_한눈에카드.png</small></span><span class="lb">노트북</span><span class="sz">1.1 MB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">2번 영상 아웃트로 마지막 장면<small>2번영상_아웃트로_마지막장면.png</small></span><span class="lb">노트북</span><span class="sz">268 KB</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 9. 생성기 ============ -->
+  <section class="card" id="s9">
+    <div class="head">
+      <span class="num">9</span>
+      <div>
+        <h2>한 주소 7종 생성기</h2>
+        <p class="tag">쇼츠·랜딩·블로그·상세·전단지·숏폼대행·명함</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="live">
+        <a href="https://lgh83428585-ctrl.github.io/studio.html" target="_blank" rel="noopener">
+          <span class="li">🎬</span>
+          <span class="lt"><b>쇼츠 생성기 v10</b>
+            <small>사진 8장 + 동영상 클립 4개 → 16~20초 세로 영상</small>
+            <span class="go">github.io →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/landing.html" target="_blank" rel="noopener">
+          <span class="li">🧩</span>
+          <span class="lt"><b>랜딩페이지 생성기</b><small>landing.html</small><span class="go">열기 →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/blog.html" target="_blank" rel="noopener">
+          <span class="li">📝</span>
+          <span class="lt"><b>블로그 글 생성기</b><small>blog.html</small><span class="go">열기 →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/detail.html" target="_blank" rel="noopener">
+          <span class="li">🛒</span>
+          <span class="lt"><b>상세페이지 생성기</b><small>detail.html</small><span class="go">열기 →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/flyer.html" target="_blank" rel="noopener">
+          <span class="li">📄</span>
+          <span class="lt"><b>전단지 생성기</b><small>flyer.html</small><span class="go">열기 →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/promo.html" target="_blank" rel="noopener">
+          <span class="li">📣</span>
+          <span class="lt"><b>숏폼 대행 홍보키트</b><small>promo.html · 스토리온 쪽</small><span class="go">열기 →</span></span>
+        </a>
+        <a href="https://lgh83428585-ctrl.github.io/card.html" target="_blank" rel="noopener">
+          <span class="li">💳</span>
+          <span class="lt"><b>명함 만들기 (3종)</b><small>card.html · 300dpi</small><span class="go">열기 →</span></span>
+        </a>
+      </div>
+      <h3>오프라인 원본 (인터넷 없이 실행)</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">쇼츠 자동 생성기<small>스마트크린_쇼츠_자동생성기.html</small></span><span class="lb">노트북</span><span class="sz">298 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">랜딩페이지 생성기<small>야호_랜딩페이지_자동생성기.html</small></span><span class="lb">노트북</span><span class="sz">51 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">블로그 글 생성기<small>야호_블로그_글_생성기.html</small></span><span class="lb">노트북</span><span class="sz">49 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">상세페이지 생성기<small>야호_상세페이지_자동생성기.html</small></span><span class="lb">노트북</span><span class="sz">55 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">전단지 생성기<small>야호_전단지_자동생성기.html</small></span><span class="lb">노트북</span><span class="sz">60 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">숏폼 대행 키트<small>숏폼대행_홍보실행키트.html</small></span><span class="lb">노트북</span><span class="sz">584 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🌐</span><span class="nm">명함키트<small>코웰리빙_스마트크린_명함키트.html</small></span><span class="lb">노트북</span><span class="sz">1.3 MB</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 10. 제조사 ============ -->
+  <section class="card" id="s10">
+    <div class="head">
+      <span class="num">10</span>
+      <div>
+        <h2>제조사 — (주)로러스리빙</h2>
+        <p class="tag">본사·공장 정보 · KC · 특허 · 시험성적서 4종</p>
+      </div>
+    </div>
+    <div class="body">
+      <h3>회사 · 공장</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>항목</th><th>내용</th></tr></thead>
+        <tbody>
+          <tr><td class="k">상호</td><td>(주)로러스리빙 — 제조·특허 권리자 (옛 '(주)로러스생활건강'은 2019-06-30 폐업한 판매 법인)</td></tr>
+          <tr><td class="k">대표</td><td>이헌</td></tr>
+          <tr><td class="k">본사·공장</td><td>경기도 남양주시 화도읍</td></tr>
+          <tr><td class="k">사업자번호</td><td>215-87-58411</td></tr>
+          <tr><td class="k">공장 연락</td><td>1544-6277</td></tr>
+          <tr><td class="k">특허</td><td>KR101170615B1 (2030-02-25 만료) · KR102641234B1 — 유효</td></tr>
+          <tr><td class="k">모델명</td><td>SMC-7030 (파생 SMC-6010·6060·7020·7070) / 다나와 '로루스 스마트크린 SMC-7030'</td></tr>
+          <tr><td class="k">KC 안전확인</td><td>XH070303-17001A · KTC · 2017-02-13 적합 · 리콜 없음 (safetykorea.kr 공개 조회)</td></tr>
+          <tr><td class="k">수상</td><td>2017 환경부 「혁신형 에코디자인」 대상(환경부장관상)</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">KC 인증 공개 조회 화면<small>KC인증_로러스리빙_XH070303-17001A_공개조회화면.png</small></span><span class="lb">노트북</span><span class="sz">87 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">제품 정품 사진 (SMC-7030)<small>KC인증_제품사진_SMC-7030.png</small></span><span class="lb">노트북</span><span class="sz">44 KB</span></span></li>
+      </ul>
+
+      <h3>공인 시험성적서 4종 (제조사 제공)</h3>
+      <ul class="files">
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">KCL · 살모넬라·폐렴균 99.9% 감소 (2010-10)<small>로러스리빙_시험성적서_1_KCL_살모넬라폐렴균_99.9.jpg</small></span><span class="lb">노트북</span><span class="sz">401 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">KCL · 대장균·녹농균·황색포도상구균 99.9% 감소 (2010-10)<small>로러스리빙_시험성적서_2_KCL_대장균녹농균포도상구균_99.9.jpg</small></span><span class="lb">노트북</span><span class="sz">553 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">동국대 · 포도 잔류농약 5종 중 4종 0ppm, Captan 0.61ppm (2009-07)<small>로러스리빙_시험성적서_3_동국대_포도잔류농약.jpg</small></span><span class="lb">노트북</span><span class="sz">444 KB</span></span></li>
+        <li><span class="f off"><span class="ic">🖼️</span><span class="nm">서울시보건환경연구원 · 먹는물 46항목 전항목 적합 (2010-01)<small>로러스리빙_시험성적서_4_서울시보건환경연구원_먹는물46항목.jpg</small></span><span class="lb">노트북</span><span class="sz">600 KB</span></span></li>
+      </ul>
+      <p class="note">홈페이지에는 연도 없이 은은한 배지로만 넣었습니다. <b>최신 시험처럼 말하지 않습니다.</b></p>
+
+      <div class="warn"><b>아직 없는 것 — 내일 회장님께 받을 것</b><br>
+        · <b>오존 방출 기준 시험성적서</b> (받은 4종은 살균·잔류농약·먹는물 시험이고 오존 기준은 아님)<br>
+        · <b>출고 라벨 실제 모델명</b> — 당근 경품 박스 LMW-9060 / 다나와 SMC-7030 / 2011 리콜 모델 LMW-9030으로 표기가 갈림<br>
+        · <b>지사·대리점 규정 문서</b> — 제조사 명의 공식 규정은 아직 문서로 받지 못함 (우리 팀장 운영 기준은 1번 전산 섹션에 있음)<br>
+        · 2011년 구모델 오존 리콜 관련 <b>배출량 조절장치 적용 답변</b>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. 체크리스트 ============ -->
+  <section class="card" id="s11">
+    <div class="head">
+      <span class="num">11</span>
+      <div>
+        <h2>내일 회장님 미팅 체크리스트</h2>
+        <p class="tag">12월 3일(목) · 로러스리빙 공장</p>
+      </div>
+    </div>
+    <div class="body">
+      <p class="note">누르면 체크됩니다(이 폰·노트북에 저장). 한 줄씩만 보시고 그대로 말하시면 됩니다.</p>
+      <label class="chk"><input type="checkbox" data-k="c1"><span>유통·전산 전권 요구<small>"전권이 없으면 이거 할 의미가 없습니다"</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c2"><span>카페24 자사몰 — 로러스리빙 명의로 개설 + 네이버 검색 등록<small>온라인은 지금 0개. 세팅은 내가 한다. 온라인 매출은 본사, 방판·공구는 내가</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c3"><span>오존 방출 기준 시험성적서 받기<small>살균·농약 성적서와 별개. 이게 있어야 가격 방어가 된다</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c4"><span>출고 라벨 모델명 확인<small>LMW-9060 / SMC-7030 / LMW-9030 표기 통일</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c5"><span>브로콜리 전후 15초 촬영<small>반쪽만 잘라 한쪽은 접시, 한쪽은 기계 — 공장에서 바로</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c6"><span>2011 구모델 오존 리콜 답변<small>이후 배출량 조절장치 적용됐는지 말로 확인</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c7"><span>입금 계좌·세금계산서 명의 확인<small>(주)로러스리빙 명의인지</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c8"><span>A/S 직통 라인 받기<small>고장 시 소비자→본사 바로 연결</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c9"><span>지사·대리점 규정 문서 받기<small>제조사 공식 규정 — 우리 팀장 기준과 충돌 없는지</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c10"><span>공급가 35만 원 · 정찰 88만 원 문서로 재확인<small>수당 40만 지급해도 남는 구조</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c11"><span>1차 유통 명의·정산 방식 정리<small>누구 명의로 몇 대, 세금 몫 누가</small></span></label>
+      <label class="chk"><input type="checkbox" data-k="c12"><span>챙길 것 — 명함·전단지 1부·성적서 화면(폰 저장)<small>보여줄 자료는 이 자료방 하나면 끝</small></span></label>
+    </div>
+  </section>
+
+  <footer>
+    <b>COWELLIVING</b> · 스마트 크린 통합 자료방<br>
+    이규호 · 영업 코드 <b>SC-0000</b> · <a href="tel:01083428585">010-8342-8585</a><br>
+    웹 판 v1 · 파일은 노트북 downloads 폴더에 있습니다 · 살아 있는 주소 31개 HTTP 200 확인 · 2026.12.02 갱신
+  </footer>
+</div>
+
+<div class="copy-toast" id="toast">복사했습니다</div>
+<script>
+(function(){
+  var toast = document.getElementById('toast');
+  function show(msg){
+    toast.textContent = msg || '복사했습니다';
+    toast.classList.add('on');
+    clearTimeout(show._t);
+    show._t = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta); return ok;
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy]');
+    if(!btn) return;
+    var box = document.getElementById(btn.getAttribute('data-copy'));
+    if(!box) return;
+    var text = box.innerText.trim();
+    function done(){
+      var old = btn.textContent;
+      btn.classList.add('ok'); btn.textContent='복사됨 ✓'; show('복사했습니다');
+      setTimeout(function(){ btn.classList.remove('ok'); btn.textContent=old; }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){
+        if(fallbackCopy(text)) done(); else show('길게 눌러 직접 복사해 주세요');
+      });
+    } else {
+      if(fallbackCopy(text)) done(); else show('길게 눌러 직접 복사해 주세요');
+    }
+  });
+
+  // 체크리스트 저장
+  try{
+    var KEY='sc-room-chk-v1';
+    var saved = JSON.parse(localStorage.getItem(KEY)||'{}');
+    document.querySelectorAll('.chk input').forEach(function(cb){
+      var k=cb.getAttribute('data-k');
+      if(saved[k]) cb.checked=true;
+      cb.addEventListener('change', function(){
+        saved[k]=cb.checked; localStorage.setItem(KEY, JSON.stringify(saved));
+      });
+    });
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>야호 님 전용 상세페이지 자동생성기</title>
+<style>
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:#eef1f6;color:#101828;
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button{font-family:inherit}
+  /* ── 상단 바 ── */
+  .top{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:12px 20px;background:#0d1424;color:#fff;border-bottom:2px solid #b98a3e;
+  }
+  .topL{display:flex;align-items:center;gap:11px;min-width:0}
+  .mark{
+    width:34px;height:34px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(140deg,#c8a45c,#8a6a2c);color:#171008;
+    display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:-.02em;
+  }
+  .topL b{display:block;font-size:14.5px;letter-spacing:-.03em;line-height:1.3}
+  .topL small{display:block;font-size:11px;color:#9fb0c9;letter-spacing:-.01em;margin-top:2px}
+  .topR{display:flex;gap:8px;flex:0 0 auto}
+  /* ── 버튼 ── */
+  .btn{
+    border:1px solid transparent;border-radius:10px;cursor:pointer;
+    font-size:13px;font-weight:700;letter-spacing:-.02em;padding:10px 14px;
+    transition:transform .06s ease, filter .15s ease, background .15s ease;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:linear-gradient(140deg,#1c2b48,#0d1424);color:#fff;border-color:#2b3c5e}
+  .btn.primary:hover{filter:brightness(1.15)}
+  .btn.ghost{background:transparent;color:#dfe7f2;border-color:#33415c}
+  .btn.ghost:hover{background:#182236}
+  .btn.big{width:100%;padding:16px;font-size:15px;border-radius:12px}
+  .btn.wide{width:100%;margin-top:9px;justify-content:center;display:flex;align-items:center;gap:6px;padding:13px}
+  .btn.ghost.wide{color:#33415c;border-color:#d3dae5;background:#fff}
+  .btn.ghost.wide:hover{background:#f4f7fb}
+  /* ── 레이아웃 ── */
+  .app{display:grid;grid-template-columns:minmax(378px,448px) 1fr;gap:0;align-items:start}
+  .panel{height:calc(100vh - 63px);overflow-y:auto;padding:16px 16px 40px;background:#eef1f6}
+  .panel::-webkit-scrollbar{width:9px}
+  .panel::-webkit-scrollbar-thumb{background:#c3ccdb;border-radius:9px}
+  .hintLine{
+    display:flex;gap:7px;align-items:flex-start;
+    background:#fff8e6;border:1px solid #f0dfae;color:#6b5518;
+    border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;letter-spacing:-.02em;margin-bottom:12px;
+  }
+  .card{background:#fff;border:1px solid #e2e7ef;border-radius:14px;padding:16px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card h3{margin:0 0 13px;font-size:13.5px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .card h3 .n{
+    width:21px;height:21px;border-radius:7px;background:#0d1424;color:#f0d9a8;
+    font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;
+  }
+  .card h3 em{font-style:normal;font-size:11px;font-weight:400;color:#8b97a8;letter-spacing:-.01em}
+  label{display:block;font-size:11.5px;font-weight:700;color:#5b6b82;letter-spacing:-.01em;margin:12px 0 5px}
+  label:first-of-type{margin-top:0}
+  label i{font-style:normal;font-weight:400;color:#9aa6b8;margin-left:5px;font-size:10.5px}
+  input[type=text],input[type=tel],textarea{
+    width:100%;border:1px solid #dbe1ea;border-radius:9px;background:#fbfcfe;
+    padding:11px 12px;font-size:13.5px;letter-spacing:-.02em;color:#101828;font-family:inherit;
+    line-height:1.5;transition:border-color .15s, box-shadow .15s, background .15s;
+  }
+  input:focus,textarea:focus{outline:none;border-color:#2f5c9e;background:#fff;box-shadow:0 0 0 3px rgba(47,92,158,.12)}
+  textarea{resize:vertical;min-height:46px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  .calc{
+    margin-top:9px;background:#f3f6fb;border:1px dashed #d8e0ec;border-radius:9px;
+    padding:9px 11px;font-size:11.5px;color:#7b8aa0;letter-spacing:-.02em;line-height:1.5;
+  }
+  .calc.on{background:#eefaf2;border-color:#bfe3cd;color:#16663d;font-weight:700}
+  /* 프리셋 */
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .preset{
+    text-align:left;cursor:pointer;background:#fbfcfe;border:1px solid #dbe1ea;border-radius:11px;
+    padding:10px 11px;display:flex;gap:9px;align-items:flex-start;transition:all .14s;
+  }
+  .preset:hover{border-color:#a9b8cd;background:#fff}
+  .preset .ico{font-size:17px;line-height:1.2;flex:0 0 auto}
+  .preset .pl{display:block;flex:1 1 auto;min-width:0;overflow:hidden}
+  .preset b{display:block;font-size:12.5px;letter-spacing:-.03em;color:#1d2939;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .preset .pd{display:block;font-size:10.5px;color:#8b97a8;margin-top:2px;letter-spacing:-.01em;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .preset.on{border-color:#0d1424;background:#0d1424;box-shadow:0 2px 8px rgba(13,20,36,.16)}
+  .preset.on b{color:#fff}
+  .preset.on .pd{color:#a9b8cd}
+  /* 사진 */
+  .thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .thumb{position:relative;aspect-ratio:1/1;border-radius:10px;overflow:hidden;background:#f2f5fa;border:1px solid #e2e7ef}
+  .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  .thumb .x{
+    position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;
+    background:rgba(10,14,22,.72);color:#fff;font-size:12px;line-height:1;cursor:pointer;display:grid;place-items:center;
+  }
+  .thumb .x:hover{background:#b42318}
+  .thumb .coverTag{
+    position:absolute;left:4px;bottom:4px;background:#c8a45c;color:#1a1206;font-size:9.5px;font-weight:800;
+    padding:2px 6px;border-radius:5px;letter-spacing:.02em;
+  }
+  .thumb .pick{
+    position:absolute;left:0;right:0;bottom:0;border:0;padding:5px 0;font-size:9.5px;font-weight:700;
+    background:rgba(10,14,22,.6);color:#fff;cursor:pointer;letter-spacing:.02em;
+  }
+  .thumb.add{
+    border:1.5px dashed #c3ccdb;background:#fbfcfe;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;cursor:pointer;color:#7b8aa0;
+  }
+  .thumb.add:hover{border-color:#2f5c9e;color:#2f5c9e;background:#f6f9fe}
+  .thumb.add b{font-size:20px;line-height:1;font-weight:400}
+  .thumb.add span{font-size:9.5px;letter-spacing:-.01em}
+  .note{margin:9px 0 0;font-size:11px;color:#8b97a8;line-height:1.55;letter-spacing:-.01em}
+  /* 장점 */
+  .ptRow{border-top:1px solid #eef1f6;padding-top:11px;margin-top:11px}
+  .ptRow:first-child{border-top:0;padding-top:0;margin-top:0}
+  .ptRow .tag{font-size:10.5px;font-weight:800;color:#b98a3e;letter-spacing:.04em;margin-bottom:5px}
+  .ptRow .two{grid-template-columns:1fr;gap:6px}
+  details.opt{border-top:1px dashed #e2e7ef;margin-top:14px;padding-top:11px}
+  details.opt summary{cursor:pointer;font-size:12px;font-weight:700;color:#44546c;letter-spacing:-.02em;list-style:none}
+  details.opt summary::-webkit-details-marker{display:none}
+  details.opt summary:before{content:"＋";margin-right:6px;color:#8b97a8}
+  details.opt[open] summary:before{content:"－"}
+  /* 테마 */
+  .themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .themeBtn{
+    display:flex;align-items:center;gap:8px;background:#fbfcfe;border:1px solid #dbe1ea;border-radius:10px;
+    padding:9px 10px;cursor:pointer;text-align:left;transition:all .14s;
+  }
+  .themeBtn:hover{border-color:#a9b8cd}
+  .themeBtn .dot{width:20px;height:20px;border-radius:50%;flex:0 0 auto;border:2px solid #fff;box-shadow:0 0 0 1px #dbe1ea}
+  .themeBtn b{font-size:11.5px;letter-spacing:-.02em;color:#344054}
+  .themeBtn.on{border-color:#0d1424;box-shadow:0 0 0 2px rgba(13,20,36,.1)}
+  .themeBtn.on b{color:#0d1424;font-weight:800}
+  .size{
+    display:flex;justify-content:space-between;align-items:center;margin-top:13px;padding-top:11px;
+    border-top:1px solid #eef1f6;font-size:11px;color:#8b97a8;letter-spacing:-.01em;
+  }
+  .size b{color:#1d2939;font-size:12px}
+  .actions .sub2{display:flex;gap:9px;justify-content:center;align-items:center;margin-top:12px;font-size:11px;color:#b0bac9;flex-wrap:wrap}
+  .link{background:none;border:0;padding:0;color:#44546c;font-size:11px;text-decoration:underline;cursor:pointer;letter-spacing:-.01em}
+  .link:hover{color:#2f5c9e}
+  /* ── 미리보기 무대 ── */
+  .stage{
+    position:sticky;top:63px;height:calc(100vh - 63px);display:flex;flex-direction:column;
+    background:radial-gradient(120% 90% at 50% 0%,#1b2740 0%,#0b1120 55%,#070b13 100%);
+    border-left:1px solid #d7dee9;overflow:hidden;
+  }
+  .stageTop{
+    display:flex;justify-content:space-between;align-items:center;padding:13px 20px 0;
+    color:#8fa1bd;font-size:11px;letter-spacing:.03em;
+  }
+  .stageTop span{display:flex;align-items:center;gap:7px}
+  .stageTop span:before{content:"";width:6px;height:6px;border-radius:50%;background:#57c98a;box-shadow:0 0 8px #57c98a}
+  .stageTop small{font-size:10.5px;color:#5d6d87;letter-spacing:.06em}
+  .deviceWrap{flex:1;display:flex;align-items:center;justify-content:center;position:relative;min-height:0;padding:14px 18px 22px}
+  .phone{
+    position:relative;width:394px;height:100%;max-height:820px;border-radius:48px;background:#05080e;
+    padding:10px;box-shadow:0 40px 80px -20px rgba(0,0,0,.75),0 0 0 1px #2a3446,0 0 0 8px #10161f;
+    display:flex;
+  }
+  .screen{
+    flex:1;overflow-y:auto;overflow-x:hidden;background:#fff;border-radius:38px;
+    scrollbar-width:thin;overscroll-behavior:contain;
+  }
+  .screen::-webkit-scrollbar{width:6px}
+  .screen::-webkit-scrollbar-thumb{background:#cfd6e2;border-radius:6px}
+  .screen canvas{display:block;width:100%;height:auto}
+  /* 토스트 */
+  .toast{
+    position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);
+    background:#0d1424;color:#fff;border:1px solid #2b3c5e;border-radius:11px;
+    padding:12px 18px;font-size:13px;font-weight:700;letter-spacing:-.02em;z-index:200;
+    opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;box-shadow:0 14px 40px rgba(0,0,0,.3);
+    max-width:calc(100vw - 32px);text-align:center;line-height:1.45;
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  /* 모바일 고정 바 */
+  .mobar{display:none}
+  @media (max-width:980px){
+    .top{padding:10px 12px;gap:8px}
+    .topL small{display:none}
+    .topL b{font-size:12.5px}
+    .mark{width:28px;height:28px;border-radius:8px;font-size:10.5px}
+    .topR .btn.ghost{display:none}
+    .topR .btn{padding:9px 11px;font-size:11.5px}
+    .app{display:block}
+    .panel{height:auto;overflow:visible;padding:12px 12px 26px}
+    .stage{
+      position:relative;top:0;height:auto;min-height:0;margin:0 12px 20px;border-radius:16px;
+      border:1px solid #1b2740;padding-bottom:20px;
+    }
+    .stageTop{padding:13px 16px 0}
+    .deviceWrap{padding:14px 10px 0;display:block;height:auto}
+    .phone{width:100%;max-width:430px;height:auto;max-height:none;display:block;margin:0 auto;
+      background:none;padding:0;box-shadow:none;border-radius:0}
+    .screen{overflow:visible;height:auto;border-radius:12px;border:1px solid #cfd6e2}
+    .mobar{
+      display:flex;gap:8px;position:fixed;left:10px;right:10px;bottom:calc(56px + env(safe-area-inset-bottom));z-index:60;
+      padding:8px;background:rgba(255,255,255,.97);border:1px solid #dbe1ea;border-radius:16px;
+      box-shadow:0 10px 26px rgba(16,24,40,.16);backdrop-filter:blur(10px);
+    }
+    .mobar .btn{flex:1;padding:13px 10px;border-radius:11px;font-size:13px}
+    .mobar .btn.ghost{color:#33415c;border-color:#d3dae5;background:#fff}
+    .toast{bottom:146px}
+    body{padding-bottom:132px}
+  }
+  @media (max-width:400px){
+    .presets{grid-template-columns:1fr 1fr}
+    .preset{padding:10px 9px;gap:7px}
+    .preset .pd{display:none}
+    .preset .ico{font-size:16px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topL">
+    <span class="mark">DP</span>
+    <div>
+      <b>야호 님 전용 상세페이지 자동생성기</b>
+      <small>사진·문구 넣고 버튼 한 번 → 스마트스토어에 바로 올리는 PNG</small>
+    </div>
+  </div>
+  <div class="topR">
+    <button class="btn ghost" id="btnCopyTop">📋 키워드 복사</button>
+    <button class="btn primary" id="btnPngTop">🖼️ PNG 저장</button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="panel" id="panel">
+    <div class="hintLine">
+      <span>💡</span>
+      <span><b>① 프리셋</b> 누르기 → <b>② 상품명·가격·사진만 바꾸기</b> → <b>③ PNG 저장</b>. 오른쪽 폰 화면이 그대로 저장됩니다.</span>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">1</span>상품 종류 <em>누르면 샘플이 자동으로 채워집니다</em></h3>
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">2</span>상품 기본</h3>
+      <label>상품명 <i>가격 위에 크게 나옵니다</i></label>
+      <input type="text" data-f="name" placeholder="제주 유기농 브로콜리 즙 500g (30포)" autocomplete="off">
+      <label>한 줄 후킹 카피 <i>맨 위 배너 · Enter로 줄바꿈</i></label>
+      <textarea data-f="hook" rows="2" placeholder="아침 한 포로&#10;몸이 가벼워지는 습관"></textarea>
+      <div class="two">
+        <div>
+          <label>정가</label>
+          <input type="text" data-f="list" inputmode="numeric" placeholder="39,000" autocomplete="off">
+        </div>
+        <div>
+          <label>할인가</label>
+          <input type="text" data-f="sale" inputmode="numeric" placeholder="27,300" autocomplete="off">
+        </div>
+      </div>
+      <div class="calc" id="calcHint">정가와 할인가를 넣으면 할인율이 자동 계산됩니다</div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">3</span>상품 사진 <em>최대 5장 · 1번이 대표, 나머지는 상세 컷</em></h3>
+      <div class="thumbs" id="thumbs"></div>
+      <input type="file" id="fileInput" accept="image/*" multiple hidden>
+      <p class="note">안 올리면 테마 색 기본 그래픽이 들어갑니다. 사진은 자동 압축되어 미리보기·저장에 그대로 쓰입니다.</p>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">4</span>핵심 장점 3가지</h3>
+      <div id="points"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">5</span>스펙 · 배송 안내 <em>기본 문구가 채워져 있습니다</em></h3>
+      <label>제품 스펙·구성표 <i>한 줄에 "항목 : 내용"</i></label>
+      <textarea data-f="spec" rows="6" placeholder="원산지 : 제주특별자치도&#10;내용량 : 15g × 30포"></textarea>
+      <label>배송·교환 안내 <i>줄바꿈 그대로 들어갑니다</i></label>
+      <textarea data-f="ship" rows="5"></textarea>
+      <details class="opt">
+        <summary>상단 라벨 · 판매자 표기 (선택)</summary>
+        <label>배너 위 작은 라벨</label>
+        <input type="text" data-f="label" placeholder="건강식품 · FOOD" autocomplete="off">
+        <label>브랜드·상호 <i>맨 아래에 들어갑니다</i></label>
+        <input type="text" data-f="brand" placeholder="제주담음" autocomplete="off">
+      </details>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">6</span>컬러 테마</h3>
+      <div class="themes" id="themes"></div>
+      <div class="size"><span>저장 이미지</span><b id="sizeTxt">860 × — px</b></div>
+    </div>
+
+    <div class="card actions">
+      <button class="btn primary big" id="btnPng">🖼️ 상세페이지 이미지(PNG) 저장</button>
+      <button class="btn ghost wide" id="btnHtml">📥 HTML 파일 저장</button>
+      <button class="btn ghost wide" id="btnCopy">📋 상품명·키워드 복사</button>
+      <div class="sub2">
+        <button class="link" id="btnPreview">전체 화면 미리보기</button>
+        <span>·</span>
+        <button class="link" id="btnReset">처음부터 다시</button>
+      </div>
+      <p class="note" style="text-align:center;margin-top:10px">저장한 PNG는 <b>다운로드 폴더</b>에 남습니다 · 스마트스토어·쿠팡 상세설명에 그대로 올리세요</p>
+    </div>
+  </section>
+
+  <section class="stage" id="stage">
+    <div class="stageTop">
+      <span>실시간 미리보기</span>
+      <small id="pvSize">860 × —</small>
+    </div>
+    <div class="deviceWrap">
+      <div class="phone">
+        <div class="screen" id="screen"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="mobar">
+  <button class="btn ghost" id="btnCopyM">📋 키워드</button>
+  <button class="btn primary" id="btnPngM">🖼️ PNG 저장</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════════════
+   기본값
+   ══════════════════════════════════════════════ */
+var W = 860, PAD = 64, CW = W - PAD * 2;
+var FSTACK = '"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,sans-serif';
+
+var THEMES = {
+  navy: {name:'신뢰 네이비', dot:'linear-gradient(140deg,#0b2247 40%,#1d4f8f 100%)',
+    heroA:'#0a1f3f', heroB:'#1d4f8c', acc:'#1d4ed8', accInk:'#ffffff', onDark:'#a9c8ff',
+    soft:'#eef3fc', panel:'#f6f8fc', ink:'#101828', sub:'#5b6677', line:'#e5eaf2', sale:'#e5484d'},
+  black: {name:'블랙·골드', dot:'linear-gradient(140deg,#111 40%,#c8a45c 100%)',
+    heroA:'#0a0a0b', heroB:'#30260f', acc:'#a8802f', accInk:'#1c1505', onDark:'#e8c98a',
+    soft:'#faf5ea', panel:'#f8f7f4', ink:'#131313', sub:'#6b6b6b', line:'#e9e7e2', sale:'#d64545'},
+  green: {name:'산뜻 그린', dot:'linear-gradient(140deg,#0b3a29 40%,#28a06a 100%)',
+    heroA:'#0a3626', heroB:'#1f9160', acc:'#0f7a4a', accInk:'#ffffff', onDark:'#9fe8c4',
+    soft:'#eaf7f0', panel:'#f5faf7', ink:'#0f1d16', sub:'#5b7166', line:'#e2ece6', sale:'#e0524d'},
+  coral: {name:'웜 코랄', dot:'linear-gradient(140deg,#6b2a1e 40%,#e88a70 100%)',
+    heroA:'#5e241a', heroB:'#e07a5f', acc:'#c4503a', accInk:'#ffffff', onDark:'#ffd0bf',
+    soft:'#fdf0eb', panel:'#fbf7f5', ink:'#1c1512', sub:'#7a655c', line:'#f0e5df', sale:'#d63f37'}
+};
+
+var DEFAULT_SHIP = '· 오후 2시 이전 결제 시 당일 발송됩니다. (주말·공휴일 제외)\n'
+  + '· 배송비 3,000원 / 30,000원 이상 구매 시 무료배송\n'
+  + '· 수령 후 7일 이내 교환·반품 신청이 가능합니다.\n'
+  + '· 단순 변심 시 왕복 배송비는 구매자 부담입니다.\n'
+  + '· 상품 불량·오배송은 판매자가 배송비를 부담합니다.';
+
+var PRESETS = [
+  {id:'food', label:'식품·건강', desc:'즙·건강식품·농산물', ico:'🍎', theme:'green',
+   s:{label:'건강식품 · FOOD', name:'제주 유기농 브로콜리 즙 500g (30포)',
+      hook:'아침 한 포로\n몸이 가벼워지는 습관', list:'39000', sale:'27300', brand:'제주담음',
+      points:[
+        {t:'제주 유기농 브로콜리 100%', d:'농약 걱정 없는 제주산 브로콜리만 골라 착즙했습니다.'},
+        {t:'물만 넣고 저온 착즙', d:'열을 가하지 않아 브로콜리의 영양소를 그대로 담았습니다.'},
+        {t:'하루 한 포, 간편하게', d:'30포 개별 포장이라 물 100ml에 타서 바로 드세요.'}],
+      spec:'원산지 : 제주특별자치도\n내용량 : 15g × 30포 (총 450g)\n원재료 : 유기농 브로콜리 100%\n보관방법 : 직사광선을 피해 서늘한 곳\n유통기한 : 제조일로부터 12개월',
+      kw:['브로콜리즙','유기농즙','건강즙','아침식사대용','채소즙']}},
+  {id:'beauty', label:'뷰티·생활용품', desc:'화장품·세제·생활', ico:'🧴', theme:'coral',
+   s:{label:'스킨케어 · BEAUTY', name:'순수 히알루론 수분 크림 50ml',
+      hook:'바르는 순간,\n속건조가 사라집니다', list:'32000', sale:'22400', brand:'온더스킨',
+      points:[
+        {t:'5중 히알루론산 배합', d:'분자 크기가 다른 히알루론산이 겉부터 속까지 수분을 채웁니다.'},
+        {t:'자극 없는 약산성 처방', d:'민감성 피부 임상 테스트를 완료한 순한 처방입니다.'},
+        {t:'끈적임 없는 산뜻한 마무리', d:'메이크업 전에 발라도 밀리지 않고 보송하게 마무리됩니다.'}],
+      spec:'용량 : 50ml\n피부타입 : 모든 피부 (민감성 포함)\n주요성분 : 히알루론산 5종, 판테놀, 세라마이드\n사용기한 : 제조일로부터 30개월\n제조국 : 대한민국',
+      kw:['수분크림','히알루론크림','보습크림','민감성크림','속건조크림']}},
+  {id:'device', label:'가전·디지털', desc:'생활가전·전자기기', ico:'🔌', theme:'navy',
+   s:{label:'생활가전 · HOME APPLIANCE', name:'무선 핸디 스팀 청소기 SH-200',
+      hook:'물 한 컵으로\n집 안이 새것처럼', list:'89000', sale:'62300', brand:'클린웍스',
+      points:[
+        {t:'100℃ 고온 스팀 살균', d:'기름때와 묵은 때를 세제 없이 불려서 닦아냅니다.'},
+        {t:'충전식 무선, 1.2kg', d:'콘센트 없이 최대 25분 사용, 한 손으로도 가볍습니다.'},
+        {t:'3종 노즐 기본 구성', d:'싱크대·욕실·창틀까지 한 대로 끝냅니다.'}],
+      spec:'모델명 : SH-200\n전원 : DC 22.2V / 2,500mAh\n사용시간 : 최대 25분 (충전 3시간)\n무게 : 1.2kg\n구성 : 본체, 노즐 3종, 물통, 충전 어댑터',
+      kw:['핸디청소기','스팀청소기','무선청소기','욕실청소','기름때제거']}},
+  {id:'free', label:'자유 상품', desc:'무엇이든', ico:'✨', theme:'black',
+   s:{label:'NEW ITEM', name:'상품명을 입력하세요',
+      hook:'고객이 멈추는\n한 줄 후킹 카피', list:'30000', sale:'19900', brand:'',
+      points:[
+        {t:'첫 번째 강점', d:'고객이 느끼는 변화를 한 줄로 써 주세요.'},
+        {t:'두 번째 강점', d:'숫자나 기간이 들어가면 훨씬 믿음이 갑니다.'},
+        {t:'세 번째 강점', d:'경쟁사와 다른 점을 마지막에 배치합니다.'}],
+      spec:'소재 : 상품 소재\n사이즈 : 00 × 00 × 00 cm\n구성 : 본품 1개 + 구성품\n제조국 : 대한민국\nA/S : 구매하신 스토어로 문의',
+      kw:[]}}
+];
+
+var KEY = 'yaho_detail_builder_v1';
+var state = {
+  preset:'food', theme:'green', label:'', name:'', hook:'', list:'', sale:'',
+  photos:[], points:[{t:'',d:''},{t:'',d:''},{t:'',d:''}],
+  spec:'', ship:DEFAULT_SHIP, brand:''
+};
+
+/* ══════════════════════════════════════════════
+   유틸
+   ══════════════════════════════════════════════ */
+function $(s){ return document.querySelector(s); }
+function esc(v){
+  return String(v==null?'':v)
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function digits(v){ return String(v==null?'':v).replace(/[^0-9]/g,''); }
+function comma(v){
+  var n = String(v==null?'':v).replace(/[^0-9]/g,'');
+  if(!n) return '0';
+  return n.replace(/^0+(?=\d)/,'').replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+}
+function fs(size, weight){ return (weight||400) + ' ' + size + 'px ' + FSTACK; }
+function discountPct(){
+  var s = +digits(state.sale), l = +digits(state.list);
+  if(!s || !l || l <= s) return 0;
+  return Math.max(1, Math.min(99, Math.round((1 - s / l) * 100)));
+}
+function cleanName(){
+  var b = String(state.name||'').trim().replace(/[\\\/:*?"<>|\n\r\t]/g,'').replace(/\s+/g,'');
+  return (b || '상품').slice(0, 40);
+}
+function toast(msg){
+  var t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('on');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(function(){ t.classList.remove('on'); }, 2600);
+}
+
+/* ── 줄바꿈 계산 (한글 단어 단위 + 긴 단어는 글자 단위) ── */
+function wrapText(ctx, text, font, maxW){
+  ctx.font = font;
+  var out = [];
+  String(text==null?'':text).split('\n').forEach(function(para){
+    if(!para.trim()){ out.push(''); return; }
+    var words = para.split(' ');
+    var line = '';
+    for(var wi = 0; wi < words.length; wi++){
+      var w = words[wi];
+      if(!w) continue;
+      var test = line ? line + ' ' + w : w;
+      if(ctx.measureText(test).width <= maxW){ line = test; continue; }
+      if(line){ out.push(line); line = ''; }
+      if(ctx.measureText(w).width <= maxW){ line = w; continue; }
+      var cur = '';
+      for(var ci = 0; ci < w.length; ci++){
+        var ch = w.charAt(ci);
+        if(cur && ctx.measureText(cur + ch).width > maxW){ out.push(cur); cur = ch; }
+        else cur += ch;
+      }
+      line = cur;
+    }
+    if(line) out.push(line);
+  });
+  return out;
+}
+function drawLines(ctx, lines, x, y, font, color, lh){
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = 'left';
+  for(var i = 0; i < lines.length; i++) ctx.fillText(lines[i], x, y + i * lh);
+}
+/* ── 둥근 사각형 ── */
+function rr(ctx, x, y, w, h, r){
+  r = Math.max(0, Math.min(r, Math.min(w, h) / 2));
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function fillRR(ctx, x, y, w, h, r, style){
+  rr(ctx, x, y, w, h, r);
+  ctx.fillStyle = style;
+  ctx.fill();
+}
+function spaced(s){
+  var t = String(s==null?'':s);
+  if(/[가-힣]/.test(t)) return t;
+  return t.split('').join(' ');
+}
+function drawCover(ctx, img, x, y, w, h, r){
+  var iw = img.naturalWidth || img.width, ih = img.naturalHeight || img.height;
+  if(!iw || !ih) return false;
+  ctx.save();
+  rr(ctx, x, y, w, h, r);
+  ctx.clip();
+  ctx.fillStyle = '#eef2f8';
+  ctx.fillRect(x, y, w, h);
+  var s = Math.max(w / iw, h / ih);
+  var dw = iw * s, dh = ih * s;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh);
+  ctx.restore();
+  return true;
+}
+function cameraIcon(ctx, cx, cy, s, color){
+  ctx.save();
+  ctx.strokeStyle = color;
+  ctx.lineWidth = Math.max(3, s * 0.055);
+  ctx.lineJoin = 'round';
+  var w = s, h = s * 0.72;
+  rr(ctx, cx - w / 2, cy - h / 2, w, h, s * 0.12);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(cx, cy + h * 0.03, s * 0.17, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(cx - s * 0.2, cy - h / 2);
+  ctx.lineTo(cx - s * 0.11, cy - h / 2 - s * 0.11);
+  ctx.lineTo(cx + s * 0.11, cy - h / 2 - s * 0.11);
+  ctx.lineTo(cx + s * 0.2, cy - h / 2);
+  ctx.stroke();
+  ctx.restore();
+}
+function drawPlaceholder(ctx, x, y, w, h, pal, name, big){
+  var g = ctx.createLinearGradient(x, y, x + w, y + h);
+  g.addColorStop(0, pal.soft);
+  g.addColorStop(1, '#e9eef6');
+  fillRR(ctx, x, y, w, h, 24, g);
+  /* 큰 첫 글자 워터마크 */
+  var ch = String(name||'').replace(/[^가-힣a-zA-Z0-9]/g,'').charAt(0) || 'P';
+  ctx.save();
+  ctx.globalAlpha = 0.09;
+  ctx.fillStyle = pal.acc;
+  ctx.font = fs(Math.round(h * 0.5), 800);
+  ctx.textAlign = 'right';
+  ctx.fillText(ch, x + w - 34, y + h - h * 0.22);
+  ctx.restore();
+  /* 카메라 아이콘 + 안내 */
+  ctx.save();
+  ctx.globalAlpha = 0.5;
+  cameraIcon(ctx, x + w / 2, y + h / 2 - 18, big ? 92 : 68, pal.acc);
+  ctx.restore();
+  ctx.font = fs(big ? 25 : 22, 700);
+  ctx.fillStyle = pal.sub;
+  ctx.textAlign = 'center';
+  ctx.fillText('사진을 넣으면 여기에 표시됩니다', x + w / 2, y + h / 2 + (big ? 54 : 38));
+  ctx.textAlign = 'left';
+}
+function photoOf(i){
+  var p = state.photos[i];
+  return p && p.data ? p : null;
+}
+function isImgReady(p){ return p && p.img && p.img.complete && p.img.naturalWidth > 0; }
+
+/* ══════════════════════════════════════════════
+   상세페이지 그리기 (draw=false → 높이만 계산)
+   ══════════════════════════════════════════════ */
+function compose(ctx, S, draw){
+  var pal = THEMES[S.theme] || THEMES.green;
+  var y = 0;
+  y = secHero(ctx, y, S, pal, draw);
+  y = secPrice(ctx, y, S, pal, draw);
+  y = secCover(ctx, y, S, pal, draw);
+  y = secBenefits(ctx, y, S, pal, draw);
+  y = secDetails(ctx, y, S, pal, draw);
+  y = secSpec(ctx, y, S, pal, draw);
+  y = secShip(ctx, y, S, pal, draw);
+  y = secFooter(ctx, y, S, pal, draw);
+  return Math.round(y + 48);
+}
+
+/* ── 1. 상단 후킹 배너 ── */
+function secHero(ctx, y, S, pal, draw){
+  var hook = String(S.hook||'').trim() || String(S.name||'').trim() || '상품을 소개합니다';
+  var hf = fs(54, 800);
+  var lines = wrapText(ctx, hook, hf, CW);
+  var label = String(S.label||'').trim();
+  var contentH = (label ? 30 + 42 : 0) + lines.length * 76;
+  var h = Math.max(392, 96 + contentH + 92);
+  var top = Math.round((h - contentH) / 2) + (label ? 0 : 6);
+
+  if(draw){
+    var g = ctx.createLinearGradient(0, 0, W, h);
+    g.addColorStop(0, pal.heroA);
+    g.addColorStop(1, pal.heroB);
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, h);
+    /* 은은한 빛 */
+    var rg = ctx.createRadialGradient(W * 0.84, h * 0.1, 0, W * 0.84, h * 0.1, 640);
+    rg.addColorStop(0, 'rgba(255,255,255,.17)');
+    rg.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = rg;
+    ctx.fillRect(0, 0, W, h);
+    /* 대각선 결 */
+    ctx.save();
+    ctx.globalAlpha = 0.08;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 1.5;
+    for(var i = 0; i < 8; i++){
+      ctx.beginPath();
+      ctx.moveTo(-80 + i * 78, h);
+      ctx.lineTo(70 + i * 78, h - 220);
+      ctx.stroke();
+    }
+    ctx.restore();
+    /* 원형 라인 */
+    ctx.save();
+    ctx.globalAlpha = 0.13;
+    ctx.strokeStyle = '#ffffff';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.arc(W - 70, h - 40, 200, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(W - 70, h - 40, 138, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  var cy = top;
+  if(label){
+    if(draw){
+      ctx.fillStyle = pal.onDark;
+      ctx.fillRect(PAD, cy + 15, 30, 3);
+      ctx.font = fs(21, 800);
+      ctx.fillStyle = pal.onDark;
+      ctx.textAlign = 'left';
+      ctx.fillText(spaced(label), PAD + 44, cy);
+      ctx.textAlign = 'left';
+    }
+    cy += 72;
+  }
+  if(draw){
+    ctx.font = hf;
+    ctx.fillStyle = '#ffffff';
+    for(var li = 0; li < lines.length; li++){
+      ctx.fillText(lines[li], PAD, cy + li * 76);
+    }
+  }
+  cy += lines.length * 76;
+
+  if(draw){
+    ctx.save();
+    ctx.globalAlpha = 0.35;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(PAD, h - 46, 84, 2);
+    ctx.restore();
+  }
+  return h;
+}
+
+/* ── 2. 상품명 · 가격 ── */
+function secPrice(ctx, y, S, pal, draw){
+  var name = String(S.name||'').trim() || '상품명';
+  var nf = fs(38, 800);
+  var nlines = wrapText(ctx, name, nf, CW);
+  if(nlines.length > 3){ nlines = nlines.slice(0, 3); }
+
+  var sale = digits(S.sale), list = digits(S.list);
+  var pct = discountPct();
+  var price = sale || list;
+
+  y += 62;
+  if(draw) drawLines(ctx, nlines, PAD, y, nf, pal.ink, 52);
+  y += nlines.length * 52;
+
+  if(!price){
+    if(draw){
+      ctx.fillStyle = pal.line;
+      ctx.fillRect(PAD, y + 30, CW, 1);
+    }
+    return y + 48;
+  }
+  y += 26;
+
+  if(pct && draw){
+    var bt = pct + '% 할인';
+    ctx.font = fs(24, 800);
+    var bw = Math.round(ctx.measureText(bt).width) + 44;
+    fillRR(ctx, PAD, y, bw, 48, 24, pal.sale);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = fs(24, 800);
+    ctx.textAlign = 'center';
+    ctx.fillText(bt, PAD + bw / 2, y + 11);
+    ctx.textAlign = 'left';
+  }
+  if(pct) y += 48 + 18;
+
+  var pf = fs(70, 800);
+  if(draw){
+    ctx.font = pf;
+    ctx.fillStyle = pal.ink;
+    ctx.textAlign = 'left';
+    var pstr = price ? comma(price) : '가격';
+    ctx.fillText(pstr, PAD, y);
+    var pw = ctx.measureText(pstr).width;
+    ctx.font = fs(32, 700);
+    ctx.fillStyle = pal.ink;
+    ctx.fillText('원', PAD + pw + 8, y + 34);
+  }
+  y += 88;
+
+  if(pct && list && draw){
+    var lf = fs(26, 500);
+    ctx.font = lf;
+    var lt = '정가 ' + comma(list) + '원';
+    ctx.fillStyle = pal.sub;
+    ctx.textAlign = 'left';
+    ctx.fillText(lt, PAD, y);
+    var lw = ctx.measureText(lt).width;
+    ctx.fillStyle = pal.sub;
+    ctx.fillRect(PAD, y + 17, lw, 2);
+  }
+  if(pct && list) y += 40;
+
+  if(draw){
+    ctx.fillStyle = pal.line;
+    ctx.fillRect(PAD, y + 12, CW, 1);
+  }
+  return y + 24;
+}
+
+/* ── 3. 대표 사진 ── */
+function secCover(ctx, y, S, pal, draw){
+  var ph = photoOf(0);
+  var h = 560;
+  y += 46;
+  if(draw){
+    if(isImgReady(ph)) drawCover(ctx, ph.img, PAD, y, CW, h, 26);
+    else drawPlaceholder(ctx, PAD, y, CW, h, pal, S.name, true);
+  }
+  return y + h;
+}
+
+function headingBlock(ctx, y, kicker, title, pal, draw){
+  if(draw){
+    ctx.fillStyle = pal.acc;
+    ctx.fillRect(PAD, y + 12, 26, 3);
+    ctx.font = fs(20, 800);
+    ctx.fillStyle = pal.acc;
+    ctx.textAlign = 'left';
+    ctx.fillText(spaced(kicker), PAD + 40, y + 2);
+  }
+  y += 40;
+  if(draw){
+    ctx.font = fs(42, 800);
+    ctx.fillStyle = pal.ink;
+    ctx.fillText(title, PAD, y);
+  }
+  return y + 56;
+}
+
+/* ── 4. 핵심 장점 3카드 ── */
+function secBenefits(ctx, y, S, pal, draw){
+  var pts = (S.points || []).filter(function(p){ return p && (String(p.t||'').trim() || String(p.d||'').trim()); });
+  if(!pts.length) return y;
+  y += 88;
+  y = headingBlock(ctx, y, 'WHY WE PICKED', '이런 점이 좋아요', pal, draw);
+  y += 22;
+
+  var tf = fs(33, 800), df = fs(26, 400);
+  var boxPad = 34;
+  var textX = PAD + boxPad + 66 + 22;
+  var textW = CW - boxPad * 2 - 66 - 22;
+
+  pts.forEach(function(p, i){
+    var title = String(p.t||'').trim();
+    var desc = String(p.d||'').trim();
+    var tl = title ? wrapText(ctx, title, tf, textW) : [];
+    var dl = desc ? wrapText(ctx, desc, df, textW) : [];
+    var ch = boxPad * 2 + tl.length * 46 + (dl.length ? 10 + dl.length * 40 : 0);
+    if(draw){
+      fillRR(ctx, PAD, y, CW, ch, 22, pal.panel);
+      ctx.beginPath();
+      ctx.arc(PAD + boxPad + 27, y + boxPad + 25, 27, 0, Math.PI * 2);
+      ctx.fillStyle = pal.acc;
+      ctx.fill();
+      ctx.font = fs(20, 800);
+      ctx.fillStyle = pal.accInk;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('0' + (i + 1), PAD + boxPad + 27, y + boxPad + 26);
+      ctx.textBaseline = 'top';
+      ctx.textAlign = 'left';
+      var ty = y + boxPad;
+      if(tl.length){
+        drawLines(ctx, tl, textX, ty, tf, pal.ink, 46);
+        ty += tl.length * 46;
+      }
+      if(dl.length){
+        drawLines(ctx, dl, textX, ty + 10, df, pal.sub, 40);
+      }
+    }
+    y += ch + 14;
+  });
+  return y - 14;
+}
+
+/* ── 5. 디테일 컷 ── */
+function secDetails(ctx, y, S, pal, draw){
+  var rest = (S.photos || []).slice(1).filter(function(p){ return p && p.data; });
+  if(!rest.length) return y;
+  y += 46;
+  rest.forEach(function(p){
+    var h = 480;
+    if(isImgReady(p)){
+      var ratio = (p.img.naturalHeight || 1) / (p.img.naturalWidth || 1);
+      h = Math.round(CW * ratio);
+      h = Math.max(300, Math.min(1100, h));
+    }
+    if(draw){
+      if(isImgReady(p)) drawCover(ctx, p.img, PAD, y, CW, h, 22);
+      else drawPlaceholder(ctx, PAD, y, CW, h, pal, S.name, false);
+    }
+    y += h + 14;
+  });
+  return y - 14;
+}
+
+/* ── 6. 스펙 표 ── */
+function parseRows(txt){
+  return String(txt||'').split('\n').map(function(l){ return l.trim(); })
+    .filter(Boolean)
+    .map(function(l){
+      var i = l.search(/[:：|]/);
+      if(i < 0) return null;
+      var k = l.slice(0, i).trim(), v = l.slice(i + 1).trim();
+      if(!k || !v) return null;
+      return {k:k, v:v};
+    })
+    .filter(Boolean);
+}
+function secSpec(ctx, y, S, pal, draw){
+  var rows = parseRows(S.spec);
+  if(!rows.length) return y;
+  y += 88;
+  y = headingBlock(ctx, y, 'PRODUCT INFO', '제품 정보', pal, draw);
+  y += 24;
+
+  var padY = 26, keyW = 208;
+  var kf = fs(25, 700), vf = fs(26, 400);
+  var totalH = 0;
+  var laid = rows.map(function(r, i){
+    var kl = wrapText(ctx, r.k, kf, keyW - 12);
+    var vl = wrapText(ctx, r.v, vf, CW - keyW - padY * 2);
+    var rh = Math.max(kl.length * 36, vl.length * 42) + padY * 2;
+    var item = {k:kl, v:vl, h:rh, top:y + totalH};
+    totalH += rh;
+    return item;
+  });
+
+  if(draw){
+    ctx.save();
+    rr(ctx, PAD, y, CW, totalH, 20);
+    ctx.clip();
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(PAD, y, CW, totalH);
+    laid.forEach(function(it, i){
+      if(i % 2 === 1){
+        ctx.fillStyle = pal.panel;
+        ctx.fillRect(PAD, it.top, CW, it.h);
+      }
+      drawLines(ctx, it.k, PAD + padY, it.top + padY, kf, pal.sub, 36);
+      drawLines(ctx, it.v, PAD + keyW, it.top + padY, vf, pal.ink, 42);
+      if(i > 0){
+        ctx.fillStyle = pal.line;
+        ctx.fillRect(PAD, it.top, CW, 1);
+      }
+    });
+    ctx.restore();
+    ctx.strokeStyle = pal.line;
+    ctx.lineWidth = 1.5;
+    rr(ctx, PAD + 0.75, y + 0.75, CW - 1.5, totalH - 1.5, 20);
+    ctx.stroke();
+  }
+  return y + totalH;
+}
+
+/* ── 7. 배송·교환 안내 ── */
+function secShip(ctx, y, S, pal, draw){
+  var txt = String(S.ship||'').trim();
+  if(!txt) return y;
+  y += 76;
+  y = headingBlock(ctx, y, 'SHIPPING & EXCHANGE', '배송 · 교환 안내', pal, draw);
+  y += 20;
+  var lf = fs(25, 400);
+  var lines = wrapText(ctx, txt, lf, CW - 96);
+  var boxH = 40 + lines.length * 42 + 40;
+  if(draw){
+    fillRR(ctx, PAD, y, CW, boxH, 20, pal.soft);
+    fillRR(ctx, PAD, y + 26, 6, boxH - 52, 3, pal.acc);
+    drawLines(ctx, lines, PAD + 44, y + 40, lf, pal.ink, 42);
+  }
+  return y + boxH;
+}
+
+/* ── 8. 푸터 ── */
+function secFooter(ctx, y, S, pal, draw){
+  var brand = String(S.brand||'').trim();
+  y += 74;
+  if(draw){
+    ctx.fillStyle = pal.line;
+    ctx.fillRect(PAD, y, CW, 1);
+  }
+  y += 40;
+  if(brand){
+    if(draw){
+      ctx.font = fs(30, 800);
+      ctx.fillStyle = pal.ink;
+      ctx.textAlign = 'left';
+      ctx.fillText(brand, PAD, y);
+    }
+    y += 46;
+  }
+  if(draw){
+    ctx.font = fs(22, 400);
+    ctx.fillStyle = pal.sub;
+    ctx.textAlign = 'left';
+    ctx.fillText('상품 문의 · 교환은 구매하신 스토어로 문의해 주세요.', PAD, y);
+  }
+  y += 38;
+  if(draw){
+    ctx.font = fs(20, 400);
+    ctx.fillStyle = pal.sub;
+    ctx.globalAlpha = 0.7;
+    ctx.fillText('© ' + new Date().getFullYear() + (brand ? ' ' + brand : '') + '. All rights reserved.', PAD, y);
+    ctx.globalAlpha = 1;
+  }
+  return y + 34;
+}
+
+/* ══════════════════════════════════════════════
+   렌더
+   ══════════════════════════════════════════════ */
+var canvas = document.createElement('canvas');
+canvas.id = 'sheet';
+var scratch = document.createElement('canvas').getContext('2d');
+var renderTimer = null;
+
+function renderSheet(){
+  var total = compose(scratch, state, false);
+  if(canvas.width !== W) canvas.width = W;
+  canvas.height = Math.max(600, Math.ceil(total));
+  var ctx = canvas.getContext('2d');
+  ctx.textBaseline = 'top';
+  ctx.textAlign = 'left';
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, canvas.height);
+  compose(ctx, state, true);
+  $('#sizeTxt').textContent = '860 × ' + canvas.height.toLocaleString() + ' px';
+  $('#pvSize').textContent = '860 × ' + canvas.height.toLocaleString();
+}
+function scheduleRender(){
+  clearTimeout(renderTimer);
+  renderTimer = setTimeout(renderSheet, 130);
+}
+
+/* ══════════════════════════════════════════════
+   폼 ↔ 상태
+   ══════════════════════════════════════════════ */
+function fillInputs(){
+  document.querySelectorAll('[data-f]').forEach(function(el){
+    var k = el.getAttribute('data-f');
+    el.value = state[k] == null ? '' : state[k];
+  });
+  renderPresets();
+  renderThemes();
+  renderPoints();
+  renderThumbs();
+  updateCalc();
+  scheduleRender();
+}
+
+function renderPresets(){
+  var wrap = $('#presets');
+  wrap.innerHTML = PRESETS.map(function(p){
+    return '<button class="preset' + (state.preset===p.id?' on':'') + '" data-preset="' + p.id + '">'
+      + '<span class="ico">' + p.ico + '</span>'
+      + '<span class="pl"><b>' + p.label + '</b><span class="pd">' + p.desc + '</span></span>'
+      + '</button>';
+  }).join('');
+  wrap.querySelectorAll('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var p = PRESETS.filter(function(x){ return x.id === btn.getAttribute('data-preset'); })[0];
+      if(!p) return;
+      applyPreset(p);
+      fillInputs();
+      toast(p.label + ' 샘플을 채웠어요');
+      if(window.matchMedia('(max-width:980px)').matches){
+        setTimeout(function(){ $('#stage').scrollIntoView({behavior:'smooth', block:'start'}); }, 320);
+      }
+    });
+  });
+}
+function applyPreset(p){
+  state.preset = p.id;
+  state.theme = p.theme;
+  ['label','name','hook','list','sale','spec','brand'].forEach(function(k){
+    state[k] = p.s[k] == null ? '' : p.s[k];
+  });
+  state.ship = p.s.ship || DEFAULT_SHIP;
+  state.points = p.s.points.map(function(x){ return {t:x.t, d:x.d}; });
+}
+
+function renderThemes(){
+  var wrap = $('#themes');
+  wrap.innerHTML = Object.keys(THEMES).map(function(k){
+    var t = THEMES[k];
+    return '<button class="themeBtn' + (state.theme===k?' on':'') + '" data-theme="' + k + '">'
+      + '<span class="dot" style="background:' + t.dot + '"></span><b>' + t.name + '</b></button>';
+  }).join('');
+  wrap.querySelectorAll('[data-theme]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      state.theme = btn.getAttribute('data-theme');
+      renderThemes();
+      scheduleRender();
+    });
+  });
+}
+
+function renderPoints(){
+  var wrap = $('#points');
+  var ph = [['제주 유기농 브로콜리 100%','농약 걱정 없는 제주산만 골라 착즙했습니다.'],
+            ['물만 넣고 저온 착즙','열을 가하지 않아 영양소를 그대로 담았습니다.'],
+            ['하루 한 포, 간편하게','물 100ml에 타서 바로 드세요.']];
+  wrap.innerHTML = state.points.map(function(p, i){
+    return '<div class="ptRow">'
+      + '<div class="tag">장점 ' + (i+1) + '</div>'
+      + '<div class="two">'
+      + '<input type="text" data-point="' + i + '" data-key="t" placeholder="' + ph[i][0] + '" value="' + esc(p.t) + '">'
+      + '<input type="text" data-point="' + i + '" data-key="d" placeholder="' + ph[i][1] + '" value="' + esc(p.d) + '">'
+      + '</div></div>';
+  }).join('');
+  wrap.querySelectorAll('[data-point]').forEach(function(el){
+    el.addEventListener('input', function(){
+      var i = +el.getAttribute('data-point');
+      state.points[i][el.getAttribute('data-key')] = el.value;
+      scheduleRender();
+    });
+  });
+}
+
+function renderThumbs(){
+  var wrap = $('#thumbs');
+  var html = state.photos.map(function(p, i){
+    return '<div class="thumb">'
+      + '<img src="' + p.data + '" alt="사진 ' + (i+1) + '">'
+      + '<button class="x" data-del="' + i + '" title="삭제">✕</button>'
+      + (i === 0 ? '<span class="coverTag">대표</span>' : '<button class="pick" data-cover="' + i + '">대표로</button>')
+      + '</div>';
+  }).join('');
+  if(state.photos.length < 5){
+    html += '<button class="thumb add" id="addPhoto"><b>＋</b><span>사진 추가</span></button>';
+  }
+  wrap.innerHTML = html;
+  wrap.querySelectorAll('[data-del]').forEach(function(b){
+    b.addEventListener('click', function(){
+      state.photos.splice(+b.getAttribute('data-del'), 1);
+      renderThumbs(); scheduleRender();
+    });
+  });
+  wrap.querySelectorAll('[data-cover]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var i = +b.getAttribute('data-cover');
+      var ph2 = state.photos.splice(i, 1)[0];
+      state.photos.unshift(ph2);
+      renderThumbs(); scheduleRender();
+      toast('대표 사진을 바꿨어요');
+    });
+  });
+  var add = $('#addPhoto');
+  if(add) add.addEventListener('click', function(){ $('#fileInput').click(); });
+}
+
+function updateCalc(){
+  var el = $('#calcHint');
+  var pct = discountPct();
+  var s = +digits(state.sale), l = +digits(state.list);
+  if(pct){
+    el.textContent = '할인율 ' + pct + '% · ' + comma(l - s) + '원 할인';
+    el.classList.add('on');
+  } else {
+    el.textContent = '정가와 할인가를 넣으면 할인율이 자동 계산됩니다';
+    el.classList.remove('on');
+  }
+}
+
+/* ── 사진 압축 ── */
+function compressImage(file){
+  return new Promise(function(resolve, reject){
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function(){
+      try{
+        var MAX = 1200;
+        var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+        var r = Math.min(1, MAX / Math.max(w, h));
+        var cw = Math.max(1, Math.round(w * r)), chh = Math.max(1, Math.round(h * r));
+        var c = document.createElement('canvas');
+        c.width = cw; c.height = chh;
+        var cx = c.getContext('2d');
+        cx.fillStyle = '#ffffff';
+        cx.fillRect(0, 0, cw, chh);
+        cx.drawImage(img, 0, 0, cw, chh);
+        var out = c.toDataURL('image/jpeg', 0.84);
+        URL.revokeObjectURL(url);
+        if(out.length < 2000) reject(new Error('empty'));
+        else resolve(out);
+      }catch(e){ URL.revokeObjectURL(url); reject(e); }
+    };
+    img.onerror = function(){ URL.revokeObjectURL(url); reject(new Error('decode')); };
+    img.src = url;
+  });
+}
+function makePhoto(data, name){
+  var p = {data:data, name:name||'', img:null};
+  var im = new Image();
+  im.onload = function(){ scheduleRender(); saveLocal(); };
+  im.src = data;
+  p.img = im;
+  return p;
+}
+function handleFiles(files){
+  var list = Array.prototype.slice.call(files||[]);
+  if(!list.length) return;
+  var room = 5 - state.photos.length;
+  if(room <= 0){ toast('사진은 최대 5장까지예요'); return; }
+  if(list.length > room){ list = list.slice(0, room); toast('사진은 최대 5장까지만 넣었어요'); }
+  var done = 0, fail = 0, results = new Array(list.length);
+  list.forEach(function(f, idx){
+    compressImage(f).then(function(data){
+      results[idx] = makePhoto(data, f.name);
+    }).catch(function(){ fail++; }).then(function(){
+      done++;
+      if(done === list.length){
+        /* 고른 순서를 그대로 유지한다 (1번이 대표 사진) */
+        results.forEach(function(p){ if(p) state.photos.push(p); });
+        renderThumbs(); scheduleRender(); saveLocal();
+        if(fail) toast('사진 ' + fail + '장은 열 수 없어요 (HEIC면 JPG로 저장해 주세요)');
+        else toast('사진 ' + list.length + '장을 넣었어요');
+      }
+    });
+  });
+}
+
+/* ══════════════════════════════════════════════
+   저장 · 복사 · 미리보기
+   ══════════════════════════════════════════════ */
+function waitImages(){
+  return new Promise(function(resolve){
+    var pend = state.photos.filter(function(p){ return p && p.data && p.img && !p.img.complete; });
+    if(!pend.length) return resolve();
+    var left = pend.length;
+    var timer = setTimeout(resolve, 2500);
+    function tick(){
+      left--;
+      if(left <= 0){ clearTimeout(timer); resolve(); }
+    }
+    pend.forEach(function(p){
+      p.img.addEventListener('load', tick, {once:true});
+      p.img.addEventListener('error', tick, {once:true});
+    });
+  });
+}
+
+function savePNG(){
+  waitImages().then(function(){
+    renderSheet();
+    canvas.toBlob(function(blob){
+      if(!blob){ toast('PNG 저장에 실패했어요. 다시 눌러 주세요'); return; }
+      var name = cleanName() + '_상세페이지.png';
+      var a = document.createElement('a');
+      var url = URL.createObjectURL(blob);
+      a.href = url; a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 6000);
+      toast('🖼️ ' + name + ' 저장했어요 (' + Math.round(blob.size / 1024).toLocaleString() + 'KB)');
+    }, 'image/png');
+  });
+}
+
+function saveHTML(){
+  waitImages().then(function(){
+    renderSheet();
+    var dataUrl = canvas.toDataURL('image/png');
+    var name = String(state.name||'').trim() || '상품';
+    var title = esc(name);
+    var html = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="utf-8">\n'
+      + '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
+      + '<title>' + title + ' · 상세페이지</title>\n'
+      + '<style>html,body{margin:0;padding:0;background:#f2f4f8}'
+      + 'img{display:block;width:100%;max-width:860px;height:auto;margin:0 auto}</style>\n'
+      + '</head>\n<body>\n<img src="' + dataUrl + '" alt="' + title + ' 상세페이지">\n</body>\n</html>';
+    var blob = new Blob([html], {type:'text/html;charset=utf-8'});
+    var a = document.createElement('a');
+    var url = URL.createObjectURL(blob);
+    a.href = url; a.download = cleanName() + '_상세페이지.html';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(url); a.remove(); }, 6000);
+    toast('📥 HTML 파일로 저장했어요');
+  });
+}
+
+function buildKeywords(){
+  var name = String(state.name||'').trim();
+  var core = name.replace(/[\[\]\(\)\{\}<>「」『』·,.\/\+&%'"”’]/g, ' ')
+    .split(/\s+/)
+    .filter(function(w){ return w.length > 1 && !/^[0-9]+$/.test(w); });
+  var kws = [];
+  function add(k){
+    k = String(k||'').replace(/\s+/g,'').trim();
+    if(k.length > 1 && k.length <= 20 && !/^[0-9]+$/.test(k) && kws.indexOf(k) < 0) kws.push(k);
+  }
+  add(name);
+  core.slice(0, 5).forEach(add);
+  /* 샘플 상품명을 그대로 쓸 때만 카테고리 추천 키워드를 더한다 */
+  var cur = PRESETS.filter(function(x){ return x.id === state.preset; })[0];
+  if(cur && cur.s.kw && name === cur.s.name) cur.s.kw.forEach(add);
+  /* 수량·단위만 있는 토큰은 조합에서 뺀다 (500g, 30포 …) */
+  var pairCore = core.filter(function(w){ return !/^[0-9]+(g|kg|ml|l|cm|mm|개|매|포|팩|장|세트|호|인치)$/i.test(w); });
+  for(var i = 0; i < pairCore.length && i < 4; i++){
+    for(var j = i + 1; j < pairCore.length && j < 5; j++) add(pairCore[i] + pairCore[j]);
+  }
+  var pct = discountPct();
+  var lines = [];
+  lines.push('[상품명]');
+  lines.push(name || '—');
+  lines.push('');
+  lines.push('[추천 검색 키워드]');
+  lines.push(kws.slice(0, 20).join(', '));
+  lines.push('');
+  if(digits(state.sale) || digits(state.list)){
+    var s = digits(state.sale), l = digits(state.list);
+    lines.push('[가격] ' + (l ? '정가 ' + comma(l) + '원 → ' : '') + '판매가 ' + comma(s || l) + '원'
+      + (pct ? ' (' + pct + '% 할인)' : ''));
+    lines.push('');
+  }
+  lines.push('[상단 후킹] ' + String(state.hook||'').replace(/\n/g, ' '));
+  lines.push('');
+  lines.push('[추가로 넣기 좋은 키워드] 무료배송, 당일발송, 선물추천, 인기상품');
+  return lines.join('\n');
+}
+
+function copyText(text, okMsg){
+  function fallback(){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.left = '-9999px';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    var ok = false;
+    try{ ok = document.execCommand('copy'); }catch(e){ ok = false; }
+    ta.remove();
+    toast(ok ? okMsg : '복사가 안 됐어요. 문구를 직접 선택해 주세요');
+    return ok;
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){ toast(okMsg); }).catch(fallback);
+  } else {
+    fallback();
+  }
+}
+
+function fullPreview(){
+  waitImages().then(function(){
+    renderSheet();
+    canvas.toBlob(function(blob){
+      if(!blob){ toast('미리보기를 열 수 없어요'); return; }
+      var url = URL.createObjectURL(blob);
+      var w = window.open(url, '_blank');
+      if(!w) toast('새 창이 막혔어요. 팝업을 허용해 주세요');
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 60000);
+    }, 'image/png');
+  });
+}
+
+/* ══════════════════════════════════════════════
+   자동 저장
+   ══════════════════════════════════════════════ */
+function saveLocal(){
+  try{
+    localStorage.setItem(KEY, JSON.stringify({
+      preset:state.preset, theme:state.theme, label:state.label, name:state.name,
+      hook:state.hook, list:state.list, sale:state.sale,
+      photos:state.photos.map(function(p){ return {data:p.data, name:p.name}; }),
+      points:state.points, spec:state.spec, ship:state.ship, brand:state.brand
+    }));
+  }catch(e){
+    try{
+      localStorage.setItem(KEY, JSON.stringify({
+        preset:state.preset, theme:state.theme, label:state.label, name:state.name,
+        hook:state.hook, list:state.list, sale:state.sale, photos:[],
+        points:state.points, spec:state.spec, ship:state.ship, brand:state.brand
+      }));
+    }catch(e2){}
+  }
+}
+function loadLocal(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return false;
+    var d = JSON.parse(raw);
+    if(!d) return false;
+    ['preset','theme','label','name','hook','list','sale','spec','ship','brand'].forEach(function(k){
+      if(typeof d[k] === 'string') state[k] = d[k];
+    });
+    if(Array.isArray(d.points) && d.points.length === 3) state.points = d.points;
+    if(Array.isArray(d.photos)){
+      state.photos = d.photos.filter(function(p){ return p && p.data; }).slice(0, 5).map(function(p){
+        return makePhoto(p.data, p.name);
+      });
+    }
+    return true;
+  }catch(e){ return false; }
+}
+
+/* ══════════════════════════════════════════════
+   초기화
+   ══════════════════════════════════════════════ */
+function init(){
+  $('#screen').appendChild(canvas);
+
+  var restored = loadLocal();
+  if(!restored) applyPreset(PRESETS[0]);
+  fillInputs();
+
+  document.querySelectorAll('[data-f]').forEach(function(el){
+    el.addEventListener('input', function(){
+      state[el.getAttribute('data-f')] = el.value;
+      updateCalc();
+      scheduleRender();
+      saveLocal();
+    });
+  });
+
+  $('#fileInput').addEventListener('change', function(e){
+    handleFiles(e.target.files);
+    e.target.value = '';
+  });
+
+  ['#btnPng','#btnPngTop','#btnPngM'].forEach(function(sel){
+    var b = document.querySelector(sel);
+    if(b) b.addEventListener('click', savePNG);
+  });
+  $('#btnHtml').addEventListener('click', saveHTML);
+  ['#btnCopy','#btnCopyTop','#btnCopyM'].forEach(function(sel){
+    var b = document.querySelector(sel);
+    if(b) b.addEventListener('click', function(){ copyText(buildKeywords(), '📋 상품명·키워드를 복사했어요'); });
+  });
+  $('#btnPreview').addEventListener('click', fullPreview);
+  $('#btnReset').addEventListener('click', function(){
+    if(!confirm('입력한 내용을 모두 지우고 첫 번째 샘플로 돌아갈까요?')) return;
+    try{ localStorage.removeItem(KEY); }catch(e){}
+    state.photos = [];
+    state.preset = PRESETS[0].id;
+    applyPreset(PRESETS[0]);
+    fillInputs();
+    toast('처음 상태로 돌아갔어요');
+  });
+
+  window.addEventListener('beforeunload', saveLocal);
+  renderSheet();
+  if(restored) setTimeout(function(){ toast('이전에 입력하던 내용을 불러왔어요'); }, 700);
+}
+
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+else init();
+</script>
+</body>
+</html>

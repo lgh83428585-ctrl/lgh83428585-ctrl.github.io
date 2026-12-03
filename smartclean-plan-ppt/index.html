@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>스마트 크린 한눈에 보는 수당 구조도 | 단계별 프레젠테이션</title>
+<meta name="description" content="해바라기 2단계 조직방판 보상 플랜 — 스마트 크린 한눈에 보는 수당 구조도 단계별(PPT형) 프레젠테이션">
+<meta property="og:title" content="스마트 크린 한눈에 보는 수당 구조도 (단계별)">
+<meta property="og:description" content="1대 구매로 평생 사업권 ➔ 1대 소개로 팀장 승급 ➔ 가로 무한대 육성 수당">
+<meta name="theme-color" content="#0b1220">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  :root{
+    --navy:#0f172a;
+    --deep:#1e3a8a;
+    --blue:#2563eb;
+    --blue-l:#eff6ff;
+    --green:#16a34a;
+    --green-l:#f0fdf4;
+    --slate:#64748b;
+    --line:#e2e8f0;
+  }
+  html,body{height:100%;overflow:hidden;}
+  body{
+    margin:0;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(37,99,235,.28), transparent 60%),
+      radial-gradient(900px 600px at 100% 110%, rgba(22,163,74,.18), transparent 60%),
+      linear-gradient(160deg,#0b1220 0%, #0f172a 45%, #0a1120 100%);
+    color:var(--navy);
+    overflow:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ===== 프레임 ===== */
+  .deck{position:fixed;inset:0;display:flex;flex-direction:column;}
+  .progress{position:absolute;top:0;left:0;right:0;height:3px;background:rgba(148,163,184,.16);z-index:40;}
+  .progress i{display:block;height:100%;width:16.6%;background:linear-gradient(90deg,#38bdf8,#2563eb 60%,#22c55e);
+    transition:width .45s cubic-bezier(.22,.68,.24,1);border-radius:0 3px 3px 0;}
+
+  .stage{position:relative;flex:1 1 auto;min-height:0;}
+
+  .slide{
+    position:absolute;inset:0;
+    -webkit-text-size-adjust:100%;
+    display:flex;
+    padding:clamp(8px,1.6vmin,22px) clamp(8px,1.8vmin,26px);
+    overflow-y:auto;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;
+    opacity:0;transform:translate3d(5%,0,0) scale(.985);
+    transition:opacity .36s ease, transform .46s cubic-bezier(.22,.68,.24,1);
+    pointer-events:none;
+    user-select:none;
+  }
+  .slide.active{opacity:1;transform:none;pointer-events:auto;z-index:2;}
+  .slide.past{transform:translate3d(-5%,0,0) scale(.985);}
+
+  /* ===== 카드(슬라이드 지면) ===== */
+  .card{
+    width:100%;max-width:1140px;margin:auto;min-width:0;
+    background:#fff;
+    border-radius:clamp(16px,1.6vmin,26px);
+    padding:clamp(16px,2.4vmin,40px) clamp(15px,2.6vmin,44px);
+    box-shadow:0 26px 60px rgba(2,6,23,.55), 0 0 0 1px rgba(255,255,255,.07) inset;
+    display:flex;flex-direction:column;gap:clamp(8px,1.5vmin,20px);
+  }
+
+  /* ===== 공통 타이포 ===== */
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;align-self:flex-start;
+    background:#dbeafe;color:#1e40af;
+    font-size:clamp(11px,.55vmin + 8px,15px);font-weight:900;letter-spacing:-.2px;
+    padding:clamp(4px,.45vmin,7px) clamp(10px,1vmin,16px);border-radius:999px;
+  }
+  h1{margin:0;font-size:clamp(26px,3.1vmin + 12px,52px);font-weight:900;letter-spacing:-1px;line-height:1.14;color:#0b1220;}
+  .step-title{margin:0;font-size:clamp(23px,2.6vmin + 11px,44px);font-weight:900;letter-spacing:-.8px;line-height:1.15;color:#0b1220;}
+  .sub{margin:0;font-size:clamp(14px,1.1vmin + 9px,23px);color:var(--slate);font-weight:700;line-height:1.5;}
+
+  /* ===== 표지 ===== */
+  .cover{align-items:center;text-align:center;gap:clamp(12px,2vmin,26px);}
+  .cover h1{font-size:clamp(28px,3.4vmin + 13px,58px);}
+  .cover .badge-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;}
+  .cover .badge-row span{
+    background:#dbeafe;color:#1e40af;font-weight:900;
+    font-size:clamp(11px,.55vmin + 8px,15px);
+    padding:5px 14px;border-radius:999px;
+  }
+  .cover .badge-row span.g{background:#dcfce7;color:#166534;}
+  .cover-sub{
+    font-size:clamp(13px,1vmin + 8px,21px);color:#334155;font-weight:800;line-height:1.55;
+  }
+  .cover-sub b{color:var(--blue);}
+  .key3{display:flex;flex-direction:column;gap:clamp(6px,1vmin,12px);width:100%;max-width:820px;}
+  .key3 .k{
+    display:flex;align-items:center;gap:clamp(8px,1.2vmin,14px);
+    background:#f8fafc;border:1.5px solid var(--line);border-left:6px solid var(--blue);
+    border-radius:12px;padding:clamp(8px,1.2vmin,16px) clamp(10px,1.5vmin,20px);
+    text-align:left;
+  }
+  .key3 .k:nth-child(2){border-left-color:#0ea5e9;}
+  .key3 .k:nth-child(3){border-left-color:var(--green);}
+  .key3 .k .n{
+    flex:0 0 auto;width:clamp(24px,2.6vmin,34px);height:clamp(24px,2.6vmin,34px);border-radius:50%;
+    background:var(--deep);color:#fff;font-weight:900;font-size:clamp(12px,1.1vmin,17px);
+    display:grid;place-items:center;
+  }
+  .key3 .k:nth-child(2) .n{background:#0284c7;}
+  .key3 .k:nth-child(3) .n{background:var(--green);}
+  .key3 .k p{margin:0;font-size:clamp(13px,.95vmin + 8px,21px);font-weight:800;color:#1e293b;line-height:1.4;word-break:keep-all;}
+  .key3 .k p b{color:var(--blue);font-weight:900;}
+  .key3 .k:nth-child(3) p b{color:#15803d;}
+  .start-hint{
+    display:inline-flex;align-items:center;gap:10px;
+    background:#0f172a;color:#f8fafc;font-weight:900;
+    font-size:clamp(13px,1vmin + 8px,19px);
+    padding:clamp(9px,1.3vmin,15px) clamp(16px,2.4vmin,28px);border-radius:999px;
+    box-shadow:0 12px 26px rgba(15,23,42,.3);
+    animation:floaty 2.2s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+  .keys{font-size:clamp(11px,.5vmin + 7.5px,15px);color:#94a3b8;font-weight:700;line-height:1.4;text-align:center;}
+  .keys b{color:#475569;font-weight:900;}
+
+  /* ===== STEP 슬라이드 ===== */
+  .step-head{display:flex;align-items:center;gap:clamp(8px,1.4vmin,16px);flex-wrap:wrap;}
+  .step-num{
+    display:inline-block;background:var(--deep);color:#fff;font-weight:900;
+    font-size:clamp(12px,.8vmin + 8px,18px);letter-spacing:.5px;
+    padding:clamp(4px,.5vmin,7px) clamp(11px,1.2vmin,18px);border-radius:999px;
+  }
+  .step-num.blue{background:var(--blue);}
+  .step-num.green{background:var(--green);}
+
+  .lines{display:flex;flex-direction:column;gap:clamp(6px,1.1vmin,13px);}
+  .line{
+    display:flex;gap:clamp(8px,1.1vmin,13px);align-items:flex-start;min-width:0;
+    font-size:clamp(15px,1.15vmin + 9px,25px);color:#334155;line-height:1.45;font-weight:700;
+    word-break:keep-all;
+  }
+  .line .ic{flex:0 0 auto;font-size:1.05em;line-height:1.3;}
+  .line b{color:#0b1220;font-weight:900;}
+  .line .hl{color:var(--blue);font-weight:900;}
+  .line .hl-g{color:var(--green);font-weight:900;}
+  .line.arrow{color:#1e40af;}
+  .line.note{font-size:clamp(13px,.9vmin + 8px,20px);color:#64748b;font-weight:700;}
+
+  /* 보상 필 */
+  .pill{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+    background:var(--blue-l);border:2px solid #93c5fd;border-radius:clamp(12px,1.3vmin,18px);
+    padding:clamp(10px,1.5vmin,20px) clamp(12px,2vmin,26px);
+  }
+  .pill .lbl{font-size:clamp(12px,.85vmin + 8px,18px);font-weight:900;color:#1e40af;line-height:1.35;}
+  .pill .amt{font-size:clamp(26px,3.1vmin + 8px,52px);font-weight:900;color:var(--blue);letter-spacing:-1px;line-height:1;white-space:nowrap;}
+  .pill .amt small{font-size:.5em;font-weight:900;letter-spacing:0;margin-left:2px;}
+  .pill.green{background:var(--green-l);border-color:#86efac;}
+  .pill.green .lbl{color:#166534;}
+  .pill.green .amt{color:var(--green);}
+
+  /* ===== STEP 내부 미니 도해 ===== */
+  .chips{display:flex;flex-wrap:wrap;gap:clamp(6px,1vmin,12px);}
+  .chip{
+    background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:999px;
+    padding:clamp(5px,.7vmin,9px) clamp(11px,1.4vmin,18px);
+    font-size:clamp(12px,.8vmin + 8px,18px);font-weight:900;color:#334155;
+  }
+  .chip.on{background:#eff6ff;border-color:#93c5fd;color:#1e40af;}
+  .chip.on-g{background:#f0fdf4;border-color:#86efac;color:#166534;}
+
+  .flow{display:flex;align-items:center;gap:clamp(4px,.8vmin,10px);flex-wrap:wrap;justify-content:center;}
+  .flow .node{
+    flex:0 1 auto;max-width:48%;
+    background:#0f172a;color:#fff;border-radius:12px;
+    padding:clamp(7px,1.2vmin,16px) clamp(10px,1.6vmin,22px);
+    font-weight:900;font-size:clamp(12px,.95vmin + 8px,21px);text-align:center;line-height:1.3;
+    word-break:keep-all;
+  }
+  .flow .node small{display:block;font-size:.62em;font-weight:800;color:#94a3b8;margin-top:3px;}
+  .flow .node.blue{background:var(--blue);}
+  .flow .node.green{background:var(--green);}
+  .flow .arw{
+    flex:1 1 96px;min-width:88px;max-width:190px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    font-size:clamp(17px,1.7vmin,28px);font-weight:900;color:#3b82f6;text-align:center;line-height:1.1;
+  }
+  .flow .arw small{
+    display:block;font-size:clamp(10px,.55vmin + 7px,14px);color:#64748b;font-weight:800;
+    line-height:1.25;word-break:keep-all;
+  }
+  @media (max-width:480px){
+    .flow{flex-direction:column;align-items:stretch;gap:6px;}
+    .flow .node{max-width:100%;flex:0 0 auto;}
+    .flow .arw{flex:0 0 auto;max-width:none;min-width:0;flex-direction:row;gap:8px;padding:0;}
+    .flow .arw .g{transform:rotate(90deg);display:inline-block;line-height:1;}
+  }
+
+  /* ===== STEP 3 배분 바 ===== */
+  .split{display:flex;flex-direction:column;gap:8px;}
+  .split-bar{
+    display:flex;height:clamp(46px,7vmin,78px);border-radius:12px;overflow:hidden;
+    box-shadow:0 6px 16px rgba(15,23,42,.12);
+  }
+  .seg{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+    font-weight:900;font-size:clamp(11px,.8vmin + 8px,18px);line-height:1.15;padding:0 6px;
+    min-width:0;overflow:hidden;text-align:center;}
+  .seg.p{flex:0 0 40%;background:#dbeafe;color:#1e40af;border-right:3px solid #fff;}
+  .seg.l{flex:1 1 60%;background:linear-gradient(135deg,#2563eb,#1d4ed8);color:#fff;}
+  .seg b{font-size:1.18em;white-space:nowrap;}
+  .split-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+    font-size:clamp(12px,.8vmin + 8px,18px);color:#475569;font-weight:800;}
+  .split-foot b{color:#0b1220;font-size:1.15em;}
+
+  /* ===== STEP 4 무한 도해 ===== */
+  .infinity-row{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;}
+  .inf-box{
+    flex:1 1 90px;min-width:78px;background:#f0fdf4;border:1.5px dashed #86efac;border-radius:10px;
+    padding:clamp(6px,1vmin,12px) 8px;text-align:center;font-weight:900;color:#166534;
+    font-size:clamp(11px,.7vmin + 7px,17px);line-height:1.25;
+  }
+  .inf-box.solid{background:#dcfce7;border-style:solid;border-color:#4ade80;}
+  .inf-box .inf{display:block;font-size:clamp(16px,1.8vmin,28px);line-height:1;margin-top:2px;color:#16a34a;}
+  .inf-sym{color:#16a34a;font-weight:900;}
+
+  /* ===== 시뮬레이션 슬라이드 ===== */
+  .sim h2{
+    margin:0;font-size:clamp(16px,1.4vmin + 9px,28px);color:#1e3a8a;font-weight:900;
+    letter-spacing:-.5px;line-height:1.3;word-break:keep-all;
+  }
+  .sim-grid{display:grid;grid-template-columns:1fr 1.55fr;gap:clamp(10px,1.5vmin,20px);align-items:stretch;min-width:0;}
+  .leader{
+    background:linear-gradient(160deg,#1e3a8a,#172554);color:#fff;border-radius:14px;
+    padding:clamp(12px,1.8vmin,24px);display:flex;flex-direction:column;justify-content:center;gap:6px;
+    box-shadow:0 10px 26px rgba(30,58,138,.28);
+  }
+  .leader .role{font-size:clamp(10px,.6vmin + 7px,14px);color:#93c5fd;font-weight:900;letter-spacing:.5px;}
+  .leader .name{font-size:clamp(19px,2vmin + 8px,32px);font-weight:900;line-height:1.15;}
+  .leader .per{
+    background:rgba(255,255,255,.14);border-radius:10px;padding:clamp(7px,1vmin,12px);
+    font-size:clamp(12px,.85vmin + 8px,18px);font-weight:800;line-height:1.35;text-align:center;
+  }
+  .leader .per b{color:#fde047;font-size:1.5em;display:inline-block;letter-spacing:-.5px;}
+  .leader .fine{font-size:clamp(10px,.55vmin + 7px,14px);color:#cbd5e1;font-weight:700;line-height:1.3;}
+
+  .rows{display:flex;flex-direction:column;gap:clamp(6px,.9vmin,10px);min-width:0;}
+  .row{
+    background:#fff;border:1.5px solid #cbd5e1;border-radius:10px;
+    padding:clamp(7px,1vmin,13px) clamp(9px,1.3vmin,16px);
+    display:flex;justify-content:space-between;gap:4px 10px;align-items:center;flex-wrap:wrap;
+    min-width:0;
+  }
+  .row .who{min-width:0;flex:1 1 55%;}
+  .row .who .nm{font-weight:900;font-size:clamp(12px,.85vmin + 8px,18px);color:#0b1220;line-height:1.25;word-break:keep-all;}
+  .row .who .act{font-size:clamp(10.5px,.6vmin + 7px,15px);color:#64748b;font-weight:700;line-height:1.3;margin-top:2px;word-break:keep-all;}
+  .row .pay{text-align:right;flex:0 1 auto;min-width:0;}
+  .row .pay .me{font-size:clamp(11px,.65vmin + 7px,16px);font-weight:800;color:#059669;line-height:1.3;word-break:keep-all;}
+  .row .pay .ld{font-size:clamp(12.5px,.9vmin + 8px,19px);font-weight:900;color:var(--blue);line-height:1.3;word-break:keep-all;}
+  .row.c{background:#f0fdf4;border-color:#86efac;}
+  .row.c .who .nm{color:#166534;}
+  .row.c .pay .me{color:#166534;}
+  .row.c .pay .ld{color:var(--green);}
+
+  .sum{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(4px,.7vmin,10px);
+    background:#0f172a;border-radius:12px;padding:clamp(8px,1.1vmin,14px);
+    text-align:center;min-width:0;
+  }
+  .sum .it{min-width:0;}
+  .sum .it .l{font-size:clamp(9.5px,.55vmin + 6.5px,13px);color:#94a3b8;font-weight:800;line-height:1.25;margin-bottom:3px;word-break:keep-all;}
+  .sum .it .v{font-size:clamp(13px,.95vmin + 7px,21px);font-weight:900;color:#38bdf8;letter-spacing:-.3px;}
+
+  /* ===== 7. 해바라기 무한 확장 그림 ===== */
+  .flower{--circle:clamp(36px,7.2vmin,76px);--gap:clamp(5px,1vmin,13px);gap:var(--gap);align-items:center;text-align:center;}
+  .flower .step-head{justify-content:center;width:100%;}
+  .flower .sub{text-align:center;}
+  .flower .sub b{color:var(--green);font-weight:900;}
+
+  .sun{display:flex;flex-direction:column;align-items:center;width:100%;min-width:0;}
+
+  .node-me{
+    display:inline-flex;flex-direction:column;align-items:center;gap:2px;
+    background:linear-gradient(160deg,#1e3a8a,#0b1220);color:#fff;
+    border-radius:999px;padding:clamp(7px,1.3vmin,17px) clamp(15px,3vmin,38px);
+    box-shadow:0 10px 26px rgba(30,58,138,.38),0 0 0 4px rgba(147,197,253,.16);
+  }
+  .node-me .t{font-size:clamp(14px,1.4vmin + 9px,26px);font-weight:900;letter-spacing:-.5px;line-height:1.15;white-space:nowrap;}
+  .node-me .s{font-size:clamp(8.5px,.45vmin + 6px,13.5px);color:#bfdbfe;font-weight:800;line-height:1.25;white-space:nowrap;}
+
+  .stem{
+    width:3px;height:clamp(8px,1.6vmin,20px);border-radius:3px;
+    background:linear-gradient(to bottom,#93c5fd,#3b82f6);transform-origin:top center;
+  }
+  .stem.bridge{height:calc(var(--circle) / 2 + clamp(6px,1.4vmin,16px));}
+  .slide.active .stem{animation:growY .45s cubic-bezier(.22,.68,.24,1) both;animation-delay:calc(var(--d,0) * 1ms);}
+  @keyframes growY{from{transform:scaleY(0);opacity:.15}to{transform:scaleY(1);opacity:1}}
+
+  .intro-pill{
+    display:inline-flex;align-items:center;gap:clamp(4px,.8vmin,9px);flex-wrap:wrap;justify-content:center;
+    background:#eff6ff;border:2px solid #93c5fd;border-radius:999px;
+    padding:clamp(4px,.8vmin,10px) clamp(10px,1.8vmin,22px);
+    font-size:clamp(10.5px,.8vmin + 7px,18px);font-weight:900;color:#1e40af;line-height:1.2;
+    box-shadow:0 4px 12px rgba(37,99,235,.14);
+  }
+  .intro-pill .plus{background:#2563eb;color:#fff;border-radius:999px;padding:2px 9px;font-size:.86em;white-space:nowrap;}
+
+  .node-leader{
+    display:inline-flex;flex-direction:column;align-items:center;gap:2px;
+    background:linear-gradient(160deg,#2563eb,#1e40af);color:#fff;
+    border-radius:999px;padding:clamp(7px,1.3vmin,17px) clamp(15px,2.8vmin,38px);
+    box-shadow:0 12px 28px rgba(37,99,235,.4),0 0 0 5px rgba(219,234,254,.55);
+  }
+  .node-leader .t{font-size:clamp(13.5px,1.4vmin + 8px,25px);font-weight:900;line-height:1.1;white-space:nowrap;}
+  .node-leader .s{font-size:clamp(8.5px,.45vmin + 6px,12.5px);color:#dbeafe;font-weight:800;white-space:nowrap;}
+
+  .rail{position:relative;width:fit-content;max-width:100%;margin:0 auto;}
+  .rail .drop{
+    position:absolute;left:50%;transform:translateX(-50%);
+    top:calc(-1 * var(--gap));height:calc(var(--circle) / 2 + var(--gap));width:3px;border-radius:3px;
+    background:linear-gradient(to bottom,#3b82f6,#93c5fd);transform-origin:top center;z-index:0;
+  }
+  .slide.active .rail .drop{animation:growY .4s cubic-bezier(.22,.68,.24,1) both;animation-delay:1220ms;}
+  .rail .track{
+    position:absolute;left:0;right:0;top:calc(var(--circle) / 2);height:3px;border-radius:3px;
+    background:linear-gradient(90deg,rgba(59,130,246,0),#93c5fd 8%,#3b82f6 50%,#93c5fd 92%,rgba(59,130,246,0));
+    transform:scaleX(0);transform-origin:center;z-index:0;
+  }
+  .slide.active .rail .track{animation:growX .7s cubic-bezier(.22,.68,.24,1) both;animation-delay:1300ms;}
+  @keyframes growX{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  .rail-row{position:relative;z-index:1;display:flex;align-items:flex-start;justify-content:center;gap:clamp(4px,1.6vmin,26px);width:100%;}
+
+  .leaf.extra{display:none;}
+  @media (min-width:900px){.leaf.extra{display:flex;}}
+
+  .leaf{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;flex:0 1 auto;}
+  .leaf .c{
+    width:var(--circle);height:var(--circle);border-radius:50%;
+    display:grid;place-items:center;font-size:calc(var(--circle) * .42);line-height:1;
+    background:#f0fdf4;border:2px solid #86efac;box-shadow:0 5px 12px rgba(22,163,74,.16);
+  }
+  .leaf.tl .c{background:#dcfce7;border-color:#4ade80;box-shadow:0 6px 16px rgba(22,163,74,.3);}
+  .leaf .n{font-size:clamp(8px,.5vmin + 5px,12px);font-weight:900;color:#334155;line-height:1.15;white-space:nowrap;}
+  .leaf.tl .n{color:#166534;}
+  .leaf .amt{font-size:clamp(7.5px,.45vmin + 4.5px,11px);font-weight:900;color:#059669;line-height:1.1;white-space:nowrap;}
+
+  .petal{opacity:0;}
+  .slide.active .petal{animation:popIn .48s cubic-bezier(.22,.68,.24,1) both;animation-delay:calc(var(--d,0) * 1ms);}
+  @keyframes popIn{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:scale(1)}}
+
+  .inf-mark{
+    align-self:flex-start;height:var(--circle);display:grid;place-items:center;
+    font-size:calc(var(--circle) * .6);font-weight:900;color:#16a34a;line-height:1;
+  }
+
+  .flower-legend{display:flex;flex-direction:column;gap:clamp(4px,.7vmin,8px);width:100%;max-width:820px;}
+  .flower-legend .lg{
+    display:flex;align-items:center;gap:clamp(6px,1vmin,11px);text-align:left;
+    background:#f8fafc;border:1.5px solid var(--line);border-left:6px solid #4ade80;
+    border-radius:10px;padding:clamp(5px,.9vmin,11px) clamp(9px,1.4vmin,18px);
+    font-size:clamp(10.5px,.7vmin + 7px,17px);font-weight:800;color:#334155;line-height:1.35;
+    word-break:keep-all;
+  }
+  .flower-legend .lg:nth-child(2){border-left-color:#16a34a;}
+  .flower-legend .mk{font-size:1.15em;line-height:1;flex:0 0 auto;}
+  .flower-legend b{color:#0b1220;font-weight:900;}
+  .flower-legend b.g{color:#15803d;}
+  .flower-foot{margin:0;font-size:clamp(10px,.6vmin + 7px,15px);color:#64748b;font-weight:800;line-height:1.4;word-break:keep-all;}
+  .flower-foot b{color:var(--green);font-weight:900;}
+
+  /* ===== 진입 애니메이션 ===== */
+  .anim{opacity:0;transform:translateY(16px);}
+  .slide.active .anim{animation:riseIn .58s cubic-bezier(.22,.68,.24,1) both;animation-delay:calc(var(--d,0) * 1ms);}
+  @keyframes riseIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+
+  .slide.active .split-bar{animation:wipeIn .85s cubic-bezier(.22,.68,.24,1) both;animation-delay:.45s;}
+  @keyframes wipeIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+
+  /* ===== 하단 컨트롤 바 ===== */
+  .bar{
+    position:relative;z-index:30;flex:0 0 auto;
+    display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4vmin,16px);
+    padding:clamp(8px,1.2vmin,12px) clamp(10px,2.4vmin,26px) calc(clamp(8px,1.2vmin,12px) + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,rgba(2,6,23,.96),rgba(2,6,23,.7));
+    border-top:1px solid rgba(148,163,184,.2);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  }
+  .btn{
+    flex:1 1 0;max-width:260px;height:clamp(44px,6vmin,58px);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:14px;border:1px solid rgba(148,163,184,.35);
+    background:rgba(30,41,59,.9);color:#e2e8f0;
+    font-family:inherit;font-size:clamp(13px,1vmin + 8px,19px);font-weight:900;letter-spacing:-.3px;
+    cursor:pointer;transition:transform .12s ease,filter .2s ease,opacity .2s ease;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn.next{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#3b82f6;color:#fff;
+    box-shadow:0 10px 24px rgba(37,99,235,.4);}
+  .btn:disabled{opacity:.3;cursor:default;box-shadow:none;}
+  .counter{
+    flex:0 0 auto;min-width:clamp(64px,7vmin,92px);text-align:center;
+    color:#cbd5e1;font-weight:900;font-size:clamp(13px,1vmin + 8px,19px);
+    font-variant-numeric:tabular-nums;letter-spacing:.5px;
+  }
+  .counter b{color:#fff;font-size:1.2em;}
+
+  /* ===== 반응형 ===== */
+  @media (max-width:720px){
+    .sim-grid{grid-template-columns:1fr;}
+    .sum{grid-template-columns:1fr 1fr;}
+    .card{gap:clamp(7px,1.3vmin,14px);}
+    .leader{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;}
+    .leader .role{width:100%;}
+    .leader .per{flex:1 1 auto;text-align:left;}
+    .leader .fine{width:100%;}
+  }
+  @media (max-width:480px){
+    .flower{--circle:clamp(34px,11vmin,46px);--gap:5px;}
+    .leaf .amt{display:none;}
+    .leaf .n{font-size:9px;letter-spacing:-.3px;}
+    .rail-row{gap:6px;}
+    .node-me .s,.node-leader .s{font-size:8.5px;}
+    .intro-pill{font-size:10.5px;padding:4px 10px;gap:4px;}
+    .card{padding:13px 12px;gap:7px;}
+    .sim h2{font-size:15px;line-height:1.25;}
+    .leader{padding:9px 11px;gap:4px;}
+    .leader .name{font-size:20px;}
+    .leader .per{font-size:12px;padding:6px;}
+    .leader .per b{font-size:1.3em;}
+    .leader .fine{font-size:10px;}
+    .rows{gap:5px;}
+    .row{padding:6px 9px;}
+    .sum{padding:7px 6px;gap:5px;}
+    .sum .it .v{font-size:13px;}
+    .sum .it .l{font-size:9px;}
+    .flow{gap:5px;}
+    .flow .arw{padding:0;}
+  }
+  @media (max-width:420px){
+    .inf-box{flex:1 1 44%;}
+    .row .who{flex:1 1 100%;}
+    .row .pay{flex:1 1 100%;text-align:left;}
+    .row .pay .me,.row .pay .ld{display:inline-block;margin-right:8px;}
+  }
+  @media (max-height:430px){
+    .cover{gap:8px;}
+    .start-hint{display:none;}
+  }
+  @media (min-width:1400px) and (min-height:800px){
+    .card{max-width:1200px;}
+  }
+  @media (min-width:860px){
+    .card{min-height:min(66vh,600px);justify-content:center;}
+  }
+
+  /* ===== 7번 슬라이드: 클릭·엔터 단계별 빌드 ===== */
+  .slide.is-build .b{
+    opacity:0;transform:translateY(10px) scale(.99);
+    transition:opacity .30s ease, transform .40s cubic-bezier(.22,.68,.24,1);
+    transition-delay:0ms;
+  }
+  .slide.is-build .b.on{opacity:1;transform:none;transition-delay:var(--pd,0ms);}
+  .slide.is-build .node-me.b, .slide.is-build .node-leader.b{transform:scale(.78);}
+  .slide.is-build .node-me.b.on, .slide.is-build .node-leader.b.on{transform:none;}
+  .slide.is-build .leaf.b{transform:scale(.55);}
+  .slide.is-build .leaf.b.on{transform:none;}
+  .slide.is-build .inf-mark.b{transform:scale(.55);}
+  .slide.is-build .inf-mark.b.on{transform:none;}
+  .slide.is-build .stem.b{opacity:1;transform:scaleY(0);transform-origin:top center;
+    transition:transform .45s cubic-bezier(.22,.68,.24,1), opacity .2s ease;transition-delay:0ms;}
+  .slide.is-build .stem.b.on{transform:scaleY(1);transition-delay:var(--pd,0ms);}
+
+  /* 자동 재생(animation-delay 일괄 등장) 완전 차단 */
+  .slide.is-build.active .anim, .slide.is-build.active .petal,
+  .slide.is-build.active .stem, .slide.is-build.active .rail .drop,
+  .slide.is-build.active .rail .track{animation:none!important;}
+
+  /* 선은 transition으로 그려짐 */
+  .slide.is-build .rail .drop{transform:translateX(-50%) scaleY(0);opacity:.25;transform-origin:top center;
+    transition:transform .5s cubic-bezier(.22,.68,.24,1), opacity .3s ease;}
+  .slide.is-build .rail.on .drop{transform:translateX(-50%) scaleY(1);opacity:1;}
+  .slide.is-build .rail .track{transform:scaleX(0);
+    transition:transform .85s cubic-bezier(.22,.68,.24,1) .12s;}
+  .slide.is-build .rail.on .track{transform:scaleX(1);}
+
+  /* 7번 슬라이드 단계 점 표시 */
+  .counter .cnum{display:block;}
+  .counter .dots{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:3px;height:6px;visibility:hidden;}
+  .counter .dots.show{visibility:visible;}
+  .counter .dots i{width:5px;height:5px;border-radius:50%;background:rgba(148,163,184,.35);
+    transition:background .25s ease, transform .25s ease;}
+  .counter .dots i.on{background:#38bdf8;transform:scale(1.35);}
+
+  /* deed.page 자동 배지 정리 (하단 [다음] 버튼을 가리므로 숨김) */
+  a[href*="deed.page"],a[href*="abuse"],#deed-badge,.deed-badge,[id*="deed-badge"],[class*="deed-badge"]{display:none!important;}
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="progress"><i id="pbar" style="width:14.28%"></i></div>
+
+  <div class="stage" id="stage">
+
+    <!-- ================= 1. 표지 ================= -->
+    <section class="slide active" data-i="0" aria-label="표지">
+      <div class="card cover">
+        <div class="badge-row anim" style="--d:0">
+          <span>해바라기 2단계 조직방판 보상 플랜</span>
+          <span class="g">총 7단계</span>
+        </div>
+        <h1 class="anim" style="--d:120">스마트 크린<br>한눈에 보는 수당 구조도</h1>
+        <p class="cover-sub anim" style="--d:240">
+          1대 구매로 <b>평생 사업권</b> 획득 &nbsp;➔&nbsp; 1대 소개로 <b>팀장 승급</b> &nbsp;➔&nbsp; <b>가로 무한대</b> 육성 수당
+        </p>
+
+        <div class="key3">
+          <div class="k anim" style="--d:360">
+            <span class="n">1</span>
+            <p>제품 <b>1대 구매(88만 원)</b> → 평생 사업권 · 가입비·사재기 <b>0원</b></p>
+          </div>
+          <div class="k anim" style="--d:480">
+            <span class="n">2</span>
+            <p>파트너 <b>1명 첫 소개</b> → 즉시 <b>팀장 승급</b> + 직접수당 <b>10만 원</b></p>
+          </div>
+          <div class="k anim" style="--d:600">
+            <span class="n">3</span>
+            <p>내 조직 판매마다 <b>15만 원</b> + 독립 팀장 산하까지 <b>10만 원 평생</b></p>
+          </div>
+        </div>
+
+        <div class="start-hint anim" style="--d:760">👆 화면을 터치하거나 [다음 ▶]을 누르세요</div>
+        <div class="keys anim" style="--d:860">노트북에서는 <b>Enter</b> 키나 <b>→</b> 키로도 다음 단계로 넘어갑니다 (Shift+Enter · ← 이전)<br>마지막 <b>7번</b> 슬라이드는 클릭·Enter마다 조직도가 <b>한 칸씩</b> 그려집니다 (이전은 한 칸씩 되감기)</div>
+      </div>
+    </section>
+
+    <!-- ================= 2. STEP 1 ================= -->
+    <section class="slide" data-i="1" aria-label="STEP 1 홍보원 진입">
+      <div class="card">
+        <div class="step-head anim" style="--d:0">
+          <span class="step-num">STEP 1</span>
+          <h2 class="step-title">🌱 홍보원 진입</h2>
+        </div>
+
+        <div class="lines">
+          <div class="line anim" style="--d:140">
+            <span class="ic">🛒</span>
+            <span>우리 집 가족 건강을 위해 <b>제품 1대 구매 (88만 원)</b></span>
+          </div>
+          <div class="line arrow anim" style="--d:280">
+            <span class="ic">➔</span>
+            <span>복잡한 <b>가입비·사재기 0원!</b></span>
+          </div>
+          <div class="line arrow anim" style="--d:420">
+            <span class="ic">➔</span>
+            <span><span class="hl">자동으로 공식 사업권 부여</span></span>
+          </div>
+        </div>
+
+        <div class="chips anim" style="--d:540">
+          <span class="chip on">가입비 0원</span>
+          <span class="chip on">사재기 0원</span>
+          <span class="chip">제품 1대 = 사업권</span>
+          <span class="chip">평생 사업권</span>
+        </div>
+
+        <div class="pill anim" style="--d:660">
+          <div class="lbl">사업권 취득 조건</div>
+          <div class="amt">단 1대 구매</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. STEP 2 ================= -->
+    <section class="slide" data-i="2" aria-label="STEP 2 팀장 초고속 승급">
+      <div class="card">
+        <div class="step-head anim" style="--d:0">
+          <span class="step-num blue">STEP 2</span>
+          <h2 class="step-title">🎖️ 팀장 초고속 승급</h2>
+        </div>
+
+        <div class="lines">
+          <div class="line anim" style="--d:140">
+            <span class="ic">🤝</span>
+            <span>내가 <b>파트너 1명을 첫 소개</b> (1대 판매 달성)</span>
+          </div>
+          <div class="line arrow anim" style="--d:280">
+            <span class="ic">➔</span>
+            <span>내 통장에 <span class="hl">직접수당 10만 원</span> 입금!</span>
+          </div>
+          <div class="line arrow anim" style="--d:420">
+            <span class="ic">➔</span>
+            <span>즉시 <span class="hl">'팀장원'으로 승급!</span></span>
+          </div>
+        </div>
+
+        <div class="flow anim" style="--d:540">
+          <div class="node">🌱 홍보원 <small>나</small></div>
+          <div class="arw"><span class="g">➔</span><small>파트너 1명 첫 소개</small></div>
+          <div class="node blue">🎖️ 팀장 승급 <small>즉시</small></div>
+        </div>
+
+        <div class="pill anim" style="--d:680">
+          <div class="lbl">직접 판매수당<br><span style="font-weight:800;color:#3b82f6;">주급 지급</span></div>
+          <div class="amt">100,000<small>원</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. STEP 3 ================= -->
+    <section class="slide" data-i="3" aria-label="STEP 3 팀장 간접수당">
+      <div class="card">
+        <div class="step-head anim" style="--d:0">
+          <span class="step-num blue">STEP 3</span>
+          <h2 class="step-title">💰 팀장 간접수당 (관리수당)</h2>
+        </div>
+
+        <div class="lines">
+          <div class="line anim" style="--d:140">
+            <span class="ic">👥</span>
+            <span>내 밑의 <b>파트너가 1대를 판매</b>할 때마다</span>
+          </div>
+          <div class="line arrow anim" style="--d:280">
+            <span class="ic">➔</span>
+            <span>판매한 파트너: <b>10만 원</b> 수령</span>
+          </div>
+          <div class="line arrow anim" style="--d:420">
+            <span class="ic">➔</span>
+            <span>팀장(나)에게: <span class="hl">15만 원</span> 올라옴!</span>
+          </div>
+          <div class="line note anim" style="--d:540">
+            <span class="ic">💡</span>
+            <span>팀 전체에 총 <b>25만 원</b> 지급</span>
+          </div>
+        </div>
+
+        <div class="split anim" style="--d:620">
+          <div class="split-bar">
+            <div class="seg p">파트너 <b>100,000원</b></div>
+            <div class="seg l">팀장(나) <b>150,000원</b></div>
+          </div>
+          <div class="split-foot">
+            <span>1대 판매 시 팀 전체 지급액</span>
+            <b>250,000원</b>
+          </div>
+        </div>
+
+        <div class="pill anim" style="--d:820">
+          <div class="lbl">파트너 판매 시<br>팀장 간접수당</div>
+          <div class="amt">150,000<small>원</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. STEP 4 ================= -->
+    <section class="slide" data-i="4" aria-label="STEP 4 스폰서 육성수당">
+      <div class="card">
+        <div class="step-head anim" style="--d:0">
+          <span class="step-num green">STEP 4</span>
+          <h2 class="step-title">🌻 스폰서 육성수당</h2>
+        </div>
+
+        <div class="lines">
+          <div class="line anim" style="--d:140">
+            <span class="ic">🌱</span>
+            <span>내 파트너가 성장하여 <b>'팀장'으로 독립</b>해도</span>
+          </div>
+          <div class="line arrow anim" style="--d:280">
+            <span class="ic">➔</span>
+            <span><b>수당이 끊기지 않음!</b></span>
+          </div>
+          <div class="line arrow anim" style="--d:420">
+            <span class="ic">➔</span>
+            <span>산하에서 1대 나갈 때마다 <span class="hl-g">스폰서 육성수당 10만 원</span></span>
+          </div>
+          <div class="line note anim" style="--d:540">
+            <span class="ic inf-sym">∞</span>
+            <span><b>가로 무한대</b> 평생 지급</span>
+          </div>
+        </div>
+
+        <div class="flow anim" style="--d:620">
+          <div class="node green">🌻 독립 팀장 C <small>내 파트너가 팀장 승급</small></div>
+          <div class="arw"><span class="g">➔</span><small>산하에서 1대 판매</small></div>
+          <div class="node">👑 스폰서(나) <small>육성수당 +100,000원</small></div>
+        </div>
+
+        <div class="infinity-row anim" style="--d:740">
+          <div class="inf-box solid">🌻 팀장 C</div>
+          <div class="inf-box">🌻 팀장 D</div>
+          <div class="inf-box">🌻 팀장 E</div>
+          <div class="inf-box">🌻 팀장 F…<span class="inf">∞</span></div>
+        </div>
+
+        <div class="pill green anim" style="--d:860">
+          <div class="lbl">독립 팀장 육성수당<br><span style="font-weight:800;color:#22c55e;">가로 무한대 · 평생</span></div>
+          <div class="amt">100,000<small>원</small></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. 시뮬레이션 ================= -->
+    <section class="slide" data-i="5" aria-label="실전 수익 시뮬레이션 조직도">
+      <div class="card sim">
+        <h2 class="anim" style="--d:0">📊 실전 시뮬레이션: 파트너가 1대 판매했을 때 돈이 어떻게 올라오는가?</h2>
+
+        <div class="sim-grid">
+          <div class="leader anim" style="--d:140">
+            <div class="role">조직 리더 (스폰서)</div>
+            <div class="name">👑 팀장 (나)</div>
+            <div class="per">파트너가 팔 때마다<br><b>+150,000원</b> 즉시 입금!</div>
+            <div class="fine">(독립 팀장 산하에서는 대당 +100,000원)</div>
+          </div>
+
+          <div class="rows">
+            <div class="row anim" style="--d:300">
+              <div class="who">
+                <div class="nm">🌱 파트너 A (홍보원)</div>
+                <div class="act">오늘 지인에게 1대 판매!</div>
+              </div>
+              <div class="pay">
+                <div class="me">파트너 A 수령: 100,000원</div>
+                <div class="ld">팀장(나)에게: +150,000원</div>
+              </div>
+            </div>
+
+            <div class="row anim" style="--d:420">
+              <div class="who">
+                <div class="nm">🌱 파트너 B (홍보원)</div>
+                <div class="act">미용실 원장에게 1대 판매!</div>
+              </div>
+              <div class="pay">
+                <div class="me">파트너 B 수령: 100,000원</div>
+                <div class="ld">팀장(나)에게: +150,000원</div>
+              </div>
+            </div>
+
+            <div class="row c anim" style="--d:540">
+              <div class="who">
+                <div class="nm">🌻 독립 팀장 C (파트너가 팀장 승급)</div>
+                <div class="act">C 산하 조직에서 1대 판매!</div>
+              </div>
+              <div class="pay">
+                <div class="me">C 본인 팀 수당 수령</div>
+                <div class="ld">스폰서(나) 육성수당: +100,000원</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sum anim" style="--d:700">
+          <div class="it"><div class="l">1. 직접 판매수당 (판매원)</div><div class="v">100,000원</div></div>
+          <div class="it"><div class="l">2. 팀장 관리수당 (소속팀장)</div><div class="v">150,000원</div></div>
+          <div class="it"><div class="l">3. 해바라기 육성수당 (스폰서)</div><div class="v">100,000원</div></div>
+          <div class="it"><div class="l">4. 거점 센터 운영비 (센터)</div><div class="v">50,000원</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. 해바라기 무한 확장 그림 (클릭·엔터 단계별 빌드) ================= -->
+    <section class="slide is-build" data-i="6" data-bs="1" aria-label="한눈에 그리는 해바라기 무한 확장 그림">
+      <div class="card flower">
+        <div class="step-head b" data-b="1">
+          <span class="step-num green">7 / 7</span>
+          <h2 class="step-title">🌻 한눈에 그리는 해바라기 무한 확장 그림</h2>
+        </div>
+        <p class="sub b" data-b="1">한 대에서 시작해 <b>가로로 무한히</b> 뻗어 나가는 내 조직</p>
+
+        <div class="sun">
+          <div class="node-me b" data-b="1">
+            <span class="t">🌻 나</span>
+            <span class="s">88만 원 1대 구매 · 평생 사업권 획득</span>
+          </div>
+
+          <div class="stem b" data-b="2" style="--pd:0ms"></div>
+
+          <div class="intro-pill b" data-b="2" style="--pd:90ms">
+            <span>🤝 파트너 <b>1명 소개</b></span>
+            <span class="plus">직접수당 +10만 원</span>
+          </div>
+
+          <div class="stem bridge b" data-b="2" style="--pd:180ms"></div>
+
+          <div class="node-leader b" data-b="2" style="--pd:270ms">
+            <span class="t">👑 즉시 팀장 승급!</span>
+            <span class="s">첫 소개 1명으로 바로 승급 · 수당 주급 지급</span>
+          </div>
+        </div>
+
+        <div class="rail b" data-b="3">
+          <div class="drop"></div>
+          <div class="track"></div>
+          <div class="rail-row">
+            <span class="inf-mark b" data-b="3" style="--pd:380ms">∞</span>
+            <div class="leaf tl extra b" data-b="3" style="--pd:280ms">
+              <span class="c">🌻</span>
+              <span class="n">독립팀장 E</span>
+              <span class="amt">+10만 원</span>
+            </div>
+            <div class="leaf tl b" data-b="3" style="--pd:140ms">
+              <span class="c">🌻</span>
+              <span class="n">독립팀장 C</span>
+              <span class="amt">+10만 원</span>
+            </div>
+            <div class="leaf b" data-b="3" style="--pd:0ms">
+              <span class="c">🌱</span>
+              <span class="n">파트너 A</span>
+              <span class="amt">+15만 원</span>
+            </div>
+            <div class="leaf b" data-b="3" style="--pd:60ms">
+              <span class="c">🌱</span>
+              <span class="n">파트너 B</span>
+              <span class="amt">+15만 원</span>
+            </div>
+            <div class="leaf tl b" data-b="3" style="--pd:200ms">
+              <span class="c">🌻</span>
+              <span class="n">독립팀장 D</span>
+              <span class="amt">+10만 원</span>
+            </div>
+            <div class="leaf extra b" data-b="3" style="--pd:340ms">
+              <span class="c">🌱</span>
+              <span class="n">파트너 F</span>
+              <span class="amt">+15만 원</span>
+            </div>
+            <span class="inf-mark b" data-b="3" style="--pd:380ms">∞</span>
+          </div>
+        </div>
+
+        <div class="flower-legend b" data-b="4" style="--pd:0ms">
+          <div class="lg"><span class="mk">🌱</span><span><b>산하 파트너</b> — 팔 때마다 나에게 <b class="g">+15만 원</b> 간접수당</span></div>
+          <div class="lg"><span class="mk">🌻</span><span><b>독립 팀장</b> — 산하 1대마다 <b class="g">+10만 원</b> 육성수당 · <b class="g">가로 무한대 ∞</b></span></div>
+        </div>
+
+        <p class="flower-foot b" data-b="4" style="--pd:110ms">한 대(88만 원)로 시작 → 소개 1명이면 팀장 → 그다음은 <b>가로로 무한히</b> 평생 수당</p>
+      </div>
+    </section>
+
+  </div>
+
+  <nav class="bar" aria-label="슬라이드 이동">
+    <button class="btn prev" id="btnPrev" type="button" aria-label="이전 단계">◀ 이전</button>
+    <div class="counter" id="counter">
+      <span class="cnum"><b id="cur">1</b> / <span id="total">7</span></span>
+      <span class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <button class="btn next" id="btnNext" type="button" aria-label="다음 단계">다음 ▶</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var total = slides.length;
+  var idx = 0;
+  var stage = document.getElementById('stage');
+  var bar = document.getElementById('pbar');
+  var curEl = document.getElementById('cur');
+  var totEl = document.getElementById('total');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var counterEl = document.getElementById('counter');
+  var dotsEl = document.getElementById('dots');
+  var dots = dotsEl ? Array.prototype.slice.call(dotsEl.querySelectorAll('i')) : [];
+
+  /* ==== 7번 슬라이드 단계별 빌드 (파워포인트 '클릭하면 다음 요소' 애니메이션) ==== */
+  var buildSlide = document.querySelector('.slide.is-build');
+  var buildIndex = buildSlide ? slides.indexOf(buildSlide) : -1;
+  var buildEls = buildSlide ? Array.prototype.slice.call(buildSlide.querySelectorAll('.b')) : [];
+  var BUILD = 4;   /* 7-1 ~ 7-4 단계 */
+  var bStep = 1;
+
+  totEl.textContent = total;
+
+  /* 7번 슬라이드: 현재 단계까지의 요소만 보이게 */
+  function applyBuild(){
+    if(!buildSlide) return;
+    buildSlide.setAttribute('data-bs', bStep);
+    buildEls.forEach(function(el){
+      var need = parseInt(el.getAttribute('data-b'), 10) || 1;
+      el.classList.toggle('on', need <= bStep);
+    });
+    dots.forEach(function(d, i){ d.classList.toggle('on', i < bStep); });
+    if(dotsEl){ dotsEl.classList.toggle('show', idx === buildIndex); }
+    if(counterEl){
+      counterEl.setAttribute('aria-label',
+        (idx + 1) + ' / ' + total + (idx === buildIndex ? ' · ' + bStep + '단계 / ' + BUILD : ''));
+    }
+    /* 화면이 작아 새로 나타난 요소가 화면 밖이면 그만큼만 부드럽게 내려 보여줌 */
+    if(!buildSlide || idx !== buildIndex) return;
+    if(bStep === 1){ buildSlide.scrollTop = 0; return; }
+    var last = null;
+    buildEls.forEach(function(el){
+      if(parseInt(el.getAttribute('data-b'), 10) === bStep && el.offsetParent !== null) last = el;
+    });
+    if(!last) return;
+    var sr = buildSlide.getBoundingClientRect(), er = last.getBoundingClientRect();
+    if(er.bottom > sr.bottom - 6){
+      buildSlide.scrollTo({top: buildSlide.scrollTop + (er.bottom - sr.bottom) + 10, behavior: 'smooth'});
+    } else if(er.top < sr.top + 6){
+      buildSlide.scrollTo({top: Math.max(0, buildSlide.scrollTop - (sr.top - er.top) - 10), behavior: 'smooth'});
+    }
+  }
+
+  function render(){
+    slides.forEach(function(s, i){
+      s.classList.toggle('active', i === idx);
+      s.classList.toggle('past', i < idx);
+      if(i !== idx){ s.scrollTop = 0; }
+    });
+    curEl.textContent = idx + 1;
+    /* 7번 슬라이드에서는 단계마다 진행바가 조금씩 더 차오름 */
+    var shown = (idx === buildIndex) ? (idx + bStep / BUILD) : (idx + 1);
+    bar.style.width = (shown / total * 100) + '%';
+    btnPrev.disabled = (idx === 0);
+    btnNext.disabled = (idx === total - 1) && (idx !== buildIndex || bStep >= BUILD);
+    applyBuild();
+    if(history.replaceState){
+      history.replaceState(null, '', '#' + (idx + 1));
+    }
+  }
+
+  function go(n){
+    if(n < 0) n = 0;
+    if(n > total - 1) n = total - 1;
+    if(n === idx) return;
+    idx = n;
+    if(idx === buildIndex) bStep = 1;   /* 7번으로 들어오면 항상 1단계부터 */
+    render();
+  }
+  function next(){
+    if(idx === buildIndex && bStep < BUILD){ bStep++; render(); return; }
+    go(idx + 1);
+  }
+  function prev(){
+    if(idx === buildIndex && bStep > 1){ bStep--; render(); return; }
+    go(idx - 1);
+  }
+
+  btnNext.addEventListener('click', function(e){ e.stopPropagation(); next(); });
+  btnPrev.addEventListener('click', function(e){ e.stopPropagation(); prev(); });
+
+  /* 화면 아무 곳이나 클릭/터치 → 다음 (버튼·링크 제외) */
+  var swallowClick = false;
+  stage.addEventListener('click', function(e){
+    if(swallowClick){ swallowClick = false; return; }
+    if(e.target.closest('button, a')) return;
+    next();
+  });
+
+  /* 키보드 */
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if(k === 'Enter'){
+      e.preventDefault();
+      if(e.shiftKey){ prev(); } else { next(); }
+    } else if(k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Spacebar'){
+      e.preventDefault(); next();
+    } else if(k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace'){
+      e.preventDefault(); prev();
+    } else if(k === 'Home'){ e.preventDefault(); go(0); }
+    else if(k === 'End'){ e.preventDefault(); go(total - 1); }
+  });
+
+  /* 스와이프 (가로) */
+  var tx = 0, ty = 0, tracking = false;
+  stage.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+  }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      swallowClick = true;
+      setTimeout(function(){ swallowClick = false; }, 400);
+      if(dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+
+  /* 마우스 휠 (가로 트랙패드 제외, 세로 스크롤이 끝난 상태에서 넘김) */
+  var wheelLock = 0;
+  stage.addEventListener('wheel', function(e){
+    var now = Date.now();
+    if(now - wheelLock < 700) return;
+    var el = e.target.closest('.slide');
+    var canScroll = el && (el.scrollHeight - el.clientHeight > 4);
+    if(canScroll){
+      var atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
+      var atTop = el.scrollTop <= 4;
+      if(!((e.deltaY > 0 && atBottom) || (e.deltaY < 0 && atTop))) return;
+    }
+    if(Math.abs(e.deltaY) < 18 && Math.abs(e.deltaX) < 18) return;
+    wheelLock = now;
+    if(e.deltaY > 0 || e.deltaX > 0) next(); else prev();
+  }, {passive:true});
+
+  /* 시작 슬라이드 (#3 등) */
+  function fromHash(){
+    var h = parseInt((location.hash || '').replace('#',''), 10);
+    if(!isNaN(h) && h >= 1 && h <= total) {
+      idx = h - 1;
+      if(idx === buildIndex) bStep = 1;
+      render();
+    }
+  }
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
+  render();
+})();
+</script>
+</body>
+</html>

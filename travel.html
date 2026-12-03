@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3번 방 · 여행·펜션 전용 자료방 | 스토리온</title>
+<meta name="description" content="겨울 온수 풀빌라·글램핑 선제 영업 — 15초 반전 쇼츠 샘플, 100점 효과 진단표, 후킹 제목 5선, 경기도 7곳 010 직통 리스트와 첫 문자 멘트, 빈방 15% 중개 모델, 숙소 이름 숨기고 댓글·DM 모으는 인스타·스레드 유입 전략(12/03).">
+<meta name="theme-color" content="#05141D">
+<style>
+  :root{
+    --bg:#05141D; --bg2:#0A2230; --card:#0C2A39; --card2:#0E3243;
+    --aqua:#2FD3E0; --aqua-d:#17A9B7; --warm:#FFB347; --steam:#CFEFF4;
+    --ink:#EAF7FA; --mut:#8FB3BF; --line:rgba(47,211,224,.22); --line2:rgba(255,255,255,.08);
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.62; word-break:keep-all;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 480px at 12% -160px, rgba(47,211,224,.18), transparent 70%),
+      radial-gradient(700px 420px at 92% 4%, rgba(255,179,71,.09), transparent 70%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+
+  /* ── top bar ── */
+  .top{position:sticky;top:0;z-index:30;padding:12px 0 9px;background:rgba(5,20,29,.94);
+       -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(47,211,224,.16)}
+  .topin{max-width:900px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0}
+  .brand b{font-size:15px;font-weight:900;letter-spacing:-.01em;white-space:nowrap}
+  .brand b i{font-style:normal;color:var(--aqua)}
+  .brand span{font-size:11px;color:var(--mut);letter-spacing:.04em;white-space:nowrap}
+  .rooms{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px}
+  .rooms::-webkit-scrollbar{display:none}
+  .rooms a{flex:0 0 auto;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--mut);
+           border:1px solid var(--line2);border-radius:999px;padding:5px 9px;white-space:nowrap}
+  .rooms a b{color:var(--aqua);margin-right:3px}
+  .rooms a.on{color:#04212B;background:var(--aqua);border-color:var(--aqua)}
+  .rooms a.on b{color:#04212B}
+  @media(max-width:620px){ .topin{flex-wrap:wrap;row-gap:7px} .brand span{display:none} .brand b{font-size:14px}
+    .rooms{width:100%;overflow:visible;justify-content:space-between;gap:4px} .rooms a{flex:1 1 0;min-width:0;text-align:center;font-size:10.5px;padding:5px 3px} }
+
+  /* ── hero ── */
+  .hero{padding:26px 0 8px}
+  .eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:.18em;color:var(--aqua);font-weight:800}
+  h1{margin:0 0 12px;font-size:clamp(27px,7vw,44px);line-height:1.2;letter-spacing:-.035em;font-weight:900}
+  h1 em{font-style:normal;color:var(--aqua)}
+  h1 .sm{display:block;font-size:.5em;color:var(--warm);letter-spacing:-.01em;margin-top:6px;font-weight:800}
+  .lead{margin:0;color:var(--mut);font-size:14.5px;line-height:1.7}
+  .lead b{color:var(--steam)}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 6px}
+  .kpi div{border:1px solid var(--line);border-radius:13px;background:linear-gradient(180deg,rgba(14,50,67,.85),rgba(12,42,57,.85));padding:11px 10px}
+  .kpi strong{display:block;font-size:19px;color:var(--aqua);letter-spacing:-.02em;line-height:1.2}
+  .kpi small{display:block;font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.35}
+  @media(max-width:400px){ .kpi strong{font-size:17px} }
+
+  .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:0 0 auto;font-size:12.5px;color:var(--steam);text-decoration:none;border:1px solid var(--line);
+          border-radius:999px;padding:7px 12px;white-space:nowrap;background:rgba(47,211,224,.06)}
+  .jump a b{color:var(--aqua);margin-right:5px}
+
+  /* ── sections ── */
+  .card{margin-top:16px;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+        background:linear-gradient(180deg,rgba(12,42,57,.94),rgba(9,32,44,.94));scroll-margin-top:94px}
+  .head{display:flex;gap:12px;align-items:flex-start;padding:16px 16px 10px}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+       background:var(--aqua);color:#03222B;font-weight:900;font-size:15px}
+  .head h2{margin:0;font-size:18px;letter-spacing:-.02em;line-height:1.35}
+  .head p{margin:3px 0 0;font-size:12px;color:var(--mut)}
+  .body{padding:0 16px 18px}
+  @media(min-width:720px){ .head{padding:20px 22px 10px} .body{padding:0 22px 22px} .head h2{font-size:20px}
+    .card{scroll-margin-top:68px} }
+
+  h3{margin:18px 0 8px;font-size:13.5px;color:var(--steam);display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
+  h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--aqua)}
+  h3:first-child{margin-top:0}
+  p{margin:8px 0;font-size:14.5px;color:#DCEDF2}
+  .note{font-size:12.5px;color:var(--mut);line-height:1.6}
+  .note b{color:var(--steam)}
+
+  /* model blocks */
+  .model{border:1px solid var(--line2);border-radius:15px;padding:14px;margin-top:10px;background:rgba(6,26,36,.55)}
+  .model .mt{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+  .model .mt b{font-size:15.5px;letter-spacing:-.01em}
+  .model .badge{font-size:10px;font-weight:800;letter-spacing:.06em;color:#04212B;background:var(--aqua);
+                border-radius:999px;padding:3px 8px;white-space:nowrap}
+  .model .badge.warm{background:var(--warm)}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 8px}
+  .flow span{font-size:11.5px;font-weight:700;color:var(--steam);border:1px solid var(--line);
+             background:rgba(47,211,224,.08);border-radius:9px;padding:6px 9px;line-height:1.3}
+  .flow i{font-style:normal;color:var(--aqua);font-size:12px;font-weight:900}
+  .math{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin-top:10px}
+  .math div{border:1px dashed rgba(47,211,224,.35);border-radius:11px;padding:9px 11px;background:rgba(47,211,224,.05)}
+  .math b{display:block;font-size:15px;color:var(--warm);letter-spacing:-.02em}
+  .math small{font-size:11px;color:var(--mut)}
+
+  /* checklist */
+  .chk{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border:1px solid var(--line2);
+       border-radius:11px;margin-bottom:7px;background:rgba(6,26,36,.5);cursor:pointer}
+  .chk input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;
+             border:1.5px solid rgba(47,211,224,.45);border-radius:6px;background:transparent;position:relative}
+  .chk input:checked{background:var(--aqua);border-color:var(--aqua)}
+  .chk input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
+             border:solid #04212B;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+  .chk span{font-size:13.6px;line-height:1.45;color:#DCEFF4}
+  .chk small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+  .scorebox{display:flex;align-items:center;gap:12px;margin-top:12px;border:1px solid var(--line);
+            border-radius:14px;padding:12px 14px;background:linear-gradient(90deg,rgba(47,211,224,.13),rgba(255,179,71,.07))}
+  .scorebox strong{font-size:30px;letter-spacing:-.04em;color:var(--aqua);line-height:1}
+  .scorebox strong small{font-size:13px;color:var(--mut);margin-left:2px}
+  .scorebox .vd{font-size:12.5px;color:var(--steam);line-height:1.5}
+  .scorebox .vd b{color:var(--warm)}
+
+  /* hooks */
+  .hook{display:flex;align-items:center;gap:10px;justify-content:space-between;border:1px solid var(--line2);
+        border-radius:12px;padding:10px 12px;margin-bottom:7px;background:rgba(6,26,36,.5)}
+  .hook .ht{font-size:14px;line-height:1.4;font-weight:700;color:#EAF9FC}
+  .hook .ht i{font-style:normal;color:var(--warm);font-weight:900;margin-right:6px;font-size:12px}
+
+  /* buttons */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;flex:0 0 auto;
+       font-size:12.5px;font-weight:800;letter-spacing:-.01em;padding:8px 12px;border-radius:10px;border:1px solid var(--line);
+       color:var(--steam);background:rgba(47,211,224,.09);cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .btn:active{transform:translateY(1px)}
+  .btn.aqua{background:var(--aqua);color:#03222B;border-color:var(--aqua)}
+  .btn.warm{background:rgba(255,179,71,.16);border-color:rgba(255,179,71,.55);color:#FFD79B}
+  .btn.big{width:100%;padding:13px;font-size:14.5px;border-radius:12px;margin-top:10px}
+  .btn.ok{background:rgba(88,220,160,.16);border-color:rgba(88,220,160,.5);color:#B8F2D2}
+
+  /* tags */
+  .tagbox{position:relative;border:1px dashed rgba(47,211,224,.35);border-radius:12px;padding:11px 12px 12px;
+          background:rgba(47,211,224,.05);margin-bottom:9px}
+  .tagbox .lb{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--aqua);margin-bottom:5px}
+  .tagbox p{margin:0;font-size:12.4px;line-height:1.65;color:#D3EAF0;word-break:keep-all;white-space:pre-line}
+  .tagbox .btn{position:absolute;right:8px;top:8px;padding:5px 9px;font-size:11px}
+
+  /* business list */
+  .biz{border:1px solid var(--line2);border-radius:14px;overflow:hidden;margin-bottom:10px;background:rgba(6,26,36,.55)}
+  .biz .bh{display:flex;align-items:center;gap:9px;padding:9px 12px;background:rgba(47,211,224,.1);border-bottom:1px solid var(--line2)}
+  .biz .bh .n{font-size:11px;font-weight:900;color:#03222B;background:var(--aqua);border-radius:6px;padding:2px 7px}
+  .biz .bh .nm{flex:1;font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .biz .bh .ty{font-size:10px;color:var(--mut);border:1px solid var(--line2);border-radius:999px;padding:2px 7px;white-space:nowrap}
+  .biz .bb{padding:10px 12px 12px}
+  .telrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .telrow a{font-size:18px;font-weight:900;color:var(--warm);text-decoration:none;letter-spacing:-.01em}
+  .telrow .sub{font-size:11px;color:var(--mut)}
+  .biz dl{margin:0;font-size:12.6px;line-height:1.55;color:#D3E7EC}
+  .biz dt{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--aqua);margin-top:7px}
+  .biz dd{margin:2px 0 0}
+  .biz dd.gap{color:#F2C0A8}
+  .msg{position:relative;margin-top:9px;border:1px solid rgba(255,179,71,.3);background:rgba(255,179,71,.07);
+       border-radius:11px;padding:10px 11px 11px}
+  .msg .lb{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--warm);margin-bottom:4px;padding-right:56px}
+  .msg p{margin:0;font-size:12.6px;line-height:1.6;color:#F0E6D6}
+  .msg .btn{position:absolute;right:8px;top:8px;padding:5px 9px;font-size:11px}
+
+  table{width:100%;border-collapse:collapse;margin-top:6px}
+  th,td{border:1px solid var(--line2);padding:8px 9px;font-size:12.2px;line-height:1.5;text-align:left;vertical-align:top}
+  th{background:rgba(47,211,224,.09);color:var(--steam);font-size:11px}
+  td b{color:#EAF9FC}
+
+  /* media / file blocks */
+  .vid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:720px){ .vid{grid-template-columns:300px 1fr;gap:20px;align-items:start} }
+  .media{margin:0;border-radius:14px;overflow:hidden;background:#000;border:1px solid var(--line2);max-width:360px}
+  .media video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000}
+  .filebox{display:flex;align-items:center;gap:11px;border:1px solid var(--line2);border-radius:12px;
+           padding:11px 12px;margin-bottom:8px;background:rgba(6,26,36,.5);text-decoration:none;color:var(--ink)}
+  .filebox .fi{flex:0 0 auto;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+               background:rgba(47,211,224,.15);font-size:17px}
+  .filebox .ft{min-width:0}
+  .filebox .ft b{display:block;font-size:13.5px;letter-spacing:-.01em}
+  .filebox .ft small{display:block;font-size:10.8px;color:var(--mut);line-height:1.4;overflow-wrap:anywhere}
+  .filebox .go{margin-left:auto;flex:0 0 auto;font-size:11px;color:var(--aqua);font-weight:800;white-space:nowrap}
+
+  ol.steps{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:s}
+  ol.steps li{position:relative;padding:0 0 11px 30px;font-size:13.6px;color:#DCEFF4;line-height:1.55}
+  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;
+      border-radius:50%;background:var(--aqua);color:#03222B;font-size:11.5px;font-weight:900;display:grid;place-items:center}
+  ol.steps li b{color:#fff}
+
+  .warn{border-left:3px solid var(--warm);background:rgba(255,179,71,.07);border-radius:0 10px 10px 0;
+        padding:9px 12px;margin-top:10px;font-size:12.4px;color:#F3E3CB;line-height:1.6}
+  .warn b{color:var(--warm)}
+
+  .foot{margin-top:26px;border-top:1px solid var(--line2);padding-top:14px;font-size:11.5px;color:var(--mut);line-height:1.7}
+  .foot b{color:var(--aqua)}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+         background:#0E3243;color:#EAF9FC;border:1px solid var(--line);border-radius:999px;padding:8px 16px;
+         font-size:12.5px;font-weight:700;transition:.2s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+    /* 12/03 신규 전략 */
+    .card.fresh{border-color:rgba(255,179,71,.5);box-shadow:0 0 0 1px rgba(255,179,71,.1)}
+    .card.fresh .head{background:linear-gradient(180deg,rgba(255,179,71,.1),rgba(12,42,57,0))}
+    .card.fresh .num{background:var(--warm);color:#3A1D00;font-size:10px;letter-spacing:.04em}
+    .card.fresh h2{color:#FFF1DC}
+    .card.fresh .badge{background:var(--warm)}
+    .jump a.new{background:rgba(255,179,71,.18);border-color:rgba(255,179,71,.55);color:#FFE0B4}
+    .tagbox .lb{padding-right:56px}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <div class="brand"><b><i>3</i>번 방 · 여행·펜션</b><span>겨울 온수풀 선제 영업</span></div>
+    <nav class="rooms">
+      <a href="https://lgh83428585-ctrl.github.io/storyon.html"><b>1</b>스토리온</a>
+      <a href="https://lgh83428585-ctrl.github.io/smartclean.html"><b>2</b>스마트크린</a>
+      <a class="on" href="https://lgh83428585-ctrl.github.io/travel.html"><b>3</b>여행·펜션</a>
+      <a href="https://lgh83428585-ctrl.github.io/market.html"><b>4</b>농수산물</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">3번 방 · TRAVEL &amp; PENSION</p>
+    <h1>겨울에 <em>온수풀</em>이 도는 곳만 골랐습니다.<span class="sm">영상 하나 없어서, 지금이 제일 잘 팔리는 때입니다.</span></h1>
+    <p class="lead">경기 가평·양평 <b>7곳</b>은 12월에도 온수풀이 실제로 돌고, <b>010 직통번호</b>가 공개되어 있고, 인스타·유튜브·영상이 비어 있는 곳입니다. 여기에 <b>15초 반전 샘플 1편</b>만 들고 가면 됩니다. 계약서도, 예약금도 필요 없습니다.</p>
+
+    <div class="kpi">
+      <div><strong>7곳</strong><small>010 직통 확인<br>가평 6 · 양평 1</small></div>
+      <div><strong>50만</strong><small>1곳 월 관리수당<br>20곳 = 월 1,000만</small></div>
+      <div><strong>15%</strong><small>평일 빈방 중개<br>예약 건당</small></div>
+    </div>
+
+    <nav class="jump">
+      <a href="#s1"><b>①</b>두 가지 모델</a>
+      <a href="#s2"><b>②</b>100점 진단표</a>
+      <a href="#s3"><b>③</b>후킹·해시태그</a>
+      <a href="#s4"><b>④</b>7곳 리스트</a>
+      <a href="#s5"><b>⑤</b>15초 샘플</a>
+      <a href="#s6"><b>⑥</b>보내는 요령</a>
+      <a href="#new" class="new"><b>🔥</b>12/03 숙소 이름 숨기기</a>
+    </nav>
+  </section>
+
+  <!-- NEW · 12/03 숙소 이름 숨기기 -->
+  <section class="card fresh" id="new">
+    <div class="head"><div class="num">NEW</div><div><h2>🔥 인스타·스레드 ‘숙소 이름 숨기기’ 댓글·DM 유입 전략 (12/03 추가)</h2><p>이름을 감추면 댓글이 모이고, 그 댓글이 사장님 앞 계약 증거가 됩니다.</p></div></div>
+    <div class="body">
+
+      <div class="model">
+        <div class="mt"><span class="badge">1</span><b>이름은 빼고, 댓글로 모은다</b></div>
+        <p>영상·게시글 어디에도 <b>숙소 이름을 쓰지 않습니다.</b> 대신 이 한 줄만 올리고, 위치는 댓글·DM으로만 받습니다.</p>
+        <div class="tagbox"><div class="lb">후킹 한 줄</div><p id="hide1">비행기 표 취소하세요. 경기도에 이런 온수 풀이 숨어 있네요. 위치·할인 예약 궁금하시면 댓글 남겨주세요</p><button class="btn" data-copy-target="hide1" type="button">복사</button></div>
+        <p class="note">이름을 쓰면 저장하고 끝, 안 쓰면 <b>댓글을 남겨야</b> 합니다. 그 댓글이 다음 영업의 재료입니다.</p>
+      </div>
+
+      <div class="model">
+        <div class="mt"><span class="badge">2</span><b>모인 댓글 = 사장님께 보여줄 영업 증거</b></div>
+        <p>댓글·DM 반응을 캡처해 들고 <b>“우리 영상 보고 이렇게 문의가 옵니다, 월 50만 원에 맡기시죠”</b>라고 제시합니다. 말로 하는 제안보다 <b>실제 문의 화면 몇 장</b>이 훨씬 셉니다.</p>
+        <div class="flow">
+          <span>15초 영상 업로드</span><i>→</i><span>댓글·DM 수집</span><i>→</i><span>캡처 3~5장</span><i>→</i><span>“월 50만 원” 계약</span>
+        </div>
+        <p class="note">계약 전에 모은 댓글은 <b>그 숙소 손님</b>이어야 합니다. 위치를 먼저 알려주면 다른 곳으로 새니, 예약 확정 뒤에 DM으로 보냅니다.</p>
+      </div>
+
+      <div class="model">
+        <div class="mt"><span class="badge warm">3</span><b>다른 숙소로 새는 손님은 쿠팡 트래블로</b></div>
+        <p>원하는 날짜·지역이 안 맞아 다른 숙소를 찾는 손님에게는 <b>쿠팡 트래블 제휴 링크(숙박·패키지 3~6%)</b>를 함께 안내합니다. 15% 직거래가 안 되면 <b>3~6%라도 남깁니다.</b></p>
+        <div class="math">
+          <div><b>15%</b><small>우리 리스트 숙소 직거래 중개</small></div>
+          <div><b>3~6%</b><small>쿠팡 트래블 제휴 수수료</small></div>
+          <div><b>0원</b><small>둘 다 내 돈 안 드는 구조</small></div>
+        </div>
+      </div>
+
+      <h3>인스타·스레드 본문 (그대로 복사)</h3>
+      <div class="tagbox"><div class="lb">올릴 본문 1종</div><p id="hidepost">비행기 표 취소하세요.
+경기도에 이런 온수 풀이 숨어 있네요.
+
+12월인데 물이 33도, 김이 올라옵니다.
+서울에서 1시간, 여기 실내 아닙니다.
+
+숙소 이름은 일부러 안 씁니다.
+위치·할인 예약 궁금하시면 댓글에 ‘위치’ 남겨주세요.
+DM으로 바로 보내드립니다.
+
+#경기도펜션 #가평펜션 #온수풀빌라 #겨울여행 #풀빌라추천</p><button class="btn" data-copy-target="hidepost" type="button">복사</button></div>
+
+      <div class="warn"><b>말조심 한 줄</b> — ‘할인’은 사장님과 확정된 범위 안에서만 말합니다. 확정 전에는 <b>“할인 예약 문의”</b>로만 받고 금액은 약속하지 않습니다. 숙소 이름이 새면 전략이 통째로 무너지니, 이름·위치는 <b>예약 확정 뒤 DM</b>으로만 보냅니다.</div>
+    </div>
+  </section>
+
+  <!-- ① 두 가지 모델 -->
+  <section class="card" id="s1">
+    <div class="head"><div class="num">1</div><div><h2>비즈니스 2대 핵심 모델</h2><p>현금은 ①에서, 자산은 ②에서 나옵니다.</p></div></div>
+    <div class="body">
+
+      <div class="model">
+        <div class="mt"><span class="badge">먼저 현금</span><b>① B2B 선제 영업 모델</b></div>
+        <p>010 직통번호가 열린 겨울 온수 풀빌라·글램핑에 <b>15초 반전 쇼츠 샘플을 먼저 투척</b>합니다. “만들어 드릴까요?”가 아니라 <b>“이미 만들어 봤습니다”</b>로 시작하는 것이 핵심입니다. 사장님은 결정만 하면 됩니다.</p>
+        <div class="flow">
+          <span>010 직통 확인</span><i>→</i><span>15초 샘플 문자 1개</span><i>→</i><span>“영상 보셨어요?” 통화</span><i>→</i><span>자체 예약 홈페이지</span><i>→</i><span>월 50만 관리</span>
+        </div>
+        <div class="math">
+          <div><b>1곳 × 50만 원</b><small>월 관리수당 · 하루 1.6만 원</small></div>
+          <div><b>20곳 = 월 1,000만</b><small>목표 · 첫 달은 3곳부터</small></div>
+          <div><b>0원 선투자</b><small>샘플 1편은 어디든 재사용</small></div>
+        </div>
+        <p class="note">12월은 겨울 비수기라 <b>답장률이 1년 중 가장 높습니다.</b> 온수풀은 사진으로는 티가 안 나고, 영상으로만 보이는 상품입니다. 그래서 영상이 없는 곳 = 영업 1순위입니다.</p>
+      </div>
+
+      <div class="model">
+        <div class="mt"><span class="badge warm">남는 자산</span><b>② 여행 핫플 계정 &amp; 빈방 중개</b></div>
+        <p><b>“이거 동남아 아니고, 경기도예요”</b> 1초 반전 쇼츠로 인스타 여행 계정을 육성합니다. 같은 영상 소재를 계속 돌려 쓰면 되고, 계정이 자라면 <b>평일 빈방 예약 15% 중개</b>로 돈이 됩니다.</p>
+        <div class="flow">
+          <span>1초 반전 훅</span><i>→</i><span>인스타 여행 계정</span><i>→</i><span>평일 빈방 문의</span><i>→</i><span>예약 15% 중개</span>
+        </div>
+        <div class="math">
+          <div><b>30만 원 × 15%</b><small>1박 중개 = 4.5만 원</small></div>
+          <div><b>주 4건 = 월 72만</b><small>예약이 잡힐 때만</small></div>
+          <div><b>팔로워 = 자산</b><small>광고비 0원으로 쌓임</small></div>
+        </div>
+      </div>
+
+      <div class="warn"><b>솔직한 구분</b> — ①은 계약 1건이 매달 반복되지만 사장님 응대·관리 부담이 따릅니다. ②는 초반 3주 수입이 0이고, 예약이 잡혀야 돈이 됩니다. 그래서 <b>①로 이번 달 현금을 만들고, ②를 같은 영상으로 같이 키우는 순서</b>가 맞습니다.</div>
+    </div>
+  </section>
+
+  <!-- ② 100점 진단표 -->
+  <section class="card" id="s2">
+    <div class="head"><div class="num">2</div><div><h2>100점 효과 진단표 · 펜션·숙박업소</h2><p>체크해서 60점 아래면, 이번 주에 문자가 갈 곳입니다.</p></div></div>
+    <div class="body">
+      <p class="note">네이버 지도·플레이스·홈페이지를 30초만 열어 보고, <b>있으면 체크</b>하세요. 항목당 10점입니다.</p>
+
+      <div id="chklist">
+        <label class="chk"><input type="checkbox" data-pt="10"><span>플레이스·지도에 겨울 온수풀 사진이 5장 이상 있다</span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>소개문에 ‘온수풀’이라는 단어가 들어 있다<small>없으면 손님이 검색으로 못 찾습니다.</small></span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>인스타그램 계정이 있다</span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>유튜브·릴스에 15초 이상 영상이 있다</span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>최근 1년 안에 겨울(12~2월) 사진·영상이 올라왔다</span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>실시간 예약(네이버·야놀자·자체)이 연결되어 있다</span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>홈페이지 첫 화면에 010 직통번호가 보인다<small>050 안심번호만 있으면 통화 연결이 약합니다.</small></span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>카카오톡 채널이나 문자 문의가 열려 있다</span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>최근 3개월 후기가 5건 이상이고 사장님 답글이 있다</span></label>
+        <label class="chk"><input type="checkbox" data-pt="10"><span>첫 화면에 가격표(온수풀 추가요금 포함)가 보인다</span></label>
+      </div>
+
+      <div class="scorebox">
+        <strong><span id="score">0</span><small>/100</small></strong>
+        <div class="vd" id="verdict">체크하면 판정이 나옵니다.<br><b>7곳 중 60점 아래</b>가 이번 주 연락 대상입니다.</div>
+      </div>
+      <button class="btn big" id="diagcopy" type="button">진단 결과 복사 (부족한 항목까지)</button>
+      <p class="note" style="margin-top:8px">이 진단표는 사장님께 그대로 보여주는 용도입니다. <b>“이 3개만 채우면 예약이 바뀝니다”</b>라고 말하는 순간이 계약이 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ③ 후킹·해시태그 -->
+  <section class="card" id="s3">
+    <div class="head"><div class="num">3</div><div><h2>후킹 제목 5선 &amp; 해시태그 세트</h2><p>제품 설명보다 ‘안 눌러볼 수 없는 한 줄’이 먼저입니다.</p></div></div>
+    <div class="body">
+      <h3>제목 5선 (그대로 복사)</h3>
+      <div class="hook"><div class="ht"><i>01</i>이거 동남아 아니고, 경기도예요</div><button class="btn" data-copy="이거 동남아 아니고, 경기도예요" type="button">복사</button></div>
+      <div class="hook"><div class="ht"><i>02</i>겨울에도 김이 모락모락 나는 33도 온수풀</div><button class="btn" data-copy="겨울에도 김이 모락모락 나는 33도 온수풀" type="button">복사</button></div>
+      <div class="hook"><div class="ht"><i>03</i>12월에 수영복 챙겨오세요. 여기 실내 아닙니다</div><button class="btn" data-copy="12월에 수영복 챙겨오세요. 여기 실내 아닙니다" type="button">복사</button></div>
+      <div class="hook"><div class="ht"><i>04</i>서울에서 1시간, 겨울에 물이 더 따뜻해지는 집</div><button class="btn" data-copy="서울에서 1시간, 겨울에 물이 더 따뜻해지는 집" type="button">복사</button></div>
+      <div class="hook"><div class="ht"><i>05</i>예약 전에 이 15초만 보세요 (경기도 온수풀)</div><button class="btn" data-copy="예약 전에 이 15초만 보세요 (경기도 온수풀)" type="button">복사</button></div>
+
+      <h3>해시태그 세트</h3>
+      <div class="tagbox"><div class="lb">인스타 릴스 · 15개</div><p id="tag1">#경기도펜션 #가평펜션 #양평펜션 #온수풀빌라 #겨울풀빌라 #독채펜션 #키즈펜션 #불멍 #가평여행 #양평여행 #주말여행 #커플여행 #가족여행 #풀빌라추천 #겨울여행</p><button class="btn" data-copy-target="tag1" type="button">복사</button></div>
+      <div class="tagbox"><div class="lb">유튜브 쇼츠 · 태그 5개</div><p id="tag2">경기도 펜션, 겨울 온수풀, 가평 풀빌라, 양평 풀빌라, 불멍</p><button class="btn" data-copy-target="tag2" type="button">복사</button></div>
+      <div class="tagbox"><div class="lb">문자·카톡에 붙일 한 줄</div><p id="tag3">겨울에도 33도, 경기도 온수풀 풀빌라 15초로 보고 결정하세요.</p><button class="btn" data-copy-target="tag3" type="button">복사</button></div>
+      <p class="note">해시태그는 <b>15개를 넘기면 스팸 판정 위험</b>이 있습니다. 인스타는 10~15개, 유튜브는 3~5개가 안전합니다.</p>
+    </div>
+  </section>
+
+  <!-- ④ 리스트 -->
+  <section class="card" id="s4">
+    <div class="head"><div class="num">4</div><div><h2>경기도 겨울 온수 풀빌라·글램핑 7곳</h2><p>2026-12-02 공개 홈페이지·예약 페이지 확인 기준 · 전부 010 직통</p></div></div>
+    <div class="body">
+      <p class="note">번호를 누르면 바로 전화가 걸리고, 멘트는 <b>복사</b>해서 문자·카톡에 붙이면 됩니다. 각 멘트는 그 업체의 실제 온수 조건과 빈틈을 그대로 넣었습니다.</p>
+
+      <div class="biz">
+        <div class="bh"><span class="n">01</span><span class="nm">가평 오리온 독채 풀빌라 스파 펜션</span><span class="ty">독채 풀빌라</span></div>
+        <div class="bb">
+          <div class="telrow"><a href="tel:01057875250">010-5787-5250</a><span class="sub">대표 직통 · 가평읍 태봉두밀로 496</span></div>
+          <dl>
+            <dt>겨울 온수 근거</dt><dd>개별수영장 101~105호 사계절 운영. 11~3월 온수 필수, 70,000원/1박(현장결제). 불멍 30,000원.</dd>
+            <dt>빈틈</dt><dd class="gap">2023년 신축 사진 20장짜리 정적 페이지. 인스타·유튜브·영상 0건 → 겨울 온수풀을 보여줄 15초가 없음.</dd>
+          </dl>
+          <div class="msg"><div class="lb">첫 문자</div><p id="m1">사장님, 가평 오리온 겨울 개별 온수풀(11~3월) 안내 잘 봤습니다. 그런데 지금 홈페이지엔 영상이 하나도 없어서, 15초짜리로 하나 만들어 봤습니다. 상호만 얹어 쓰시면 됩니다. 보시고 괜찮으면 말씀 주세요. — 스토리온 이규호</p><button class="btn" data-copy-target="m1" type="button">복사</button></div>
+        </div>
+      </div>
+
+      <div class="biz">
+        <div class="bh"><span class="n">02</span><span class="nm">가평밸리펜션 (풀빌라 &amp; 키즈글램핑)</span><span class="ty">풀빌라+글램핑</span></div>
+        <div class="bb">
+          <div class="telrow"><a href="tel:01031859559">010-3185-9559</a><span class="sub">010-5364-9345 · 09~21시</span></div>
+          <dl>
+            <dt>겨울 온수 근거</dt><dd>사계절 프라이빗 온수풀, 수온 30~33도 24시간 유지. 1박 50,000원(온수풀 비용 필수). 불멍 20,000원.</dd>
+            <dt>빈틈</dt><dd class="gap">온수풀이 유료 옵션인데 홈페이지는 텍스트 설명 위주. 인스타·유튜브 링크 없음 → 겨울 감성 컷·영상 0.</dd>
+          </dl>
+          <div class="msg"><div class="lb">첫 문자</div><p id="m2">사장님, 가평밸리 온수풀 30~33도 유지된다는 안내 잘 봤습니다. 이걸 15초 영상으로 뽑아봤는데, 겨울에 ‘김이 서는 풀’ 한 컷이 예약을 바꾸더라고요. 상호만 얹어서 쓰세요. — 스토리온 이규호</p><button class="btn" data-copy-target="m2" type="button">복사</button></div>
+        </div>
+      </div>
+
+      <div class="biz">
+        <div class="bh"><span class="n">03</span><span class="nm">셀린온수수영장펜션</span><span class="ty">감성 독채</span></div>
+        <div class="bb">
+          <div class="telrow"><a href="tel:01037017861">010-3701-7861</a><span class="sub">010-9385-7643 · 09~20시 · 북면 백둔로 510-34</span></div>
+          <dl>
+            <dt>겨울 온수 근거</dt><dd>사계절 온수수영장, 객실마다 개별 스파. 하루 3팀 운영. 2022년 리모델링.</dd>
+            <dt>빈틈</dt><dd class="gap">한 페이지 사진+문구, 실시간 예약 없이 전화예약 중심. 인스타·유튜브 연결 없음 → 검색·SNS 유입이 비어 있음.</dd>
+          </dl>
+          <div class="msg"><div class="lb">첫 문자</div><p id="m3">사장님, 셀린 ‘하루 3팀’ 운영이랑 개별 스파가 좋아서 연락드립니다. 겨울 온수풀 15초 영상 하나 만들어 봤습니다. 상호만 얹어 인스타·문자에 쓰시면 됩니다. — 스토리온 이규호</p><button class="btn" data-copy-target="m3" type="button">복사</button></div>
+        </div>
+      </div>
+
+      <div class="biz">
+        <div class="bh"><span class="n">04</span><span class="nm">해뜨락 펜션</span><span class="ty">단체 독채</span></div>
+        <div class="bb">
+          <div class="telrow"><a href="tel:01083140089">010-8314-0089</a><span class="sub">09~21시 · 상면 깃대봉길 17-23</span></div>
+          <dl>
+            <dt>겨울 온수 근거</dt><dd>사계절 이용 가능한 실내 온수풀 80,000원(사전 예약 필수). 독채 6인 기준 최대 20인, 노래방·빔프로젝터.</dd>
+            <dt>빈틈</dt><dd class="gap">사이트 사진 7장뿐, SNS 없음. 20인 단체가 되는 곳인데 단체·겨울 영상이 0 → 회사 워크숍 검색에서 밀림.</dd>
+          </dl>
+          <div class="msg"><div class="lb">첫 문자</div><p id="m4">사장님, 해뜨락이 20인 단체에 실내 온수풀까지 되는 조합인데 영상이 없어서 아깝습니다. 15초 샘플 하나 보내드립니다 — 상호만 얹어 쓰시면 됩니다. — 스토리온 이규호</p><button class="btn" data-copy-target="m4" type="button">복사</button></div>
+        </div>
+      </div>
+
+      <div class="biz">
+        <div class="bh"><span class="n">05</span><span class="nm">가평 JH풀빌라 &amp; 웨스턴글램핑</span><span class="ty">풀빌라+글램핑</span></div>
+        <div class="bb">
+          <div class="telrow"><a href="tel:01091531412">010-9153-1412</a><span class="sub">010-8718-6549 · 북한강변로 326-420</span></div>
+          <dl>
+            <dt>겨울 온수 근거</dt><dd>개별수영장 온수 34℃, 50,000원(독채 100,000원) 사전예약 필수. 풀빌라 4동 + 독채풀하우스 + 글램핑.</dd>
+            <dt>주의</dt><dd class="gap">공용 인피니티풀은 11~4월 미운영 — 개별풀만 홍보해야 합니다.</dd>
+            <dt>빈틈</dt><dd class="gap">인스타·유튜브 없음. 온수풀·글램핑 장점이 텍스트 안내문으로만 있음.</dd>
+          </dl>
+          <div class="msg"><div class="lb">첫 문자</div><p id="m5">사장님, 개별풀 34도에 글램핑까지 같이 되는 곳이 흔치 않은데 영상이 없네요. 15초 샘플 하나 만들어 보냅니다. 상호만 얹어 쓰세요. — 스토리온 이규호</p><button class="btn" data-copy-target="m5" type="button">복사</button></div>
+        </div>
+      </div>
+
+      <div class="biz">
+        <div class="bh"><span class="n">06</span><span class="nm">양평 퐁당키즈풀빌라</span><span class="ty">키즈 독채</span></div>
+        <div class="bb">
+          <div class="telrow"><a href="tel:01064403663">010-6440-3663</a><span class="sub">대표 직통 · 용문면 용문삼성로20번길 73-16</span></div>
+          <dl>
+            <dt>겨울 온수 근거</dt><dd>워터슬라이드 4계절 실내 온수풀, 2층 정글짐·트램폴린. 독채 복층 47평 기준 4 / 최대 8명.</dd>
+            <dt>빈틈</dt><dd class="gap">워드프레스 한 페이지, SNS 없음. 워터슬라이드 영상이 없어 사진만으로는 아이 물놀이 강점이 안 보임.</dd>
+          </dl>
+          <div class="msg"><div class="lb">첫 문자</div><p id="m6">사장님, 퐁당 워터슬라이드 온수풀이 사진으로만 있어서 아깝습니다. 15초 샘플 하나 보냅니다 — 아이 물놀이 컷으로 뽑았습니다. 상호만 얹어 쓰세요. — 스토리온 이규호</p><button class="btn" data-copy-target="m6" type="button">복사</button></div>
+        </div>
+      </div>
+
+      <div class="biz">
+        <div class="bh"><span class="n">07</span><span class="nm">가평 똥강아지 키즈 독채 풀빌라</span><span class="ty">키즈 독채</span></div>
+        <div class="bb">
+          <div class="telrow"><a href="tel:01081654321">010-8165-4321</a><span class="sub">대표 직통 · 가평읍 잎너비길 17-78</span></div>
+          <dl>
+            <dt>겨울 온수 근거</dt><dd>개별수영장 사계절 운영, 온수 32~34℃ 50,000원/1박. 입실 하루 전까지 사전 예약. 4동(아기곰·아기상어·아기별·아기고래).</dd>
+            <dt>빈틈</dt><dd class="gap">홈페이지가 텍스트 위주(사진 적음), SNS 없음. 정글짐·개별풀 강점이 영상으로 없음.</dd>
+          </dl>
+          <div class="msg"><div class="lb">첫 문자</div><p id="m7">사장님, 똥강아지 개별풀 32~34도 사계절 운영이 사진으로만 보여서요. 15초 영상 샘플 보냅니다. 상호만 얹어 쓰시면 됩니다. — 스토리온 이규호</p><button class="btn" data-copy-target="m7" type="button">복사</button></div>
+        </div>
+      </div>
+
+      <h3>예비 3곳 — 위 7곳이 안 되면 여기로</h3>
+      <table>
+        <tr><th style="width:31%">업체</th><th style="width:23%">전화</th><th>상황</th></tr>
+        <tr><td><b>양평 썬포레</b><br><span class="note">옥천면 검듸길 197</span></td><td><a href="tel:01037712851" style="color:var(--warm);font-weight:800;text-decoration:none">010-3771-2851</a></td><td>사계절 돔수영장 온수(예약 별도 문의). 인스타·유튜브 있음 → ‘겨울 릴스’만 얹기 좋은 곳.</td></tr>
+        <tr><td><b>양평 솔부르크</b><br><span class="note">옥천면 용천로 370</span></td><td><a href="tel:01084779622" style="color:var(--warm);font-weight:800;text-decoration:none">010-8477-9622</a></td><td>실내 개별풀 8m×3m, 11~2월 미온수 32도 70,000원. 자체 홈페이지 확인 안 됨(야놀자·여기어때 중심).</td></tr>
+        <tr><td><b>가평 코튼키즈풀빌라</b><br><span class="note">예약 페이지 표기</span></td><td><a href="tel:01074635695" style="color:var(--warm);font-weight:800;text-decoration:none">010-7463-5695</a></td><td>실내수영장 온수 34~36도 70,000원 / 미온수 50,000원. 사이트가 예약 페이지만 있는 구조.</td></tr>
+      </table>
+      <p class="note">전화번호·온수 조건은 각 업체 공개 홈페이지·예약 페이지에서 2026-12-02 확인한 값입니다. 요금·운영 여부는 바뀔 수 있으니 <b>문자 전에 홈페이지 한 번만 다시 확인</b>하세요. 050 안심번호 업체와 겨울에 풀을 닫는 곳은 미리 걸렀습니다.</p>
+    </div>
+  </section>
+
+  <!-- ⑤ 15초 샘플 -->
+  <section class="card" id="s5">
+    <div class="head"><div class="num">5</div><div><h2>15초 반전 샘플 — 상호만 얹어 쓰는 범용 영상</h2><p>1080×1920 세로 · 성우 내레이션 + 자막 + BGM · 특정 업체 로고 없음</p></div></div>
+    <div class="body">
+      <div class="vid">
+        <div class="filebox" style="display:block;text-align:center;padding:20px 14px;background:rgba(47,211,224,.05)">
+          <div style="font-size:32px;line-height:1">🎬</div>
+          <b style="display:block;margin-top:7px;font-size:14px">15초 반전 샘플 MP4</b>
+          <small style="display:block;color:var(--mut);font-size:11.5px;line-height:1.55;margin-top:4px">
+            웹 서버에는 7MB 영상을 올리지 않습니다.<br>
+            카톡·파일로 별도 전송된 <b>스토리온_풀빌라_반전샘플_15초.mp4</b>를 그대로 쓰세요.<br>
+            상호만 얹으면 어느 펜션에나 맞습니다.
+          </small>
+        </div>
+        <div>
+          <h3>왜 이게 먹히나</h3>
+          <p>첫 1초에 <b>“이거 동남아 아니고, 경기도예요”</b>로 반전을 걸고, 바로 김이 오르는 온수풀 컷으로 넘깁니다. 사장님은 자기 상호만 얹으면 끝 — 결정할 것이 없습니다.</p>
+          <h3>보낼 때 한 줄</h3>
+          <div class="tagbox"><div class="lb">문자·카톡에 같이</div><p id="sendline">사장님, 겨울 온수풀 15초 영상 하나 만들어 봤습니다. 상호만 얹어 쓰시면 됩니다. 보시고 괜찮으면 말씀 주세요.</p><button class="btn" data-copy-target="sendline" type="button">복사</button></div>
+          <p class="note">링크·첨부를 여러 개 보내면 안 읽습니다. <b>영상 1개 + 한 문단</b>만 보냅니다.</p>
+        </div>
+      </div>
+      <h3>이 방의 연결 파일</h3>
+      <div class="filebox"><span class="fi">🌐</span><span class="ft"><b>경기도 펜션풀빌라 영업리스트</b><small>경기도_펜션풀빌라_영업리스트.html · A4 2장 인쇄</small></span><span class="go">노트북</span></div>
+      <div class="filebox"><span class="fi">📄</span><span class="ft"><b>같은 리스트 PDF</b><small>경기도_펜션풀빌라_영업리스트_A4.pdf · 인쇄·카톡용</small></span><span class="go">노트북</span></div>
+      <div class="filebox"><span class="fi">🎬</span><span class="ft"><b>15초 반전 샘플 MP4</b><small>스토리온_풀빌라_반전샘플_15초.mp4 · 상호만 얹어 사용</small></span><span class="go">노트북</span></div>
+    </div>
+  </section>
+
+  <!-- ⑥ 보내는 요령 -->
+  <section class="card" id="s6">
+    <div class="head"><div class="num">6</div><div><h2>보내는 요령 — 답장 받는 순서</h2><p>같은 문자도 시간과 순서가 결과를 바꿉니다.</p></div></div>
+    <div class="body">
+      <ol class="steps">
+        <li><b>평일 10~11시, 14~16시</b>에 보냅니다. 11~13시와 18시 이후는 피합니다. 주말은 예약 응대 때문에 묻힙니다.</li>
+        <li>첫 접촉은 <b>문자 또는 카톡 1회</b>. 영상 1개 + 한 문단만. “무료로 만들어 드립니다”가 아니라 <b>“이미 만들어 봤습니다”</b>.</li>
+        <li>답이 없으면 <b>2일 뒤 1회</b>만 팔로업하고, 그 뒤엔 다음 업체로 넘어갑니다.</li>
+        <li>반응 온 곳만 <b>전화</b>합니다. 첫마디는 <b>“영상 보셨어요?”</b> — 설명부터 하지 않습니다.</li>
+        <li>가격을 물으면 이렇게 답합니다. <span style="color:var(--mut)">(아래 복사)</span></li>
+      </ol>
+      <div class="tagbox"><div class="lb">가격 답변 3줄</div><p id="price">지금 보내드린 15초 1편은 상호만 얹는 샘플이라 그냥 드립니다.
+계속 올리는 건 월 50만 원(월 8편 + 계정 관리)입니다.
+예약 홈페이지까지 붙이면 그건 따로 견적 드리고, 만든 뒤에 결정하셔도 됩니다.</p><button class="btn" data-copy-target="price" type="button">복사</button></div>
+      <div class="warn"><b>이번 주 실행</b> — 월: 리스트 3곳에 문자 → 수: 팔로업 + 통화 → 금: 반응 온 곳 1곳 계약. 인스타 계정은 같은 영상으로 목요일에 하나 열어 두면 됩니다. (계정은 돈이 안 드는 자산입니다.)</div>
+    </div>
+  </section>
+
+  <p class="foot">
+    <b>3번 방 · 여행·펜션 전용 자료방</b> · 2026.12.03 갱신 · 스토리온 이규호 실장 010-8342-8585<br>
+    이 주소에 새 영상·영업 리스트가 나올 때마다 계속 추가됩니다 · 웹에는 7MB 샘플 영상을 올리지 않고 카톡·파일로 보냅니다<br>
+    번호·요금·온수 조건은 공개 페이지에서 확인한 값이며, 영업 전에 다시 확인하는 것이 안전합니다.
+  </p>
+</main>
+
+<div class="toast" id="toast">복사했습니다</div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt;
+  function show(){toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1400)}
+  function copy(text){
+    if(navigator.clipboard&&window.isSecureContext){
+      navigator.clipboard.writeText(text).then(show,function(){fallback(text)});
+    }else{fallback(text)}
+  }
+  function fallback(text){
+    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+    ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);
+    ta.select();ta.setSelectionRange(0,ta.value.length);
+    try{document.execCommand('copy');show()}catch(e){alert('복사가 안 되면 길게 눌러 선택하세요.')}
+    document.body.removeChild(ta);
+  }
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-copy],[data-copy-target]');if(!b)return;
+    var t=b.getAttribute('data-copy');
+    if(!t){var el=document.getElementById(b.getAttribute('data-copy-target'));if(!el)return;t=el.innerText}
+    copy(t);
+  });
+
+  var boxes=[].slice.call(document.querySelectorAll('#chklist input'));
+  var scoreEl=document.getElementById('score'),vd=document.getElementById('verdict');
+  function calc(){
+    var s=0,any=false;
+    boxes.forEach(function(b){if(b.checked){any=true;s+=Number(b.getAttribute('data-pt')||10)}});
+    scoreEl.textContent=s;
+    var v;
+    if(!any){v='체크하면 판정이 나옵니다.<br><b>60점 아래</b>가 이번 주 연락 대상입니다.'}
+    else if(s<60){v='<b>영업 1순위.</b> 빈틈이 많습니다. 이번 주에 15초 샘플을 보내면 반응이 옵니다.'}
+    else if(s<85){v='<b>영상 1편만 얹으면 됩니다.</b> 계정·예약은 이미 있으니 “겨울 릴스”만 제안하세요.'}
+    else{v='<b>관리형 제안(월 50만).</b> 기본기가 된 곳이라 ‘계속 올려주는’ 쪽으로 접근합니다.'}
+    vd.innerHTML=v;
+    return {s:s,bad:boxes.filter(function(b){return !b.checked}).map(function(b){return b.parentNode.querySelector('span').childNodes[0].textContent.trim()})};
+  }
+  boxes.forEach(function(b){b.addEventListener('change',calc)});
+
+  document.getElementById('diagcopy').addEventListener('click',function(){
+    var r=calc(),lines=['[온수풀 펜션 홍보 100점 진단]','점수: '+r.s+'/100'];
+    if(r.bad.length){lines.push('','부족한 항목:');r.bad.forEach(function(t,i){lines.push((i+1)+'. '+t)})}
+    lines.push('','→ 이 항목만 채우면 겨울 예약이 바뀝니다. 15초 샘플 먼저 보여드리고 결정하시면 됩니다.');
+    copy(lines.join('\n'));
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

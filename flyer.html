@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>야호 님 A4 전단지 생성기</title>
+<style>
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html,body{margin:0;padding:0}
+  body{
+    background:#eef1f6;color:#101828;
+    font-family:-apple-system,BlinkMacSystemFont,"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    -webkit-font-smoothing:antialiased;letter-spacing:-.02em;
+  }
+  button,input,textarea,select{font-family:inherit;letter-spacing:-.02em}
+  button{cursor:pointer}
+  /* ── 상단 바 ── */
+  .top{
+    position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px 18px;background:#0d1424;color:#fff;border-bottom:2px solid #b98a3e;
+  }
+  .brand{display:flex;align-items:center;gap:11px;min-width:0}
+  .mark{
+    width:36px;height:36px;border-radius:10px;flex:0 0 auto;
+    background:linear-gradient(140deg,#c8a45c,#8a6a2c);color:#171008;
+    display:grid;place-items:center;font-weight:900;font-size:13px;letter-spacing:-.04em;
+  }
+  .brand b{display:block;font-size:14.5px;line-height:1.3;letter-spacing:-.03em}
+  .brand small{display:block;font-size:11px;color:#9fb0c9;margin-top:2px}
+  .topR{display:flex;gap:7px;flex:0 0 auto}
+  .btn{
+    border:1px solid transparent;border-radius:10px;font-size:13px;font-weight:700;
+    padding:10px 13px;transition:filter .15s ease, background .15s ease, transform .06s ease;
+    display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:linear-gradient(140deg,#2a3f66,#111c30);color:#fff;border-color:#3a537d}
+  .btn.primary:hover{filter:brightness(1.18)}
+  .btn.gold{background:linear-gradient(140deg,#d9b46a,#a87f33);color:#1b1305;border-color:#e3c684}
+  .btn.gold:hover{filter:brightness(1.06)}
+  .btn.ghost{background:transparent;color:#dfe7f2;border-color:#33415c}
+  .btn.ghost:hover{background:#182236}
+  .btn.big{width:100%;justify-content:center;padding:15px;font-size:15px;border-radius:12px}
+  .btn.mid{width:100%;justify-content:center;padding:12px;font-size:13.5px;border-radius:11px}
+  .btn.light{background:#fff;color:#243247;border-color:#d3dae5}
+  .btn.light:hover{background:#f4f7fb}
+  /* ── 레이아웃 ── */
+  .app{display:grid;grid-template-columns:minmax(340px,412px) minmax(0,1fr);align-items:start}
+  .panel{
+    height:calc(100vh - 61px);overflow-y:auto;padding:14px 14px 44px;background:#eef1f6;
+    border-right:1px solid #dfe5ee;
+  }
+  .panel::-webkit-scrollbar{width:9px}
+  .panel::-webkit-scrollbar-thumb{background:#c3ccdb;border-radius:9px}
+  .hint{
+    display:flex;gap:7px;align-items:flex-start;background:#fff8e6;border:1px solid #f0dfae;
+    color:#6b5518;border-radius:10px;padding:9px 11px;font-size:12px;line-height:1.55;margin-bottom:11px;
+  }
+  .card{background:#fff;border:1px solid #e2e7ef;border-radius:14px;padding:14px;margin-bottom:11px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .card h3{margin:0 0 11px;font-size:13px;letter-spacing:-.03em;display:flex;align-items:center;gap:7px}
+  .card h3 .n{
+    width:20px;height:20px;border-radius:7px;background:#0d1424;color:#f0d9a8;
+    font-size:11px;font-weight:800;display:grid;place-items:center;flex:0 0 auto;
+  }
+  .card h3 em{font-style:normal;font-weight:500;color:#8a94a6;font-size:11.5px;margin-left:auto}
+  /* 프리셋 */
+  .presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .preset{
+    text-align:left;background:#f7f9fc;border:1.5px solid #e0e6ef;border-radius:11px;padding:10px 10px 9px;
+    display:flex;flex-direction:column;gap:3px;transition:all .13s ease;min-height:60px;
+  }
+  .preset:hover{background:#eef3fb;border-color:#c8d4e6}
+  .preset.on{background:#0d1424;border-color:#0d1424;color:#fff;box-shadow:0 6px 16px rgba(13,20,36,.16)}
+  .preset .ic{font-size:16px;line-height:1}
+  .preset .nm{font-size:12.5px;font-weight:800;line-height:1.25}
+  .preset .sub{font-size:10.5px;color:#7d879b;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .preset.on .sub{color:#a8b6cd}
+  /* 테마 */
+  .themes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .theme{
+    display:flex;align-items:center;gap:8px;background:#f7f9fc;border:1.5px solid #e0e6ef;
+    border-radius:10px;padding:8px 9px;text-align:left;font-size:11.5px;font-weight:700;color:#2b3648;
+  }
+  .theme:hover{background:#eef3fb}
+  .theme.on{border-color:#0d1424;background:#fff;box-shadow:0 0 0 2px rgba(13,20,36,.08) inset}
+  .sw{width:26px;height:26px;border-radius:7px;flex:0 0 auto;display:grid;place-items:center;font-size:9px;font-weight:900;color:#fff}
+  /* 필드 */
+  .f{margin-bottom:9px}
+  .f:last-child{margin-bottom:0}
+  .f label{display:block;font-size:11.5px;font-weight:700;color:#475467;margin-bottom:4px}
+  .f label small{font-weight:500;color:#98a2b3;font-size:10.5px}
+  .inp,textarea.inp{
+    width:100%;border:1.5px solid #dbe2ec;border-radius:9px;padding:8px 10px;font-size:13px;
+    color:#101828;background:#fff;outline:none;transition:border .12s ease, box-shadow .12s ease;
+  }
+  .inp::placeholder{color:#aeb7c4}
+  .inp:focus,textarea.inp:focus{border-color:#4a6690;box-shadow:0 0 0 3px rgba(74,102,144,.12)}
+  textarea.inp{resize:vertical;min-height:52px;line-height:1.45}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  /* 혜택 */
+  .ben{border:1px dashed #dfe6f0;border-radius:10px;padding:8px;margin-bottom:7px;background:#fbfcfe}
+  .ben:last-child{margin-bottom:0}
+  .benTop{display:flex;align-items:center;gap:6px;margin-bottom:5px}
+  .benNo{width:18px;height:18px;border-radius:50%;background:#0d1424;color:#f0d9a8;font-size:10px;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
+  .benTop input{flex:1}
+  .ben .inp{font-size:12.5px;padding:7px 9px;border-radius:8px}
+  /* 사진 */
+  .shots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .shot{
+    position:relative;border:1.5px dashed #cfd8e5;border-radius:10px;height:84px;background:#f7f9fc;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:11px;color:#7d879b;overflow:hidden;cursor:pointer;text-align:center;
+  }
+  .shot:hover{border-color:#94a7c4;background:#eef3fb}
+  .shot .ph{font-size:18px;line-height:1}
+  .shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .shot .del{
+    position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;border:0;
+    background:rgba(13,20,36,.78);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;
+  }
+  .shot.has{border-style:solid;border-color:#c7d2e2;background:#fff}
+  .shot input[type=file]{display:none}
+  .warn{font-size:11px;color:#b42318;margin-top:5px;line-height:1.4}
+  /* 오른쪽 미리보기 */
+  .stage{padding:20px 22px 40px;min-width:0}
+  .stageBar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .stageBar .t{font-size:12.5px;font-weight:800;color:#33415c;display:flex;align-items:center;gap:7px}
+  .stageBar .t i{font-style:normal;font-size:10.5px;font-weight:700;color:#6d7b93;background:#e6ecf5;border-radius:6px;padding:3px 7px}
+  .stageBar .s{font-size:11px;color:#8a94a6}
+  .paperWrap{
+    background:linear-gradient(160deg,#dde3ec,#cfd7e3);border-radius:18px;padding:26px;
+    display:flex;justify-content:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  #paper{display:block;width:100%;max-width:600px;height:auto;background:#fff;border-radius:4px;box-shadow:0 22px 46px rgba(16,24,40,.26)}
+  @media (min-width:941px){
+    /* 세로 화면에 A4 한 장이 통째로 보이게 */
+    #paper{width:auto;height:auto;max-width:min(600px,100%);max-height:calc(100vh - 158px)}
+  }
+  .under{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:11px;color:#7d879b;flex-wrap:wrap}
+  .under b{color:#475467}
+  .tip{
+    margin-top:12px;background:#fff;border:1px solid #e2e7ef;border-radius:12px;padding:11px 13px;
+    font-size:11.5px;line-height:1.65;color:#475467;
+  }
+  .tip b{color:#101828;font-weight:800}
+  .tip b.h{display:block;font-size:12px;margin-bottom:3px}
+  .footNote{font-size:11px;color:#98a2b3;margin-top:10px;line-height:1.6}
+  #printImg{display:none}
+  /* ── 모바일 ── */
+  @media (max-width:940px){
+    .app{display:block}
+    .panel{height:auto;border-right:0;border-bottom:1px solid #dfe5ee;padding-bottom:24px}
+    .stage{padding:16px 14px 34px}
+    .paperWrap{padding:14px;border-radius:14px}
+    .top{padding:10px 13px;flex-wrap:wrap}
+    .brand b{font-size:13.5px}
+    .brand small{font-size:10.5px}
+    .btn{padding:9px 11px;font-size:12px}
+  }
+  @media (max-width:400px){
+    .presets,.themes{grid-template-columns:1fr 1fr}
+    .preset .sub{display:none}
+    .brand small{display:none}
+  }
+  /* ── 인쇄: 전단지만 A4 1장 ── */
+  @media print{
+    @page{size:A4 portrait;margin:0}
+    html,body{background:#fff !important;margin:0 !important;padding:0 !important}
+    body > *{display:none !important}
+    #printImg{display:block !important;width:210mm;height:297mm;object-fit:contain}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark">A4</div>
+    <div>
+      <b>야호 님 전단지 생성기</b>
+      <small>인터넷 없이 그대로 동작 · 프린트카페·인쇄소·카톡용</small>
+    </div>
+  </div>
+  <div class="topR">
+    <button class="btn gold" id="btnPngTop">🖼️ 이미지(PNG)</button>
+    <button class="btn primary" id="btnPdfTop">🖨️ A4 PDF/인쇄</button>
+  </div>
+</header>
+
+<main class="app">
+  <section class="panel">
+    <div class="hint">👉 <span><b>종류 하나 누르고, 글자만 고치면 끝.</b> 빈 칸은 전단지에 나오지 않습니다.</span></div>
+
+    <div class="card">
+      <h3><span class="n">1</span> 어떤 전단지? <em>누르면 예시가 채워집니다</em></h3>
+      <div class="presets" id="presets"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">2</span> 색 테마</h3>
+      <div class="themes" id="themes"></div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">3</span> 전단지 내용</h3>
+      <div class="f">
+        <label for="fBadge">맨 위 후킹 띠 <small>비우면 안 나옴</small></label>
+        <input class="inp" id="fBadge" data-k="badge" placeholder="예: 선불 0원 · 먼저 만들어 드립니다">
+      </div>
+      <div class="f">
+        <label for="fTitle">큰 제목 <small>Enter로 줄바꿈</small></label>
+        <textarea class="inp" id="fTitle" data-k="title" rows="2" placeholder="예: 0.1평&#10;매장 하나"></textarea>
+      </div>
+      <div class="f">
+        <label for="fSub">작은 설명</label>
+        <textarea class="inp" id="fSub" data-k="sub" rows="2" placeholder="예: 임대료 0원 · 인건비 0원&#10;카운터 옆 10cm면 됩니다"></textarea>
+      </div>
+      <div class="f">
+        <label>사진 <small>최대 2장 · 자동으로 줄여서 넣습니다</small></label>
+        <div class="shots" id="shots">
+          <label class="shot" id="shot0">
+            <input type="file" accept="image/*" data-i="0">
+            <span class="ph">＋</span><span>사진 1</span>
+          </label>
+          <label class="shot" id="shot1">
+            <input type="file" accept="image/*" data-i="1">
+            <span class="ph">＋</span><span>사진 2</span>
+          </label>
+        </div>
+      </div>
+      <div class="f" style="margin-top:11px">
+        <label>핵심 혜택 3가지 <small>제목 + 한 줄 설명</small></label>
+        <div id="bens"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">4</span> 연락처 · QR</h3>
+      <div class="f two">
+        <div>
+          <label for="fPhone">전화번호 <small>크게 나옴</small></label>
+          <input class="inp" id="fPhone" data-k="phone" placeholder="010-0000-0000">
+        </div>
+        <div>
+          <label for="fShop">가게·상호</label>
+          <input class="inp" id="fShop" data-k="shop" placeholder="가게 이름">
+        </div>
+      </div>
+      <div class="f">
+        <label for="fInfo">주소 · 영업시간</label>
+        <input class="inp" id="fInfo" data-k="info" placeholder="예: 경기 용인시 수지구 · 매일 10:00~20:00">
+      </div>
+      <div class="f">
+        <label for="fQr">QR 주소 <small>비우면 QR 안 나옴</small></label>
+        <input class="inp" id="fQr" data-k="qr" placeholder="https://...">
+        <div class="warn" id="qrWarn" hidden>주소가 너무 깁니다. QR로 만들 수 있는 길이로 줄여주세요.</div>
+      </div>
+      <div class="f">
+        <label for="fQrCap">QR 아래 문구</label>
+        <input class="inp" id="fQrCap" data-k="qrCaption" placeholder="예: QR을 찍으면 자세히 볼 수 있습니다">
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><span class="n">5</span> 저장 · 인쇄</h3>
+      <button class="btn primary big" id="btnPng" style="margin-bottom:7px">🖼️ 전단지 이미지(PNG) 저장</button>
+      <button class="btn gold big" id="btnPdf">🖨️ A4 PDF 저장 / 인쇄</button>
+      <div class="footNote" id="saveNote">이미지는 1240×1754px(카톡 전송용), 인쇄는 A4 1장으로 나갑니다.</div>
+      <button class="btn light mid" id="btnReset" style="margin-top:10px">처음부터 (내용 지우기)</button>
+    </div>
+  </section>
+
+  <section class="stage">
+    <div class="stageBar">
+      <div class="t">실시간 미리보기 <i>A4 세로 210×297mm</i></div>
+      <div class="s">글자를 고치면 바로 바뀝니다</div>
+    </div>
+    <div class="paperWrap">
+      <canvas id="paper" width="1240" height="1754"></canvas>
+    </div>
+    <div class="under">
+      <b>인쇄 팁</b> 인쇄 창에서 ① 용지 A4 ② 여백 없음 ③ 배경 그래픽 켜기
+    </div>
+    <div class="tip">
+      <b class="h">이렇게 쓰면 됩니다</b>
+      ① 종류를 고르고 ② 글자만 바꿉니다. → <b>이미지(PNG)</b>는 카톡·문자로 보낼 때, <b>A4 PDF/인쇄</b>는 프린트카페·인쇄소에 맡길 때 씁니다. 사진은 매장 사진·제품 사진 아무거나 좋습니다.
+    </div>
+  </section>
+</main>
+
+<img id="printImg" alt="인쇄용 전단지">
+
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   A4 전단지 생성기 — 외부 라이브러리 0개 (HTML/CSS/JS + Canvas 2D)
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+'use strict';
+
+/* ─────────────── 1. 순수 JS QR 생성기 (byte mode, v1–10, L/M/Q/H) ─────────────── */
+var QRGen = (function () {
+  var RS = {
+    1:{L:[7,[[1,19]]],M:[10,[[1,16]]],Q:[13,[[1,13]]],H:[17,[[1,9]]]},
+    2:{L:[10,[[1,34]]],M:[16,[[1,28]]],Q:[22,[[1,22]]],H:[28,[[1,16]]]},
+    3:{L:[15,[[1,55]]],M:[26,[[1,44]]],Q:[18,[[2,17]]],H:[22,[[2,13]]]},
+    4:{L:[20,[[1,80]]],M:[18,[[2,32]]],Q:[26,[[2,24]]],H:[16,[[4,9]]]},
+    5:{L:[26,[[1,108]]],M:[24,[[2,43]]],Q:[18,[[2,15],[2,16]]],H:[22,[[2,11],[2,12]]]},
+    6:{L:[18,[[2,68]]],M:[16,[[4,27]]],Q:[24,[[4,19]]],H:[28,[[4,15]]]},
+    7:{L:[20,[[2,78]]],M:[18,[[4,31]]],Q:[18,[[2,14],[4,15]]],H:[26,[[4,13],[1,14]]]},
+    8:{L:[24,[[2,97]]],M:[22,[[2,38],[2,39]]],Q:[22,[[4,18],[2,19]]],H:[26,[[4,14],[2,15]]]},
+    9:{L:[30,[[2,116]]],M:[22,[[3,36],[2,37]]],Q:[20,[[4,16],[4,17]]],H:[24,[[4,12],[4,13]]]},
+    10:{L:[18,[[2,68],[2,69]]],M:[26,[[4,43],[1,44]]],Q:[24,[[6,19],[2,20]]],H:[28,[[6,15],[2,16]]]}
+  };
+  var ALIGN = {1:[],2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+  var ECL_BITS = {L:1,M:0,Q:3,H:2};
+  var EXP = new Array(512), LOG = new Array(256);
+  (function () { var x = 1; for (var i = 0; i < 255; i++) { EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11d; } for (var j = 255; j < 512; j++) EXP[j] = EXP[j - 255]; })();
+  function gmul(a, b) { return (a === 0 || b === 0) ? 0 : EXP[LOG[a] + LOG[b]]; }
+  function genPoly(deg) {
+    var poly = [1];
+    for (var i = 0; i < deg; i++) {
+      var next = new Array(poly.length + 1).fill(0);
+      for (var j = 0; j < poly.length; j++) { next[j] ^= poly[j]; next[j + 1] ^= gmul(poly[j], EXP[i]); }
+      poly = next;
+    }
+    return poly;
+  }
+  function rsRemainder(data, deg) {
+    var gen = genPoly(deg), rem = new Array(deg).fill(0);
+    for (var d = 0; d < data.length; d++) {
+      var factor = data[d] ^ rem[0];
+      rem.shift(); rem.push(0);
+      if (factor !== 0) for (var j = 0; j < deg; j++) rem[j] ^= gmul(gen[j + 1], factor);
+    }
+    return rem;
+  }
+  function utf8Bytes(str) {
+    var out = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 63)); }
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        var c2 = str.charCodeAt(i + 1);
+        if (c2 >= 0xdc00 && c2 <= 0xdfff) {
+          var cp = 0x10000 + ((c - 0xd800) << 10) + (c2 - 0xdc00);
+          out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63)); i++;
+        } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+      } else out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
+    }
+    return out;
+  }
+  function buildData(bytes, version, ecl) {
+    var table = RS[version][ecl], dataCw = 0;
+    for (var b = 0; b < table[1].length; b++) dataCw += table[1][b][0] * table[1][b][1];
+    var bits = [];
+    function push(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >> i) & 1); }
+    push(4, 4); push(bytes.length, version <= 9 ? 8 : 16);
+    for (var i = 0; i < bytes.length; i++) push(bytes[i], 8);
+    var cap = dataCw * 8, term = Math.min(4, cap - bits.length);
+    for (var t = 0; t < term; t++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    var data = [];
+    for (var k = 0; k < bits.length; k += 8) { var v = 0; for (var m = 0; m < 8; m++) v = (v << 1) | bits[k + m]; data.push(v); }
+    var pad = [0xec, 0x11], p = 0;
+    while (data.length < dataCw) data.push(pad[p++ % 2]);
+    var blocks = [], ecBlocks = [], off = 0, ecLen = table[0];
+    for (var g = 0; g < table[1].length; g++) for (var n = 0; n < table[1][g][0]; n++) {
+      var dlen = table[1][g][1], blk = data.slice(off, off + dlen); off += dlen;
+      blocks.push(blk); ecBlocks.push(rsRemainder(blk, ecLen));
+    }
+    var res = [], maxLen = 0;
+    for (var q = 0; q < blocks.length; q++) maxLen = Math.max(maxLen, blocks[q].length);
+    for (var c3 = 0; c3 < maxLen; c3++) for (var r = 0; r < blocks.length; r++) if (c3 < blocks[r].length) res.push(blocks[r][c3]);
+    for (var c4 = 0; c4 < ecLen; c4++) for (var r2 = 0; r2 < ecBlocks.length; r2++) res.push(ecBlocks[r2][c4]);
+    return res;
+  }
+  function makeMatrix(version, dataCw, ecl) {
+    var size = version * 4 + 17, mod = [], fn = [];
+    for (var y0 = 0; y0 < size; y0++) { mod.push(new Array(size).fill(0)); fn.push(new Array(size).fill(0)); }
+    function set(x, y, dark, isFn) { if (x < 0 || y < 0 || x >= size || y >= size) return; mod[y][x] = dark ? 1 : 0; if (isFn) fn[y][x] = 1; }
+    function finder(cx, cy) {
+      for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) {
+        var d = Math.max(Math.abs(dx), Math.abs(dy));
+        set(cx + dx, cy + dy, d !== 2 && d !== 4, true);
+      }
+    }
+    finder(3, 3); finder(size - 4, 3); finder(3, size - 4);
+    for (var i = 8; i < size - 8; i++) { set(i, 6, i % 2 === 0, true); set(6, i, i % 2 === 0, true); }
+    var centers = ALIGN[version];
+    for (var a = 0; a < centers.length; a++) for (var b = 0; b < centers.length; b++) {
+      var ax = centers[a], ay = centers[b];
+      if ((ax === 6 && ay === 6) || (ax === 6 && ay === size - 7) || (ax === size - 7 && ay === 6)) continue;
+      for (var dy2 = -2; dy2 <= 2; dy2++) for (var dx2 = -2; dx2 <= 2; dx2++) {
+        var dd = Math.max(Math.abs(dx2), Math.abs(dy2));
+        set(ax + dx2, ay + dy2, dd !== 1, true);
+      }
+    }
+    if (version >= 7) {
+      var rem = version;
+      for (var vv = 0; vv < 12; vv++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1f25);
+      var bits = (version << 12) | rem;
+      for (var bi = 0; bi < 18; bi++) {
+        var bit = (bits >>> bi) & 1, aa = size - 11 + (bi % 3), bb = Math.floor(bi / 3);
+        set(aa, bb, bit, true); set(bb, aa, bit, true);
+      }
+    }
+    for (var f = 0; f <= 8; f++) if (f !== 6) { set(f, 8, 0, true); set(8, f, 0, true); }
+    for (var f2 = 0; f2 < 8; f2++) { set(size - 1 - f2, 8, 0, true); set(8, size - 1 - f2, 0, true); }
+    set(8, size - 8, 1, true);
+    var bitIdx = 0, totalBits = dataCw.length * 8;
+    for (var right = size - 1; right >= 1; right -= 2) {
+      if (right === 6) right = 5;
+      for (var vert = 0; vert < size; vert++) for (var j = 0; j < 2; j++) {
+        var x = right - j, upward = ((right + 1) & 2) === 0, y = upward ? size - 1 - vert : vert;
+        if (!fn[y][x] && bitIdx < totalBits) { mod[y][x] = (dataCw[bitIdx >>> 3] >>> (7 - (bitIdx & 7))) & 1; bitIdx++; }
+      }
+    }
+    return { size: size, mod: mod, fn: fn };
+  }
+  function maskFn(m, x, y) {
+    switch (m) {
+      case 0: return (x + y) % 2 === 0;
+      case 1: return y % 2 === 0;
+      case 2: return x % 3 === 0;
+      case 3: return (x + y) % 3 === 0;
+      case 4: return (Math.floor(y / 2) + Math.floor(x / 3)) % 2 === 0;
+      case 5: return ((x * y) % 2) + ((x * y) % 3) === 0;
+      case 6: return (((x * y) % 2) + ((x * y) % 3)) % 2 === 0;
+      case 7: return (((x + y) % 2) + ((x * y) % 3)) % 2 === 0;
+    }
+    return false;
+  }
+  function formatBits(ecl, mask) {
+    var data = (ECL_BITS[ecl] << 3) | mask, rem = data;
+    for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+    return ((data << 10) | rem) ^ 0x5412;
+  }
+  function drawFormat(mat, ecl, mask) {
+    var size = mat.size, mod = mat.mod, bits = formatBits(ecl, mask);
+    function bit(i) { return (bits >>> i) & 1; }
+    for (var i = 0; i <= 5; i++) mod[i][8] = bit(i);
+    mod[7][8] = bit(6); mod[8][8] = bit(7); mod[8][7] = bit(8);
+    for (var j = 9; j < 15; j++) mod[8][14 - j] = bit(j);
+    for (var k = 0; k < 8; k++) mod[8][size - 1 - k] = bit(k);
+    for (var l = 8; l < 15; l++) mod[size - 15 + l][8] = bit(l);
+    mod[size - 8][8] = 1;
+  }
+  function penalty(mod, size) {
+    var score = 0, x, y, run;
+    for (y = 0; y < size; y++) { run = 1; for (x = 1; x < size; x++) { if (mod[y][x] === mod[y][x - 1]) run++; else { if (run >= 5) score += 3 + (run - 5); run = 1; } } if (run >= 5) score += 3 + (run - 5); }
+    for (x = 0; x < size; x++) { run = 1; for (y = 1; y < size; y++) { if (mod[y][x] === mod[y - 1][x]) run++; else { if (run >= 5) score += 3 + (run - 5); run = 1; } } if (run >= 5) score += 3 + (run - 5); }
+    for (y = 0; y < size - 1; y++) for (x = 0; x < size - 1; x++) { var c = mod[y][x]; if (c === mod[y][x + 1] && c === mod[y + 1][x] && c === mod[y + 1][x + 1]) score += 3; }
+    var pat = [1,0,1,1,1,0,1,0,0,0,0], pat2 = [0,0,0,0,1,0,1,1,1,0,1];
+    function hit(getter, start) {
+      var ok1 = true, ok2 = true;
+      for (var k = 0; k < 11; k++) { var v = getter(start + k); if (v !== pat[k]) ok1 = false; if (v !== pat2[k]) ok2 = false; }
+      return ok1 || ok2;
+    }
+    for (y = 0; y < size; y++) for (x = 0; x <= size - 11; x++) if (hit(function (idx) { return mod[y][idx]; }, x)) score += 40;
+    for (x = 0; x < size; x++) for (y = 0; y <= size - 11; y++) if (hit(function (idx) { return mod[idx][x]; }, y)) score += 40;
+    var dark = 0;
+    for (y = 0; y < size; y++) for (x = 0; x < size; x++) dark += mod[y][x];
+    score += Math.floor(Math.abs(dark * 100 / (size * size) - 50) / 5) * 10;
+    return score;
+  }
+  function make(text, ecl) {
+    ecl = ecl || 'M';
+    var bytes = utf8Bytes(String(text)), version = 0;
+    for (var v = 1; v <= 10; v++) {
+      var t = RS[v][ecl], cw = 0;
+      for (var i = 0; i < t[1].length; i++) cw += t[1][i][0] * t[1][i][1];
+      var lenBits = v <= 9 ? 8 : 16;
+      if (bytes.length < Math.pow(2, lenBits) && 4 + lenBits + bytes.length * 8 <= cw * 8) { version = v; break; }
+    }
+    if (!version) throw new Error('too long');
+    var data = buildData(bytes, version, ecl), best = null, bestScore = Infinity;
+    for (var mask = 0; mask < 8; mask++) {
+      var mat = makeMatrix(version, data, ecl);
+      for (var y = 0; y < mat.size; y++) for (var x = 0; x < mat.size; x++) if (!mat.fn[y][x] && maskFn(mask, x, y)) mat.mod[y][x] ^= 1;
+      drawFormat(mat, ecl, mask);
+      var s = penalty(mat.mod, mat.size);
+      if (s < bestScore) { bestScore = s; best = mat; }
+    }
+    return { version: version, size: best.size, modules: best.mod };
+  }
+  return { make: make };
+})();
+
+/* ─────────────── 2. 기본 데이터 ─────────────── */
+var FONT = "'Pretendard','Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',sans-serif";
+
+var THEMES = {
+  red:   { name:'임팩트 레드·블랙', bg:'#FFFFFF', ink:'#141414', muted:'#5B5B5B', line:'#E7E7E7',
+           hero:'#161616', heroInk:'#FFFFFF', heroSub:'#D8D8D8', accent:'#E5342A', onAccent:'#FFFFFF',
+           bar:'#E5342A', barInk:'#FFFFFF', footInk:'#F2F2F2', footSub:'#C9C9C9', soft:'#F5F5F5' },
+  green: { name:'딥그린·골드', bg:'#FAF8F3', ink:'#15271F', muted:'#5F6A64', line:'#E2DAC8',
+           hero:'#0F3D2E', heroInk:'#FFFFFF', heroSub:'#CFE0D5', accent:'#D4AF37', onAccent:'#12281F',
+           bar:'#0F3D2E', barInk:'#E6C766', footInk:'#FFFFFF', footSub:'#CBDCD2', soft:'#F2EEE3' },
+  black: { name:'모던 블랙·골드', bg:'#FFFFFF', ink:'#111111', muted:'#666666', line:'#E5E5E5',
+           hero:'#111111', heroInk:'#FFFFFF', heroSub:'#CFCFCF', accent:'#C9A227', onAccent:'#161206',
+           bar:'#111111', barInk:'#D9B85C', footInk:'#FFFFFF', footSub:'#CBCBCB', soft:'#F5F5F2' },
+  navy:  { name:'신뢰 네이비', bg:'#F7F9FC', ink:'#0E1B2C', muted:'#5A6B80', line:'#DDE5EF',
+           hero:'#0B2C5A', heroInk:'#FFFFFF', heroSub:'#CBD9EC', accent:'#2E7DD1', onAccent:'#FFFFFF',
+           bar:'#0B2C5A', barInk:'#FFFFFF', footInk:'#FFFFFF', footSub:'#C6D6EA', soft:'#EDF2F9' }
+};
+
+var PRESETS = {
+  cafe: {
+    label:'카페·식당', icon:'☕', tag:'할인·신메뉴·오픈', theme:'red',
+    badge:'오늘만 · 선착순 30잔',
+    title:'아메리카노\n1,000원',
+    sub:'수지구청역 1번 출구 · 걸어서 30초\n매일 아침 직접 볶은 원두',
+    benefits:[
+      ['매일 아침 로스팅', '그날 쓴 원두만 사용합니다'],
+      ['브런치 2,000원 할인', '오전 11시 전 주문 시'],
+      ['텀블러 500원 할인', '가져오시면 바로 깎아드립니다']
+    ],
+    phone:'031-000-0000', shop:'마지모우 브런치카페',
+    info:'경기 용인시 수지구 수지로 00 · 매일 08:00~20:00',
+    qr:'', qrCaption:'QR을 찍으면 오늘 메뉴가 보입니다'
+  },
+  beauty: {
+    label:'뷰티·병원', icon:'💆', tag:'첫 방문·특가', theme:'black',
+    badge:'첫 방문 0원 · 오늘 예약 가능',
+    title:'여드름 흉터\n3회 9만 원',
+    sub:'원장이 직접 시술합니다\n상담만 받고 결정하셔도 됩니다',
+    benefits:[
+      ['첫 상담·진단 0원', '강매 없이 상태만 봐드립니다'],
+      ['당일 예약', '전화하면 오늘 바로 가능'],
+      ['3개월 내 재시술 50%', '한 번 더 받으실 때']
+    ],
+    phone:'031-000-0000', shop:'수지 피부과의원',
+    info:'수지구청역 3번 출구 · 10:00~19:00 (토 14시까지)',
+    qr:'', qrCaption:'QR을 찍으면 가격표가 보입니다'
+  },
+  store: {
+    label:'매장 0.1평', icon:'🔧', tag:'스마트 크린', theme:'green',
+    badge:'선불 0원 · 먼저 만들어 드립니다',
+    title:'0.1평\n매장 하나',
+    sub:'임대료 0원 · 인건비 0원 · 재고 0원\n카운터 옆 10cm면 됩니다',
+    benefits:[
+      ['매장을 먼저 만들어 드립니다', '사진 몇 장만 카톡으로 보내주세요'],
+      ['물·전기만 있으면 오늘 오픈', '초기 비용 0원으로 시작'],
+      ['혼자서 관리', '재고·유통기한 걱정 없음']
+    ],
+    phone:'010-8342-8585', shop:'코웰리빙 · 0.1평 매장',
+    info:'경기 용인시 수지구 · 상담 09:00~21:00',
+    qr:'', qrCaption:'QR을 찍으면 만든 매장을 보실 수 있습니다'
+  },
+  free: {
+    label:'자유 전단지', icon:'✨', tag:'빈칸에서 시작', theme:'navy',
+    badge:'',
+    title:'여기에\n제목을 쓰세요',
+    sub:'한 줄 설명을 여기에 쓰세요',
+    benefits:[
+      ['혜택 첫 번째', '설명을 한 줄로'],
+      ['혜택 두 번째', '설명을 한 줄로'],
+      ['혜택 세 번째', '설명을 한 줄로']
+    ],
+    phone:'010-0000-0000', shop:'가게 이름',
+    info:'주소 · 영업시간',
+    qr:'', qrCaption:'QR을 찍으면 자세히 볼 수 있습니다'
+  }
+};
+
+var W = 1240, H = 1754;         // A4 150dpi (210×297mm)
+var M = 58;                     // 바깥 여백
+
+/* ─────────────── 3. 상태 ─────────────── */
+var state = {
+  preset:'store', theme:'green', badge:'', title:'', sub:'', phone:'', shop:'', info:'',
+  qr:'', qrCaption:'', benefits:[['',''],['',''],['','']],
+  photos:[null, null], imgs:[null, null], dirty:false
+};
+
+function applyPreset(key, keepPhotos) {
+  var p = PRESETS[key];
+  state.preset = key;
+  state.theme = p.theme;
+  state.badge = p.badge; state.title = p.title; state.sub = p.sub;
+  state.phone = p.phone; state.shop = p.shop; state.info = p.info;
+  state.qr = p.qr; state.qrCaption = p.qrCaption;
+  state.benefits = p.benefits.map(function (b) { return [b[0], b[1]]; });
+  if (!keepPhotos) { state.photos = [null, null]; state.imgs = [null, null]; }
+  state.dirty = false;
+  syncInputs(); render();
+}
+
+/* ─────────────── 4. 텍스트 도우미 ─────────────── */
+function setFont(ctx, weight, size) { ctx.font = weight + ' ' + size + 'px ' + FONT; }
+
+function wrapText(ctx, text, maxW, maxLines) {
+  var paras = String(text == null ? '' : text).replace(/\r/g, '').split('\n');
+  var out = [];
+  for (var i = 0; i < paras.length; i++) {
+    var p = paras[i];
+    if (!p.trim()) { out.push(''); continue; }
+    var words = p.split(/\s+/).filter(Boolean);
+    var line = '';
+    for (var w = 0; w < words.length; w++) {
+      var word = words[w];
+      var test = line ? line + ' ' + word : word;
+      if (ctx.measureText(test).width <= maxW) { line = test; continue; }
+      if (line) { out.push(line); line = ''; }
+      if (ctx.measureText(word).width > maxW) {      // 띄어쓰기 없이 긴 덩어리만 글자로 쪼갬
+        var cur = '';
+        for (var ci = 0; ci < word.length; ci++) {
+          var ch = word.charAt(ci);
+          if (cur && ctx.measureText(cur + ch).width > maxW) { out.push(cur); cur = ch; }
+          else cur += ch;
+        }
+        line = cur;
+      } else line = word;
+    }
+    if (line) out.push(line);
+  }
+  if (maxLines && out.length > maxLines) {
+    out = out.slice(0, maxLines);
+    var last = out[maxLines - 1];
+    while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+    out[maxLines - 1] = last + '…';
+  }
+  return out;
+}
+
+/* 한 덩어리를 주어진 크기 범위에서 최대 줄 수에 맞게 맞춤 */
+function fitText(ctx, text, maxW, weight, maxSize, minSize, maxLines, step) {
+  step = step || 3;
+  var size = maxSize, lines = [];
+  for (; size >= minSize; size -= step) {
+    setFont(ctx, weight, size);
+    lines = wrapText(ctx, text, maxW, maxLines);
+    var tooWide = false, tooMany = false;
+    var raw = wrapText(ctx, text, maxW, 0);
+    if (raw.length > maxLines) tooMany = true;
+    for (var i = 0; i < lines.length; i++) if (ctx.measureText(lines[i]).width > maxW + 0.5) tooWide = true;
+    if (!tooMany && !tooWide) return { size: size, lines: lines };
+  }
+  setFont(ctx, weight, minSize);
+  return { size: minSize, lines: wrapText(ctx, text, maxW, maxLines) };
+}
+
+function ellipsisLine(ctx, text, maxW) {
+  var t = String(text || '');
+  if (ctx.measureText(t).width <= maxW) return t;
+  while (t.length > 1 && ctx.measureText(t + '…').width > maxW) t = t.slice(0, -1);
+  return t + '…';
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+
+/* ─────────────── 5. QR 캐시 ─────────────── */
+var qrCache = { key:'', data:null, failed:false };
+function getQR(url) {
+  url = String(url || '').trim();
+  if (!url) return null;
+  if (qrCache.key === url) return qrCache.data;
+  var data = null;
+  try {
+    var full = /^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(url) ? url : 'https://' + url;
+    data = QRGen.make(full, 'M');
+  } catch (e) { data = null; }
+  qrCache = { key: url, data: data };
+  return data;
+}
+
+/* ─────────────── 6. 레이아웃 + 그리기 ─────────────── */
+function measure(ctx, opt) {
+  var th = THEMES[state.theme];
+  var CW = W - M * 2;
+  var out = { th: th, CW: CW };
+
+  /* 띠 배지 */
+  var badgeTxt = String(state.badge || '').trim();
+  out.badge = null;
+  if (badgeTxt) {
+    var bh = 94;
+    var bfit = fitText(ctx, badgeTxt, CW - 44, '800', 38, 19, 1, 1);
+    out.badge = { h: bh, text: bfit.lines[0] || '', size: bfit.size };
+  }
+  var y0 = out.badge ? out.badge.h + 26 : M;
+
+  /* 본문 카드 */
+  var pad = 52;
+  var heroInnerW = CW - pad * 2;
+  var titleFit = fitText(ctx, state.title, heroInnerW, '900', opt.titleMax, 52, 3, 4);
+  var subFit = fitText(ctx, state.sub, heroInnerW - 4, '500', 33, 24, 3, 2);
+  var accentBarH = 8, accentBarW = 92;
+  var tlh = titleFit.size * 1.08;
+  var slh = subFit.size * 1.46;
+  var blockH = accentBarH + 26 + titleFit.lines.length * tlh +
+               (subFit.lines.length ? 22 + subFit.lines.length * slh : 0);
+  out.hero = { pad: pad, title: titleFit, sub: subFit, tlh: tlh, slh: slh, blockH: blockH,
+               accentBarH: accentBarH, accentBarW: accentBarW, innerW: heroInnerW,
+               h: blockH + opt.heroPad };
+
+  /* 혜택 */
+  var bens = [];
+  for (var i = 0; i < 3; i++) {
+    var b = state.benefits[i] || ['', ''];
+    var t = String(b[0] || '').trim(), d = String(b[1] || '').trim();
+    if (!t && !d) continue;
+    var numR = 27, numD = numR * 2;
+    var bx = 26;
+    var textX = bx + numD + 22;
+    var textW = CW - textX - 28;
+    var tf = fitText(ctx, t, textW, '700', opt.benTitle, 24, 1, 2);
+    var df = d ? fitText(ctx, d, textW, '400', 27, 19, opt.benDescLines, 2) : { size: 27, lines: [] };
+    var tH = tf.lines.length * tf.size * 1.2;
+    var dH = df.lines.length ? 8 + df.lines.length * df.size * 1.4 : 0;
+    var rowH = Math.max(tH + dH + opt.benPad * 2, opt.benMin);
+    bens.push({ t: tf, d: df, h: rowH, numR: numR, numD: numD, bx: bx, textX: textX, textW: textW, tH: tH, dH: dH });
+  }
+  var benGap = 12, bensH = 0;
+  for (var bi = 0; bi < bens.length; bi++) bensH += bens[bi].h + (bi ? benGap : 0);
+  out.bens = bens; out.bensH = bensH; out.benGap = benGap; out.bensNatural = bensH;
+
+  /* 하단 연락처 */
+  var qr = getQR(state.qr);
+  var footPad = 44;
+  var qrBox = opt.qrBox;
+  var qrGap = 26;
+  var phoneTxt = String(state.phone || '').trim();
+  var availPhoneW = CW - footPad * 2 - (qr ? qrBox + qrGap : 0);
+  var pf = null, pillH = 0, pillW = 0;
+  if (phoneTxt) {
+    pf = fitText(ctx, phoneTxt, availPhoneW - 56, '800', 64, 30, 1, 2);
+    setFont(ctx, '800', pf.size);
+    pillH = Math.round(pf.size * 1.62);
+    pillW = Math.min(ctx.measureText(pf.lines[0] || '').width + 60, availPhoneW);
+  }
+  var shopTxt = String(state.shop || '').trim();
+  var infoTxt = String(state.info || '').trim();
+  var leftW = availPhoneW;
+  var shopLine = '';
+  if (shopTxt) { setFont(ctx, '700', 36); shopLine = ellipsisLine(ctx, shopTxt, leftW); }
+  var infoLines = [];
+  if (infoTxt) { setFont(ctx, '400', 26); infoLines = wrapText(ctx, infoTxt, leftW, 2); }
+  var capLines = [];
+  if (qr) {
+    var capTxt = String(state.qrCaption || '').trim();
+    if (capTxt) { setFont(ctx, '500', 22); capLines = wrapText(ctx, capTxt, qrBox + 16, 2); }
+  }
+  var leftH = 0;
+  if (pf) leftH += 30 + 10 + pillH;
+  if (shopLine) leftH += (pf ? 20 : 30) + 42;
+  if (infoLines.length) leftH += 8 + infoLines.length * 32;
+  var qrColH = qr ? qrBox + (capLines.length ? 12 + capLines.length * 30 : 0) : 0;
+  var footH = Math.max(leftH, qrColH, 120) + footPad * 2;
+  out.foot = { qr: qr, qrBox: qrBox, qrGap: qrGap, footPad: footPad, phone: pf, pillH: pillH, pillW: pillW,
+               shop: shopLine, info: infoLines, cap: capLines, leftW: leftW, qrColH: qrColH, h: footH };
+  /* 제목·설명이 모두 비면 본문 카드를 그리지 않는다 */
+  if (!String(state.title || '').trim() && !String(state.sub || '').trim()) {
+    out.hero.h = 0; out.hero.blockH = 0; out.heroEmpty = true;
+  }
+  /* 연락처가 하나도 없으면 하단 카드도 그리지 않는다 */
+  if (!String(state.phone || '').trim() && !String(state.shop || '').trim() &&
+      !String(state.info || '').trim() && !qr) {
+    out.foot.h = 0; out.footEmpty = true;
+  }
+  out.photoMin = opt.photoMin;
+  out.y0 = y0;
+  return out;
+}
+
+var OPTS = [
+  { titleMax:118, heroPad:80, benPad:18, benMin:104, benTitle:39, benDescLines:2, photoMin:300, qrBox:224 },
+  { titleMax:108, heroPad:72, benPad:16, benMin:96,  benTitle:37, benDescLines:2, photoMin:270, qrBox:216 },
+  { titleMax:96,  heroPad:62, benPad:16, benMin:88,  benTitle:35, benDescLines:1, photoMin:240, qrBox:206 },
+  { titleMax:84,  heroPad:54, benPad:12, benMin:80,  benTitle:33, benDescLines:1, photoMin:210, qrBox:196 }
+];
+
+function plan(ctx) {
+  var bottom = H - M;
+  var photos = state.imgs.filter(function (im) { return !!im; });
+  var m = null, chosen = 0, nGaps = 2;
+
+  function gapsOf(mm) {
+    var n = 0;
+    if (mm.hero.h > 0) n++;
+    if (photos.length) n++;
+    if (mm.bens.length) n++;
+    if (mm.foot.h > 0) n++;
+    return Math.max(0, n - 1);
+  }
+
+  for (var c = 0; c < OPTS.length; c++) {
+    m = measure(ctx, OPTS[c]);
+    chosen = c;
+    nGaps = gapsOf(m);
+    var need = m.y0 + m.hero.h + m.bensH + m.foot.h + (photos.length ? m.photoMin : 0) + 20 * nGaps;
+    if (need <= bottom + 0.5) break;
+  }
+
+  var hero = m.hero, bens = m.bens, bensH = m.bensH, foot = m.foot, y0 = m.y0;
+  var gap = 20, photoH = 0;
+  var fixed = y0 + hero.h + bensH + foot.h;
+  var nG = Math.max(1, nGaps);
+
+  if (photos.length) {
+    var avail = bottom - fixed;
+    gap = Math.max(20, Math.min(52, Math.floor((avail - m.photoMin) / nG)));
+    photoH = avail - gap * nGaps;
+    if (photoH < m.photoMin) {
+      photoH = m.photoMin;
+      gap = Math.max(8, Math.floor((avail - photoH) / nG));
+    }
+    if (photoH > 600) {                       // 사진이 너무 크면 남는 만큼 카드로
+      var extra = photoH - 600; photoH = 600;
+      var gAdd = Math.min(extra, (52 - gap) * nGaps);
+      gap += Math.floor(gAdd / nG);
+      extra -= gAdd;
+      if (extra > 0 && hero.h > 0) { hero.h += Math.round(extra * 0.5); bensH += extra - Math.round(extra * 0.5); }
+      else if (extra > 0) bensH += extra;
+    }
+  } else {
+    var slack = bottom - fixed;
+    var baseGap = 36;
+    var extra2 = slack - baseGap * nGaps;
+    if (extra2 >= 0) {
+      var toHero = hero.h > 0 ? Math.min(120, Math.round(extra2 * 0.45)) : 0;
+      var bAdd = Math.min(extra2 - toHero, bens.length * 18);
+      var after = extra2 - toHero - bAdd;
+      hero.h += toHero;
+      bensH += bAdd;
+      gap = Math.min(52, baseGap + Math.floor(after / nG));
+    } else {
+      gap = Math.max(12, Math.floor(slack / nG));
+      if (hero.h > 0) hero.h = Math.max(hero.blockH + 40, hero.h + (slack - gap * nGaps));
+    }
+  }
+
+  /* 남는 공간: 카드·혜택·간격에 나눠 넣고, 나머지는 위/아래 여백으로 반씩 */
+  var topShift = 0;
+  var end0 = y0 + hero.h + bensH + foot.h + (photos.length ? photoH : 0) + gap * nGaps;
+  var rem0 = bottom - end0;
+  if (rem0 > 1) {
+    var toH = hero.h > 0 ? Math.min(160, Math.round(rem0 * 0.5)) : 0;
+    var toB = Math.min(rem0 - toH, bens.length * 8);
+    hero.h += toH; bensH += toB;
+    var after = rem0 - toH - toB;
+    var gapAdd = Math.min(after, (72 - gap) * nGaps);
+    gap += Math.floor(gapAdd / nG);
+    after -= Math.floor(gapAdd / nG) * nGaps;
+    topShift = Math.max(0, Math.min(48, Math.floor(after / 2)));
+    after -= topShift;
+  }
+  /* 혜택 줄이 지나치게 늘어나면 여백으로 돌린다 */
+  if (bens.length) {
+    var maxBens = m.bensNatural + bens.length * 30;
+    if (bensH > maxBens) {
+      var rem = bensH - maxBens;
+      bensH = maxBens;
+      gap = Math.min(72, gap + Math.floor(rem / nG));
+    }
+  }
+
+  /* 최종 안전: 넘치면 사진 → 혜택 → 카드 순으로 줄인다 */
+  var total = y0 + hero.h + bensH + foot.h + (photos.length ? photoH : 0) + gap * nGaps;
+  if (total > bottom) {
+    var over = total - bottom;
+    var cutP = photos.length ? Math.max(0, photoH - 170) : 0;
+    var cP = Math.min(over, cutP); photoH -= cP; over -= cP;
+    if (over > 0 && bens.length) {
+      var minBens = bens.length * 76 + (bens.length - 1) * m.benGap;
+      var cutB = Math.min(over, Math.max(0, bensH - minBens));
+      bensH -= cutB; over -= cutB;
+    }
+    if (over > 0 && hero.h > 0) hero.h = Math.max(hero.blockH + 36, hero.h - over);
+  }
+
+  var rowsSum = 0;
+  for (var rr = 0; rr < bens.length; rr++) rowsSum += bens[rr].h;
+  var benScale = rowsSum > 0 ? Math.max(0.72, (bensH - (bens.length - 1) * m.benGap) / rowsSum) : 1;
+
+  var out = {
+    th: m.th, W: W, H: H, M: M, CW: m.CW, y0: y0, bottom: bottom,
+    badge: m.badge, hero: hero, bens: bens, bensH: bensH, benGap: m.benGap, benScale: benScale,
+    photos: photos, photoH: photoH, gap: gap, foot: foot, footH: foot.h,
+    compact: chosen
+  };
+
+  out.topShift = topShift;
+  var cursor = y0 + topShift, hasPrev = false;
+  hero.y = cursor;
+  if (hero.h > 0) { cursor += hero.h; hasPrev = true; }
+  out.photoY = null;
+  if (photos.length && photoH > 0) {
+    if (hasPrev) cursor += gap;
+    out.photoY = cursor; cursor += photoH; hasPrev = true;
+  }
+  out.bensY = null;
+  if (bens.length) {
+    if (hasPrev) cursor += gap;
+    out.bensY = cursor; cursor += bensH; hasPrev = true;
+  }
+  out.footY = null;
+  if (foot.h > 0) {
+    if (hasPrev) cursor += gap;
+    out.footY = Math.max(cursor, bottom - foot.h);
+  }
+  return out;
+}
+
+function drawPhotoCover(ctx, img, x, y, w, h, r) {
+  var ir = img.width / img.height, br = w / h, sw, sh, sx, sy;
+  if (ir > br) { sh = img.height; sw = sh * br; sx = (img.width - sw) / 2; sy = 0; }
+  else { sw = img.width; sh = sw / br; sx = 0; sy = (img.height - sh) / 2; }
+  ctx.save();
+  roundRect(ctx, x, y, w, h, r); ctx.clip();
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, sx, sy, sw, sh, x, y, w, h);
+  ctx.restore();
+}
+
+function drawFlyer(ctx, P) {
+  var th = P.th;
+  ctx.save();
+  ctx.textBaseline = 'top';
+  ctx.fillStyle = th.bg;
+  ctx.fillRect(0, 0, W, H);
+
+  /* 띠 배지 */
+  if (P.badge) {
+    ctx.fillStyle = th.bar;
+    ctx.fillRect(0, 0, W, P.badge.h);
+    ctx.fillStyle = th.barInk;
+    setFont(ctx, '800', P.badge.size);
+    ctx.textAlign = 'center';
+    try { ctx.letterSpacing = '0.6px'; } catch (e) {}
+    ctx.fillText(P.badge.text, W / 2, (P.badge.h - P.badge.size * 1.2) / 2 + P.badge.size * 0.04);
+    try { ctx.letterSpacing = '0px'; } catch (e) {}
+    ctx.textAlign = 'left';
+  }
+
+  /* 본문 카드 */
+  var hd = P.hero, hx = M, hy = hd.y, hw = P.CW;
+  if (hd.h > 0) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(16,24,40,.08)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = th.hero;
+  roundRect(ctx, hx, hy, hw, hd.h, 34); ctx.fill();
+  ctx.restore();
+
+  var px = hx + hd.pad, py = hy + Math.max(38, (hd.h - hd.blockH) * 0.5);
+  ctx.fillStyle = th.accent;
+  roundRect(ctx, px, py, hd.accentBarW, hd.accentBarH, 4); ctx.fill();
+  py += hd.accentBarH + 26;
+
+  ctx.fillStyle = th.heroInk;
+  setFont(ctx, '900', hd.title.size);
+  try { ctx.letterSpacing = '-1.2px'; } catch (e) {}
+  var tlh = hd.title.size * 1.08;
+  for (var i = 0; i < hd.title.lines.length; i++) {
+    ctx.fillText(hd.title.lines[i], px, py + i * tlh);
+  }
+  try { ctx.letterSpacing = '0px'; } catch (e) {}
+  py += hd.title.lines.length * tlh;
+
+  if (hd.sub.lines.length) {
+    py += 22;
+    ctx.fillStyle = th.heroSub;
+    setFont(ctx, '500', hd.sub.size);
+    var slh = hd.sub.size * 1.46;
+    for (var j = 0; j < hd.sub.lines.length; j++) ctx.fillText(hd.sub.lines[j], px, py + j * slh);
+  }
+  }
+
+  /* 사진 */
+  if (P.photos.length) {
+    var pY = P.photoY, pH = P.photoH;
+    if (P.photos.length === 1) {
+      drawPhotoCover(ctx, P.photos[0], M, pY, P.CW, pH, 26);
+    } else {
+      var gp = 14, halfW = (P.CW - gp) / 2;
+      drawPhotoCover(ctx, P.photos[0], M, pY, halfW, pH, 26);
+      drawPhotoCover(ctx, P.photos[1], M + halfW + gp, pY, halfW, pH, 26);
+    }
+  }
+
+  /* 혜택 */
+  var by = P.bensY;
+  for (var b = 0; b < P.bens.length; b++) {
+    var it = P.bens[b], rowH = it.h * P.benScale;
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, M, by, P.CW, rowH, 20); ctx.fill();
+    ctx.strokeStyle = th.line; ctx.lineWidth = 2;
+    roundRect(ctx, M + 1, by + 1, P.CW - 2, rowH - 2, 19); ctx.stroke();
+    // 왼쪽 액센트
+    ctx.save();
+    roundRect(ctx, M, by, P.CW, rowH, 20); ctx.clip();
+    ctx.fillStyle = th.accent;
+    ctx.fillRect(M, by, 9, rowH);
+    ctx.restore();
+    // 번호
+    var cx = M + it.bx + it.numR, cy = by + rowH / 2;
+    ctx.fillStyle = th.accent;
+    ctx.beginPath(); ctx.arc(cx, cy, it.numR, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = th.onAccent;
+    setFont(ctx, '900', 27);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(b + 1), cx, cy + 1);
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top';
+    // 텍스트
+    var tx = M + it.textX;
+    var blockH = it.t.lines.length * it.t.size * 1.2 + (it.d.lines.length ? 8 + it.d.lines.length * it.d.size * 1.4 : 0);
+    var ty = by + (rowH - blockH) / 2;
+    ctx.fillStyle = th.ink;
+    setFont(ctx, '700', it.t.size);
+    for (var l = 0; l < it.t.lines.length; l++) ctx.fillText(it.t.lines[l], tx, ty + l * it.t.size * 1.2);
+    ty += it.t.lines.length * it.t.size * 1.2;
+    if (it.d.lines.length) {
+      ty += 8;
+      ctx.fillStyle = th.muted;
+      setFont(ctx, '400', it.d.size);
+      for (var l2 = 0; l2 < it.d.lines.length; l2++) ctx.fillText(it.d.lines[l2], tx, ty + l2 * it.d.size * 1.4);
+    }
+    by += rowH + (b < P.bens.length - 1 ? P.benGap : 0);
+  }
+
+  /* 하단 연락처 카드 */
+  var f = P.foot, fy = P.footY, fx = M, fw = P.CW;
+  if (f.h > 0 && fy !== null) {
+  ctx.fillStyle = th.hero;
+  roundRect(ctx, fx, fy, fw, f.h, 34); ctx.fill();
+
+  var lx = fx + f.footPad, ly = fy + f.footPad;
+  ctx.fillStyle = th.accent;
+  setFont(ctx, '700', 24);
+  try { ctx.letterSpacing = '1.2px'; } catch (e) {}
+  ctx.fillText('문의 · 예약', lx, ly);
+  try { ctx.letterSpacing = '0px'; } catch (e) {}
+  ly += 30 + 10;
+
+  if (f.phone) {
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, lx, ly, f.pillW, f.pillH, 16); ctx.fill();
+    ctx.fillStyle = '#101828';
+    setFont(ctx, '900', f.phone.size);
+    try { ctx.letterSpacing = '-1px'; } catch (e) {}
+    ctx.fillText(f.phone.lines[0] || '', lx + 30, ly + (f.pillH - f.phone.size * 1.2) / 2 + f.phone.size * 0.04);
+    try { ctx.letterSpacing = '0px'; } catch (e) {}
+    ly += f.pillH + 20;
+  }
+  if (f.shop) {
+    ctx.fillStyle = th.footInk;
+    setFont(ctx, '700', 36);
+    ctx.fillText(f.shop, lx, ly);
+    ly += 42 + 8;
+  }
+  if (f.info.length) {
+    ctx.fillStyle = th.footSub;
+    setFont(ctx, '400', 26);
+    for (var k = 0; k < f.info.length; k++) ctx.fillText(f.info[k], lx, ly + k * 32);
+  }
+
+  /* QR */
+  if (f.qr) {
+    var qx = fx + fw - f.footPad - f.qrBox;
+    var qy = fy + f.footPad;
+    ctx.fillStyle = '#FFFFFF';
+    roundRect(ctx, qx, qy, f.qrBox, f.qrBox, 18); ctx.fill();
+    var quiet = 4, n = f.qr.size + quiet * 2;
+    var mod = Math.max(2, Math.floor((f.qrBox - 14) / n));
+    var total = mod * n;
+    var ox = qx + (f.qrBox - total) / 2, oy = qy + (f.qrBox - total) / 2;
+    ctx.fillStyle = '#000000';
+    for (var yy = 0; yy < f.qr.size; yy++) {
+      for (var xx = 0; xx < f.qr.size; xx++) {
+        if (f.qr.modules[yy][xx]) ctx.fillRect(ox + (xx + quiet) * mod, oy + (yy + quiet) * mod, mod, mod);
+      }
+    }
+    if (f.cap.length) {
+      ctx.fillStyle = th.footSub;
+      setFont(ctx, '500', 22);
+      ctx.textAlign = 'center';
+      for (var c = 0; c < f.cap.length; c++) ctx.fillText(f.cap[c], qx + f.qrBox / 2, qy + f.qrBox + 12 + c * 30);
+      ctx.textAlign = 'left';
+    }
+  }
+  }
+  ctx.restore();
+}
+
+/* ─────────────── 7. 렌더 ─────────────── */
+var paper = document.getElementById('paper');
+var pctx = paper.getContext('2d');
+
+function render() {
+  try {
+    var warn = document.getElementById('qrWarn');
+    if (warn) warn.hidden = !(String(state.qr || '').trim() && !getQR(state.qr));
+    var P = plan(pctx);
+    pctx.setTransform(1, 0, 0, 1, 0, 0);
+    pctx.clearRect(0, 0, W, H);
+    drawFlyer(pctx, P);
+    lastPlan = P;
+  } catch (e) {
+    console.error(e);
+  }
+}
+var lastPlan = null;
+
+var pending = false;
+function scheduleRender() {
+  if (pending) return;
+  pending = true;
+  requestAnimationFrame(function () { pending = false; render(); saveDraft(); });
+}
+
+/* ─────────────── 8. 상태 ↔ 화면 ─────────────── */
+var fields = ['badge', 'title', 'sub', 'phone', 'shop', 'info', 'qr', 'qrCaption'];
+
+function syncInputs() {
+  document.getElementById('fBadge').value = state.badge;
+  document.getElementById('fTitle').value = state.title;
+  document.getElementById('fSub').value = state.sub;
+  document.getElementById('fPhone').value = state.phone;
+  document.getElementById('fShop').value = state.shop;
+  document.getElementById('fInfo').value = state.info;
+  document.getElementById('fQr').value = state.qr;
+  document.getElementById('fQrCap').value = state.qrCaption;
+  var bensEl = document.getElementById('bens');
+  bensEl.innerHTML = '';
+  for (var i = 0; i < 3; i++) {
+    var row = document.createElement('div');
+    row.className = 'ben';
+    row.innerHTML = '<div class="benTop"><span class="benNo">' + (i + 1) + '</span>' +
+      '<input class="inp" data-b="' + i + '" data-p="0" placeholder="혜택 제목"></div>' +
+      '<input class="inp" data-b="' + i + '" data-p="1" placeholder="한 줄 설명 (없으면 비움)">';
+    bensEl.appendChild(row);
+  }
+  bensEl.querySelectorAll('input').forEach(function (inp) {
+    var i = +inp.getAttribute('data-b'), p = +inp.getAttribute('data-p');
+    inp.value = state.benefits[i][p];
+  });
+  drawPresetButtons();
+  drawThemeButtons();
+  drawShots();
+}
+
+function drawPresetButtons() {
+  var wrap = document.getElementById('presets');
+  wrap.innerHTML = '';
+  Object.keys(PRESETS).forEach(function (key) {
+    var p = PRESETS[key];
+    var b = document.createElement('button');
+    b.className = 'preset' + (state.preset === key ? ' on' : '');
+    b.setAttribute('data-preset', key);
+    b.innerHTML = '<span class="ic">' + p.icon + '</span><span class="nm">' + p.label + '</span><span class="sub">' + p.tag + '</span>';
+    wrap.appendChild(b);
+  });
+}
+
+function drawThemeButtons() {
+  var wrap = document.getElementById('themes');
+  wrap.innerHTML = '';
+  Object.keys(THEMES).forEach(function (key) {
+    var t = THEMES[key];
+    var b = document.createElement('button');
+    b.className = 'theme' + (state.theme === key ? ' on' : '');
+    b.setAttribute('data-theme', key);
+    b.innerHTML = '<span class="sw" style="background:' + t.hero + ';color:' + t.accent + '">A</span><span>' + t.name + '</span>';
+    wrap.appendChild(b);
+  });
+}
+
+function drawShots() {
+  [0, 1].forEach(function (i) {
+    var el = document.getElementById('shot' + i);
+    var src = state.photos[i];
+    el.classList.toggle('has', !!src);
+    el.innerHTML = '<input type="file" accept="image/*" data-i="' + i + '">' +
+      (src ? '<img src="' + src + '" alt="사진' + (i + 1) + '"><button class="del" data-del="' + i + '" aria-label="사진 빼기">✕</button>'
+           : '<span class="ph">＋</span><span>사진 ' + (i + 1) + '</span>');
+    el.querySelector('input').addEventListener('change', onFile);
+  });
+}
+
+/* ─────────────── 9. 입력 이벤트 ─────────────── */
+document.addEventListener('input', function (e) {
+  var el = e.target;
+  if (el.id === 'fBadge') { state.badge = el.value; state.dirty = true; scheduleRender(); return; }
+  if (el.id === 'fTitle') { state.title = el.value; state.dirty = true; scheduleRender(); return; }
+  if (el.id === 'fSub') { state.sub = el.value; state.dirty = true; scheduleRender(); return; }
+  if (el.id === 'fPhone') { state.phone = el.value; state.dirty = true; scheduleRender(); return; }
+  if (el.id === 'fShop') { state.shop = el.value; state.dirty = true; scheduleRender(); return; }
+  if (el.id === 'fInfo') { state.info = el.value; state.dirty = true; scheduleRender(); return; }
+  if (el.id === 'fQr') { state.qr = el.value; state.dirty = true; scheduleRender(); return; }
+  if (el.id === 'fQrCap') { state.qrCaption = el.value; state.dirty = true; scheduleRender(); return; }
+  if (el.hasAttribute && el.hasAttribute('data-b')) {
+    var i = +el.getAttribute('data-b'), p = +el.getAttribute('data-p');
+    state.benefits[i][p] = el.value; state.dirty = true; scheduleRender();
+  }
+});
+
+document.addEventListener('click', function (e) {
+  var t = e.target.closest ? e.target.closest('[data-preset],[data-theme],[data-del]') : null;
+  if (!t) return;
+  if (t.hasAttribute('data-preset')) {
+    var key = t.getAttribute('data-preset');
+    if (state.dirty && !confirm('지금 쓴 내용이 예시로 바뀝니다. 그래도 바꿀까요?')) return;
+    applyPreset(key, true);
+    return;
+  }
+  if (t.hasAttribute('data-theme')) {
+    state.theme = t.getAttribute('data-theme');
+    state.dirty = true;
+    drawThemeButtons(); scheduleRender();
+    return;
+  }
+  if (t.hasAttribute('data-del')) {
+    e.preventDefault(); e.stopPropagation();
+    var idx = +t.getAttribute('data-del');
+    state.photos[idx] = null; state.imgs[idx] = null;
+    drawShots(); render(); saveDraft();
+    return;
+  }
+});
+
+/* 사진 업로드 → 자동 압축 */
+function onFile(e) {
+  var input = e.target, i = +input.getAttribute('data-i');
+  var file = input.files && input.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function (ev) {
+    var img = new Image();
+    img.onload = function () {
+      var maxSide = 1400, iw = img.width, ih = img.height;
+      var scale = Math.min(1, maxSide / Math.max(iw, ih));
+      var c = document.createElement('canvas');
+      c.width = Math.round(iw * scale); c.height = Math.round(ih * scale);
+      var g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      var dataUrl = c.toDataURL('image/jpeg', 0.88);
+      state.photos[i] = dataUrl;
+      var im2 = new Image();
+      im2.onload = function () {
+        state.imgs[i] = im2;
+        state.dirty = true;
+        drawShots(); render(); saveDraft();
+      };
+      im2.src = dataUrl;
+    };
+    img.onerror = function () { alert('이 사진은 열 수 없습니다. 다른 사진으로 해보세요.'); };
+    img.src = ev.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* ─────────────── 10. PNG 저장 ─────────────── */
+function renderFull() {
+  var c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  var g = c.getContext('2d');
+  var P = plan(g);
+  drawFlyer(g, P);
+  return c;
+}
+
+function safeName(s) {
+  return String(s || '').replace(/[\\/:*?"<>|\n\r\t]/g, '').replace(/\s+/g, '_').slice(0, 24) || '전단지';
+}
+
+function stamp() {
+  var d = new Date();
+  function z(n) { return (n < 10 ? '0' : '') + n; }
+  return d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate());
+}
+
+function downloadPng() {
+  try {
+    var c = renderFull();
+    c.toBlob(function (blob) {
+      if (!blob) { alert('이미지를 만들지 못했습니다.'); return; }
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = '전단지_' + safeName(state.shop) + '_' + stamp() + '.png';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+      var note = document.getElementById('saveNote');
+      note.textContent = '저장됨: ' + a.download + ' (1240×1754px) · 다운로드 폴더를 확인하세요.';
+      note.style.color = '#0F7A4A';
+    }, 'image/png');
+  } catch (err) {
+    console.error(err);
+    alert('이미지 저장 중 문제가 생겼습니다: ' + err.message);
+  }
+}
+
+/* ─────────────── 11. 인쇄 / PDF ─────────────── */
+var printImg = document.getElementById('printImg');
+
+function preparePrint() {
+  var c = document.createElement('canvas');
+  c.width = W * 2; c.height = H * 2;          // 300dpi 상당
+  var g = c.getContext('2d');
+  g.setTransform(2, 0, 0, 2, 0, 0);
+  var P = plan(g);
+  drawFlyer(g, P);
+  printImg.src = c.toDataURL('image/png');
+  return printImg.src;
+}
+
+function doPrint() {
+  var src = preparePrint();
+  // 이미지 디코딩을 먼저 끝낸 뒤 인쇄창을 띄워야 빈 페이지가 안 나온다
+  var probe = new Image();
+  probe.onload = function () { setTimeout(function () { window.print(); }, 80); };
+  probe.onerror = function () { window.print(); };
+  probe.src = src;
+}
+
+window.addEventListener('beforeprint', function () { preparePrint(); });
+
+/* ─────────────── 12. 임시 저장 ─────────────── */
+var KEY = 'yaho_flyer_draft_v1';
+var saveTimer = null;
+function saveDraft() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(function () {
+    try {
+      localStorage.setItem(KEY, JSON.stringify({
+        preset: state.preset, theme: state.theme, badge: state.badge, title: state.title, sub: state.sub,
+        phone: state.phone, shop: state.shop, info: state.info, qr: state.qr, qrCaption: state.qrCaption,
+        benefits: state.benefits, photos: state.photos
+      }));
+    } catch (e) { /* 저장 공간이 모자라면 조용히 넘어감 */ }
+  }, 500);
+}
+
+function loadDraft() {
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (!raw) return false;
+    var d = JSON.parse(raw);
+    if (!d || !d.title) return false;
+    state.preset = d.preset || 'store';
+    state.theme = d.theme || 'green';
+    ['badge', 'title', 'sub', 'phone', 'shop', 'info', 'qr', 'qrCaption'].forEach(function (k) {
+      if (typeof d[k] === 'string') state[k] = d[k];
+    });
+    if (Array.isArray(d.benefits)) state.benefits = d.benefits;
+    if (Array.isArray(d.photos)) {
+      state.photos = [d.photos[0] || null, d.photos[1] || null];
+      state.imgs = [null, null];
+      state.photos.forEach(function (src, i) {
+        if (!src) return;
+        var im = new Image();
+        im.onload = function () { state.imgs[i] = im; render(); };
+        im.src = src;
+      });
+    }
+    return true;
+  } catch (e) { return false; }
+}
+
+/* ─────────────── 13. 시작 ─────────────── */
+function boot() {
+  var restored = loadDraft();
+  if (!restored) applyPreset('store', false);
+  else { syncInputs(); render(); }
+
+  document.getElementById('btnPng').addEventListener('click', downloadPng);
+  document.getElementById('btnPngTop').addEventListener('click', downloadPng);
+  document.getElementById('btnPdf').addEventListener('click', doPrint);
+  document.getElementById('btnPdfTop').addEventListener('click', doPrint);
+  document.getElementById('btnReset').addEventListener('click', function () {
+    if (!confirm('지금 내용을 모두 지우고 처음 예시로 돌아갈까요?')) return;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    applyPreset('store', false);
+    document.getElementById('saveNote').textContent = '이미지는 1240×1754px(카톡 전송용), 인쇄는 A4 1장으로 나갑니다.';
+    document.getElementById('saveNote').style.color = '';
+  });
+
+  // 테스트·검증용 훅 (화면에는 영향 없음)
+  window.__flyer = {
+    state: state,
+    plan: function () { return plan(pctx); },
+    png: function () { return renderFull().toDataURL('image/png'); },
+    preparePrint: preparePrint,
+    render: render
+  };
+}
+boot();
+
+})();
+</script>
+</body>
+</html>
