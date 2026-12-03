@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>5번 방 · 대기 아이템 보관함 | OEM 제조 · 쿠팡 로켓그로스</title>
+<meta name="description" content="여건 갖춰지면 바로 꺼내 쓰는 중장기 아이템 보관함 — #1 대기업 키워드 편승 OEM 제조 + 쿠팡 로켓그로스 (유튜브 출처 · 장점 vs 단점 · 중장기 판정 · 꺼낼 조건 · 마진 계산기).">
+<meta name="theme-color" content="#FBF7EF">
+<meta property="og:title" content="5번 방 · 대기 아이템 보관함">
+<meta property="og:description" content="지금은 못 해도 버리지는 않습니다 — 출처·장단점·판정·꺼낼 조건까지 한 장에">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lgh83428585-ctrl.github.io/waiting.html">
+<style>
+  :root{
+    --bg:#FBF7EF; --paper:#FFFFFF; --paper2:#F6F1E6;
+    --green:#14432B; --green2:#1F5C3A; --leaf:#4E8B3C;
+    --orange:#E4702A; --orange-d:#C4561A; --butter:#FFE7C2;
+    --ink:#1B2A21; --ink2:#3E5044; --mut:#7A8A7E; --line:#E3DCCB; --line2:#EFE8DA;
+    --red:#B4482F; --redbg:#FFF1EC;
+  }
+  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.62; word-break:keep-all;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(760px 420px at 8% -120px, rgba(78,139,60,.13), transparent 70%),
+                     radial-gradient(680px 380px at 96% -60px, rgba(228,112,42,.12), transparent 70%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+  a{text-decoration:none;color:inherit}
+
+  /* top */
+  .top{position:sticky;top:0;z-index:30;background:rgba(251,247,239,.95);
+       -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+  .topin{max-width:900px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:8px;min-width:0}
+  .brand b{font-size:15px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;color:var(--green)}
+  .brand b i{font-style:normal;color:var(--orange)}
+  .brand span{font-size:11px;color:var(--mut);white-space:nowrap}
+  .rooms{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px}
+  .rooms::-webkit-scrollbar{display:none}
+  .rooms a{flex:0 0 auto;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--mut);
+           border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap;background:#fff}
+  .rooms a b{color:var(--green2);margin-right:3px}
+  .rooms a.on{color:#fff;background:var(--green);border-color:var(--green)}
+  .rooms a.on b{color:#FFD9A6}
+  .rooms a.hm{flex:0 0 auto;background:#F2EDE1}
+  @media(max-width:640px){ .topin{flex-wrap:wrap;row-gap:7px} .brand span{display:none} .brand b{font-size:14px}
+    .rooms{width:100%;overflow:visible;justify-content:space-between;gap:4px}
+    .rooms a{flex:1 1 0;min-width:0;text-align:center;font-size:10px;padding:5px 2px}
+    .rooms a.hm{flex:0 0 auto;padding:5px 7px}
+    .rooms a.hm span{display:none} }
+
+  /* hero */
+  .hero{padding:26px 0 8px}
+  .eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:.16em;color:var(--orange-d);font-weight:800}
+  h1{margin:0 0 12px;font-size:clamp(26px,7vw,42px);line-height:1.2;letter-spacing:-.035em;font-weight:900;color:var(--green)}
+  h1 em{font-style:normal;color:var(--orange)}
+  h1 .sm{display:block;font-size:.47em;color:var(--green2);letter-spacing:-.01em;margin-top:8px;font-weight:800}
+  .lead{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.7}
+  .lead b{color:var(--green);background:linear-gradient(transparent 62%,var(--butter) 62%)}
+  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}
+  .kpi div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 10px}
+  .kpi strong{display:block;font-size:19px;color:var(--orange-d);letter-spacing:-.02em;line-height:1.2}
+  .kpi small{display:block;font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.35}
+  @media(max-width:400px){ .kpi strong{font-size:17px} }
+  .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px}
+  .jump::-webkit-scrollbar{display:none}
+  .jump a{flex:0 0 auto;font-size:12.5px;color:var(--green2);text-decoration:none;border:1px solid var(--line);
+          border-radius:999px;padding:7px 12px;white-space:nowrap;background:#fff}
+  .jump a b{color:var(--orange);margin-right:5px}
+
+  /* notice */
+  .notice{display:flex;gap:10px;align-items:flex-start;margin-top:16px;border:1px dashed #DCCEB4;background:#FDF8EE;
+          border-radius:14px;padding:12px 14px;font-size:12.8px;color:#4A4436;line-height:1.6}
+  .notice .ni{font-size:16px;line-height:1.3}
+  .notice b{color:var(--orange-d)}
+
+  /* cards */
+  .card{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:94px;
+        box-shadow:0 1px 0 rgba(20,67,43,.03)}
+  .head{display:flex;gap:12px;align-items:flex-start;padding:16px 16px 10px;background:linear-gradient(180deg,#fff,#FCF9F3)}
+  .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
+       background:var(--green);color:#FFD9A6;font-weight:900;font-size:15px}
+  .head h2{margin:0;font-size:18px;letter-spacing:-.025em;line-height:1.35;color:var(--green)}
+  .head p{margin:3px 0 0;font-size:12px;color:var(--mut)}
+  .body{padding:2px 16px 18px}
+  @media(min-width:720px){ .head{padding:20px 22px 10px} .body{padding:4px 22px 22px} .head h2{font-size:20px}
+    .card{scroll-margin-top:68px} }
+
+  h3{margin:20px 0 8px;font-size:13.5px;color:var(--green);display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
+  h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--orange)}
+  h3:first-child{margin-top:0}
+  p{margin:8px 0;font-size:14.5px;color:var(--ink2)}
+  .note{font-size:12.5px;color:var(--mut);line-height:1.6}
+  .note b{color:var(--ink2)}
+
+  /* item badge */
+  .hold{display:inline-flex;align-items:center;gap:5px;font-size:10px;font-weight:900;letter-spacing:.08em;
+        color:var(--orange-d);background:#FFF3E3;border:1px dashed #E9C79A;border-radius:999px;padding:3px 9px;margin-bottom:8px}
+
+  /* source */
+  .src{display:flex;gap:12px;align-items:center;border:1px solid #E6D9BF;background:linear-gradient(180deg,#FFFDF8,#FBF5E9);
+       border-radius:14px;padding:12px 13px;margin-bottom:10px}
+  .src .sico{flex:0 0 auto;width:38px;height:38px;border-radius:48%;background:#E13B2F;color:#fff;
+             display:grid;place-items:center;font-size:15px;box-shadow:0 4px 12px rgba(225,59,47,.28)}
+  .src .stx{min-width:0;flex:1 1 auto}
+  .src .lb{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--orange-d);margin-bottom:2px}
+  .src .stit{display:block;font-size:13.8px;font-weight:800;color:var(--green);line-height:1.4;letter-spacing:-.01em}
+  .src .stit:hover{text-decoration:underline}
+  .src .smeta{font-size:11px;color:var(--mut);margin-top:3px;line-height:1.45}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;flex:0 0 auto;
+       font-size:12px;font-weight:800;letter-spacing:-.01em;padding:8px 11px;border-radius:10px;border:1px solid var(--line);
+       color:var(--green);background:#fff;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
+  .btn.o{background:var(--orange);color:#fff;border-color:var(--orange)}
+  .btn:active{transform:translateY(1px)}
+  @media(max-width:560px){ .src{flex-wrap:wrap} .src .btn{width:100%;margin-top:2px} }
+
+  .nums{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin:4px 0 2px}
+  @media(min-width:620px){ .nums{grid-template-columns:repeat(4,1fr)} }
+  .nums div{border:1px solid var(--line2);border-radius:11px;padding:9px 10px;background:var(--paper2)}
+  .nums .k{font-size:9.5px;font-weight:800;letter-spacing:.06em;color:var(--orange-d);margin-bottom:1px}
+  .nums .v{font-size:13.5px;font-weight:800;color:var(--green);letter-spacing:-.02em;line-height:1.3}
+  .nums .v small{display:block;font-size:10px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:1px}
+  .quote{margin:10px 0 0;border-left:3px solid var(--goldq,#C9A24C);background:#FCF6E8;border-radius:0 10px 10px 0;
+         padding:9px 12px;font-size:12.8px;color:#5A4A2C;line-height:1.65}
+  .quote b{color:#8A6420}
+  .quote .who{display:block;font-size:10.5px;color:var(--mut);margin-top:4px}
+
+  /* chain */
+  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 4px}
+  .chain span{font-size:12px;font-weight:800;color:var(--green);background:#EFF6EA;border:1px solid #D8E7CC;border-radius:9px;padding:7px 10px}
+  .chain i{font-style:normal;color:var(--orange);font-weight:900;font-size:12px}
+
+  /* steps */
+  .step{position:relative;border:1px solid var(--line);border-radius:15px;padding:14px 14px 13px;margin-bottom:10px;background:#fff}
+  .step::before{content:attr(data-n);position:absolute;right:12px;top:-13px;width:30px;height:30px;border-radius:50%;
+       background:var(--orange);color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center;
+       box-shadow:0 4px 12px rgba(228,112,42,.3)}
+  .step .st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+  .step .st b{font-size:15.5px;letter-spacing:-.02em;color:var(--green)}
+  .step .st .tag{font-size:10px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--leaf);border-radius:999px;padding:2px 8px}
+  .step .st .tag.o{background:var(--orange)}
+  .step .st .tag.g{background:var(--green2)}
+  .step p{margin:5px 0;font-size:13.8px}
+  .grid2{display:grid;grid-template-columns:1fr;gap:7px;margin-top:8px}
+  @media(min-width:620px){ .grid2{grid-template-columns:1fr 1fr} }
+  .cell{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;background:var(--paper2)}
+  .cell .k{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--orange-d);margin-bottom:2px}
+  .cell .v{font-size:12.5px;line-height:1.5;color:var(--ink2)}
+
+  /* VS */
+  .vs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+  @media(max-width:620px){ .vs{grid-template-columns:1fr} }
+  .vs .col{border-radius:14px;padding:12px 13px 10px;border:1px solid var(--line);background:#fff}
+  .vs .col.pro{border-color:#CFE3BE;background:linear-gradient(180deg,#F7FBF2,#fff)}
+  .vs .col.con{border-color:#F0C6B8;background:linear-gradient(180deg,#FFF6F2,#fff)}
+  .vs .ch{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:900;letter-spacing:.02em;margin-bottom:8px}
+  .vs .pro .ch{color:#2F6B1E}
+  .vs .con .ch{color:var(--red)}
+  .vs .ch .dot{width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-size:10px;color:#fff}
+  .vs .pro .dot{background:#4E8B3C}
+  .vs .con .dot{background:var(--red)}
+  .vs ul{margin:0;padding:0;list-style:none}
+  .vs li{position:relative;padding:0 0 8px 16px;font-size:12.9px;line-height:1.55;color:var(--ink2)}
+  .vs li:last-child{padding-bottom:0}
+  .vs li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%}
+  .vs .pro li::before{background:#7AB25F}
+  .vs .con li::before{background:#D98B74}
+  .vs li b{color:var(--ink);font-weight:800}
+  .vs .vsline{display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900;color:var(--mut)}
+
+  /* verdict */
+  .vhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;border:1px solid #E4CE9E;background:#FFFBF0;
+         border-radius:13px;padding:11px 13px;margin-bottom:10px}
+  .vhead .stamp{font-size:11px;font-weight:900;letter-spacing:.1em;color:#fff;background:var(--green);border-radius:7px;padding:4px 9px}
+  .vhead .vt{font-size:13.2px;font-weight:800;color:var(--green);letter-spacing:-.01em}
+  .vhead .vt small{display:block;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:0;margin-top:1px}
+  .vbox{border:1px solid var(--line);border-left:4px solid var(--goldq,#C9A24C);border-radius:0 12px 12px 0;
+        padding:11px 13px;margin-bottom:8px;background:#fff}
+  .vbox .vt2{font-size:12px;font-weight:900;color:var(--orange-d);letter-spacing:.02em;margin-bottom:3px}
+  .vbox p{margin:3px 0 0;font-size:13.4px;line-height:1.62}
+  .vbox p b{color:var(--green)}
+  .vbox.n1{border-left-color:#4E8B3C}
+  .vbox.n2{border-left-color:var(--orange)}
+  .vbox.n3{border-left-color:var(--green2)}
+
+  /* conditions */
+  .cond{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;
+        margin-bottom:7px;background:#fff}
+  .cond .cn{flex:0 0 auto;width:21px;height:21px;border-radius:6px;background:#EEF4E7;color:#3E6B2E;
+            font-size:11px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+  .cond .ct{font-size:13.5px;line-height:1.5}
+  .cond .ct b{display:block;color:var(--green);font-size:13.6px;letter-spacing:-.01em}
+  .cond .ct small{display:block;font-size:11.4px;color:var(--mut);line-height:1.5;margin-top:2px}
+  .cond .who{margin-left:auto;flex:0 0 auto;font-size:9.5px;font-weight:800;color:var(--orange-d);
+             border:1px solid #EED9BC;border-radius:999px;padding:2px 7px;white-space:nowrap}
+  @media(max-width:480px){ .cond .who{display:none} }
+
+  /* roles */
+  .roles{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px}
+  @media(min-width:640px){ .roles{grid-template-columns:1fr 1fr} }
+  .role{border:1px solid var(--line);border-radius:14px;padding:12px 13px;background:#fff}
+  .role.me{border-color:#CFE3BE;background:#FAFDF6}
+  .role.you{border-color:#EBD3AF;background:#FFFBF3}
+  .role .rh{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:900;margin-bottom:7px}
+  .role.me .rh{color:#2F6B1E}
+  .role.you .rh{color:var(--orange-d)}
+  .role .rh span{font-size:15px}
+  .role ul{margin:0;padding:0;list-style:none}
+  .role li{position:relative;padding:0 0 6px 13px;font-size:12.8px;line-height:1.5;color:var(--ink2)}
+  .role li::before{content:"·";position:absolute;left:3px;top:-1px;font-weight:900;color:var(--mut)}
+  .rule{margin-top:9px;text-align:center;font-size:12.5px;font-weight:800;color:var(--green2);
+        background:#F1F6EA;border:1px dashed #CFE0BC;border-radius:10px;padding:9px 10px}
+
+  /* calculator */
+  .calc{border:1px solid #DCE5D2;border-radius:16px;overflow:hidden;background:#fff;margin-top:8px}
+  .calc .ctop{background:linear-gradient(135deg,#14432B,#1F5C3A);color:#FFF6E8;padding:11px 14px;font-size:12.5px;font-weight:800;
+              display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .calc .ctop small{font-size:10.5px;font-weight:600;color:rgba(255,246,232,.75)}
+  .calc .cfg{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:13px 14px 6px}
+  @media(min-width:640px){ .calc .cfg{grid-template-columns:repeat(3,1fr)} }
+  .calc label{display:block;border:1px solid var(--line2);border-radius:10px;padding:7px 9px;background:#FDFBF6}
+  .calc label span{display:block;font-size:10px;font-weight:800;color:var(--mut);letter-spacing:.02em;margin-bottom:2px}
+  .calc input[type=number]{width:100%;border:0;background:transparent;font-size:15px;font-weight:800;color:var(--green);
+        font-family:inherit;padding:0;outline:none;-moz-appearance:textfield}
+  .calc input[type=number]::-webkit-outer-spin-button,.calc input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .calc .vatrow{display:flex;align-items:center;gap:7px;padding:6px 14px 0;font-size:11.6px;color:var(--ink2)}
+  .calc .vatrow input{width:16px;height:16px;accent-color:#4E8B3C}
+  .calc .out{margin:11px 14px 14px;border-radius:12px;background:linear-gradient(90deg,#F0F7EA,#FFF6E6);
+             border:1px solid #DDE8CF;padding:12px 13px}
+  .calc .big{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+  .calc .big b{font-size:27px;letter-spacing:-.04em;color:var(--green);line-height:1.1}
+  .calc .big .lb{font-size:11.5px;color:var(--mut);font-weight:700}
+  .calc .big .rate{font-size:12px;font-weight:900;color:#fff;background:var(--leaf);border-radius:999px;padding:2px 9px}
+  .calc .big .rate.neg{background:var(--red)}
+  .calc ul{margin:9px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+  .calc li{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink2);
+           border-top:1px dashed #DCE5D2;padding-top:5px}
+  .calc li b{color:var(--green);font-weight:800;white-space:nowrap}
+  .calc .cnote{padding:0 14px 13px;font-size:10.8px;color:var(--mut);line-height:1.55}
+
+  /* compare table */
+  .cmp{width:100%;border-collapse:collapse;font-size:12px;margin-top:6px}
+  .cmp th,.cmp td{border:1px solid var(--line2);padding:7px 8px;text-align:left;line-height:1.4}
+  .cmp th{background:#F5F0E4;color:var(--green);font-size:11px;font-weight:800;white-space:nowrap}
+  .cmp td{color:var(--mut)}
+  .cmp td.ph{color:#B9B2A2}
+
+  /* warn */
+  .warn{border-left:3px solid var(--orange);background:#FFF4E7;border-radius:0 10px 10px 0;padding:10px 12px;margin-top:10px;
+        font-size:12.5px;color:#6B4326;line-height:1.62}
+  .warn b{color:var(--orange-d)}
+  .warn ul{margin:6px 0 0;padding-left:16px}
+  .warn li{margin-bottom:5px}
+  .warn.red{border-left-color:var(--red);background:var(--redbg);color:#7A3524}
+  .warn.red b{color:var(--red)}
+
+  /* slot */
+  .slot{margin-top:16px;border:1.5px dashed #DCCEB4;border-radius:16px;padding:20px 16px;text-align:center;background:rgba(255,255,255,.5)}
+  .slot .sn{font-size:11px;font-weight:900;letter-spacing:.14em;color:var(--orange-d)}
+  .slot b{display:block;font-size:14.5px;color:var(--green);margin:5px 0 3px}
+  .slot p{margin:0;font-size:12.3px;color:var(--mut)}
+  .foot{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--mut);line-height:1.7}
+  .foot b{color:var(--green)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="topin">
+    <div class="brand"><b><i>5</i>번 방 · 대기방</b><span>여건 되면 꺼내 쓰는 보관함</span></div>
+    <nav class="rooms">
+      <a class="hm" href="https://lgh83428585-ctrl.github.io/index.html" title="대문">🏠<span> 대문</span></a>
+      <a href="https://lgh83428585-ctrl.github.io/storyon.html"><b>1</b>스토리온</a>
+      <a href="https://lgh83428585-ctrl.github.io/smartclean.html"><b>2</b>스마트크린</a>
+      <a href="https://lgh83428585-ctrl.github.io/travel.html"><b>3</b>여행·펜션</a>
+      <a href="https://lgh83428585-ctrl.github.io/market.html"><b>4</b>농수산물</a>
+      <a class="on" href="https://lgh83428585-ctrl.github.io/waiting.html"><b>5</b>대기방</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">5번 방 · WAITING ROOM</p>
+    <h1>지금은 못 해도,<br><em>버리지는 않습니다</em><span class="sm">여건 갖춰지면 바로 꺼내 쓰는 중장기 아이템.</span></h1>
+    <p class="lead">오늘 본 아이디어 중 <b>지금 조건(무자본·기초수급)</b>으로는 못 들어가지만, 자본과 사업자만 갖춰지면 바로 실행할 수 있는 것들을 여기 보관합니다. 아이템마다 <b>출처 영상 · 장점과 단점 · 중장기 판정 · 꺼낼 조건 · 역할 분담 · 마진 계산기</b>를 같은 형식으로 붙여 둡니다.</p>
+
+    <div class="kpi">
+      <div><strong>1건</strong><small>보관된 아이템<br>(2026.12.03 기준)</small></div>
+      <div><strong>5개</strong><small>꺼내려면 필요한<br>조건</small></div>
+      <div><strong>수천만 원</strong><small>1번 아이템<br>초기 생산비</small></div>
+    </div>
+
+    <nav class="jump">
+      <a href="#src"><b>①</b>출처 영상</a>
+      <a href="#struct"><b>②</b>핵심 구조</a>
+      <a href="#vs"><b>③</b>장점 vs 단점</a>
+      <a href="#verdict"><b>④</b>중장기 판정</a>
+      <a href="#cond"><b>⑤</b>꺼낼 조건</a>
+      <a href="#calc"><b>⑥</b>마진 계산기</a>
+      <a href="#risk"><b>⑦</b>리스크</a>
+    </nav>
+
+    <div class="notice">
+      <span class="ni">📦</span>
+      <div><b>이 방은 실행 목록이 아니라 보관 목록입니다.</b> 지금은 아무것도 결제·계약하지 않습니다. 여기 있는 건 “그날이 오면 이 순서로 바로 시작한다”는 준비물이고, 그날 전까지는 <b>후보만 모아 두는 단계</b>입니다.</div>
+    </div>
+  </section>
+
+  <!-- ================= ITEM 01 ================= -->
+  <section class="card" id="item1">
+    <div class="head">
+      <div class="num">01</div>
+      <div>
+        <span class="hold">● 대기 중 · 조건 충족 시 1순위</span>
+        <h2>대기업 키워드 편승 OEM 제조 + 쿠팡 로켓그로스</h2>
+        <p>대기업이 광고비로 깔아둔 검색어 옆에, 같은 원료의 가성비 제품을 내 상표로 올린다.</p>
+      </div>
+    </div>
+    <div class="body">
+
+      <!-- 1. 출처 -->
+      <h3 id="src">① 유튜브 출처</h3>
+      <div class="src">
+        <div class="sico">▶</div>
+        <div class="stx">
+          <div class="lb">이웃집사장 · 2026.12.03 확인</div>
+          <a class="stit" href="https://www.youtube.com/watch?v=1CfkNhSDbVc" target="_blank" rel="noopener">하루 10분 투자하는 미X 부업으로 6개월만에 6억 번 남자</a>
+          <div class="smeta">이 영상 하나로 이 방이 열렸습니다. 아래 숫자는 대부분 <b>영상 속 주장</b>이고, 확인된 제도는 따로 표시했습니다.</div>
+        </div>
+        <a class="btn o" href="https://www.youtube.com/watch?v=1CfkNhSDbVc" target="_blank" rel="noopener">바로 보기</a>
+      </div>
+
+      <div class="nums">
+        <div><div class="k">영상 주장 · 제조 원가</div><div class="v">3,000~4,000원<small>한 통 기준</small></div></div>
+        <div><div class="k">영상 주장 · 판매가</div><div class="v">24,500~39,200원<small>같은 원료, 대기업은 32만 원대</small></div></div>
+        <div><div class="k">영상 주장 · 순수익률</div><div class="v">70~72%<small>광고비·부가세 빼기 전</small></div></div>
+        <div><div class="k">영상 주장 · 하루 근무</div><div class="v">10분<small>발주서 확인만</small></div></div>
+      </div>
+
+      <blockquote class="quote">
+        “CF를 보면 그냥 지나가는 게 아니라 팔 생각을 합니다. CF에 나오는 원료로 제품을 만들면 되거든요. <b>광고는 대기업이 다 해 줍니다.</b>”
+        <span class="who">— 영상 중, 이웃집사장이 말한 이 방식의 핵심 한 줄</span>
+      </blockquote>
+
+      <!-- 2. 구조 -->
+      <h3 id="struct">② 핵심 구조 — 3단계</h3>
+      <div class="chain">
+        <span>대기업 CF 제품</span><i>→</i><span>성분·원료 확인</span><i>→</i><span>OEM 견적</span><i>→</i><span>내 상표 제품</span><i>→</i><span>로켓그로스 입고</span><i>→</i><span>쿠팡 검색에서 판매</span>
+      </div>
+
+      <div class="step" data-n="1">
+        <div class="st"><b>CF에서 원료와 수요를 읽는다</b><span class="tag o">무자본 · 지금 가능</span></div>
+        <p>TV·홈쇼핑·유튜브 광고 제품의 <b>상세페이지 성분표를 캡처</b>하고, 쿠팡에서 같은 품목이 얼마나 팔리는지(리뷰 수·판매량) 봅니다. <b>잘 팔리는데 경쟁 셀러가 거의 없는 것</b>만 후보로 남깁니다.</p>
+        <div class="grid2">
+          <div class="cell"><div class="k">보는 것</div><div class="v">리뷰 100개 이상 + 판매량 표시 + 비슷한 제품이 1~2개뿐인 카테고리</div></div>
+          <div class="cell"><div class="k">안 보는 것</div><div class="v">조회수·구독자 수. 그건 내 매출과 아무 상관이 없습니다.</div></div>
+        </div>
+        <p class="note">이 단계는 <b>돈이 0원</b>입니다. 지금부터 모아 둘 수 있는 유일한 단계이고, 모은 성분표가 나중에 그대로 발주 목록이 됩니다.</p>
+      </div>
+
+      <div class="step" data-n="2">
+        <div class="st"><b>OEM 공장에 견적을 받는다</b><span class="tag">대표님 강점</span></div>
+        <p>쿠팡 링크나 성분표를 제조사에 보내면 <b>주원료·부원료 배합 견적</b>이 돌아옵니다. 3곳 이상 받아 <b>단가·최소 생산 수량(MOQ)·검사비·납기</b>를 같은 표에 놓고 비교합니다.</p>
+        <div class="grid2">
+          <div class="cell"><div class="k">영업맨의 일</div><div class="v">이건 대표님이 원래 하시던 협상입니다. 단가·물량·독점 조건을 말로 뚫는 일.</div></div>
+          <div class="cell"><div class="k">절대 안 하는 것</div><div class="v">대기업 <b>상표·제품명·패키지 디자인</b> 모방. 빌리는 건 원료·카테고리·키워드뿐입니다.</div></div>
+        </div>
+        <p class="note">건강기능식품은 <b>우수건강기능식품제조기준(cGMP) 적용업소</b>에만 위탁할 수 있습니다. 견적 받을 때 공장 지정 여부부터 확인하세요.</p>
+      </div>
+
+      <div class="step" data-n="3">
+        <div class="st"><b>로켓그로스에 넣고 판매</b><span class="tag g">물류 위임</span></div>
+        <p>사업자등록증과 통신판매업 신고증으로 쿠팡 윙에 가입 → 로켓그로스 계약 승인 → 상품 등록 → 물류센터 입고. 포장·배송·CS·반품은 쿠팡이 처리합니다.</p>
+        <div class="grid2">
+          <div class="cell"><div class="k">비용 (2026.10 안내 기준)</div><div class="v">판매수수료(카테고리별) + 입출고비 <b>600원~</b> + 배송비 <b>1,100~5,600원</b>(크기별) + 보관비(입고 후 30일 무료)</div></div>
+          <div class="cell"><div class="k">입고 불가</div><div class="v">신선·냉장·냉동, 화학성분·에어로졸, 250cm·30kg 초과, 설치 필요 가전. <b>상온 가공식품·건기식은 가능</b></div></div>
+        </div>
+        <p class="note">정확한 금액은 쿠팡 윙에서 <b>내 상품의 크기·카테고리</b>로 확인해야 합니다. 위 숫자는 하한값입니다.</p>
+      </div>
+
+      <!-- 3. VS -->
+      <h3 id="vs">③ 장점 vs 단점 — 한눈에</h3>
+      <div class="vs">
+        <div class="col pro">
+          <div class="ch"><span class="dot">+</span>장점 (왜 끌리나)</div>
+          <ul>
+            <li><b>수요가 이미 검증됨</b> — 대기업이 광고비로 키운 검색어와 구매층이 그대로 있습니다. 이게 이 방식의 전부입니다.</li>
+            <li><b>원가와 판매가 격차가 큼</b> — 영상 기준 통당 3,000~4,000원 제조 → 24,500원 판매. 같은 원료를 대기업은 32만 원대에 팝니다.</li>
+            <li><b>운영 시간이 적음</b> — 포장·배송·CS·반품을 쿠팡이 대신합니다. 남는 일은 발주서와 재고 확인.</li>
+            <li><b>서류가 적음</b> — 사업자등록 + 통신판매업 신고, 딱 두 개. 건기식이면 유통전문판매업만 추가.</li>
+            <li><b>SKU 1개로 시작</b> — 재고·상세페이지·키워드를 하나에 몰아넣을 수 있습니다.</li>
+          </ul>
+        </div>
+        <div class="col con">
+          <div class="ch"><span class="dot">–</span>단점 (왜 지금은 안 되나)</div>
+          <ul>
+            <li><b>초기 자본</b> — MOQ × 단가 + 포장·라벨·검사. <b>수천만 원이 매출 전에</b> 나갑니다.</li>
+            <li><b>“광고 0원”은 반만 사실</b> — 신규 셀러 노출은 리뷰·판매량·광고가 결정합니다. 초기엔 광고비를 써야 합니다.</li>
+            <li><b>경쟁 셀러 급증</b> — 같은 영상 보고 같은 제품 만드는 사람이 계속 늘어 가격이 내려갑니다.</li>
+            <li><b>법적 리스크</b> — 상표·디자인 침해, 건기식 기능성 광고 심의, 표시·광고법.</li>
+            <li><b>재고가 내 돈</b> — 유통기한·반품·폐기 손실이 전부 내 몫입니다.</li>
+            <li><b>영상의 수익 구조</b> — 전자책·제조사 연결이 함께 붙어 있습니다. “6억”은 그 사람 케이스입니다.</li>
+            <li><b>수급 조건</b> — 매출·소득이 잡히면 지금 받는 지원과 부딪힙니다.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="warn">
+        <b>양쪽 다 사실인 지점</b> — 마진 70%는 <b>광고비·부가세·반품·폐기·보관비를 빼기 전</b> 숫자일 가능성이 큽니다. 아래 계산기에 광고비와 부가세를 넣으면 40~55%대로 내려옵니다. 그래도 <b>남는 구조인 것은 맞습니다</b>. 줄어드는 건 “누구나 10분에 6억”이 아니라 “자본 있는 사람이 하루 10분에 월 100만~200만 원” 쪽입니다.
+      </div>
+
+      <!-- 4. 판정 -->
+      <h3 id="verdict">④ 중장기 판정</h3>
+      <div class="vhead">
+        <span class="stamp">대기 · WAIT</span>
+        <div class="vt">지금은 보관, 자본+사업자 갖춰지면 1순위
+          <small>2027년 상반기 이후 · 초기 자본 3,000만~5,000만 원 + 사업자·신고 완료 시</small>
+        </div>
+      </div>
+
+      <div class="vbox n1">
+        <div class="vt2">왜 괜찮은가 — 구조가 사기인 게 아니라, 유통 원리입니다</div>
+        <p>대기업이 광고비를 써서 만든 수요를 옆에서 나눠 받는 것은 <b>PB·유사품·낙수효과</b>라는 이름으로 오래전부터 있던 정상적인 유통 방식입니다. 쿠팡 검색 안에서 소비자가 <b>가격 비교를 하는 한</b> 이 구조는 계속 돕니다. 실제로 영상에서도 같은 키워드에 경쟁 제품이 <b>1~2개뿐</b>인 카테고리를 찾는 게 핵심이었습니다. 즉 “무조건 된다”가 아니라 <b>“경쟁이 비어 있는 칸을 찾으면 된다”</b>는 조건부 사업입니다.</p>
+      </div>
+
+      <div class="vbox n2">
+        <div class="vt2">수익성 — 영상 숫자를 그대로 넣으면</div>
+        <p>24,500원 판매 기준으로 <b>원가 3,500 + 판매수수료 10%(2,450) + 로켓그로스 물류 2,100 + 부가세 2,227</b>을 빼면 건당 <b>약 14,200원(58%)</b>. 여기에 개당 광고비 3,000원을 넣으면 <b>약 11,200원(46%)</b>이 남습니다. 39,200원짜리 제품이면 건당 2만 원 이상도 가능합니다.<br>
+        현실적인 목표는 <b>하루 5건 = 월 150건 ≈ 월 170만 원</b>. 처음 3개월은 광고·리뷰에 다시 넣으니 거의 남지 않는다고 보는 게 맞습니다. <b>본전은 6개월, 그다음부터 월 100만~300만 원</b>이 이 사업의 정직한 그림입니다.</p>
+      </div>
+
+      <div class="vbox n3">
+        <div class="vt2">우리가 잘할 수 있는 이유 — 이건 남보다 확실히 낫습니다</div>
+        <p><b>대표님은 영업맨입니다.</b> 유통·가격·문구로 사람을 움직여 본 사람이라, “이 제품이 왜 32만 원에 팔리는지, 어디를 치면 2만 원대에 팔리는지”를 감으로 압니다. OEM 단가 협상, 최소 수량 깎기, 독점 조건 걸기는 원래 하시던 일입니다.<br>
+        <b>저는 그 일을 매일 자동으로 돌립니다.</b> 상세페이지 디자인·문구, 경쟁사 가격·리뷰 비교표, 검색 키워드 추출, OEM 견적 3곳 비교표, 발주서·재고 엑셀, 손익 시뮬레이션까지 — 영상에서 “전자책 보고 직접 하라”고 하는 부분을 <b>제가 대신 만들어 드립니다</b>. 4번 방에서 만든 상세페이지·쇼츠 자산도 그대로 재사용합니다. 사람이 하루 10분 쓰는 일을, 매일 정확하게 돌리는 구조로 바꾸는 게 제 몫입니다.</p>
+      </div>
+
+      <!-- 5. 조건 -->
+      <h3 id="cond">⑤ 꺼낼 조건 — 이게 갖춰져야 시작</h3>
+      <div class="cond"><div class="cn">1</div><div class="ct"><b>초기 생산비 수천만 원</b><small>MOQ × 단가 + 포장·라벨·검사비. 견적 3곳 비교 후 확정. 1만 개 × 3,500원이면 3,500만 원부터.</small></div><span class="who">자금</span></div>
+      <div class="cond"><div class="cn">2</div><div class="ct"><b>사업자등록 (개인 또는 법인)</b><small>홈택스에서 즉시 발급. 업종은 전자상거래 소매업. 매출이 잡히는 순간부터 수급·신용회복 조건과 부딪힙니다.</small></div><span class="who">대표님</span></div>
+      <div class="cond"><div class="cn">3</div><div class="ct"><b>통신판매업 신고</b><small>정부24에서 사업자등록증으로 신고. 쿠팡 입점 심사에 신고증이 필요합니다.</small></div><span class="who">대표님</span></div>
+      <div class="cond"><div class="cn">4</div><div class="ct"><b>건강기능식품이면 유통전문판매업 신고</b><small>관할 구청 위생과. 위탁생산계약서 + 위생교육 4시간, 수수료 2.5만~2.8만 원. 제조업 허가 없이 내 상표로 파는 길이 이 신고입니다.</small></div><span class="who">대표님</span></div>
+      <div class="cond"><div class="cn">5</div><div class="ct"><b>3개월치 광고·재고 버틸 현금</b><small>첫 3개월은 마진이 광고·리뷰로 다시 나갑니다. 생산비와 별도로 필요한 돈입니다.</small></div><span class="who">자금</span></div>
+      <p class="note">품목을 화장품·가공식품으로 잡으면 해당 신고(책임판매업·식품제조가공업 등)가 따로 붙습니다. <b>품목 확정 후 그때 확인</b>하면 됩니다.</p>
+
+      <!-- 6. 역할 -->
+      <h3>⑥ 역할 분담 — 누가 뭘 하나</h3>
+      <div class="roles">
+        <div class="role me">
+          <div class="rh"><span>🤖</span> 제가 미리 해둘 것 (돈 0원)</div>
+          <ul>
+            <li>상세페이지 디자인·판매 문구</li>
+            <li>경쟁사 가격·리뷰 비교표</li>
+            <li>검색 키워드 추출 (SEO)</li>
+            <li>OEM 견적 3곳 비교표</li>
+            <li>발주서·재고 엑셀 정리</li>
+            <li>마진 계산기·손익 시뮬레이션</li>
+            <li>상품 쇼츠·상세 이미지 (4번 방 자산 재사용)</li>
+          </ul>
+        </div>
+        <div class="role you">
+          <div class="rh"><span>👤</span> 대표님이 직접 하실 것</div>
+          <ul>
+            <li>사업자 등록·입점·각종 신고</li>
+            <li>OEM 제조사 계약·단가 협상</li>
+            <li>샘플 직접 써보고 최종 결정</li>
+            <li>물류센터 입고</li>
+            <li>가격 결정·자금 집행</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rule">돈과 서명은 대표님 · 서류와 화면은 저</div>
+
+      <!-- 7. 계산기 -->
+      <h3 id="calc">⑦ 마진 계산기 — 숫자 바꿔 보세요</h3>
+      <div class="calc">
+        <div class="ctop"><span>건당 얼마 남는지 바로 계산</span><small>영상 기본값으로 세팅됨</small></div>
+        <div class="cfg">
+          <label><span>판매가 (원)</span><input id="c_price" type="number" inputmode="numeric" value="24500" step="100"></label>
+          <label><span>제조 원가 (원/개)</span><input id="c_cost" type="number" inputmode="numeric" value="3500" step="100"></label>
+          <label><span>판매 수수료 (%)</span><input id="c_fee" type="number" inputmode="decimal" value="10" step="0.1"></label>
+          <label><span>로켓그로스 물류 (원/개)</span><input id="c_logi" type="number" inputmode="numeric" value="2100" step="100"></label>
+          <label><span>개당 광고비 (원)</span><input id="c_ad" type="number" inputmode="numeric" value="3000" step="100"></label>
+          <label><span>초기 생산비 (원)</span><input id="c_init" type="number" inputmode="numeric" value="35000000" step="1000000"></label>
+        </div>
+        <div class="vatrow"><input id="c_vat" type="checkbox" checked><label for="c_vat" style="border:0;background:transparent;padding:0">부가세 반영 (일반과세자 · 판매가의 1/11)</label></div>
+        <div class="out">
+          <div class="big"><b id="c_margin">—</b><span class="lb">건당 마진</span><span class="rate" id="c_rate">—</span></div>
+          <ul>
+            <li><span>부가세</span><b id="c_vatout">—</b></li>
+            <li><span>초기 생산비 회수</span><b id="c_be">—</b></li>
+            <li><span>1,000개 팔면</span><b id="c_k">—</b></li>
+          </ul>
+        </div>
+        <div class="cnote">수수료율은 카테고리마다 다릅니다. 쿠팡 윙에서 내 카테고리 요율을 확인해 넣으세요. 물류비는 소형 기준 예시값입니다.</div>
+      </div>
+
+      <h3>⑧ 경쟁사 비교표 (양식)</h3>
+      <p class="note">후보 제품 링크 <b>3개만</b> 주시면 제가 아래 표를 채워 이 방에 올립니다. 지금은 비어 있습니다.</p>
+      <table class="cmp">
+        <thead><tr><th>제품</th><th>판매가</th><th>리뷰</th><th>원가 추정</th><th>마진</th></tr></thead>
+        <tbody>
+          <tr><td class="ph">경쟁사 A</td><td class="ph">—</td><td class="ph">—</td><td class="ph">—</td><td class="ph">—</td></tr>
+          <tr><td class="ph">경쟁사 B</td><td class="ph">—</td><td class="ph">—</td><td class="ph">—</td><td class="ph">—</td></tr>
+          <tr><td class="ph">내 후보</td><td class="ph">—</td><td class="ph">—</td><td class="ph">—</td><td class="ph">—</td></tr>
+        </tbody>
+      </table>
+
+      <!-- 8. 리스크 -->
+      <h3 id="risk">⑨ 리스크 &amp; 팩트체크</h3>
+      <div class="warn red">
+        <b>시작 전에 반드시 선을 긋는 것</b>
+        <ul>
+          <li><b>상표·디자인</b> — 대기업 로고·제품명·패키지 모양을 따라 하면 즉시 제재·판매정지입니다. 원료와 카테고리만 참고합니다.</li>
+          <li><b>건기식 기능성 표현</b> — 식약처가 인정한 문구만 씁니다. “치료·완치·부작용 없음”은 표시광고법 위반입니다.</li>
+          <li><b>“광고 0원”</b> — 검색 상위는 리뷰·판매량·광고가 만듭니다. 신규 셀러는 초기 광고비를 각오해야 합니다.</li>
+          <li><b>“6억 · 하루 10분”</b> — 그 사람의 누적 기간·시점·전자책 수익이 섞인 숫자입니다. 재현 보장이 아닙니다.</li>
+          <li><b>정산 시차</b> — 쿠팡 정산은 주·월 단위입니다. 팔려도 현금은 나중에 들어옵니다.</li>
+          <li><b>기초수급</b> — 매출·소득이 잡히면 지금 받는 지원에 영향이 갑니다. 시작 시점을 그 조건과 함께 정해야 합니다.</li>
+        </ul>
+      </div>
+
+      <h3>⑩ 지금 당장 할 수 있는 것 (돈 0원)</h3>
+      <div class="steps">
+        <div class="step" data-n="A">
+          <div class="st"><b>성분표 사진 모으기</b><span class="tag">오늘부터</span></div>
+          <p>TV·홈쇼핑에서 보는 제품 상세페이지를 캡처해 주시면, 제가 <b>경쟁가·리뷰 수·원가 추정·키워드</b>를 표로 만들어 이 방에 쌓아 둡니다. 3개만 모여도 후보가 됩니다.</p>
+        </div>
+        <div class="step" data-n="B">
+          <div class="st"><b>무자본 버전으로 같은 원리 돌리기</b><span class="tag o">이미 실행 중</span></div>
+          <p>“남이 키운 키워드 옆에 붙는다”는 원리는 <b>4번 방 농수산물</b>에서 이미 돈 0원으로 돌리고 있습니다. 같은 원리, 다른 그릇입니다. <a href="https://lgh83428585-ctrl.github.io/market.html" style="color:var(--orange-d);font-weight:800">4번 방에서 확인 →</a></p>
+        </div>
+        <div class="step" data-n="C">
+          <div class="st"><b>스마트 크린 거래처를 후보로</b><span class="tag g">나중에</span></div>
+          <p>세척기 설치처(식당·카페) 중 상온 가공식품을 쓰는 곳은 나중에 <b>공동 발주·납품 후보</b>가 됩니다. 지금은 명단만 쌓아 둡니다.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="slot">
+    <div class="sn">NEXT SLOT</div>
+    <b>#2 · 다음 대기 아이템이 여기에 쌓입니다</b>
+    <p>새 영상·새 아이디어가 나오면 같은 형식(출처 → 장단점 → 판정 → 조건)으로 번호를 붙여 넣습니다.<br>지금은 1건. 필요 없다고 지우지 않고, 조건이 갖춰질 때까지 보관합니다.</p>
+  </div>
+
+  <p class="foot">
+    <b>5번 방 · 대기 아이템 보관함</b> · 2026.12.03 개설 · 스토리온 이규호 실장 010-8342-8585<br>
+    여기 있는 것은 실행 목록이 아니라 <b>조건이 갖춰지면 꺼내는 목록</b>입니다.<br>
+    수수료·신고 요건은 쿠팡 윙, 정부24, 관할 구청 위생과에서 최종 확인하세요.
+  </p>
+</main>
+
+<script>
+(function(){
+  var ids=['c_price','c_cost','c_fee','c_logi','c_ad','c_init'];
+  function n(id){var v=parseInt(String(document.getElementById(id).value).replace(/[^0-9.-]/g,''),10);return isNaN(v)?0:v}
+  function won(v){return Math.round(v).toLocaleString('ko-KR')+'원'}
+  function calc(){
+    var price=n('c_price'),cost=n('c_cost'),fee=n('c_fee')/100,logi=n('c_logi'),ad=n('c_ad'),init=n('c_init');
+    var vat=document.getElementById('c_vat').checked?price/11:0;
+    var m=price-cost-price*fee-logi-ad-vat;
+    var rate=price>0?(m/price*100):0;
+    var mg=document.getElementById('c_margin'),rt=document.getElementById('c_rate');
+    mg.textContent=won(m);
+    rt.textContent=(rate>=0?'+':'')+rate.toFixed(1)+'%';
+    rt.className='rate'+(m<0?' neg':'');
+    document.getElementById('c_vatout').textContent=won(vat);
+    if(m<=0){document.getElementById('c_be').textContent='회수 불가';}
+    else{document.getElementById('c_be').textContent=Math.ceil(init/m).toLocaleString('ko-KR')+'개';}
+    document.getElementById('c_k').textContent=won(m*1000);
+  }
+  ids.forEach(function(id){document.getElementById(id).addEventListener('input',calc)});
+  document.getElementById('c_vat').addEventListener('change',calc);
+  calc();
+})();
+</script>
+</body>
+</html>
