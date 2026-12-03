@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1차 가망 고객 DB 35곳 | 용인·수원·분당 빈틈 가게 20 + 인스타 15</title>
+<meta name="description" content="용인 수지·기흥, 수원 영통·광교, 성남 분당의 홍보 빈틈 가게 20곳과 릴스가 약한 인스타 계정 15곳. 전화번호·계정·빈틈 근거·바로 보낼 1줄 멘트 수록. 2026-12-03 확인.">
+<meta name="theme-color" content="#0D1B2A">
+<style>
+  :root{
+    --navy:#0D1B2A; --navy2:#132437; --navy3:#182C42;
+    --gold:#D4AF37; --gold-l:#F2E3B3;
+    --ink:#F4F1E8; --mut:#A9B6C6; --line:rgba(212,175,55,.22);
+    --red:#E4694A; --green:#5FB37A;
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--navy); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    font-size:16px; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 480px at 50% -180px, rgba(212,175,55,.15), transparent 70%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:940px; margin:0 auto; padding:0 14px 60px;}
+  .top{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 0 10px;
+       position:sticky; top:0; z-index:20; background:var(--navy); box-shadow:0 1px 0 rgba(212,175,55,.14);}
+  .brand b{font-family:Georgia,serif; font-size:16px; letter-spacing:.24em; color:var(--gold-l);}
+  .brand span{font-size:11px; color:var(--mut); margin-left:6px;}
+  @media(max-width:560px){ .brand span{display:none;} }
+  .qnav{display:flex; gap:6px;}
+  .qnav a{font-size:12px; color:var(--gold-l); text-decoration:none; border:1px solid var(--line);
+          padding:6px 10px; border-radius:999px; white-space:nowrap; background:rgba(212,175,55,.06);}
+
+  header.hero{padding:16px 0 4px;}
+  .eyebrow{margin:0 0 8px; font-size:11.5px; letter-spacing:.16em; color:var(--gold); font-weight:700;}
+  h1{margin:0 0 10px; font-size:clamp(26px,6.6vw,40px); line-height:1.2; letter-spacing:-.03em; font-weight:800;}
+  h1 em{font-style:normal; color:var(--gold);}
+  .lead{margin:0; color:var(--mut); font-size:14px;}
+
+  .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0 6px;}
+  .stat{border:1px solid var(--line); border-radius:14px; padding:11px 12px; background:rgba(255,255,255,.03);}
+  .stat b{display:block; font-size:22px; color:var(--gold-l); line-height:1.1;}
+  .stat span{font-size:11.5px; color:var(--mut);}
+
+  .jump{display:flex; gap:6px; overflow-x:auto; padding:12px 0 2px; margin:0;}
+  .jump a{flex:0 0 auto; font-size:12.5px; color:var(--mut); text-decoration:none; border:1px solid var(--line);
+          border-radius:999px; padding:7px 11px; white-space:nowrap;}
+
+  section{margin-top:18px;}
+  h2.sec{font-size:19px; margin:0 0 4px; letter-spacing:-.02em;}
+  h2.sec b{color:var(--gold);}
+  p.sechint{margin:0 0 12px; font-size:12.5px; color:var(--mut);}
+
+  /* TOP5 */
+  .top5{display:grid; gap:10px;}
+  .t5{border:1px solid rgba(212,175,55,.38); border-radius:16px; padding:13px 14px;
+      background:linear-gradient(180deg, rgba(212,175,55,.10), rgba(19,36,55,.92));}
+  .t5 .rank{font-size:11px; letter-spacing:.14em; color:var(--gold); font-weight:800;}
+  .t5 h3{margin:2px 0 4px; font-size:17px;}
+  .t5 p{margin:0; font-size:13px; color:var(--mut);}
+  .t5 p b{color:var(--ink);}
+
+  /* cards */
+  .grid{display:grid; gap:10px;}
+  @media(min-width:760px){ .grid{grid-template-columns:1fr 1fr;} }
+  .c{border:1px solid var(--line); border-radius:16px; padding:13px 14px 12px; background:linear-gradient(180deg, rgba(24,44,66,.9), rgba(19,36,55,.9));}
+  .c .hd{display:flex; gap:8px; align-items:baseline; flex-wrap:wrap;}
+  .c .no{font-size:11px; color:var(--gold); font-weight:800; letter-spacing:.08em;}
+  .c h3{margin:0; font-size:16.5px; letter-spacing:-.02em;}
+  .chip{font-size:10.5px; border:1px solid var(--line); border-radius:999px; padding:2px 8px; color:var(--gold-l); background:rgba(212,175,55,.08);}
+  .loc{margin:3px 0 8px; font-size:12px; color:var(--mut);}
+  .gap{margin:0 0 8px; font-size:12.5px; line-height:1.55;}
+  .gap b{color:var(--red); font-weight:700;}
+  .offer{margin:0 0 9px; padding:9px 10px; border-left:3px solid var(--gold); border-radius:0 8px 8px 0;
+         background:rgba(212,175,55,.07); font-size:12.8px; line-height:1.55;}
+  .row{display:flex; gap:6px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:5px; font-size:12.5px; text-decoration:none;
+       border:1px solid var(--line); border-radius:10px; padding:8px 11px; color:var(--ink);
+       background:rgba(255,255,255,.04); cursor:pointer; font-family:inherit;}
+  .btn.gold{background:rgba(212,175,55,.16); border-color:rgba(212,175,55,.5); color:var(--gold-l); font-weight:700;}
+  .btn.ig{background:rgba(225,48,108,.14); border-color:rgba(225,48,108,.45); color:#FFC3D8; font-weight:700;}
+  .btn.ok{background:rgba(95,179,122,.22); border-color:rgba(95,179,122,.6);}
+
+  .note{margin-top:16px; border:1px solid var(--line); border-radius:14px; padding:12px 14px;
+        background:rgba(255,255,255,.03); font-size:12.5px; color:var(--mut);}
+  .note b{color:var(--gold-l);}
+  .note ol{margin:6px 0 0; padding-left:18px;}
+  .note li{margin:3px 0;}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--mut);}
+  footer a{color:var(--gold-l);}
+
+  .toast{position:fixed; left:50%; bottom:26px; transform:translateX(-50%) translateY(20px); opacity:0;
+         background:#000; color:#fff; font-size:13px; padding:10px 16px; border-radius:999px;
+         transition:.22s; pointer-events:none; z-index:99;}
+  .toast.on{opacity:.92; transform:translateX(-50%) translateY(0);}
+
+  @media print{
+    body{background:#fff; color:#111;}
+    .top,.jump,.toast,.btn{display:none !important;}
+    .c,.t5,.stat,.note{background:#fff; border-color:#bbb; break-inside:avoid;}
+    .c h3,.t5 h3,.stat b{color:#111;}
+    .gap b{color:#a33;}
+    .offer{background:#f7f4ea;}
+    .loc,.lead,.sechint,.note{color:#444;}
+    a{color:#111; text-decoration:none;}
+    .grid{grid-template-columns:1fr 1fr;}
+    @page{size:A4; margin:10mm;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand"><b>STORYON</b><span>1차 가망 고객 DB</span></div>
+    <nav class="qnav">
+      <a href="#shop">가게 20</a>
+      <a href="#ig">인스타 15</a>
+      <a href="tel:01083428585">☎ 실장</a>
+    </nav>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">2026.12.03 확인 · 용인 수지·기흥 / 수원 영통·광교 / 성남 분당·판교</p>
+    <h1>홍보가 <em>비어 있는</em> 가게 35곳</h1>
+    <p class="lead">전화 걸 곳 20곳과 인스타 DM 보낼 계정 15곳. 모든 상호·번호·계정은 지도(카카오·구글)와 네이버 플레이스, 인스타 공개 프로필에서 직접 확인한 값입니다. 빈틈 근거는 확인된 숫자만 적었습니다.</p>
+
+    <div class="stats">
+      <div class="stat"><b>20</b><span>지역 빈틈 가게 (전화)</span></div>
+      <div class="stat"><b>15</b><span>인스타 계정 (DM)</span></div>
+      <div class="stat"><b>12/03</b><span>확인일</span></div>
+    </div>
+
+    <nav class="jump">
+      <a href="#top5"><b>★</b>먼저 걸 5곳</a>
+      <a href="#shop"><b>A</b>가게 20곳</a>
+      <a href="#ig"><b>B</b>인스타 15곳</a>
+      <a href="#how"><b>?</b>보내는 순서</a>
+    </nav>
+  </header>
+
+  <section id="top5">
+    <h2 class="sec"><b>★</b> 오늘 바로 연락할 5곳</h2>
+    <p class="sechint">빈틈이 가장 크고, 전화·DM이 바로 되는 곳부터. 사진 몇 장으로 15초 샘플을 만들어 보내면 반응이 가장 잘 나오는 조합입니다.</p>
+    <div class="top5">
+      <div class="t5">
+        <div class="rank">TOP 1 · 전화</div>
+        <h3>헤라스킨케어 <span class="chip">피부관리</span></h3>
+        <p>용인 기흥 구갈동 · <b>0507-1396-5798</b><br>네이버 리뷰 <b>117건</b>, 사진 <b>45장</b>인데 <b>클립(영상) 0개</b>. 리뷰가 쌓였는데 영상만 비어 있는, 샘플 효과가 가장 큰 유형입니다.</p>
+      </div>
+      <div class="t5">
+        <div class="rank">TOP 2 · 전화</div>
+        <h3>서인석치과의원 <span class="chip">치과</span></h3>
+        <p>용인 수지 풍덕천동 · <b>031-262-8881</b><br>1996년 개원인데 네이버 플레이스 <b>사진 2장</b>·영상 없음. 온라인 노출이 거의 없어 “먼저 만들어 보내는” 제안이 가장 자연스럽습니다.</p>
+      </div>
+      <div class="t5">
+        <div class="rank">TOP 3 · DM</div>
+        <h3>@suwon_mir 수원미르치과 <span class="chip">치과</span></h3>
+        <p>수원 영통 · 인스타 <b>팔로워 122명·게시물 12개·릴스 0</b><br>계정은 열었는데 영상이 하나도 없습니다. 원장님이 직접 하는 계정이라 DM을 읽을 확률이 높습니다.</p>
+      </div>
+      <div class="t5">
+        <div class="rank">TOP 4 · DM</div>
+        <h3>@koffeevibe.gwanggyo <span class="chip">카페</span></h3>
+        <p>수원 광교 · 인스타 <b>팔로워 717명·릴스 0개</b><br>사진 계정으로만 운영 중. 릴스 탭이 비어 있어 “릴스 한 편만 얹으면 된다”는 말이 바로 통합니다.</p>
+      </div>
+      <div class="t5">
+        <div class="rank">TOP 5 · 전화</div>
+        <h3>분당세무사 <span class="chip">세무</span></h3>
+        <p>성남 분당 정자동 · <b>031-712-0800</b><br>네이버 플레이스 <b>사진 4장·클립 0</b>. 세무사무소는 영상이 거의 없어 경쟁이 비어 있는 시장입니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop">
+    <h2 class="sec"><b>A.</b> 지역 빈틈 가게 20곳 <span class="chip">전화용</span></h2>
+    <p class="sechint">전화번호는 지도 등록값 그대로입니다. 빈틈은 2026-12-03 네이버 플레이스(리뷰·사진·클립 수)와 인스타 공개 프로필에서 확인한 값만 적었습니다.</p>
+    <div class="grid">
+
+      <div class="c">
+        <div class="hd"><span class="no">01</span><h3>헤라스킨케어</h3><span class="chip">피부관리</span></div>
+        <p class="loc">용인 기흥구 구갈동 · 구갈로 70 메가타운 204호</p>
+        <p class="gap">네이버 리뷰 <b>117건</b>·사진 <b>45장</b>인데 <b>클립(영상) 0개</b> — 관리 사진은 많은데 영상이 전혀 없습니다.</p>
+        <p class="offer">사장님, 플레이스 사진은 45장이나 되는데 영상은 하나도 없어서, 사진 3장으로 15초 관리영상 하나 만들어봤습니다. 공짜로 쓰셔도 되고요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:050713965798">☎ 0507-1396-5798</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">02</span><h3>헤어플레이</h3><span class="chip">헤어</span></div>
+        <p class="loc">용인 수지구 죽전동 · 죽전로 248 현대프라자 2층</p>
+        <p class="gap">방문자 리뷰 <b>156건</b>인데 플레이스 사진 <b>10장</b>·클립 없음 — 실력은 검증됐는데 볼거리가 없습니다.</p>
+        <p class="offer">사장님, 리뷰 156개는 진짜 대단한데 사진이 10장뿐이라 새 손님이 들어올 때 볼 게 없어요. 15초 머리 영상 하나 만들어 보내드려도 될까요? 공짜입니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0312614060">☎ 031-261-4060</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">03</span><h3>서인석치과의원</h3><span class="chip">치과</span></div>
+        <p class="loc">용인 수지구 풍덕천동 · 정평로 138 3층 (강남빌딩)</p>
+        <p class="gap">1996년 개원·홈페이지 운영 중인데 네이버 플레이스 <b>사진 2장</b>·영상 0 — 온라인 노출이 거의 없습니다.</p>
+        <p class="offer">원장님, 1996년부터 같은 자리에서 하셨는데 네이버에 사진이 2장뿐이더라고요. 병원 사진 몇 장으로 15초 소개영상 하나 만들어봤습니다. 무료로 쓰셔도 됩니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0312628881">☎ 031-262-8881</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">04</span><h3>영통더이음치과의원</h3><span class="chip">치과</span></div>
+        <p class="loc">수원 영통구 매탄동 · 효원로 397 502호</p>
+        <p class="gap">홈페이지는 잘 되어 있는데 네이버 플레이스 <b>사진 21장</b>·영상 없음 — 신규 개원 후 영상 콘텐츠가 비어 있습니다.</p>
+        <p class="offer">원장님, 홈페이지는 좋은데 네이버에서 영상이 안 보여서요. 병원 사진으로 15초 소개영상 하나 만들어봤습니다. 먼저 보시고 판단하세요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0312112275">☎ 031-211-2275</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">05</span><h3>안채영한의원</h3><span class="chip">한의원</span></div>
+        <p class="loc">용인 기흥구 구갈동 · 구갈로 70 메가타운 502호</p>
+        <p class="gap">네이버 플레이스 <b>사진 13장</b>·블로그 홍보글 없음 — 원장 실력 대비 온라인 자료가 거의 없습니다.</p>
+        <p class="offer">원장님, 한의원 사진이 13장뿐이라 새 환자가 뭘 보고 올지가 없어요. 15초 진료실 소개영상 하나 만들어 보내드릴게요. 공짜입니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:03180055222">☎ 031-8005-5222</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">06</span><h3>분당세무사</h3><span class="chip">세무</span></div>
+        <p class="loc">성남 분당구 정자동 · 느티로 27 하나프라자 603호</p>
+        <p class="gap">네이버 플레이스 <b>사진 4장·클립 0</b> — 사무소 소개 자료가 거의 없습니다.</p>
+        <p class="offer">세무사님, 요즘 개인사업자들이 유튜브·릴스로 세무사를 찾더라고요. 사무소 사진으로 15초 소개영상 하나 만들어봤습니다. 무료로 쓰셔도 됩니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0317120800">☎ 031-712-0800</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">07</span><h3>기흥365다시봄한의원</h3><span class="chip">한의원</span></div>
+        <p class="loc">용인 기흥구 구갈동 · 구갈로 64</p>
+        <p class="gap">블로그(90여 건)만 운영, <b>영상·인스타 없음</b> — 글은 있는데 영상 채널이 비어 있습니다.</p>
+        <p class="offer">원장님, 블로그는 꾸준히 쓰고 계신데 영상은 없더라고요. 블로그 사진으로 15초 하나 뽑아봤습니다. 인스타·릴스에 올려보시고 판단하세요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:03180073650">☎ 031-8007-3650</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">08</span><h3>리프레쉬 용인기흥점</h3><span class="chip">피부관리</span></div>
+        <p class="loc">용인 기흥구 · 용구대로 2362</p>
+        <p class="gap">리뷰 <b>83건</b>·사진 <b>60장</b>인데 클립 <b>6개</b>뿐 — 영상 노출이 얇습니다.</p>
+        <p class="offer">사장님, 사진은 60장인데 영상은 6개뿐이라 릴스에서 안 잡히고 있어요. 15초 하나 더 만들어 보내드릴게요, 공짜로요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:01066378970">☎ 010-6637-8970</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">09</span><h3>선에스테스파 분당점</h3><span class="chip">피부관리</span></div>
+        <p class="loc">성남 분당구 수내동 · 백현로 97 402호</p>
+        <p class="gap">네이버 리뷰 <b>17건</b>·클립 7개 — 매장은 큰데 온라인 리뷰가 아직 얇습니다.</p>
+        <p class="offer">원장님, 매장은 좋은데 네이버 리뷰가 17건이라 아직 아무도 모르는 상태예요. 15초 소개영상 하나로 시작해보시죠. 먼저 만들어 보내드립니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0317111253">☎ 031-711-1253</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">10</span><h3>분당피부관리엘라에스테틱</h3><span class="chip">피부관리</span></div>
+        <p class="loc">성남 분당구 서현동 · 분당로53번길 19</p>
+        <p class="gap">리뷰 <b>289건</b>·사진 65장인데 클립 <b>5개</b> — 리뷰 대비 영상이 크게 부족합니다.</p>
+        <p class="offer">원장님, 리뷰 289개면 신뢰는 충분한데 영상이 5개뿐이에요. 15초 관리영상 하나 더 만들어드릴게요. 무료로 먼저 보세요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0317033080">☎ 031-703-3080</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">11</span><h3>끌리메 판교점</h3><span class="chip">피부관리</span></div>
+        <p class="loc">성남 분당구 삼평동 · 대왕판교로606번길 41</p>
+        <p class="gap">리뷰 <b>228건</b>·사진 51장인데 클립 <b>2개</b> — 판교 직장인 상권인데 영상 노출이 거의 없습니다.</p>
+        <p class="offer">원장님, 판교는 릴스로 예약하는 분들이 많은데 영상이 2개뿐이에요. 15초 하나 만들어 보내드릴게요. 공짜로 쓰셔도 됩니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:01050814868">☎ 010-5081-4868</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">12</span><h3>프롬미 판교점</h3><span class="chip">피부관리</span></div>
+        <p class="loc">성남 분당구 삼평동 · 판교역로 178</p>
+        <p class="gap">리뷰 <b>301건</b>·사진 73장인데 클립 <b>2개</b> — 관리 고객은 많은데 영상 유입이 없습니다.</p>
+        <p class="offer">원장님, 리뷰 301건이면 이미 검증된 곳인데 영상이 2개뿐이라 아깝습니다. 15초 하나 만들어 보내드릴게요, 무료입니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:01096045552">☎ 010-9604-5552</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">13</span><h3>제이미스타일 수지신봉점</h3><span class="chip">헤어</span></div>
+        <p class="loc">용인 수지구 신봉동 · 신봉2로 115-3 1층</p>
+        <p class="gap">네이버 리뷰 <b>858건</b>·사진 188장인데 <b>블로그·인스타 홍보글 없음</b> — 리뷰만 쌓이고 SNS로 새는 유입이 없습니다.</p>
+        <p class="offer">원장님, 리뷰가 858개인데 인스타에는 올리시는 게 없더라고요. 15초 머리 영상 하나 만들어드릴게요. 먼저 보고 정하세요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0312645275">☎ 031-264-5275</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">14</span><h3>푸스힐 with 주네일</h3><span class="chip">네일</span></div>
+        <p class="loc">용인 수지구 죽전동 · 용구대로 2794 대하빌딩 103호</p>
+        <p class="gap">리뷰 <b>181건</b>·사진 114장인데 <b>클립 없음</b> — 네일은 영상 전환율이 가장 높은 업종입니다.</p>
+        <p class="offer">원장님, 네일은 영상으로 봐야 예약이 나오는데 클립이 하나도 없더라고요. 15초 아트 영상 하나 만들어 보내드려도 될까요? 공짜입니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0312617796">☎ 031-261-7796</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">15</span><h3>세무사정승택사무소</h3><span class="chip">세무</span></div>
+        <p class="loc">용인 수지구 풍덕천동 · 풍덕천로140번길 19 한터빌딩 2층</p>
+        <p class="gap">네이버 블로그·클립 <b>없음</b>(업체 등록정보만) — 온라인에 사무소 얼굴이 전혀 없습니다.</p>
+        <p class="offer">세무사님, 네이버에 사무소 소개가 거의 없어서요. 사진 몇 장으로 15초 소개영상 만들어봤습니다. 무료로 쓰시고 반응 보세요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0318967766">☎ 031-896-7766</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">16</span><h3>디에이치세금연구소</h3><span class="chip">세무</span></div>
+        <p class="loc">용인 수지구 풍덕천동 · 풍덕천로139번길 14 일성빌딩 603호</p>
+        <p class="gap">블로그·유튜브는 있는데 <b>인스타·릴스 없음</b> — 긴 영상은 있는데 짧은 영상 채널이 비어 있습니다.</p>
+        <p class="offer">세무사님, 유튜브는 하시는데 릴스가 없어서 짧은 영상으로 유입이 안 잡히고 있어요. 유튜브 한 편을 15초로 잘라 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:01079245302">☎ 010-7924-5302</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">17</span><h3>법률사무소 명지</h3><span class="chip">법률</span></div>
+        <p class="loc">용인 수지구 상현동 · 광교중앙로 298 드림타워2 9층 902호</p>
+        <p class="gap">이혼·상속·학교폭력 전문인데 네이버 <b>블로그만</b> 운영, 영상 0 — 영상으로 상담 문의를 받는 경쟁사가 늘고 있습니다.</p>
+        <p class="offer">변호사님, 블로그는 잘 되어 있는데 영상이 없어서요. 15초 상담 안내영상 하나 만들어봤습니다. 무료로 쓰셔도 됩니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0312179080">☎ 031-217-9080</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">18</span><h3>오네일왁싱</h3><span class="chip">네일</span></div>
+        <p class="loc">용인 수지구 신봉동 · 신봉동 33</p>
+        <p class="gap">온라인 홍보글이 거의 <b>없음</b>(업체 디렉터리 등록만) — 검색해도 가게 얼굴이 안 나옵니다.</p>
+        <p class="offer">원장님, 검색해보면 가게 사진이 거의 안 나오더라고요. 사진 몇 장으로 15초 하나 만들어봤습니다. 공짜로 쓰셔도 되고요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:01087561812">☎ 010-8756-1812</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">19</span><h3>헤세드스킨케어</h3><span class="chip">피부관리</span></div>
+        <p class="loc">성남 분당구 운중동 · 운중로146번길 23-1 1층</p>
+        <p class="gap">자체 홈페이지·카톡채널만 운영, <b>네이버 블로그·릴스 없음</b> — 판교 배후 단독주택 상권인데 온라인 유입이 얇습니다.</p>
+        <p class="offer">원장님, 홈페이지는 있는데 네이버랑 릴스에는 안 보여서요. 15초 관리영상 하나 만들어 보내드릴게요. 무료입니다.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:0317020712">☎ 031-702-0712</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">20</span><h3>김시인세무회계</h3><span class="chip">세무</span></div>
+        <p class="loc">성남 분당구 서현동 · 황새울로 325 서현하우비 301호</p>
+        <p class="gap">네이버 <b>블로그만</b> 운영, 영상·릴스 없음 — 서현역 상권인데 짧은 영상 채널이 비어 있습니다.</p>
+        <p class="offer">세무사님, 블로그 글은 좋은데 릴스가 없어서 젊은 사장님들한테 안 잡혀요. 블로그 한 편으로 15초 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn gold" href="tel:03180395412">☎ 031-8039-5412</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="ig">
+    <h2 class="sec"><b>B.</b> 인스타 계정 15곳 <span class="chip">DM용</span></h2>
+    <p class="sechint">전부 공개 계정이고, 팔로워·게시물·릴스 조회수는 2026-12-03 인스타 공개 프로필에서 직접 확인한 값입니다. 조회수가 낮다는 건 콘텐츠가 나쁜 게 아니라 <b>한 편이 덜 갔다는 뜻</b>이라 제안이 잘 먹힙니다.</p>
+    <div class="grid">
+
+      <div class="c">
+        <div class="hd"><span class="no">01</span><h3>@from.y_skincare</h3><span class="chip">에스테틱</span></div>
+        <p class="loc">용인 기흥 신갈 · 팔로워 <b>270</b> · 게시물 83 · 릴스 조회 <b>55~443</b></p>
+        <p class="gap">원장님이 직접 관리하는 계정인데 <b>팔로워 270명</b>·릴스 조회 세 자릿수 — 원장 실력 대비 계정이 너무 작습니다.</p>
+        <p class="offer">원장님, 릴스 올리시는 거 봤는데 조회수가 55~400대더라고요. 같은 사진으로 훅만 바꾼 15초 버전 만들어 보내드려도 될까요?</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/from.y_skincare/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">02</span><h3>@suwon_mir</h3><span class="chip">치과</span></div>
+        <p class="loc">수원 영통 · 팔로워 <b>122</b> · 게시물 12 · <b>릴스 0</b></p>
+        <p class="gap">20년 진료 치과인데 인스타 <b>게시물 12개·릴스 없음</b> — 계정을 열어만 두고 방치된 상태입니다.</p>
+        <p class="offer">원장님, 인스타에 릴스가 하나도 없어서 병원 사진 3장으로 15초 하나 만들어봤습니다. 공짜로 올려보시고 판단하세요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/suwon_mir/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">03</span><h3>@koffeevibe.gwanggyo</h3><span class="chip">카페</span></div>
+        <p class="loc">수원 광교 · 팔로워 <b>717</b> · <b>릴스 0개</b></p>
+        <p class="gap">사진 계정으로만 운영, <b>릴스 탭 비어 있음</b> — 광교 카페 상권은 릴스 유입 비중이 큽니다.</p>
+        <p class="offer">사장님, 릴스 탭이 비어 있더라고요. 카페 사진 4장으로 15초 감성영상 하나 만들어봤습니다. 무료로 쓰셔도 됩니다.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/koffeevibe.gwanggyo/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">04</span><h3>@pharmespot</h3><span class="chip">스킨케어</span></div>
+        <p class="loc">성남 판교 · 팔로워 <b>480</b> · 릴스 조회 <b>42~1,809</b></p>
+        <p class="gap">판교 상권 매장인데 <b>팔로워 480</b>·릴스 조회 42회까지 — 알고리즘에 한 번도 못 걸렸습니다.</p>
+        <p class="offer">원장님, 릴스 조회가 42회까지 내려간 게 있어서요. 같은 영상에 첫 3초만 바꾼 버전 만들어 보내드려도 될까요?</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/pharmespot/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">05</span><h3>@nailist_h.yeong</h3><span class="chip">네일</span></div>
+        <p class="loc">용인 기흥 흥덕 · 팔로워 <b>1,784</b> · 릴스 조회 <b>311~1,942</b></p>
+        <p class="gap">네이버 리뷰 689건인데 <b>릴스 조회는 300~1,900</b> — 예약은 많은데 신규 유입이 멈춰 있습니다.</p>
+        <p class="offer">원장님, 가게 리뷰는 689개인데 릴스 조회가 300대까지 떨어지더라고요. 15초 아트 영상 하나 새로 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/nailist_h.yeong/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">06</span><h3>@hosuangi</h3><span class="chip">카페</span></div>
+        <p class="loc">용인 기흥 한일로 · 팔로워 <b>432</b> · 릴스 조회 <b>294~1,991</b></p>
+        <p class="gap">네이버 리뷰 <b>344건</b>인데 인스타 팔로워 <b>432명</b> — 손님은 많은데 SNS가 따라오지 못합니다.</p>
+        <p class="offer">사장님, 네이버 리뷰는 344개인데 인스타 팔로워가 432명이라 아깝더라고요. 카페 사진으로 15초 하나 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/hosuangi/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">07</span><h3>@jonghwa_coffee</h3><span class="chip">카페</span></div>
+        <p class="loc">성남 분당 임마누엘로 · 팔로워 <b>1,606</b> · <b>릴스 2개</b>(2,914·5,515)</p>
+        <p class="gap">사진은 꾸준한데 <b>릴스가 2개뿐</b> — 영상 채널이 사실상 비어 있는 카페입니다.</p>
+        <p class="offer">사장님, 사진은 많이 올리시는데 릴스가 2개뿐이더라고요. 15초 커피 영상 하나 만들어 보내드려도 될까요? 공짜입니다.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/jonghwa_coffee/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">08</span><h3>@grazia_aesthetic</h3><span class="chip">에스테틱</span></div>
+        <p class="loc">용인 수지 동천 · 팔로워 <b>1,796</b> · 릴스 조회 <b>64~3,217</b></p>
+        <p class="gap">웨딩·바디 관리 전문인데 <b>릴스 조회 64회짜리도</b> — 잘 만든 영상이 알고리즘에서 계속 끊깁니다.</p>
+        <p class="offer">원장님, 릴스 중에 조회 64회짜리가 있더라고요. 내용은 좋은데 첫 3초가 아쉬워서, 한 편 다시 만들어 보내드려도 될까요?</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/grazia_aesthetic/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">09</span><h3>@cafe_groovy</h3><span class="chip">카페</span></div>
+        <p class="loc">수원 광교 · 팔로워 <b>1,312</b> · 릴스 조회 <b>687~2,648</b></p>
+        <p class="gap">북카페 콘셉트가 뚜렷한데 <b>릴스 조회가 2,000대에서 멈춤</b> — 감성 영상으로 뚫릴 여지가 큽니다.</p>
+        <p class="offer">사장님, 책이랑 커피 있는 공간이라 영상이 잘 먹히는 콘셉트인데 조회가 2천대에서 멈춰 있어요. 15초 하나 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/cafe_groovy/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">10</span><h3>@timetob_official</h3><span class="chip">카페·대관</span></div>
+        <p class="loc">용인 수지 성복 · 팔로워 <b>1,752</b> · 릴스 조회 <b>719~2,855</b></p>
+        <p class="gap">성복동 대형 카페·대관 공간인데 <b>릴스 조회가 700~2,800</b> — 대관 문의를 영상으로 못 받고 있습니다.</p>
+        <p class="offer">사장님, 대관 공간은 영상이 제일 잘 팔리는데 조회가 700대도 있더라고요. 15초 대관 소개영상 하나 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/timetob_official/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">11</span><h3>@_o.rr.u</h3><span class="chip">네일·왁싱</span></div>
+        <p class="loc">용인 수지 성복 · 팔로워 <b>1,890</b> · 릴스 조회 <b>357~1.2만</b></p>
+        <p class="gap">잘 터진 영상(1.2만)과 <b>357회짜리가 같이 있음</b> — 재현이 안 되는 상태입니다.</p>
+        <p class="offer">원장님, 어떤 릴스는 1.2만까지 나오는데 어떤 건 300대더라고요. 터진 영상의 공식을 뽑아서 15초 하나 더 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/_o.rr.u/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">12</span><h3>@cherryshbeauty_official</h3><span class="chip">토탈뷰티</span></div>
+        <p class="loc">성남 분당 수내 · 팔로워 <b>1,146</b> · 릴스 조회 <b>718~1.7만</b></p>
+        <p class="gap">네일·왁싱·속눈썹·퍼스널컬러까지 하는데 <b>릴스 조회 편차가 큼</b> — 메뉴별 유입이 고르지 않습니다.</p>
+        <p class="offer">원장님, 메뉴가 많아서 그런지 릴스 조회 편차가 크더라고요. 가장 잘 나온 메뉴로 15초 하나 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/cherryshbeauty_official/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">13</span><h3>@xenium_coffeehouse</h3><span class="chip">카페</span></div>
+        <p class="loc">용인 기흥 구갈 · 팔로워 <b>3,264</b> · 릴스 조회 <b>1,287~5.9만</b></p>
+        <p class="gap">스페셜티 카페인데 <b>릴스 조회 1,000대가 절반</b> — 터진 영상과 안 터진 영상의 격차가 큽니다.</p>
+        <p class="offer">사장님, 5.9만까지 나온 릴스가 있는데 1,200짜리도 있더라고요. 잘 된 영상 포맷으로 하나 더 만들어 보내드려도 될까요?</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/xenium_coffeehouse/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">14</span><h3>@_settofficial_</h3><span class="chip">카페</span></div>
+        <p class="loc">용인 고기리·성남 판교 · 팔로워 <b>4,565</b> · 릴스 조회 <b>306~9,325</b></p>
+        <p class="gap">대형 카페 3개 지점인데 <b>릴스 조회 306회짜리도</b> — 지점별로 영상이 고르게 안 퍼집니다.</p>
+        <p class="offer">사장님, 지점마다 릴스 조회 차이가 커서요. 306회짜리 대신 지점 특색을 살린 15초 하나 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/_settofficial_/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+      <div class="c">
+        <div class="hd"><span class="no">15</span><h3>@hifuss_giheung_sungbok</h3><span class="chip">피부관리</span></div>
+        <p class="loc">용인 기흥구청·성복 · 팔로워 <b>196</b> · 최고 릴스 <b>57.8만</b></p>
+        <p class="gap">원장님 계정인데 <b>팔로워 196명</b> — 영상 하나가 57.8만 터졌는데 계정에 남는 팔로워가 없습니다.</p>
+        <p class="offer">원장님, 릴스 하나가 57만까지 나왔는데 팔로워가 196명이에요. 팔로우로 이어지는 마무리 3초만 넣어서 하나 더 만들어 보내드릴게요.</p>
+        <div class="row">
+          <a class="btn ig" href="https://www.instagram.com/hifuss_giheung_sungbok/" target="_blank" rel="noopener">프로필 열기</a>
+          <button class="btn" data-copy>멘트 복사</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="how">
+    <h2 class="sec"><b>?</b> 보내는 순서</h2>
+    <div class="note">
+      <b>하루 30분이면 10곳입니다.</b>
+      <ol>
+        <li><b>오전:</b> TOP 5에 전화. “사진 몇 장으로 15초 만들어 봤는데 보내드려도 될까요” 한 문장만. 샘플은 통화 뒤에 만들어도 됩니다.</li>
+        <li><b>오후:</b> 인스타 15곳 중 10곳에 DM. 하루 20~30건을 넘기면 계정이 제한될 수 있어 나눠 보냅니다. 같은 계정에 두 번 보내지 않습니다.</li>
+        <li><b>반응 온 곳만</b> 샘플 제작 → 월 30~50만 원 정기 관리 또는 크몽·숨고 결제로 연결.</li>
+      </ol>
+      <p style="margin:10px 0 0">※ 번호·계정은 2026-12-03 확인값입니다. 폐업·번호 변경이 있을 수 있으니 통화 첫마디에서 가게명을 한 번 확인하세요.</p>
+    </div>
+  </section>
+
+  <footer>
+    <b>STORYON</b> · 숏폼 대행 · 이규호 실장 · <a href="tel:01083428585">010-8342-8585</a><br>
+    자료 원본: <a href="https://lgh83428585-ctrl.github.io/db-35.html">lgh83428585-ctrl.github.io/db-35.html</a> · 스토리온 자료방 <a href="https://lgh83428585-ctrl.github.io/storyon.html">storyon.html</a>
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사했습니다</div>
+<script>
+(function(){
+  var toast = document.getElementById('toast'), t;
+  function show(msg){ toast.textContent = msg || '복사했습니다'; toast.classList.add('on');
+    clearTimeout(t); t = setTimeout(function(){ toast.classList.remove('on'); }, 1600); }
+  function fallback(text){
+    var ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok=false; try{ ok = document.execCommand('copy'); }catch(e){ ok=false; }
+    document.body.removeChild(ta); return ok;
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy]'); if(!btn) return;
+    var card = btn.closest('.c'); var box = card && card.querySelector('.offer');
+    var text = box ? box.innerText.trim() : '';
+    if(!text) return;
+    function done(){ var old = btn.textContent; btn.classList.add('ok'); btn.textContent='복사됨 ✓';
+      show(); setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = old; }, 1800); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text) ? done() : show('길게 눌러 복사해 주세요'); });
+    } else { fallback(text) ? done() : show('길게 눌러 복사해 주세요'); }
+  });
+})();
+</script>
+</body>
+</html>
