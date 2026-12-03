@@ -2759,7 +2759,7 @@ function drawABack(ctx, opts){
   roundRect(d, tx, ty, tile, tile, 14);
   d.fill();
   if (opts.qr !== false) drawQR(d, state.url, tx + 15, ty + 15, tile - 30);
-  var capF = fitFont(d, urlHost(), 500, 9.5, tile + 22, 0.2, 5);
+  var capF = fitFont(d, urlHost(), 500, 9.5, tile + 22, 0.2, 6);
   txt(d, tx + tile/2, ty + tile + 16, urlHost(), F(500, capF), rgb(204,188,156), {track:0.2, ax:'c'});
 }
 
@@ -2864,7 +2864,7 @@ function drawBBack(ctx, opts){
   roundRect(d, tx + 0.5, ty + 0.5, tile - 1, tile - 1, 12);
   d.stroke();
   if (opts.qr !== false) drawQR(d, state.url, tx + 13, ty + 13, tile - 26);
-  var capG = fitFont(d, urlHost(), 500, 9.5, tile + 22, 0.2, 5);
+  var capG = fitFont(d, urlHost(), 500, 9.5, tile + 22, 0.2, 6);
   txt(d, tx + tile/2, ty + tile + 14, urlHost(), F(500, capG), rgb(120,140,130), {track:0.2, ax:'c'});
   txt(d, 76, 532, '코웰리빙  |  COWELL LIVING', F(500, 11), rgb(150,166,158), {track:2});
 }
