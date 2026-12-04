@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>B2B 회사소개서 리디자인 — Before / After 샘플 3장 (부업 7호)</title>
+<meta name="description" content="기존 초안을 ‘통과되는 장표’로 바꾸는 리디자인 Before/After 샘플 3장. 가상 회사 예시로 만든 견본입니다.">
+<meta property="og:title" content="회사소개서, 같은 내용인데 이렇게 달라집니다 (Before/After 3장)">
+<meta property="og:description" content="부업 7호 · B2B AI PPT 리디자인 샘플 — 기존 초안 주시면 앞 3장 무료">
+<style>
+:root{
+  --ink:#15201e; --ink2:#46524f; --line:#DDD6C7; --paper:#F5F2EA; --card:#fff;
+  --green:#123A34; --green2:#1E5A50; --gold:#C8A24A; --gold2:#A9842F;
+  --gray:#8A8F8C;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+html,body{margin:0;padding:0}
+body{
+  background:var(--paper); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6; word-break:keep-all;
+}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 70px}
+
+/* ---------- header ---------- */
+header{background:var(--green);color:#F3EFE3}
+.hin{max-width:1120px;margin:0 auto;padding:26px 18px 22px}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--gold);margin:0 0 8px}
+h1{font-size:26px;line-height:1.35;margin:0 0 8px;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--gold)}
+.hsub{margin:0;color:#CFD9D4;font-size:14.5px;max-width:760px}
+.hnote{margin-top:14px;font-size:12.5px;color:#A9BDB6;border-top:1px solid rgba(255,255,255,.14);padding-top:11px}
+
+/* ---------- intro ---------- */
+.intro{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:22px 0 6px}
+.intro b{color:var(--green)}
+.intro p{margin:0;font-size:14.5px;color:var(--ink2)}
+.intro p+p{margin-top:8px}
+
+/* ---------- section head ---------- */
+.sec{margin-top:34px}
+.sech{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.sech .no{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--gold2)}
+.sech h2{font-size:19px;margin:0;font-weight:800;letter-spacing:-.01em}
+.sech .tagline{font-size:13px;color:var(--gray)}
+
+/* ---------- slide pair ---------- */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.pane{min-width:0}
+.plabel{display:flex;align-items:center;gap:8px;margin:0 0 7px;font-size:12.5px;font-weight:800;letter-spacing:.04em}
+.plabel .dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.before .dot{background:#B9BDBB}
+.after .dot{background:var(--green)}
+.before .plabel{color:#7C8381}
+.after .plabel{color:var(--green)}
+
+/* ---------- BEFORE (낡은 PPT 흉내) ---------- */
+.before .slide{
+  aspect-ratio:16/9;background:#fff;border:1px solid #CFCFCF;
+  padding:5.2% 5.6%; overflow:hidden;
+  font-family:"Malgun Gothic","돋움",Dotum,sans-serif;
+  color:#222;position:relative;
+}
+.before .slide .ttl{font-size:13px;font-weight:700;color:#1F3864;border-bottom:1px solid #A6A6A6;padding-bottom:4px;margin-bottom:6px}
+.before .slide .body{font-size:7.6px;line-height:1.5;color:#333}
+.before .slide ul{margin:0 0 4px;padding-left:12px}
+.before .slide li{margin:0}
+.before .slide .mini{font-size:6.6px;color:#666}
+.before .slide .tbl{width:100%;border-collapse:collapse;font-size:6.4px;margin-top:3px}
+.before .slide .tbl td,.before .slide .tbl th{border:1px solid #8EA9DB;padding:1.5px 3px;text-align:center}
+.before .slide th{background:#D9E2F3}
+.before .slide .page{position:absolute;right:5%;bottom:3.6%;font-size:6px;color:#888}
+.before .slide .tech{position:absolute;left:5.6%;bottom:3.6%;font-size:5.6px;color:#999}
+
+/* ---------- AFTER (리디자인) ---------- */
+.after .slide{
+  aspect-ratio:16/9;background:#fff;border:1px solid var(--line);
+  box-shadow:0 10px 26px rgba(18,58,52,.10);
+  padding:0;overflow:hidden;position:relative;display:flex;flex-direction:column;
+}
+.aslide-in{padding:5.4% 6%;display:flex;flex-direction:column;height:100%}
+.kk{font-size:9px;letter-spacing:.2em;color:var(--gold2);font-weight:800;margin:0 0 6px}
+.atitle{font-size:15.5px;font-weight:800;line-height:1.32;letter-spacing:-.02em;margin:0;color:var(--green)}
+.atitle span{color:var(--gold2)}
+.lead2{font-size:8.4px;color:#5A6562;margin:5px 0 0}
+.goldline{width:34px;height:3px;background:var(--gold);margin:8px 0 9px;border-radius:2px}
+.nums3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:auto}
+.nums3 .n{background:#F6F4EC;border-radius:7px;padding:7px 6px;text-align:center}
+.nums3 .n b{display:block;font-size:13.5px;color:var(--green);letter-spacing:-.02em;line-height:1.1}
+.nums3 .n small{display:block;font-size:6.8px;color:#71786F;margin-top:3px;line-height:1.25}
+.prob{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.prob .p{display:flex;gap:6px;align-items:flex-start}
+.prob .pn{flex:0 0 auto;width:13px;height:13px;border-radius:50%;background:var(--green);color:#fff;font-size:7.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.prob .pt{font-size:8px;line-height:1.42;color:#2A3532}
+.prob .pt b{color:var(--green)}
+.one{position:absolute;left:0;right:0;bottom:0;background:var(--green);color:#F3EFE3;padding:7px 6%;font-size:8px}
+.one b{color:var(--gold)}
+.bars{margin-top:auto;display:flex;align-items:flex-end;gap:5px;height:34%}
+.bars .bar{flex:1;background:linear-gradient(180deg,#2C6B60,#123A34);border-radius:3px 3px 0 0;position:relative}
+.bars .bar.low{background:#C9CEC9}
+.bars .bar span{position:absolute;top:-11px;left:0;right:0;text-align:center;font-size:6.4px;color:#5A6562}
+.bars .bar em{position:absolute;bottom:-12px;left:0;right:0;text-align:center;font-size:6px;color:#8B918D;font-style:normal}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:6px}
+.why div{border-left:2px solid var(--gold);padding-left:6px;font-size:7.4px;line-height:1.4;color:#2A3532}
+.why b{color:var(--green);display:block;font-size:7.8px}
+
+/* ---------- diff note ---------- */
+.diff{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.diff .d{flex:1 1 220px;font-size:12.5px;color:var(--ink2)}
+.diff .d b{display:block;font-size:11px;letter-spacing:.1em;color:var(--gold2);margin-bottom:3px;font-weight:800}
+.diff .d.how b{color:var(--green)}
+
+/* ---------- offer ---------- */
+.offer{margin-top:34px;background:var(--green);color:#F3EFE3;border-radius:16px;padding:24px 22px}
+.offer h2{margin:0 0 8px;font-size:20px;line-height:1.35}
+.offer h2 em{font-style:normal;color:var(--gold)}
+.offer p{margin:0 0 14px;font-size:14px;color:#CFD9D4}
+.cta{display:inline-block;background:var(--gold);color:#20261F;font-weight:800;font-size:14.5px;padding:11px 18px;border-radius:10px;text-decoration:none}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.steps3 div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:11px 12px}
+.steps3 b{display:block;font-size:12.5px;color:var(--gold);margin-bottom:3px}
+.steps3 span{font-size:12px;color:#D7DFDA}
+.foot{color:#6C7671;font-size:12px;margin-top:26px;text-align:center;line-height:1.7}
+
+@media (max-width:820px){
+  h1{font-size:22px}
+  .pair{grid-template-columns:1fr;gap:20px}
+  .before .slide .body{font-size:8.6px}
+  .before .slide .ttl{font-size:14px}
+  .before .slide .tbl{font-size:7px}
+  .before .slide .mini{font-size:7.4px}
+  .atitle{font-size:17px}
+  .kk{font-size:10px}
+  .lead2{font-size:9.6px}
+  .nums3 .n b{font-size:15px}
+  .nums3 .n small{font-size:8px}
+  .prob .pt{font-size:9.4px}
+  .prob .pn{width:15px;height:15px;font-size:8.5px}
+  .one{font-size:9.4px}
+  .why div{font-size:8.6px}
+  .why b{font-size:9px}
+  .bars .bar span{font-size:7.4px}
+  .bars .bar em{font-size:7px}
+  .steps3{grid-template-columns:1fr}
+}
+@media print{
+  body{background:#fff}
+  header,.intro,.offer,.foot,.diff,.plabel{display:none}
+  .wrap{max-width:none;padding:0}
+  .sec{page-break-after:always;margin:0}
+  .pair{grid-template-columns:1fr 1fr}
+  .after .slide{box-shadow:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="hin">
+    <p class="eyebrow">BEFORE / AFTER SAMPLE · 부업 7호</p>
+    <h1>회사소개서, <em>같은 내용인데</em><br>이렇게 달라집니다</h1>
+    <p class="hsub">스타트업·중소기업·병원·강사의 <b>기존 초안</b>을 받아, 투자·입찰·영업에서 <b>읽히고 통과되는 장표</b>로 다시 짭니다. 20~30장 · 1~2일 · 25만~40만 원.</p>
+    <div class="hnote">※ 이 견본은 <b>가상의 회사(㈜그린루프 · 실내 공기질 스타트업)</b>를 예시로 만든 샘플입니다. 실제 고객사 자료가 아니며, 수치는 설명용 가상 값입니다.</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="intro">
+    <p><b>한 장에 담긴 정보가 같아도, 읽는 사람이 결론을 내리는 속도는 완전히 다릅니다.</b> 왼쪽은 흔한 기존 초안입니다 — 내용은 다 있는데, 읽는 사람이 숫자와 결론을 스스로 찾아야 합니다.</p>
+    <p>오른쪽은 같은 자료를 <b>① 결론을 제목으로 올리고 ② 숫자를 크게 세우고 ③ 판단 기준을 한 줄로 정리</b>한 것입니다. 이 세 가지만 바꿔도 투자자·심사위원·구매 담당자가 3초 안에 요지를 잡습니다.</p>
+  </div>
+
+  <!-- ============ 1장 ============ -->
+  <section class="sec">
+    <div class="sech"><span class="no">SLIDE 01</span><h2>표지 — “무엇을 하는 회사인가”</h2><span class="tagline">한 문장 + 숫자 3개</span></div>
+
+    <div class="pair">
+      <div class="pane before">
+        <p class="plabel"><span class="dot"></span>BEFORE · 기존 초안</p>
+        <div class="slide">
+          <div class="ttl">(주)그린루프 회사소개서_최종_진짜최종_v7.pptx</div>
+          <div class="body">
+            <ul>
+              <li>당사는 2019년 설립된 실내 공기질 개선 솔루션 전문 기업으로서, IoT 센서와 클라우드 기반 관제 시스템을 결합한 토탈 솔루션을 제공하고 있습니다.</li>
+              <li>주요 사업 분야로는 ① 학교·어린이집 공기질 관리 ② 사무실 환기 시스템 ③ 신축 건물 사전 컨설팅이 있으며, 각 분야별로 다양한 레퍼런스를 보유하고 있습니다.</li>
+              <li>당사는 지속적인 연구개발을 통해 특허 3건을 출원·등록하였으며, 앞으로도 고객 만족을 최우선으로 하는 기업이 되도록 노력하겠습니다.</li>
+            </ul>
+            <div class="mini">* 상세 실적 및 재무 정보는 별첨 자료 참조 / 문의: contact@example.com / 대표 010-0000-0000</div>
+            <table class="tbl">
+              <tr><th>구분</th><th>2019</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th></tr>
+              <tr><td>매출</td><td>1.2</td><td>2.4</td><td>3.1</td><td>4.8</td><td>6.2</td></tr>
+              <tr><td>인원</td><td>3</td><td>5</td><td>7</td><td>9</td><td>11</td></tr>
+            </table>
+          </div>
+          <div class="tech">※ 단위: 억원 / 명</div>
+          <div class="page">1</div>
+        </div>
+      </div>
+
+      <div class="pane after">
+        <p class="plabel"><span class="dot"></span>AFTER · 리디자인</p>
+        <div class="slide">
+          <div class="aslide-in">
+            <p class="kk">GREENROOF · 2026</p>
+            <h3 class="atitle">학교·사무실 공기를<br><span>센서 하나로 관리합니다</span></h3>
+            <p class="lead2">IoT 센서 + 관제 클라우드. 설치 3시간, 월 9만 원부터.</p>
+            <div class="goldline"></div>
+            <div class="nums3">
+              <div class="n"><b>1,200곳</b><small>누적 설치<br>학교·어린이집</small></div>
+              <div class="n"><b>68%</b><small>설치 2년 뒤<br>재계약률</small></div>
+              <div class="n"><b>특허 3</b><small>센서 보정<br>·관제 알고리즘</small></div>
+            </div>
+            <div class="one"><b>한 줄 결론</b> — 공기질은 ‘측정’이 아니라 ‘관리’입니다. 우리는 관리까지 합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff">
+      <div class="d"><b>왜 안 읽히나</b>“당사는 ~ 전문 기업으로서”로 시작하면, 읽는 사람은 세 번째 줄에서 멈춥니다. 회사 이름과 파일명이 제목 자리에 있습니다.</div>
+      <div class="d how"><b>무엇을 바꿨나</b>결론을 제목으로 올리고, 판단에 쓰는 숫자 3개만 크게 세웠습니다. 5년치 표는 뒤 부록으로 보내고, 표지는 <b>한 문장 + 세 숫자</b>만 남깁니다.</div>
+    </div>
+  </section>
+
+  <!-- ============ 2장 ============ -->
+  <section class="sec">
+    <div class="sech"><span class="no">SLIDE 02</span><h2>문제 정의 — “왜 이 회사가 필요한가”</h2><span class="tagline">문제 3개 → 해결 1줄</span></div>
+
+    <div class="pair">
+      <div class="pane before">
+        <p class="plabel"><span class="dot"></span>BEFORE · 기존 초안</p>
+        <div class="slide">
+          <div class="ttl">2. 시장 현황 및 필요성</div>
+          <div class="body">
+            <ul>
+              <li>최근 미세먼지 및 실내 공기질에 대한 사회적 관심이 지속적으로 증가하고 있는 추세이며, 정부에서도 관련 법령을 강화하고 있는 상황입니다.</li>
+              <li>특히 다중이용시설의 경우 공기질 관리 의무가 확대되고 있으나, 관리 인력과 예산 부족으로 실효성 있는 관리가 어려운 실정입니다.</li>
+              <li>이에 따라 당사는 이러한 시장의 니즈에 부합하는 솔루션을 제공함으로써 시장을 선도해 나가고자 합니다.</li>
+            </ul>
+            <div class="mini">자료: 환경부 실내공기질 관리 기본계획(요약), 사내 조사 자료 / * 출처 표기는 각주 참조</div>
+          </div>
+          <div class="page">2</div>
+        </div>
+      </div>
+
+      <div class="pane after">
+        <p class="plabel"><span class="dot"></span>AFTER · 리디자인</p>
+        <div class="slide">
+          <div class="aslide-in">
+            <p class="kk">WHY NOW</p>
+            <h3 class="atitle">의무는 늘었는데,<br><span>관리할 사람은 없습니다</span></h3>
+            <div class="goldline"></div>
+            <div class="prob">
+              <div class="p"><span class="pn">1</span><span class="pt"><b>측정은 하는데</b> 결과는 서류에만 남고, 실제 환기·정비로 이어지지 않습니다.</span></div>
+              <div class="p"><span class="pn">2</span><span class="pt"><b>사람이 없습니다.</b> 학교·어린이집은 관리 인력 1명이 시설 전체를 맡습니다.</span></div>
+              <div class="p"><span class="pn">3</span><span class="pt"><b>예산은 한정</b> — 장비를 새로 사는 방식으로는 3년마다 반복됩니다.</span></div>
+            </div>
+            <div class="one"><b>그래서 우리는</b> — 측정기 판매가 아니라 <b>월 9만 원 관리 구독</b>으로 팝니다. 설치 3시간, 이후는 클라우드가 합니다.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff">
+      <div class="d"><b>왜 안 읽히나</b>“관심이 증가하고 있는 추세입니다”는 문제가 아니라 배경입니다. 심사위원은 <b>누가, 무엇 때문에 지금 곤란한지</b>를 찾습니다.</div>
+      <div class="d how"><b>무엇을 바꿨나</b>배경 설명을 걷어내고 곤란한 사람 기준으로 세 줄로 쪼갰습니다. 마지막 줄에서 <b>우리 사업의 한 문장</b>(구독)으로 바로 연결합니다.</div>
+    </div>
+  </section>
+
+  <!-- ============ 3장 ============ -->
+  <section class="sec">
+    <div class="sech"><span class="no">SLIDE 03</span><h2>성과 — “잘 되고 있다는 증거”</h2><span class="tagline">표 대신 기울기 + 해석 한 줄</span></div>
+
+    <div class="pair">
+      <div class="pane before">
+        <p class="plabel"><span class="dot"></span>BEFORE · 기존 초안</p>
+        <div class="slide">
+          <div class="ttl">4. 사업 실적</div>
+          <div class="body">
+            <table class="tbl">
+              <tr><th>연도</th><th>매출(억)</th><th>설치건수</th><th>재계약률</th><th>인원</th></tr>
+              <tr><td>2021</td><td>3.1</td><td>180</td><td>41%</td><td>7</td></tr>
+              <tr><td>2022</td><td>4.8</td><td>290</td><td>52%</td><td>9</td></tr>
+              <tr><td>2023</td><td>6.2</td><td>410</td><td>61%</td><td>11</td></tr>
+              <tr><td>2024</td><td>8.0</td><td>520</td><td>66%</td><td>12</td></tr>
+              <tr><td>2025</td><td>9.4</td><td>610</td><td>68%</td><td>14</td></tr>
+            </table>
+            <div class="mini">* 2025년은 잠정치이며 감사 전 수치입니다. 재계약률은 설치 후 24개월 시점 기준입니다.</div>
+          </div>
+          <div class="page">3</div>
+        </div>
+      </div>
+
+      <div class="pane after">
+        <p class="plabel"><span class="dot"></span>AFTER · 리디자인</p>
+        <div class="slide">
+          <div class="aslide-in">
+            <p class="kk">TRACTION · 5년</p>
+            <h3 class="atitle">매출 3배, <span>재계약률 68%</span></h3>
+            <p class="lead2">설치가 늘수록 해지가 줄었습니다 — 이게 이 사업의 핵심 숫자입니다.</p>
+            <div class="bars">
+              <div class="bar low"><span>3.1</span><em>2021</em></div>
+              <div class="bar"><span>4.8</span><em>2022</em></div>
+              <div class="bar"><span>6.2</span><em>2023</em></div>
+              <div class="bar"><span>8.0</span><em>2024</em></div>
+              <div class="bar"><span>9.4</span><em>2025</em></div>
+            </div>
+            <div class="why">
+              <div><b>왜 늘었나</b>학교 1곳 → 인근 3곳으로 번지는 소개 구조</div>
+              <div><b>왜 안 끊기나</b>관리 기록이 남아, 끊으면 다시 서류부터</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="diff">
+      <div class="d"><b>왜 안 읽히나</b>숫자가 다섯 줄짜리 표에 있으면, 읽는 사람이 직접 기울기를 계산해야 합니다. 계산은 읽는 사람 몫이 아닙니다.</div>
+      <div class="d how"><b>무엇을 바꿨나</b>표는 그대로 두되 <b>결론(3배·68%)</b>을 제목에 올리고, 막대로 기울기를 보여 주고, <b>왜 그런지 두 줄</b>을 붙였습니다. 원본 표는 부록으로.</div>
+    </div>
+  </section>
+
+  <!-- ============ offer ============ -->
+  <section class="offer">
+    <h2>기존 회사소개서, <em>앞 3장을 무료로</em> 바꿔 드립니다</h2>
+    <p>지금 쓰시는 초안(구 PPT · 한글 · 워드) 한 부만 보내주세요. 위와 같은 방식으로 <b>앞 3장</b>을 먼저 만들어 보여 드리고, 마음에 드실 때만 진행합니다.</p>
+    <span class="cta">카톡·문자로 초안 한 부 →</span>
+    <p style="font-size:12px;color:#9FB3AC;margin:9px 0 0">(견본에는 연락처를 비워 두었습니다 — 실제 발송 때 대표님 번호·카톡 ID를 넣습니다.)</p>
+    <div class="steps3">
+      <div><b>1. 초안 1부</b><span>한글·워드·구 PPT 그대로 주셔도 됩니다. 정리 안 돼 있어도 괜찮습니다.</span></div>
+      <div><b>2. 앞 3장 무료</b><span>표지·문제정의·성과 3장을 1~2일 안에 만들어 보여 드립니다.</span></div>
+      <div><b>3. 전체 25만~40만</b><span>20~30장 기준, 수정 2회 포함. 긴급 48시간은 +10만 원.</span></div>
+    </div>
+  </section>
+
+  <p class="foot">
+    부업 7호 · B2B AI PPT·회사소개서·IR 리디자인 재택 대행 · 샘플 2026.12.05 제작<br>
+    견본의 회사·수치는 설명을 위한 가상 예시입니다. 실제 상담에서는 고객사 자료만 사용하고, 작업 후 원본을 삭제합니다.
+  </p>
+</main>
+</body>
+</html>
