@@ -146,7 +146,18 @@ h2 em{font-style:normal; color:var(--goldl)}
   .vcard{flex:none}
   .swipe{display:none}
 }
-.vcard video{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; background:#000}
+.vcard .vwrap{position:relative; line-height:0}
+.vcard video{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; background:#000; cursor:pointer}
+.vcard .pbtn{
+  position:absolute; inset:0; width:100%; height:100%; border:0; padding:0; background:transparent; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+}
+.vcard .pbtn span{
+  width:62px; height:62px; border-radius:50%; background:rgba(8,13,22,.55); border:1.5px solid rgba(242,223,172,.85);
+  display:flex; align-items:center; justify-content:center; color:#F2DFAC; font-size:20px; padding-left:4px;
+  backdrop-filter:blur(4px); box-shadow:0 6px 24px rgba(0,0,0,.45);
+}
+.vcard.playing .pbtn{display:none}
 .vmeta{padding:12px 14px 14px}
 .vmeta b{display:block; font-size:14px; font-weight:700}
 .vmeta span{display:block; font-size:12px; color:var(--dim); margin-top:3px}
@@ -317,24 +328,24 @@ footer b{color:var(--sub); letter-spacing:.2em; font-size:11px}
   </div>
   <div class="samples">
     <div class="vcard">
-      <video preload="none" playsinline controls poster="so-forest-poster.jpg">
+      <div class="vwrap"><video preload="none" playsinline poster="so-forest-poster.jpg" onclick="playV(this)">
         <source src="so-forest.mp4" type="video/mp4">
         브라우저가 영상을 재생하지 못합니다. <a href="so-forest.mp4">영상 내려받기</a>
-      </video>
+      </video><button class="pbtn" aria-label="영상 재생" onclick="playV(this.previousElementSibling)"><span>▶</span></button></div>
       <div class="vmeta"><b>예식장 · 30초</b><span>프라이빗 웨딩홀 홍보 영상</span></div>
     </div>
     <div class="vcard">
-      <video preload="none" playsinline controls poster="so-mazimou-poster.jpg">
+      <div class="vwrap"><video preload="none" playsinline poster="so-mazimou-poster.jpg" onclick="playV(this)">
         <source src="so-mazimou.mp4" type="video/mp4">
         브라우저가 영상을 재생하지 못합니다. <a href="so-mazimou.mp4">영상 내려받기</a>
-      </video>
+      </video><button class="pbtn" aria-label="영상 재생" onclick="playV(this.previousElementSibling)"><span>▶</span></button></div>
       <div class="vmeta"><b>카페 · 베이커리 · 30초</b><span>브런치 카페 홍보 영상</span></div>
     </div>
     <div class="vcard">
-      <video preload="none" playsinline controls poster="so-reel-poster.jpg">
+      <div class="vwrap"><video preload="none" playsinline poster="so-reel-poster.jpg" onclick="playV(this)">
         <source src="so-reel.mp4" type="video/mp4">
         브라우저가 영상을 재생하지 못합니다. <a href="so-reel.mp4">영상 내려받기</a>
-      </video>
+      </video><button class="pbtn" aria-label="영상 재생" onclick="playV(this.previousElementSibling)"><span>▶</span></button></div>
       <div class="vmeta"><b>스토리온 소개 · 17초</b><span>세로형 릴스 샘플</span></div>
     </div>
   </div>
@@ -401,5 +412,13 @@ footer b{color:var(--sub); letter-spacing:.2em; font-size:11px}
   <a class="btn gold" href="tel:01083428585">15초 무료 시안 전화</a>
 </div>
 
+<script>
+function playV(v){
+  if(!v) return;
+  document.querySelectorAll('.vcard video').forEach(function(o){ if(o!==v){ o.pause(); o.controls=false; o.closest('.vcard').classList.remove('playing'); } });
+  v.controls=true; v.closest('.vcard').classList.add('playing');
+  var p=v.play(); if(p&&p.catch) p.catch(function(){});
+}
+</script>
 </body>
 </html>
