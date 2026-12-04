@@ -19,6 +19,15 @@ function apply(){
   f.style.transform='translateX(-50%) scale('+s+')';
   f.style.marginTop=(-(y*s))+'px';
 }
-window.addEventListener('hashchange',apply); window.addEventListener('load',apply); apply();
+function hideSticky(){
+  var p=new URLSearchParams(location.hash.slice(1));
+  if(p.get('hide')!=='1') return;
+  var d=document.getElementById('f').contentDocument;
+  if(!d) return;
+  var st=d.createElement('style'); st.textContent='.sticky{display:none!important}body{padding-bottom:0!important}html{scroll-behavior:auto!important}'; d.head.appendChild(st);
+}
+window.addEventListener('hashchange',apply);
+window.addEventListener('load',function(){apply(); hideSticky();});
+apply(); setTimeout(hideSticky,600);
 </script>
 </body></html>
