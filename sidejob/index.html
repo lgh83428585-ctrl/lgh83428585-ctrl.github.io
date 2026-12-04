@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>야호 님 전용 무자본 부업 모음방 · 6건</title>
+<meta name="description" content="야호 님 전용 무자본 부업 6건. 출처 영상 타임스탬프와 실행 1·2·3단계까지 한눈에.">
+<meta name="theme-color" content="#0B1714">
+<meta property="og:type" content="website">
+<meta property="og:title" content="야호 님 전용 무자본 부업 모음방 · 6건">
+<meta property="og:description" content="야호 님 전용 무자본 부업 6건. 출처 영상 타임스탬프와 실행 1·2·3단계까지 한눈에.">
+<meta property="og:image" content="https://lgh83428585-ctrl.github.io/sidejob/og.jpg">
+<meta property="og:url" content="https://lgh83428585-ctrl.github.io/sidejob/">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --bg:#0B1714; --bg2:#0E1D18; --panel:#12251F; --panel2:#17302A; --chip:#1A322B;
+  --line:#2A463D; --line-soft:#223A32; --text:#F4F1E7; --muted:#A9BDB3;
+  --gold:#E7CE96; --gold2:#C9A961; --green:#5ACBA5; --danger:#E3A08A;
+  --shadow:0 14px 40px rgba(0,0,0,.28); --toolbar:rgba(11,23,20,.88);
+  --mark:rgba(231,206,150,.16);
+}
+html[data-theme="light"]{
+  --bg:#F6F3EA; --bg2:#FBF9F2; --panel:#FFFFFF; --panel2:#F1ECDF; --chip:#F3EEE1;
+  --line:#DCD3BE; --line-soft:#E8E1D0; --text:#15261F; --muted:#5D6F67;
+  --gold:#7A5C1B; --gold2:#8C6A22; --green:#1B7A5E; --danger:#A8543A;
+  --shadow:0 12px 30px rgba(72,60,32,.10); --toolbar:rgba(246,243,234,.92);
+  --mark:rgba(201,169,97,.24);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:18px; line-height:1.66; -webkit-text-size-adjust:100%;
+  text-rendering:optimizeLegibility;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(900px 520px at 12% -12%, rgba(231,206,150,.14), transparent 62%),
+    radial-gradient(760px 420px at 102% -4%, rgba(90,203,165,.10), transparent 58%);
+}
+html[data-theme="light"] body::before{
+  background:
+    radial-gradient(900px 520px at 12% -12%, rgba(201,169,97,.18), transparent 62%),
+    radial-gradient(760px 420px at 102% -4%, rgba(27,122,94,.08), transparent 58%);
+}
+.wrap{position:relative; z-index:1; max-width:1000px; margin:0 auto; padding:30px 22px 90px}
+
+/* ---------- header ---------- */
+.hero{position:relative; padding:6px 0 20px; border-bottom:1px solid var(--line); margin-bottom:6px}
+.kicker{font-size:12.5px; letter-spacing:.24em; color:var(--gold2); font-weight:800; text-transform:uppercase}
+h1{font-size:clamp(29px,5.2vw,42px); line-height:1.22; margin:12px 0 10px; letter-spacing:-.025em; font-weight:800}
+h1 .accent{color:var(--gold)}
+.sub{color:var(--muted); font-size:17px; margin:0; max-width:46em}
+.stats{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:18px}
+.badge{
+  display:inline-flex; align-items:center; gap:8px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#0B1714;
+  font-weight:800; font-size:16px; padding:9px 16px; border-radius:999px;
+  box-shadow:0 6px 18px rgba(201,169,97,.24);
+}
+html[data-theme="light"] .badge{color:#FFFDF6}
+.badge .dot{width:8px; height:8px; border-radius:50%; background:#0B1714; opacity:.65}
+html[data-theme="light"] .badge .dot{background:#FFFDF6}
+.stamp{color:var(--muted); font-size:15px}
+.stamp b{color:var(--text); font-weight:700}
+.theme-btn{
+  position:absolute; top:2px; right:0; width:46px; height:46px; border-radius:14px;
+  border:1px solid var(--line); background:var(--panel); color:var(--text);
+  font-size:20px; cursor:pointer; display:grid; place-items:center;
+}
+.theme-btn:hover{border-color:var(--gold2)}
+
+/* ---------- toolbar ---------- */
+.toolbar{
+  position:sticky; top:0; z-index:30; margin:0 -22px 8px; padding:14px 22px 12px;
+  background:var(--toolbar); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line-soft);
+}
+.search-row{position:relative}
+.search-row input{
+  width:100%; height:54px; padding:0 52px 0 18px; border-radius:15px;
+  border:1px solid var(--line); background:var(--panel); color:var(--text);
+  font-family:inherit; font-size:17px; outline:none;
+}
+.search-row input::placeholder{color:var(--muted)}
+.search-row input:focus{border-color:var(--gold2); box-shadow:0 0 0 3px var(--mark)}
+.search-icon{position:absolute; right:17px; top:50%; transform:translateY(-50%); color:var(--muted); font-size:18px; pointer-events:none}
+.chips{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:11px}
+.chip{
+  border:1px solid var(--line); background:var(--chip); color:var(--text);
+  font-family:inherit; font-size:15.5px; font-weight:600; padding:8px 15px; border-radius:999px;
+  cursor:pointer; transition:border-color .15s, background .15s, color .15s;
+}
+.chip:hover{border-color:var(--gold2)}
+.chip .n{color:var(--muted); font-weight:700; margin-left:5px; font-size:14px}
+.chip[aria-pressed="true"]{
+  background:linear-gradient(135deg,var(--gold),var(--gold2)); color:#0B1714; border-color:transparent;
+}
+html[data-theme="light"] .chip[aria-pressed="true"]{color:#FFFDF6}
+.chip[aria-pressed="true"] .n{color:inherit; opacity:.75}
+.shown{margin-left:auto; color:var(--muted); font-size:15px; font-weight:700}
+
+/* ---------- cards ---------- */
+.list{margin-top:16px}
+.card{
+  position:relative; background:linear-gradient(180deg,var(--panel),var(--bg2));
+  border:1px solid var(--line); border-radius:22px; padding:24px 26px 22px;
+  margin:0 0 18px; box-shadow:var(--shadow); overflow:hidden;
+}
+.card-newest{border-color:var(--gold2)}
+.card-newest::before{
+  content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+  background:linear-gradient(180deg,var(--gold),transparent 85%);
+}
+.card-top{display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:8px}
+.num{font-size:24px; font-weight:800; color:var(--gold); letter-spacing:.02em; font-variant-numeric:tabular-nums}
+.meta{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.date{color:var(--muted); font-size:14.5px; font-variant-numeric:tabular-nums}
+.tag{
+  display:inline-block; font-size:13.5px; font-weight:800; padding:4px 11px; border-radius:999px;
+  border:1px solid var(--line); background:var(--chip); color:var(--text);
+}
+.tag.cat-ai{color:var(--green); border-color:color-mix(in srgb, var(--green) 45%, var(--line))}
+.tag.cat-content{color:var(--gold); border-color:color-mix(in srgb, var(--gold2) 50%, var(--line))}
+.tag.cat-etc{color:var(--muted)}
+.card-title{font-size:clamp(21px,2.6vw,25px); line-height:1.38; margin:4px 0 10px; letter-spacing:-.02em; font-weight:800}
+.summary{margin:0 0 14px; color:var(--text); font-size:17px; line-height:1.7}
+.conds{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0 0 16px; padding:0}
+.conds li{
+  font-size:14.5px; font-weight:700; padding:5px 12px; border-radius:9px;
+  background:var(--chip); border:1px solid var(--line-soft); color:var(--text);
+}
+.conds li::before{content:"✓ "; color:var(--green); font-weight:800}
+
+.source{
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px 12px;
+  background:var(--panel2); border:1px solid var(--line-soft); border-radius:15px;
+  padding:13px 15px; margin-bottom:16px;
+}
+.src-kind{
+  font-size:12.5px; font-weight:800; letter-spacing:.06em; color:#0B1714;
+  background:var(--gold); padding:3px 9px; border-radius:6px;
+}
+html[data-theme="light"] .src-kind{color:#FFFDF6}
+.src-link{
+  color:var(--text); font-weight:700; text-decoration:none; font-size:16px;
+  border-bottom:1px solid var(--line); padding-bottom:1px; flex:1 1 240px; min-width:0;
+}
+.src-link:hover{color:var(--gold); border-color:var(--gold2)}
+.btn-ghost{
+  margin-left:auto; font-size:15px; font-weight:800; color:var(--gold);
+  text-decoration:none; border:1px solid var(--line); border-radius:10px; padding:7px 13px;
+  white-space:nowrap;
+}
+.btn-ghost:hover{border-color:var(--gold2); background:var(--mark)}
+
+.ts-block{margin-bottom:16px}
+.block-title{font-size:15.5px; font-weight:800; margin-bottom:9px; color:var(--text)}
+.block-hint{font-size:13.5px; font-weight:600; color:var(--muted); margin-left:6px}
+.ts-list{display:grid; gap:9px}
+.ts{
+  display:flex; align-items:center; gap:13px; text-decoration:none; color:var(--text);
+  background:var(--chip); border:1px solid var(--line-soft); border-radius:13px;
+  padding:12px 15px; transition:border-color .15s, background .15s, transform .15s;
+}
+.ts:hover{border-color:var(--gold2); background:var(--mark); transform:translateX(2px)}
+.ts-time{
+  font-size:17px; font-weight:800; color:var(--gold); font-variant-numeric:tabular-nums;
+  letter-spacing:.02em; flex:0 0 auto; min-width:56px;
+}
+.ts-label{font-size:16px; line-height:1.5; flex:1}
+.ts-go{color:var(--gold2); font-size:12px; flex:0 0 auto}
+
+.steps-toggle{
+  display:flex; align-items:center; justify-content:space-between; width:100%;
+  background:none; border:1px solid var(--line); border-radius:13px; color:var(--text);
+  font-family:inherit; font-size:16px; font-weight:800; padding:12px 16px; cursor:pointer;
+  margin-bottom:12px;
+}
+.steps-toggle:hover{border-color:var(--gold2)}
+.st-state{font-size:14px; font-weight:700; color:var(--gold)}
+.detail.closed{display:none}
+.steps{overflow:hidden}
+.steps.closed{display:none}
+.steps ol{list-style:none; margin:0; padding:0; display:grid; gap:11px}
+.steps li{display:flex; gap:13px; align-items:flex-start}
+.step-num{
+  flex:0 0 auto; width:29px; height:29px; border-radius:50%; display:grid; place-items:center;
+  background:var(--gold); color:#0B1714; font-weight:800; font-size:15px; margin-top:2px;
+}
+html[data-theme="light"] .step-num{color:#FFFDF6}
+.step-body{flex:1; min-width:0}
+.who{
+  display:inline-block; font-size:12.5px; font-weight:800; padding:2px 9px; border-radius:7px;
+  margin-bottom:4px; letter-spacing:.02em;
+}
+.who-pickle{background:rgba(90,203,165,.16); color:var(--green); border:1px solid rgba(90,203,165,.35)}
+.who-owner{background:rgba(231,206,150,.16); color:var(--gold); border:1px solid rgba(201,169,97,.4)}
+.who-money{background:rgba(120,160,230,.14); color:#8FB0EA; border:1px solid rgba(120,160,230,.32)}
+html[data-theme="light"] .who-money{color:#2F5C9E}
+.who-etc{background:var(--chip); color:var(--muted); border:1px solid var(--line)}
+.step-body p{margin:0; font-size:16.5px; line-height:1.62}
+.caution{
+  margin:14px 0 0; font-size:14.5px; color:var(--danger); display:flex; gap:7px; align-items:flex-start;
+}
+
+/* ---------- footer / empty ---------- */
+.empty{
+  text-align:center; padding:60px 20px; border:1px dashed var(--line); border-radius:20px;
+  color:var(--muted); margin-top:18px;
+}
+.empty b{display:block; color:var(--text); font-size:20px; margin-bottom:6px}
+.foot{margin-top:34px; padding-top:20px; border-top:1px solid var(--line); color:var(--muted); font-size:14.5px; display:flex; flex-wrap:wrap; gap:8px 18px}
+.foot b{color:var(--text)}
+.top-link{margin-left:auto; color:var(--gold); text-decoration:none; font-weight:700}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap{padding:20px 14px 70px}
+  .toolbar{margin:0 -14px 6px; padding:11px 14px 10px}
+  .card{padding:19px 16px 18px; border-radius:18px}
+  .summary{font-size:16px}
+  .ts{padding:11px 12px; gap:10px}
+  .ts-time{min-width:50px; font-size:16px}
+  .ts-label{font-size:15px}
+  .btn-ghost{margin-left:0}
+  .theme-btn{top:0; width:42px; height:42px}
+  .chips{gap:6px}
+  .chip{font-size:15px; padding:6px 12px}
+  .shown{display:none}
+  .search-row input{height:48px; font-size:16px}
+  .block-hint{display:block; margin-left:0; font-size:13px}
+  .foot{flex-direction:column}
+  .top-link{margin-left:0}
+}
+@media print{
+  .toolbar,.theme-btn,.steps-toggle,.top-link{display:none}
+  .card{break-inside:avoid; box-shadow:none}
+  .steps.closed{display:block}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <button class="theme-btn" id="theme" type="button" aria-label="라이트/다크 전환">☀</button>
+    <div class="kicker">YAHO · SIDE JOB ARCHIVE</div>
+    <h1>무자본 부업 <span class="accent">모음방</span></h1>
+    <p class="sub">매일 오전 10시, 딱 1건씩. 출처 영상의 핵심 장면만 골라 담았습니다.</p>
+    <div class="stats">
+      <span class="badge"><span class="dot"></span>총 6건 수집됨</span>
+      <span class="stamp">최근 업데이트 <b>2026-12-04</b></span>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-row">
+      <input id="q" type="search" inputmode="search" autocomplete="off"
+             placeholder="검색 — 크몽, 쇼츠, 랜딩페이지…" aria-label="부업 검색">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="카테고리 필터">
+      <button class="chip" type="button" data-cat="전체" aria-pressed="true">전체<span class="n">6</span></button>
+<button class="chip" type="button" data-cat="AI 대행" aria-pressed="false">AI 대행<span class="n">4</span></button>
+<button class="chip" type="button" data-cat="콘텐츠" aria-pressed="false">콘텐츠<span class="n">1</span></button>
+<button class="chip" type="button" data-cat="기타" aria-pressed="false">기타<span class="n">1</span></button>
+      <span class="shown" id="shown">6건</span>
+    </div>
+  </div>
+
+  <main class="list" id="list">
+<article class="card card-newest" data-cat="AI 대행" data-search="사장님 &#x27;매일 30분 엑셀·견적서&#x27; 1클릭 웹툴 제작 + 월 유지보수 — 건당 15만~25만 온라인 셀러가 매일 30분씩 주문서·송장·마진을 엑셀로 정리하는 일, 현장 사장님이 밤마다 견적서·영수증을 합산하는 일을 브라우저 화면 한 장에서 클릭 한 번으로 끝내 주고 건당 15만~25만 원을 받는 모델. 서버·로그인 없이 html 파일 하나로 납품해 원가는 0원이고, 양식이 바뀔 때 고쳐 주는 월 유지보수 3만~5만 원이 매달 붙습니다. 혼잡스가 &#x27;직접 해 본&#x27; ai 부업 티어표에서 프로그램 제작 외주를 tier 1로 올린 이유가 이것입니다 — ① 남의 문제를 대신 풀고 ② 그 관계가 다음 달까지 이어집니다. ai 대행 ① &#x27;ai 프로그램 만들어 드립니다&#x27;라고 하면 사장님은 못 알아듣고 돈을 안 냅니다. &#x27;매일 30분 걸리던 엑셀·견적서 정리, 클릭 한 번에 5초&#x27;로만 말하세요. ② 로그인·db·서버가 필요한 erp를 수주하면 유지보수 지옥입니다 — 파일을 넣으면 표·pdf가 나오는 단일 기능 도구만. ③ 고객이 실제로 쓰는 양식(엑셀 1장)을 먼저 받아 그 양식 그대로 만들어야 합니다. ④ 고객 이름·연락처·카드번호가 들어간 파일은 받은 자리에서만 처리하고 저장하지 않는다고 먼저 약속하세요. ⑤ 정산이 본인 명의로 잡히면 소득에 반영됩니다. ⑥ 첫 건은 무료 샘플로 보여주고, 본 제작부터 15만 원을 받는 순서가 안전합니다. b2b 업무 자동화 엑셀 자동화 견적서 웹툴 1인 사장님 월 유지보수 혼잡스 tier1 무자본 스마트스토어 농산물 셀러 자본 0원 4대보험 x 사업자 없이 첫 건 가능 원가 0원(단일 html) 월 유지보수 반복 혼잡스 모든 ai 부업 티어표 | 직접 해 본 것만 표 한 장으로 정리 2026-10-21 · 10:06 · 조회 49.4만 · 좋아요 5,791 / 후반부 tier 1 &#x27;프로그램 개발 외주&#x27;·&#x27;업무 자동화 외주&#x27; 구간 — &#x27;30분 → 클릭 한 번&#x27;, 양식이 바뀌면 월 유지보수, &#x27;ai 프로그램&#x27; 대신 사장님의 다음 날이 편해지는 말로 판다는 원문 확인. 정확한 분초가 자막에 표시되지 않아 시간 링크는 넣지 않았습니다. 피클 샘플 2종 제작 — ① 택배 주문서 엑셀 → 발주서·마진표 1클릭 변환기 ② 현장 견적서·영수증 자동 합산기. 실제로 작동하는 html 파일로 만들어 링크로 전달 대표님 수지·죽전 주변 1인 사장님(인테리어·철거·청소·설비·학원) 10곳과 4번 방 농가·셀러 5곳에 &#x27;지금 쓰시는 양식 한 장만 보내주시면 테스트용 먼저 만들어 보여드립니다&#x27; 문자·카톡 실전 수익 샘플을 보고 &#x27;우리 것도 이렇게&#x27; 하는 1곳과 15만~25만 원 제작 계약 → 납품 후 양식이 바뀔 때 월 3만~5만 원 유지보수, 5곳이면 매달 15만~25만 원이 반복" id="item-06"><div class="card-top"><div class="num">#06</div><div class="meta"><span class="tag cat-ai">AI 대행</span><span class="date">2026-12-04</span></div></div><h2 class="card-title">사장님 &#x27;매일 30분 엑셀·견적서&#x27; 1클릭 웹툴 제작 + 월 유지보수 — 건당 15만~25만</h2><p class="summary">온라인 셀러가 매일 30분씩 주문서·송장·마진을 엑셀로 정리하는 일, 현장 사장님이 밤마다 견적서·영수증을 합산하는 일을 브라우저 화면 한 장에서 클릭 한 번으로 끝내 주고 건당 15만~25만 원을 받는 모델. 서버·로그인 없이 HTML 파일 하나로 납품해 원가는 0원이고, 양식이 바뀔 때 고쳐 주는 월 유지보수 3만~5만 원이 매달 붙습니다. 혼잡스가 &#x27;직접 해 본&#x27; AI 부업 티어표에서 프로그램 제작 외주를 Tier 1로 올린 이유가 이것입니다 — ① 남의 문제를 대신 풀고 ② 그 관계가 다음 달까지 이어집니다.</p><ul class="conds"><li>자본 0원</li><li>4대보험 X</li><li>사업자 없이 첫 건 가능</li><li>원가 0원(단일 HTML)</li><li>월 유지보수 반복</li></ul><div class="source"><span class="src-kind">유튜브</span><a class="src-link" href="https://www.youtube.com/watch?v=n-PsDYaTwvs" target="_blank" rel="noopener">혼잡스 — 모든 AI 부업 티어표 | 직접 해 본 것만 표 한 장으로 정리</a><a class="btn-ghost" href="https://www.youtube.com/watch?v=n-PsDYaTwvs" target="_blank" rel="noopener">영상 열기 ↗</a></div><button class="steps-toggle" type="button" aria-expanded="true" aria-controls="steps-06"><span class="st-label">실행 1·2·3단계</span><span class="st-state">접기</span></button><div class="steps" id="steps-06"><ol><li><span class="step-num">1</span><div class="step-body"><span class="who who-pickle">피클</span><p>샘플 2종 제작 — ① 택배 주문서 엑셀 → 발주서·마진표 1클릭 변환기 ② 현장 견적서·영수증 자동 합산기. 실제로 작동하는 HTML 파일로 만들어 링크로 전달</p></div></li><li><span class="step-num">2</span><div class="step-body"><span class="who who-owner">대표님</span><p>수지·죽전 주변 1인 사장님(인테리어·철거·청소·설비·학원) 10곳과 4번 방 농가·셀러 5곳에 &#x27;지금 쓰시는 양식 한 장만 보내주시면 테스트용 먼저 만들어 보여드립니다&#x27; 문자·카톡</p></div></li><li><span class="step-num">3</span><div class="step-body"><span class="who who-money">실전 수익</span><p>샘플을 보고 &#x27;우리 것도 이렇게&#x27; 하는 1곳과 15만~25만 원 제작 계약 → 납품 후 양식이 바뀔 때 월 3만~5만 원 유지보수, 5곳이면 매달 15만~25만 원이 반복</p></div></li></ol></div><p class="caution"><span aria-hidden="true">⚠</span> ① &#x27;AI 프로그램 만들어 드립니다&#x27;라고 하면 사장님은 못 알아듣고 돈을 안 냅니다. &#x27;매일 30분 걸리던 엑셀·견적서 정리, 클릭 한 번에 5초&#x27;로만 말하세요. ② 로그인·DB·서버가 필요한 ERP를 수주하면 유지보수 지옥입니다 — 파일을 넣으면 표·PDF가 나오는 단일 기능 도구만. ③ 고객이 실제로 쓰는 양식(엑셀 1장)을 먼저 받아 그 양식 그대로 만들어야 합니다. ④ 고객 이름·연락처·카드번호가 들어간 파일은 받은 자리에서만 처리하고 저장하지 않는다고 먼저 약속하세요. ⑤ 정산이 본인 명의로 잡히면 소득에 반영됩니다. ⑥ 첫 건은 무료 샘플로 보여주고, 본 제작부터 15만 원을 받는 순서가 안전합니다.</p></article>
+<article class="card" data-cat="기타" data-search="스레드 고민 검색 + 고단가 cpa·영업 매칭 — 상담 db 2.3만~7.5만, 계약 성사 10만~50만 내 피드에 글을 올려 팔로워를 기다리는 대신, 스레드 검색창에서 방금 &#x27;돈 쓸 고민&#x27;을 올린 사람을 찾아가 해결 댓글로 답하고 내 링크를 붙이는 방식. 댓글이 상담 신청으로 이어지면 cpa 건당 2.3만~7.5만 원이 바로 정산되고(애드팟·리케어애드 실단가), 커넥트인 같은 성과 기반 영업 매칭이나 우리 1·2번 방 상품과 직결되면 건당 15만~50만 원이 됩니다. 하루 3~5건, 진짜 고민 글에만 맞춤 조언을 붙이는 것이 계정을 지키면서 오늘 첫 클릭을 만드는 방법입니다. 기타 ① 단순 피드 글쓰기는 팔로워 0명이면 조회가 안 됩니다 — 검색으로 찾아가 댓글을 다는 방식이어야 합니다. ② 같은 링크·문구를 도배하면 스레드가 스팸으로 계정을 제한합니다. 하루 3~5건, 글마다 다른 내용으로. ③ 억지로 끌어온 db는 광고주 미승인으로 0원 처리됩니다. ④ 출금 때 본인인증·3.3% 원천징수가 붙고 정산이 본인 명의로 잡히면 소득에 반영됩니다 — 신용회복 완료 전에는 소액만. ⑤ &#x27;하루 30만&#x27; 류 고액 강의·단톡방은 이 구조와 무관합니다. ⑥ 보험·장기렌트·상조 캠페인은 본인 제외 업종이니 목록에서 빼세요. 스레드 threads cpa 애드팟 리케어애드 커넥트인 상담db 리드매칭 무자본 영업 고단가 당일 현금 댓글 영업 자본 0원 4대보험 x 사업자 없이 시작 오늘 첫 클릭 가능 보험·렌트·상조 제외 원대표 당근 부업으로 건물주 확인 구간 14:21~14:38 — 스레드 키워드 검색으로 &#x27;자기 고민을 적어놓고 있는 글&#x27;을 찾아 해결 댓글로 연결. 단가는 애드팟(adpot.kr/pc/camp/camp_cpa.html)·리케어애드(recaread.co.kr)·커넥트인(connect-in.kr) 실단가로 교차 확인 14:21 스레드에서 &#x27;고민을 적어놓은 글&#x27;을 검색해 해결 댓글로 연결하는 장면 피클 오늘 스레드에서 인테리어·철거·개인회생·폐업·매장 홍보 고민 글 3~5건을 찾아, 글마다 다른 맞춤 조언 + 내 링크 1개를 붙인 댓글 초안을 만들어 보고 대표님 애드팟·리케어애드·커넥트인 중 1곳 무료 가입(본인인증만) 후 추적 링크 받기. 보험·장기렌트·상조 캠페인은 제외 실전 수익 컨펌한 댓글 3~5건을 @yaaho8585로 게시 → 상담 신청 1건 승인 시 2.3만~7.5만 원 즉시 정산, 계약 성사로 이어지면 15만~50만 원+" id="item-05"><div class="card-top"><div class="num">#05</div><div class="meta"><span class="tag cat-etc">기타</span><span class="date">2026-12-03</span></div></div><h2 class="card-title">스레드 고민 검색 + 고단가 CPA·영업 매칭 — 상담 DB 2.3만~7.5만, 계약 성사 10만~50만</h2><p class="summary">내 피드에 글을 올려 팔로워를 기다리는 대신, 스레드 검색창에서 방금 &#x27;돈 쓸 고민&#x27;을 올린 사람을 찾아가 해결 댓글로 답하고 내 링크를 붙이는 방식. 댓글이 상담 신청으로 이어지면 CPA 건당 2.3만~7.5만 원이 바로 정산되고(애드팟·리케어애드 실단가), 커넥트인 같은 성과 기반 영업 매칭이나 우리 1·2번 방 상품과 직결되면 건당 15만~50만 원이 됩니다. 하루 3~5건, 진짜 고민 글에만 맞춤 조언을 붙이는 것이 계정을 지키면서 오늘 첫 클릭을 만드는 방법입니다.</p><ul class="conds"><li>자본 0원</li><li>4대보험 X</li><li>사업자 없이 시작</li><li>오늘 첫 클릭 가능</li><li>보험·렌트·상조 제외</li></ul><div class="source"><span class="src-kind">유튜브</span><a class="src-link" href="https://www.youtube.com/watch?v=vbLH23LkDWQ" target="_blank" rel="noopener">원대표 — 당근 부업으로 건물주</a><a class="btn-ghost" href="https://www.youtube.com/watch?v=vbLH23LkDWQ" target="_blank" rel="noopener">영상 열기 ↗</a></div><button class="steps-toggle detail-toggle" type="button" aria-expanded="false" aria-controls="detail-05"><span class="st-label">핵심 장면 · 실행 1·2·3단계</span><span class="st-state">펼치기</span></button><div class="detail closed" id="detail-05"><div class="ts-block"><div class="block-title">핵심 장면 바로가기 <span class="block-hint">누르면 영상의 그 장면부터 열립니다</span></div><div class="ts-list"><a class="ts" href="https://www.youtube.com/watch?v=vbLH23LkDWQ&amp;t=861s" target="_blank" rel="noopener" aria-label="14:21 스레드에서 &#x27;고민을 적어놓은 글&#x27;을 검색해 해결 댓글로 연결하는 장면 로 이동"><span class="ts-time">14:21</span><span class="ts-label">스레드에서 &#x27;고민을 적어놓은 글&#x27;을 검색해 해결 댓글로 연결하는 장면</span><span class="ts-go" aria-hidden="true">▶</span></a></div></div><button class="steps-toggle" type="button" aria-expanded="true" aria-controls="steps-05"><span class="st-label">실행 1·2·3단계</span><span class="st-state">접기</span></button><div class="steps" id="steps-05"><ol><li><span class="step-num">1</span><div class="step-body"><span class="who who-pickle">피클</span><p>오늘 스레드에서 인테리어·철거·개인회생·폐업·매장 홍보 고민 글 3~5건을 찾아, 글마다 다른 맞춤 조언 + 내 링크 1개를 붙인 댓글 초안을 만들어 보고</p></div></li><li><span class="step-num">2</span><div class="step-body"><span class="who who-owner">대표님</span><p>애드팟·리케어애드·커넥트인 중 1곳 무료 가입(본인인증만) 후 추적 링크 받기. 보험·장기렌트·상조 캠페인은 제외</p></div></li><li><span class="step-num">3</span><div class="step-body"><span class="who who-money">실전 수익</span><p>컨펌한 댓글 3~5건을 @yaaho8585로 게시 → 상담 신청 1건 승인 시 2.3만~7.5만 원 즉시 정산, 계약 성사로 이어지면 15만~50만 원+</p></div></li></ol></div><p class="caution"><span aria-hidden="true">⚠</span> ① 단순 피드 글쓰기는 팔로워 0명이면 조회가 안 됩니다 — 검색으로 찾아가 댓글을 다는 방식이어야 합니다. ② 같은 링크·문구를 도배하면 스레드가 스팸으로 계정을 제한합니다. 하루 3~5건, 글마다 다른 내용으로. ③ 억지로 끌어온 DB는 광고주 미승인으로 0원 처리됩니다. ④ 출금 때 본인인증·3.3% 원천징수가 붙고 정산이 본인 명의로 잡히면 소득에 반영됩니다 — 신용회복 완료 전에는 소액만. ⑤ &#x27;하루 30만&#x27; 류 고액 강의·단톡방은 이 구조와 무관합니다. ⑥ 보험·장기렌트·상조 캠페인은 본인 제외 업종이니 목록에서 빼세요.</p></div></article>
+<article class="card" data-cat="AI 대행" data-search="네이버 플레이스 월 구독 관리 대행 — 40곳이면 본사 월 1,000만 + &#x27;가게 드라마&#x27; 1분 쇼츠 업셀 동네 가게·전문직 사장님의 네이버 플레이스와 블로그를 매달 관리해 주고 월 30만 원을 받는 구독형 대행. 세팅·소식·사진·메뉴·리뷰 답글·월간 리포트는 피클이 초안을 만들고 대표님이 검수하며, 영업사원이 계약만 가져오는 조직형 구조로 확장됩니다. 이미 대행사에 사기 당한 사장님이 많아 &#x27;전화·선결제·장기약정·순위보장 없음&#x27;이 곧 영업 무기가 됩니다. 여기에 남의 드라마를 요약하는 대신 사장님의 창업·인생 스토리를 기승전결 1분 쇼츠로 만들어 주는 &#x27;가게 드라마&#x27;를 붙이면, 플레이스 대행사가 못 하는 객단가 25만 원짜리 상품이 생기고 해지도 막힙니다. ai 대행 ① 상위노출 보장은 법적으로도 사실상 불가 — 네이버 공지가 직접 &#x27;보장 불가&#x27;라 명시합니다. ② 선결제·1~2년 약정·위약금은 절대 받지 마세요. 시장 피해가 전부 그 구조입니다(396만 원 12개월 일괄결제, 3년 약정 237만 원 사례). ③ 리뷰 조작·매크로 트래픽·체류시간 프로그램은 계정 정지·순위 폭락으로 끝납니다. 네이버 스팸 18유형(2026-07-06)이 &#x27;저품질 대량생성·스크래핑·키워드 반복&#x27;을 노출 제외 대상으로 명시. ai 활용 자체는 불이익이 아니지만 같은 틀로 대량 찍어내면 걸립니다. ④ 사장님 네이버 아이디·비밀번호는 받지 말고 스마트플레이스 &#x27;멤버 초대&#x27; 권한만 받으세요. ⑤ 월 30만 원×2곳만 잡혀도 연 720만 원 소득 — 기초수급 유지와 양립하지 않으니 3곳(월 90만) 전에 사업자·수급 정리를 먼저 결정해야 합니다. ⑥ 전문직(병원·법무·세무)은 의료법 제56조·추천보증 심사지침 때문에 치료효과·전후사진·후기 광고가 막힙니다. 그 업종은 정보·사진·소식만 다루세요. ⑦ &#x27;가게 드라마&#x27;는 반드시 사장님 본인의 사진·인터뷰로만 만드세요. 남의 드라마·영화를 요약·편집하면 저작권 침해이고, ai로 실제 매장과 다른 이미지를 만들면 네이버가 &#x27;사실로 오인되는 생성 이미지&#x27;로 노출 제외할 수 있습니다. 직원·손님 얼굴은 동의 후 사용, 배경음악은 유튜브 오디오 라이브러리 등 무료 라이선스만, &#x27;1등·최고·보장&#x27; 같은 표현은 표시광고법 위반 소지가 있어 빼세요. 병원·법무·세무는 의료법·변호사법상 광고 제한이 있어 스토리형도 치료효과·승소·절세 보장 표현은 금지입니다. 네이버 플레이스 블로그 대행 월 구독 소상공인 전문직 영업 조직 수당 배분 월 1000만 리뷰 관리 소식 발행 ai 대행 가게 드라마 1분 쇼츠 업셀 인터뷰 자본 0원 4대보험 x 월 반복 수익 사업자 없이 첫 계약 가능 가게 드라마로 객단가 25만 업셀 돈 버는 이야기ㅣ머니덕 네이버 플레이스 부업으로 월 200 버는 법 2025-01-20 · 8:19 · 조회 6,815 · 좋아요 145 · 구독 950 / 전문직 시세는 &#x27;브랜딩 없는 병원마케팅은 이쁜 쓰레기&#x27; 영상(ba8rqgm-uiy, 2025-02-24, 18:23, 조회 2,615)에서 교차 확인 02:02 세팅 1시간 = 30만 원, 주 2~3시간 관리로 월 100만 원(발표자 주장) 02:10 업체 5~6곳 맡으면 주 10시간으로 월 300~500만 원 — 40곳 조직 구조의 근거 02:34 지역 편차 — 강남 카페는 포화, 지방·골프장·에어컨 업체는 아직 미최적화(수지·죽전 같은 외곽이 기회) 04:11 학원 사례 — 1페이지 상승으로 원생 1명(35만 원)이면 세팅 1시간이 남는 계산(roi 제안법) 05:06 대행사가 미움받는 이유 — 상시채용·짧은 근속·다수 업체 관리 → &#x27;개인에게 맡기는 게 이득&#x27; 06:38 [전문직 시세] 플레이스 월 관리 30만~90만 원 — 30만 원이 시장 하단이라는 확인 10:58 [전문직 시세] 플레이스 순위 관리는 최소 50만 원 — 30만 원은 시장 하단 피클 오늘 반경 3km 업종 10곳(미용실·세척·카페 중 1개)을 골라 &#x27;옆 1등 가게 vs 사장님 가게&#x27; 100점 진단표 1장을 만듭니다. 항목: 기본정보 25·사진 25·소식 20·리뷰 답글 20·대표키워드 노출 10. 점수와 &#x27;이번 달 고칠 3가지&#x27;만 넣고 순위 보장 문구는 넣지 않습니다. 대표님 전화 대신 리포트를 들고 방문해 3분만 설명합니다. &quot;전화·선결제·장기약정·순위 보장 없습니다. 세팅 15만 원 1회, 월 관리 30만 원, 월 단위 해지.&quot; 첫 소식 1건은 무료로 올려 드리며 결과를 보여줍니다. 실전 수익 1곳 계약 = 세팅 15만 + 첫 달 30만 = 45만 원 입금(혼자 영업 시 전액). 2주 뒤 조회·전화 클릭·저장 리포트로 월 관리 전환. 그 뒤 영업사원 1명을 붙여 3곳을 맡기고 수당(앞단 20만+유지 5만)을 실제로 지급해 구조를 증명합니다. 실전 수익 3개월 뒤 업셀 — &#x27;가게 드라마&#x27; 1분 쇼츠. 20분 인터뷰 1회로 1편 25만 원(3편 60만 원), 영업사원 몫 편당 10만 원. 월 30만 구독 + 드라마 3편이면 한 곳에서 연 420만 원이고, 쇼츠는 플레이스 소식·인스타·유튜브·당근에 그대로 재활용됩니다." id="item-04"><div class="card-top"><div class="num">#04</div><div class="meta"><span class="tag cat-ai">AI 대행</span><span class="date">2026-12-02</span></div></div><h2 class="card-title">네이버 플레이스 월 구독 관리 대행 — 40곳이면 본사 월 1,000만 + &#x27;가게 드라마&#x27; 1분 쇼츠 업셀</h2><p class="summary">동네 가게·전문직 사장님의 네이버 플레이스와 블로그를 매달 관리해 주고 월 30만 원을 받는 구독형 대행. 세팅·소식·사진·메뉴·리뷰 답글·월간 리포트는 피클이 초안을 만들고 대표님이 검수하며, 영업사원이 계약만 가져오는 조직형 구조로 확장됩니다. 이미 대행사에 사기 당한 사장님이 많아 &#x27;전화·선결제·장기약정·순위보장 없음&#x27;이 곧 영업 무기가 됩니다. 여기에 남의 드라마를 요약하는 대신 사장님의 창업·인생 스토리를 기승전결 1분 쇼츠로 만들어 주는 &#x27;가게 드라마&#x27;를 붙이면, 플레이스 대행사가 못 하는 객단가 25만 원짜리 상품이 생기고 해지도 막힙니다.</p><ul class="conds"><li>자본 0원</li><li>4대보험 X</li><li>월 반복 수익</li><li>사업자 없이 첫 계약 가능</li><li>가게 드라마로 객단가 25만 업셀</li></ul><div class="source"><span class="src-kind">유튜브</span><a class="src-link" href="https://www.youtube.com/watch?v=atCgXUhg1bo" target="_blank" rel="noopener">돈 버는 이야기ㅣ머니덕 — 네이버 플레이스 부업으로 월 200 버는 법</a><a class="btn-ghost" href="https://www.youtube.com/watch?v=atCgXUhg1bo" target="_blank" rel="noopener">영상 열기 ↗</a></div><button class="steps-toggle detail-toggle" type="button" aria-expanded="false" aria-controls="detail-04"><span class="st-label">핵심 장면 · 실행 1·2·3단계</span><span class="st-state">펼치기</span></button><div class="detail closed" id="detail-04"><div class="ts-block"><div class="block-title">핵심 장면 바로가기 <span class="block-hint">누르면 영상의 그 장면부터 열립니다</span></div><div class="ts-list"><a class="ts" href="https://www.youtube.com/watch?v=atCgXUhg1bo&amp;t=122s" target="_blank" rel="noopener" aria-label="02:02 세팅 1시간 = 30만 원, 주 2~3시간 관리로 월 100만 원(발표자 주장) 로 이동"><span class="ts-time">02:02</span><span class="ts-label">세팅 1시간 = 30만 원, 주 2~3시간 관리로 월 100만 원(발표자 주장)</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=atCgXUhg1bo&amp;t=130s" target="_blank" rel="noopener" aria-label="02:10 업체 5~6곳 맡으면 주 10시간으로 월 300~500만 원 — 40곳 조직 구조의 근거 로 이동"><span class="ts-time">02:10</span><span class="ts-label">업체 5~6곳 맡으면 주 10시간으로 월 300~500만 원 — 40곳 조직 구조의 근거</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=atCgXUhg1bo&amp;t=154s" target="_blank" rel="noopener" aria-label="02:34 지역 편차 — 강남 카페는 포화, 지방·골프장·에어컨 업체는 아직 미최적화(수지·죽전 같은 외곽이 기회) 로 이동"><span class="ts-time">02:34</span><span class="ts-label">지역 편차 — 강남 카페는 포화, 지방·골프장·에어컨 업체는 아직 미최적화(수지·죽전 같은 외곽이 기회)</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=atCgXUhg1bo&amp;t=251s" target="_blank" rel="noopener" aria-label="04:11 학원 사례 — 1페이지 상승으로 원생 1명(35만 원)이면 세팅 1시간이 남는 계산(ROI 제안법) 로 이동"><span class="ts-time">04:11</span><span class="ts-label">학원 사례 — 1페이지 상승으로 원생 1명(35만 원)이면 세팅 1시간이 남는 계산(ROI 제안법)</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=atCgXUhg1bo&amp;t=306s" target="_blank" rel="noopener" aria-label="05:06 대행사가 미움받는 이유 — 상시채용·짧은 근속·다수 업체 관리 → &#x27;개인에게 맡기는 게 이득&#x27; 로 이동"><span class="ts-time">05:06</span><span class="ts-label">대행사가 미움받는 이유 — 상시채용·짧은 근속·다수 업체 관리 → &#x27;개인에게 맡기는 게 이득&#x27;</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=Ba8rqGm-uiY&amp;t=398s" target="_blank" rel="noopener" aria-label="06:38 [전문직 시세] 플레이스 월 관리 30만~90만 원 — 30만 원이 시장 하단이라는 확인 로 이동"><span class="ts-time">06:38</span><span class="ts-label">[전문직 시세] 플레이스 월 관리 30만~90만 원 — 30만 원이 시장 하단이라는 확인</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=Ba8rqGm-uiY&amp;t=658s" target="_blank" rel="noopener" aria-label="10:58 [전문직 시세] 플레이스 순위 관리는 최소 50만 원 — 30만 원은 시장 하단 로 이동"><span class="ts-time">10:58</span><span class="ts-label">[전문직 시세] 플레이스 순위 관리는 최소 50만 원 — 30만 원은 시장 하단</span><span class="ts-go" aria-hidden="true">▶</span></a></div></div><button class="steps-toggle" type="button" aria-expanded="true" aria-controls="steps-04"><span class="st-label">실행 1·2·3단계</span><span class="st-state">접기</span></button><div class="steps" id="steps-04"><ol><li><span class="step-num">1</span><div class="step-body"><span class="who who-pickle">피클</span><p>오늘 반경 3km 업종 10곳(미용실·세척·카페 중 1개)을 골라 &#x27;옆 1등 가게 vs 사장님 가게&#x27; 100점 진단표 1장을 만듭니다. 항목: 기본정보 25·사진 25·소식 20·리뷰 답글 20·대표키워드 노출 10. 점수와 &#x27;이번 달 고칠 3가지&#x27;만 넣고 순위 보장 문구는 넣지 않습니다.</p></div></li><li><span class="step-num">2</span><div class="step-body"><span class="who who-owner">대표님</span><p>전화 대신 리포트를 들고 방문해 3분만 설명합니다. &quot;전화·선결제·장기약정·순위 보장 없습니다. 세팅 15만 원 1회, 월 관리 30만 원, 월 단위 해지.&quot; 첫 소식 1건은 무료로 올려 드리며 결과를 보여줍니다.</p></div></li><li><span class="step-num">3</span><div class="step-body"><span class="who who-money">실전 수익</span><p>1곳 계약 = 세팅 15만 + 첫 달 30만 = 45만 원 입금(혼자 영업 시 전액). 2주 뒤 조회·전화 클릭·저장 리포트로 월 관리 전환. 그 뒤 영업사원 1명을 붙여 3곳을 맡기고 수당(앞단 20만+유지 5만)을 실제로 지급해 구조를 증명합니다.</p></div></li><li><span class="step-num">4</span><div class="step-body"><span class="who who-money">실전 수익</span><p>3개월 뒤 업셀 — &#x27;가게 드라마&#x27; 1분 쇼츠. 20분 인터뷰 1회로 1편 25만 원(3편 60만 원), 영업사원 몫 편당 10만 원. 월 30만 구독 + 드라마 3편이면 한 곳에서 연 420만 원이고, 쇼츠는 플레이스 소식·인스타·유튜브·당근에 그대로 재활용됩니다.</p></div></li></ol></div><p class="caution"><span aria-hidden="true">⚠</span> ① 상위노출 보장은 법적으로도 사실상 불가 — 네이버 공지가 직접 &#x27;보장 불가&#x27;라 명시합니다. ② 선결제·1~2년 약정·위약금은 절대 받지 마세요. 시장 피해가 전부 그 구조입니다(396만 원 12개월 일괄결제, 3년 약정 237만 원 사례). ③ 리뷰 조작·매크로 트래픽·체류시간 프로그램은 계정 정지·순위 폭락으로 끝납니다. 네이버 스팸 18유형(2026-07-06)이 &#x27;저품질 대량생성·스크래핑·키워드 반복&#x27;을 노출 제외 대상으로 명시. AI 활용 자체는 불이익이 아니지만 같은 틀로 대량 찍어내면 걸립니다. ④ 사장님 네이버 아이디·비밀번호는 받지 말고 스마트플레이스 &#x27;멤버 초대&#x27; 권한만 받으세요. ⑤ 월 30만 원×2곳만 잡혀도 연 720만 원 소득 — 기초수급 유지와 양립하지 않으니 3곳(월 90만) 전에 사업자·수급 정리를 먼저 결정해야 합니다. ⑥ 전문직(병원·법무·세무)은 의료법 제56조·추천보증 심사지침 때문에 치료효과·전후사진·후기 광고가 막힙니다. 그 업종은 정보·사진·소식만 다루세요. ⑦ &#x27;가게 드라마&#x27;는 반드시 사장님 본인의 사진·인터뷰로만 만드세요. 남의 드라마·영화를 요약·편집하면 저작권 침해이고, AI로 실제 매장과 다른 이미지를 만들면 네이버가 &#x27;사실로 오인되는 생성 이미지&#x27;로 노출 제외할 수 있습니다. 직원·손님 얼굴은 동의 후 사용, 배경음악은 유튜브 오디오 라이브러리 등 무료 라이선스만, &#x27;1등·최고·보장&#x27; 같은 표현은 표시광고법 위반 소지가 있어 빼세요. 병원·법무·세무는 의료법·변호사법상 광고 제한이 있어 스토리형도 치료효과·승소·절세 보장 표현은 금지입니다.</p></div></article>
+<article class="card" data-cat="AI 대행" data-search="스레드(threads) 계정 운영 대행 — 동네 가게·1인 사업자, 인스타 dm 직거래 월 20~30만 동네 가게·1인 사업자의 스레드 계정을 대신 운영하며 월 20편 안팎의 글을 올려주고 월 20~33만 원을 받는 모델. 크몽에 같은 상품이 이미 팔리고 있어 시세가 확인됩니다(테스트 1편 2만 원 · 2주 시험 16.9만 원 · 월 30편 30만 원). 첫 고객은 &#x27;첫 글 1편 무료&#x27;로 잡고, 두 번째 계약부터는 인스타 dm·카톡 직거래로 크몽 수수료 없이 받습니다. 글·카드 이미지·한 달 주제표·월말 리포트는 피클이, 계정 권한·고객 소통·영업은 대표님이 맡습니다. ai 대행 ① &#x27;월 300만&#x27; 류 후기는 대행사·팀 기준입니다. 1인 초보가 실제로 받는 시세는 월 20~33만 원이니 단가를 과하게 부르지 마세요. ② 팔로워·좋아요 구매 대행은 메타 계정 정지 위험이 커서 하지 않습니다. 고객 계정으로 발행하고, 비밀번호 대신 &#x27;관리자 초대&#x27; 권한만 받으세요. ③ 인스타 dm 대량 발송은 스팸 제한에 걸립니다 — 하루 10~15곳, 무료 글 1편을 붙여서만. ④ 크몽은 수수료 4.5% + 원천징수 3.3%, 직거래는 계좌이체입니다. 정산이 본인 명의로 잡히면 소득에 반영되니 신용회복 완료 전 한 달은 소액·현금으로만 확인하세요. 스레드 threads sns 운영 대행 소상공인 글쓰기 ai 글쓰기 dm 영업 직거래 월정액 크몽 시세 자본 0원 4대보험 x 사업자 없이 직거래 가능 첫 현금 1~2주 마케터은진 자영업자 스레드 마케팅의 정석. 이거면 충분합니다. 2025.8.25 · 부산 스미다 김태희 대표 인터뷰(20:44) · 조회 1.4만 · 구독자 1.19만 · 좋아요 281 07:26 q4. 브랜드 계정 vs 대표 개인 계정 — 대행을 맡길 때 어느 계정으로 시작할지 14:04 q8. 하루에 몇 개를 올리시나요 — 발행량이 곧 월 단가(주 5회 20편 / 매일 30편) 16:00 q9. 글 쓸 때 ai를 활용하시나요 — 피클이 초안을 잡는 근거 구간 피클 업종 3개(카페·미용실·세차/세척) 샘플 제작 — &#x27;한 달 주제표 20칸 + 글 3편 + 카드 이미지 3장&#x27; + 견적서(2주 16.9만 · 한 달 29.9만) + 손님 질문지·dm 문구 대표님 스레드 계정 1개 정리(프로필·고정 소개글) 후 수지·죽전·동천 반경 3km 업종 30곳 리스트 → 하루 10~15곳에 &#x27;첫 글 1편 무료로 써서 보여드립니다&#x27; dm·카톡, 답장 온 곳만 통화 실전 수익 2주 시험 16.9만 원 계약 → 피클이 주 5회 14편 발행·카드 이미지, 대표님은 대표 말투로 댓글·dm 응대 → 2주 뒤 조회·저장·프로필 클릭 리포트로 월 29.9만 재계약, 3곳이면 월 90만" id="item-03"><div class="card-top"><div class="num">#03</div><div class="meta"><span class="tag cat-ai">AI 대행</span><span class="date">2026-12-01</span></div></div><h2 class="card-title">스레드(Threads) 계정 운영 대행 — 동네 가게·1인 사업자, 인스타 DM 직거래 월 20~30만</h2><p class="summary">동네 가게·1인 사업자의 스레드 계정을 대신 운영하며 월 20편 안팎의 글을 올려주고 월 20~33만 원을 받는 모델. 크몽에 같은 상품이 이미 팔리고 있어 시세가 확인됩니다(테스트 1편 2만 원 · 2주 시험 16.9만 원 · 월 30편 30만 원). 첫 고객은 &#x27;첫 글 1편 무료&#x27;로 잡고, 두 번째 계약부터는 인스타 DM·카톡 직거래로 크몽 수수료 없이 받습니다. 글·카드 이미지·한 달 주제표·월말 리포트는 피클이, 계정 권한·고객 소통·영업은 대표님이 맡습니다.</p><ul class="conds"><li>자본 0원</li><li>4대보험 X</li><li>사업자 없이 직거래 가능</li><li>첫 현금 1~2주</li></ul><div class="source"><span class="src-kind">유튜브</span><a class="src-link" href="https://www.youtube.com/watch?v=TpOw8K6KCNQ" target="_blank" rel="noopener">마케터은진 — 자영업자 스레드 마케팅의 정석. 이거면 충분합니다.</a><a class="btn-ghost" href="https://www.youtube.com/watch?v=TpOw8K6KCNQ" target="_blank" rel="noopener">영상 열기 ↗</a></div><button class="steps-toggle detail-toggle" type="button" aria-expanded="false" aria-controls="detail-03"><span class="st-label">핵심 장면 · 실행 1·2·3단계</span><span class="st-state">펼치기</span></button><div class="detail closed" id="detail-03"><div class="ts-block"><div class="block-title">핵심 장면 바로가기 <span class="block-hint">누르면 영상의 그 장면부터 열립니다</span></div><div class="ts-list"><a class="ts" href="https://www.youtube.com/watch?v=TpOw8K6KCNQ&amp;t=446s" target="_blank" rel="noopener" aria-label="07:26 Q4. 브랜드 계정 VS 대표 개인 계정 — 대행을 맡길 때 어느 계정으로 시작할지 로 이동"><span class="ts-time">07:26</span><span class="ts-label">Q4. 브랜드 계정 VS 대표 개인 계정 — 대행을 맡길 때 어느 계정으로 시작할지</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=TpOw8K6KCNQ&amp;t=844s" target="_blank" rel="noopener" aria-label="14:04 Q8. 하루에 몇 개를 올리시나요 — 발행량이 곧 월 단가(주 5회 20편 / 매일 30편) 로 이동"><span class="ts-time">14:04</span><span class="ts-label">Q8. 하루에 몇 개를 올리시나요 — 발행량이 곧 월 단가(주 5회 20편 / 매일 30편)</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=TpOw8K6KCNQ&amp;t=960s" target="_blank" rel="noopener" aria-label="16:00 Q9. 글 쓸 때 AI를 활용하시나요 — 피클이 초안을 잡는 근거 구간 로 이동"><span class="ts-time">16:00</span><span class="ts-label">Q9. 글 쓸 때 AI를 활용하시나요 — 피클이 초안을 잡는 근거 구간</span><span class="ts-go" aria-hidden="true">▶</span></a></div></div><button class="steps-toggle" type="button" aria-expanded="true" aria-controls="steps-03"><span class="st-label">실행 1·2·3단계</span><span class="st-state">접기</span></button><div class="steps" id="steps-03"><ol><li><span class="step-num">1</span><div class="step-body"><span class="who who-pickle">피클</span><p>업종 3개(카페·미용실·세차/세척) 샘플 제작 — &#x27;한 달 주제표 20칸 + 글 3편 + 카드 이미지 3장&#x27; + 견적서(2주 16.9만 · 한 달 29.9만) + 손님 질문지·DM 문구</p></div></li><li><span class="step-num">2</span><div class="step-body"><span class="who who-owner">대표님</span><p>스레드 계정 1개 정리(프로필·고정 소개글) 후 수지·죽전·동천 반경 3km 업종 30곳 리스트 → 하루 10~15곳에 &#x27;첫 글 1편 무료로 써서 보여드립니다&#x27; DM·카톡, 답장 온 곳만 통화</p></div></li><li><span class="step-num">3</span><div class="step-body"><span class="who who-money">실전 수익</span><p>2주 시험 16.9만 원 계약 → 피클이 주 5회 14편 발행·카드 이미지, 대표님은 대표 말투로 댓글·DM 응대 → 2주 뒤 조회·저장·프로필 클릭 리포트로 월 29.9만 재계약, 3곳이면 월 90만</p></div></li></ol></div><p class="caution"><span aria-hidden="true">⚠</span> ① &#x27;월 300만&#x27; 류 후기는 대행사·팀 기준입니다. 1인 초보가 실제로 받는 시세는 월 20~33만 원이니 단가를 과하게 부르지 마세요. ② 팔로워·좋아요 구매 대행은 메타 계정 정지 위험이 커서 하지 않습니다. 고객 계정으로 발행하고, 비밀번호 대신 &#x27;관리자 초대&#x27; 권한만 받으세요. ③ 인스타 DM 대량 발송은 스팸 제한에 걸립니다 — 하루 10~15곳, 무료 글 1편을 붙여서만. ④ 크몽은 수수료 4.5% + 원천징수 3.3%, 직거래는 계좌이체입니다. 정산이 본인 명의로 잡히면 소득에 반영되니 신용회복 완료 전 한 달은 소액·현금으로만 확인하세요.</p></div></article>
+<article class="card" data-cat="AI 대행" data-search="숨고 고수 — 매장·숏폼 영상 제작 대행 (로고 디자이너가 월 20만→700만) 숨고에 &#x27;고수&#x27;로 등록해 지역 업체·소상공인의 매장 소개·릴스·쇼츠 영상 제작 견적을 보내는 모델. 고객이 요청서를 먼저 올리고 고수가 골라 견적을 내는 구조라, 광고비 0원으로 이미 살 준비가 된 손님에게만 제안합니다. 제작은 피클(ai 자막·컷편집·썸네일)이, 상담과 클로징은 대표님이 맡습니다. ai 대행 견적 캐시는 고객이 한 번 열람하면 환불되지 않습니다. 하루 30건씩 보내 한 달 134만 원을 캐시로 날린 3년차 고수 사례가 있으니, 견적이 5개 이하인 요청서에만 소액으로 시작하세요. 정산은 본인 명의 계좌·3.3% 원천징수입니다. 숨고 고수 영상 제작 숏폼 릴스 매장 영상 소상공인 리뷰 견적 자본 0원(캐시 5만 원 소액) 4대보험 x 사업자 없이 고수 등록 가능 숨고 고수센터 고수의 한 수 ep.04 루이스 고수 2편 — 월 매출 20만 원에서 월 700만 원 2025.2.19 · 비전공자 로고 디자이너가 숨고 하나로 월 매출 35배 01:04 월 20만 원 → 숨고 후 월 500만·최대 700만 (비전공자 로고 디자이너) 01:37 숨고 장점 2가지 — 원하는 고객만 골라 작업, 완료 누르면 수수료 없이 바로 정산 03:58 리뷰 0개 탈출 — &#x27;외부 리뷰&#x27;로 지인 3명 리뷰부터, 1·2·3개마다 고용 확률 상승 05:12 리뷰 이벤트(5만 원 할인)로 리뷰 344개·고용 377회 만든 방법 02:16 숨고 공식 특강 · 합격 견적 예시 — 작업 사진·가격·진행 방식·&#x27;추가 비용 없음&#x27;까지 메뉴판처럼 04:08 숨고 공식 특강 · 가격 낮추기는 정답 아님 — 만 원까지 내려도 거래 안 되고 신뢰도만 떨어짐 06:12 숨고 공식 특강 · 예약 날짜까지 제시해 고객이 &#x27;선택만&#x27; 하게 만들기 피클 포트폴리오 3편(더포레스트 웨딩홀·마지모우 카페·스마트 크린 시연) 15초 세로 영상 + 숨고 서비스 문구와 견적 템플릿(서비스·가격·진행방식·일정·추가비용 5요소) + 외부 리뷰 요청 문구 제작 대표님 숨고 고수 등록(휴대폰 본인인증) → 대표서비스 &#x27;영상 촬영·편집 / sns 콘텐츠 제작&#x27;, 활동지역 수지·용인·성남·수원 20km. 웹사이트에서 캐시 5만 원 충전(앱 인앱결제는 30% 수수료) 실전 수익 첫날 요청서 20건은 결제 없이 읽고 조건 맞는 3건만 견적 → 채팅·안심번호 통화로 클로징 → 숏폼 1편 10~30만 원, 납품 후 리뷰 요청(리뷰 5만 원 할인)으로 다음 견적 고용률 올리기" id="item-02"><div class="card-top"><div class="num">#02</div><div class="meta"><span class="tag cat-ai">AI 대행</span><span class="date">2026-11-30</span></div></div><h2 class="card-title">숨고 고수 — 매장·숏폼 영상 제작 대행 (로고 디자이너가 월 20만→700만)</h2><p class="summary">숨고에 &#x27;고수&#x27;로 등록해 지역 업체·소상공인의 매장 소개·릴스·쇼츠 영상 제작 견적을 보내는 모델. 고객이 요청서를 먼저 올리고 고수가 골라 견적을 내는 구조라, 광고비 0원으로 이미 살 준비가 된 손님에게만 제안합니다. 제작은 피클(AI 자막·컷편집·썸네일)이, 상담과 클로징은 대표님이 맡습니다.</p><ul class="conds"><li>자본 0원(캐시 5만 원 소액)</li><li>4대보험 X</li><li>사업자 없이 고수 등록 가능</li></ul><div class="source"><span class="src-kind">유튜브</span><a class="src-link" href="https://www.youtube.com/watch?v=G61Maywrd4w" target="_blank" rel="noopener">숨고 고수센터 — 고수의 한 수 EP.04 루이스 고수 2편 — 월 매출 20만 원에서 월 700만 원</a><a class="btn-ghost" href="https://www.youtube.com/watch?v=G61Maywrd4w" target="_blank" rel="noopener">영상 열기 ↗</a></div><button class="steps-toggle detail-toggle" type="button" aria-expanded="false" aria-controls="detail-02"><span class="st-label">핵심 장면 · 실행 1·2·3단계</span><span class="st-state">펼치기</span></button><div class="detail closed" id="detail-02"><div class="ts-block"><div class="block-title">핵심 장면 바로가기 <span class="block-hint">누르면 영상의 그 장면부터 열립니다</span></div><div class="ts-list"><a class="ts" href="https://www.youtube.com/watch?v=G61Maywrd4w&amp;t=64s" target="_blank" rel="noopener" aria-label="01:04 월 20만 원 → 숨고 후 월 500만·최대 700만 (비전공자 로고 디자이너) 로 이동"><span class="ts-time">01:04</span><span class="ts-label">월 20만 원 → 숨고 후 월 500만·최대 700만 (비전공자 로고 디자이너)</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=G61Maywrd4w&amp;t=97s" target="_blank" rel="noopener" aria-label="01:37 숨고 장점 2가지 — 원하는 고객만 골라 작업, 완료 누르면 수수료 없이 바로 정산 로 이동"><span class="ts-time">01:37</span><span class="ts-label">숨고 장점 2가지 — 원하는 고객만 골라 작업, 완료 누르면 수수료 없이 바로 정산</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=G61Maywrd4w&amp;t=238s" target="_blank" rel="noopener" aria-label="03:58 리뷰 0개 탈출 — &#x27;외부 리뷰&#x27;로 지인 3명 리뷰부터, 1·2·3개마다 고용 확률 상승 로 이동"><span class="ts-time">03:58</span><span class="ts-label">리뷰 0개 탈출 — &#x27;외부 리뷰&#x27;로 지인 3명 리뷰부터, 1·2·3개마다 고용 확률 상승</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=G61Maywrd4w&amp;t=312s" target="_blank" rel="noopener" aria-label="05:12 리뷰 이벤트(5만 원 할인)로 리뷰 344개·고용 377회 만든 방법 로 이동"><span class="ts-time">05:12</span><span class="ts-label">리뷰 이벤트(5만 원 할인)로 리뷰 344개·고용 377회 만든 방법</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=FOstXn6oIIY&amp;t=136s" target="_blank" rel="noopener" aria-label="02:16 숨고 공식 특강 · 합격 견적 예시 — 작업 사진·가격·진행 방식·&#x27;추가 비용 없음&#x27;까지 메뉴판처럼 로 이동"><span class="ts-time">02:16</span><span class="ts-label">숨고 공식 특강 · 합격 견적 예시 — 작업 사진·가격·진행 방식·&#x27;추가 비용 없음&#x27;까지 메뉴판처럼</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=FOstXn6oIIY&amp;t=248s" target="_blank" rel="noopener" aria-label="04:08 숨고 공식 특강 · 가격 낮추기는 정답 아님 — 만 원까지 내려도 거래 안 되고 신뢰도만 떨어짐 로 이동"><span class="ts-time">04:08</span><span class="ts-label">숨고 공식 특강 · 가격 낮추기는 정답 아님 — 만 원까지 내려도 거래 안 되고 신뢰도만 떨어짐</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=FOstXn6oIIY&amp;t=372s" target="_blank" rel="noopener" aria-label="06:12 숨고 공식 특강 · 예약 날짜까지 제시해 고객이 &#x27;선택만&#x27; 하게 만들기 로 이동"><span class="ts-time">06:12</span><span class="ts-label">숨고 공식 특강 · 예약 날짜까지 제시해 고객이 &#x27;선택만&#x27; 하게 만들기</span><span class="ts-go" aria-hidden="true">▶</span></a></div></div><button class="steps-toggle" type="button" aria-expanded="true" aria-controls="steps-02"><span class="st-label">실행 1·2·3단계</span><span class="st-state">접기</span></button><div class="steps" id="steps-02"><ol><li><span class="step-num">1</span><div class="step-body"><span class="who who-pickle">피클</span><p>포트폴리오 3편(더포레스트 웨딩홀·마지모우 카페·스마트 크린 시연) 15초 세로 영상 + 숨고 서비스 문구와 견적 템플릿(서비스·가격·진행방식·일정·추가비용 5요소) + 외부 리뷰 요청 문구 제작</p></div></li><li><span class="step-num">2</span><div class="step-body"><span class="who who-owner">대표님</span><p>숨고 고수 등록(휴대폰 본인인증) → 대표서비스 &#x27;영상 촬영·편집 / SNS 콘텐츠 제작&#x27;, 활동지역 수지·용인·성남·수원 20km. 웹사이트에서 캐시 5만 원 충전(앱 인앱결제는 30% 수수료)</p></div></li><li><span class="step-num">3</span><div class="step-body"><span class="who who-money">실전 수익</span><p>첫날 요청서 20건은 결제 없이 읽고 조건 맞는 3건만 견적 → 채팅·안심번호 통화로 클로징 → 숏폼 1편 10~30만 원, 납품 후 리뷰 요청(리뷰 5만 원 할인)으로 다음 견적 고용률 올리기</p></div></li></ol></div><p class="caution"><span aria-hidden="true">⚠</span> 견적 캐시는 고객이 한 번 열람하면 환불되지 않습니다. 하루 30건씩 보내 한 달 134만 원을 캐시로 날린 3년차 고수 사례가 있으니, 견적이 5개 이하인 요청서에만 소액으로 시작하세요. 정산은 본인 명의 계좌·3.3% 원천징수입니다.</p></div></article>
+<article class="card" data-cat="콘텐츠" data-search="크몽 무자본 판매 — 쇼츠·블로그·랜딩페이지 제작 대행 크몽에 쇼츠·블로그·랜딩페이지 제작 서비스를 올려 건당 수익을 받는 방식. 사입도, 광고비도 없이 실력(과 피클)만으로 시작하고, 사업자 없이 프리랜서로 판매·정산할 수 있습니다. 콘텐츠 신용회복 완료 전에는 정산 시점·명의를 먼저 확인하세요. 크몽 쇼츠 블로그 랜딩페이지 제작 대행 프리랜서 자본 0원 4대보험 x 사업자 없이 시작 가능 혜다나다 크몽 서비스 등록부터 2년 노하우 꿀팁까지 크몽 서비스 등록부터 2년 노하우 06:49 서비스 등록 꿀팁 (소형 틈새 키워드 · 홀수 가격 · 상위 5개 벤치마킹) 19:05 사업자등록/세금 (사업자 없이 프리랜서 판매·정산 가능) 21:08 주문 안 들어올 때 점검 포인트 3가지 피클 크몽 등록용 모바일 썸네일·상세페이지 이미지·판매 문구 10분 제작 (마지모우 샘플 포트폴리오 활용) 대표님 크몽 휴대폰 본인인증 후 서비스 등록 (초반 리뷰 2~3개 확보) 실전 수익 문의 들어오면 피클이 쇼츠·블로그·랜딩페이지 제작, 대표님은 고객 소통·전달 후 건당 수익" id="item-01"><div class="card-top"><div class="num">#01</div><div class="meta"><span class="tag cat-content">콘텐츠</span><span class="date">2026-11-27</span></div></div><h2 class="card-title">크몽 무자본 판매 — 쇼츠·블로그·랜딩페이지 제작 대행</h2><p class="summary">크몽에 쇼츠·블로그·랜딩페이지 제작 서비스를 올려 건당 수익을 받는 방식. 사입도, 광고비도 없이 실력(과 피클)만으로 시작하고, 사업자 없이 프리랜서로 판매·정산할 수 있습니다.</p><ul class="conds"><li>자본 0원</li><li>4대보험 X</li><li>사업자 없이 시작 가능</li></ul><div class="source"><span class="src-kind">유튜브</span><a class="src-link" href="https://www.youtube.com/watch?v=263g5NFE7GY" target="_blank" rel="noopener">혜다나다 — 크몽 서비스 등록부터 2년 노하우 꿀팁까지</a><a class="btn-ghost" href="https://www.youtube.com/watch?v=263g5NFE7GY" target="_blank" rel="noopener">영상 열기 ↗</a></div><button class="steps-toggle detail-toggle" type="button" aria-expanded="false" aria-controls="detail-01"><span class="st-label">핵심 장면 · 실행 1·2·3단계</span><span class="st-state">펼치기</span></button><div class="detail closed" id="detail-01"><div class="ts-block"><div class="block-title">핵심 장면 바로가기 <span class="block-hint">누르면 영상의 그 장면부터 열립니다</span></div><div class="ts-list"><a class="ts" href="https://www.youtube.com/watch?v=263g5NFE7GY&amp;t=409s" target="_blank" rel="noopener" aria-label="06:49 서비스 등록 꿀팁 (소형 틈새 키워드 · 홀수 가격 · 상위 5개 벤치마킹) 로 이동"><span class="ts-time">06:49</span><span class="ts-label">서비스 등록 꿀팁 (소형 틈새 키워드 · 홀수 가격 · 상위 5개 벤치마킹)</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=263g5NFE7GY&amp;t=1145s" target="_blank" rel="noopener" aria-label="19:05 사업자등록/세금 (사업자 없이 프리랜서 판매·정산 가능) 로 이동"><span class="ts-time">19:05</span><span class="ts-label">사업자등록/세금 (사업자 없이 프리랜서 판매·정산 가능)</span><span class="ts-go" aria-hidden="true">▶</span></a><a class="ts" href="https://www.youtube.com/watch?v=263g5NFE7GY&amp;t=1268s" target="_blank" rel="noopener" aria-label="21:08 주문 안 들어올 때 점검 포인트 3가지 로 이동"><span class="ts-time">21:08</span><span class="ts-label">주문 안 들어올 때 점검 포인트 3가지</span><span class="ts-go" aria-hidden="true">▶</span></a></div></div><button class="steps-toggle" type="button" aria-expanded="true" aria-controls="steps-01"><span class="st-label">실행 1·2·3단계</span><span class="st-state">접기</span></button><div class="steps" id="steps-01"><ol><li><span class="step-num">1</span><div class="step-body"><span class="who who-pickle">피클</span><p>크몽 등록용 모바일 썸네일·상세페이지 이미지·판매 문구 10분 제작 (마지모우 샘플 포트폴리오 활용)</p></div></li><li><span class="step-num">2</span><div class="step-body"><span class="who who-owner">대표님</span><p>크몽 휴대폰 본인인증 후 서비스 등록 (초반 리뷰 2~3개 확보)</p></div></li><li><span class="step-num">3</span><div class="step-body"><span class="who who-money">실전 수익</span><p>문의 들어오면 피클이 쇼츠·블로그·랜딩페이지 제작, 대표님은 고객 소통·전달 후 건당 수익</p></div></li></ol></div><p class="caution"><span aria-hidden="true">⚠</span> 신용회복 완료 전에는 정산 시점·명의를 먼저 확인하세요.</p></div></article>
+  </main>
+
+  <div class="empty" id="empty" hidden>
+    <b>검색 결과가 없습니다</b>
+    다른 단어로 찾아보시거나 <b style="display:inline">전체</b>를 눌러 주세요.
+  </div>
+
+  <footer class="foot">
+    <span>매일 오전 10시, <b>1건씩</b> 자동으로 쌓입니다.</span>
+    <span>출처 영상의 <b>핵심 장면</b>만 골라 담았습니다.</span>
+    <a class="top-link" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">맨 위로 ↑</a>
+  </footer>
+</div>
+<script>
+(function(){
+  var root = document.documentElement;
+  var btn = document.getElementById('theme');
+  var KEY = 'yaho-sidejob-theme';
+  function paint(){
+    btn.textContent = root.getAttribute('data-theme') === 'light' ? '☾' : '☀';
+  }
+  try{ var saved = localStorage.getItem(KEY); if(saved){ root.setAttribute('data-theme', saved); } }catch(e){}
+  paint();
+  btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+    root.setAttribute('data-theme', next);
+    try{ localStorage.setItem(KEY, next); }catch(e){}
+    paint();
+  });
+
+  var q = document.getElementById('q');
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var shown = document.getElementById('shown');
+  var empty = document.getElementById('empty');
+  var cat = '전체';
+  function setDetail(c, open){
+    var d = c.querySelector('.detail');
+    var t = c.querySelector('.detail-toggle');
+    if(!d || !t){ return; }
+    d.classList.toggle('closed', !open);
+    t.setAttribute('aria-expanded', open ? 'true' : 'false');
+    t.querySelector('.st-state').textContent = open ? '접기' : '펼치기';
+  }
+  function apply(){
+    var s = (q.value || '').trim().toLowerCase();
+    var hit = [];
+    cards.forEach(function(c){
+      var okCat = cat === '전체' || c.getAttribute('data-cat') === cat;
+      var okQ = !s || c.getAttribute('data-search').indexOf(s) > -1;
+      var show = okCat && okQ;
+      c.hidden = !show;
+      if(show){ hit.push(c); }
+    });
+    // 검색 결과가 서너 개 이하면 그 카드의 핵심 장면·단계까지 바로 펼쳐 준다.
+    var openAll = !!s && hit.length > 0 && hit.length <= 3;
+    hit.forEach(function(c){ setDetail(c, openAll); });
+    cards.forEach(function(c){ if(hit.indexOf(c) < 0){ setDetail(c, false); } });
+    shown.textContent = hit.length + '건';
+    empty.hidden = hit.length > 0;
+  }
+  q.addEventListener('input', apply);
+  q.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){ q.value = ''; apply(); }
+  });
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      cat = ch.getAttribute('data-cat');
+      chips.forEach(function(o){ o.setAttribute('aria-pressed', o === ch ? 'true' : 'false'); });
+      apply();
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === '/' && document.activeElement !== q){ e.preventDefault(); q.focus(); }
+  });
+
+  Array.prototype.slice.call(document.querySelectorAll('.steps-toggle')).forEach(function(t){
+    var panel = document.getElementById(t.getAttribute('aria-controls'));
+    t.addEventListener('click', function(){
+      var open = t.getAttribute('aria-expanded') === 'true';
+      t.setAttribute('aria-expanded', open ? 'false' : 'true');
+      t.querySelector('.st-state').textContent = open ? '펼치기' : '접기';
+      if(panel){ panel.classList.toggle('closed', open); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
