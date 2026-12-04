@@ -232,13 +232,13 @@
 
   /* 3단 상품 구성 (#tiers) */
   .tiers{display:grid; gap:8px; margin-top:10px;}
-  @media(min-width:640px){ .tiers{grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px;} }
+  @media(min-width:720px){ .tiers{grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px;} }
   .tier{position:relative; display:flex; flex-direction:column; padding:12px 13px 13px;
         border-radius:14px; border:1px solid rgba(255,255,255,.09); background:rgba(6,14,22,.4);}
   .tier .st{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--gold);}
   .tier .nm{margin:4px 0 0; font-size:13.6px; font-weight:800; color:#fff; line-height:1.38; letter-spacing:-.02em;}
   .tier .pr{margin:7px 0 0; font-size:18px; font-weight:800; color:var(--gold-l); letter-spacing:-.02em; line-height:1.2;}
-  @media(min-width:640px){ .tier .pr{font-size:16.5px;} }
+  @media(min-width:720px){ .tier .pr{font-size:16.5px;} }
   .tier ul{margin:9px 0 0; padding:8px 0 0; list-style:none; border-top:1px solid rgba(255,255,255,.08);}
   .tier li{position:relative; padding-left:11px; margin-top:4px; font-size:12.3px; line-height:1.58; color:#DCE4EE;}
   .tier li:first-child{margin-top:0;}
