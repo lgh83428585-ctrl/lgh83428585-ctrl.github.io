@@ -131,10 +131,20 @@ h2 em{font-style:normal; color:var(--goldl)}
 @media(min-width:820px){.tiers{grid-template-columns:repeat(3,1fr)} .tier{padding:26px 22px}}
 
 /* samples */
-.samples{display:grid; gap:14px}
-@media(min-width:640px){.samples{grid-template-columns:repeat(3,1fr)}}
+.samples{
+  display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory;
+  margin:0 -20px; padding:2px 20px 10px; -webkit-overflow-scrolling:touch;
+}
+.samples::-webkit-scrollbar{display:none}
 .vcard{
+  flex:0 0 62%; scroll-snap-align:start;
   background:#0B1220; border:1px solid rgba(255,255,255,.08); border-radius:16px; overflow:hidden;
+}
+.swipe{display:block; font-size:12px; color:var(--dim); margin:2px 0 0}
+@media(min-width:640px){
+  .samples{display:grid; grid-template-columns:repeat(3,1fr); overflow:visible; margin:0; padding:0}
+  .vcard{flex:none}
+  .swipe{display:none}
 }
 .vcard video{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; background:#000}
 .vmeta{padding:12px 14px 14px}
@@ -324,6 +334,8 @@ footer b{color:var(--sub); letter-spacing:.2em; font-size:11px}
       <div class="vmeta"><b>스토리온 소개 · 17초</b><span>세로형 릴스 샘플</span></div>
     </div>
   </div>
+
+  <span class="swipe">← 옆으로 넘겨 보세요 →</span>
 
   <div class="hcard">
     <div class="t">
