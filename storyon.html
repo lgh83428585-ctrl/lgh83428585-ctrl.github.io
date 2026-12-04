@@ -230,6 +230,24 @@
   .mini{display:inline-block; margin-top:5px; font-size:11.6px; font-weight:700; color:var(--gold-l);
         text-decoration:none; border-bottom:1px solid rgba(212,175,55,.45);}
 
+  /* 3단 상품 구성 (#tiers) */
+  .tiers{display:grid; gap:8px; margin-top:10px;}
+  @media(min-width:640px){ .tiers{grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px;} }
+  .tier{position:relative; display:flex; flex-direction:column; padding:12px 13px 13px;
+        border-radius:14px; border:1px solid rgba(255,255,255,.09); background:rgba(6,14,22,.4);}
+  .tier .st{font-size:10.5px; font-weight:800; letter-spacing:.08em; color:var(--gold);}
+  .tier .nm{margin:4px 0 0; font-size:13.6px; font-weight:800; color:#fff; line-height:1.38; letter-spacing:-.02em;}
+  .tier .pr{margin:7px 0 0; font-size:18px; font-weight:800; color:var(--gold-l); letter-spacing:-.02em; line-height:1.2;}
+  @media(min-width:640px){ .tier .pr{font-size:16.5px;} }
+  .tier ul{margin:9px 0 0; padding:8px 0 0; list-style:none; border-top:1px solid rgba(255,255,255,.08);}
+  .tier li{position:relative; padding-left:11px; margin-top:4px; font-size:12.3px; line-height:1.58; color:#DCE4EE;}
+  .tier li:first-child{margin-top:0;}
+  .tier li::before{content:""; position:absolute; left:0; top:.64em; width:4px; height:4px; border-radius:50%;
+                   background:var(--gold); opacity:.8;}
+  .tier.pop{border-color:rgba(212,175,55,.55); background:rgba(212,175,55,.1); box-shadow:0 10px 24px rgba(0,0,0,.26);}
+  .tier .badge{position:absolute; top:10px; right:10px; padding:2px 7px; border-radius:999px;
+               background:var(--gold); color:#171d10; font-size:9.5px; font-weight:800; letter-spacing:.02em;}
+
 </style>
 </head>
 <body>
@@ -336,6 +354,42 @@
           </div>
         </div>
       </div>
+
+      <h3>💎 3단계 확장 상품 구성</h3>
+      <div class="tiers" id="tiers">
+        <div class="tier">
+          <span class="st">1단계</span>
+          <p class="nm">확장형 숏폼</p>
+          <p class="pr">50,000원~</p>
+          <ul>
+            <li>1시간 내 시안 확인 후 결정</li>
+            <li>인스타·유튜브·플레이스 겸용</li>
+          </ul>
+        </div>
+        <div class="tier pop">
+          <span class="badge">추천</span>
+          <span class="st">2단계</span>
+          <p class="nm">스마트 올인원 홈페이지 세트</p>
+          <p class="pr">150,000원~</p>
+          <ul>
+            <li>숏폼 영상 탑재</li>
+            <li>PC·모바일 단일 주소</li>
+            <li>전화·예약·지도 원클릭</li>
+            <li>월 서버비 0원</li>
+          </ul>
+        </div>
+        <div class="tier">
+          <span class="st">3단계</span>
+          <p class="nm">인스타·네이버 플레이스 월 관리</p>
+          <p class="pr">월 150,000~300,000원</p>
+          <ul>
+            <li>지역 기반 검색 유입</li>
+            <li>소식·리뷰 통합 관리</li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">1단계만, 1·2단계, 전 단계까지 — 사장님 상황에 맞춰 고르시면 됩니다.
+        2단계는 1단계 숏폼이 그대로 홈페이지에 올라갑니다.</p>
 
       <h3>원터치 세일즈 멘트</h3>
       <div class="copybox" id="copy-concept">한 번 만들고 버리는 숏폼 말고, 홈페이지·플레이스·카톡까지 4군데서 매출로 확장되는 '확장형 숏폼 + 스마트 올인원 홈페이지'입니다.</div>
