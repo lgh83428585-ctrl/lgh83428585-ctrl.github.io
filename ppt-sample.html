@@ -94,14 +94,19 @@ h1 em{font-style:normal;color:var(--gold)}
 .prob .pn{flex:0 0 auto;width:13px;height:13px;border-radius:50%;background:var(--green);color:#fff;font-size:7.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
 .prob .pt{font-size:8px;line-height:1.42;color:#2A3532}
 .prob .pt b{color:var(--green)}
+.split3{display:flex;align-items:center;gap:7px;margin:2px 0 6px;font-size:7.4px;color:#606A66}
+.split3 b{color:var(--green);font-weight:800}
+.split3 i{flex:0 0 1px;height:9px;background:var(--line)}
+.voice{margin:auto 0 10px;padding:6px 8px;border-left:3px solid var(--gold);background:#FAF7EE;font-size:8px;color:#2A3532;line-height:1.4}
+.voice span{display:block;font-size:6.6px;color:#8A918C;margin-top:2px}
 .one{position:absolute;left:0;right:0;bottom:0;background:var(--green);color:#F3EFE3;padding:7px 6%;font-size:8px}
 .one b{color:var(--gold)}
-.bars{margin-top:auto;display:flex;align-items:flex-end;gap:5px;height:34%}
+.bars{margin-top:auto;display:flex;align-items:flex-end;gap:6px;height:31%;padding-bottom:13px}
 .bars .bar{flex:1;background:linear-gradient(180deg,#2C6B60,#123A34);border-radius:3px 3px 0 0;position:relative}
 .bars .bar.low{background:#C9CEC9}
-.bars .bar span{position:absolute;top:-11px;left:0;right:0;text-align:center;font-size:6.4px;color:#5A6562}
+.bars .bar span{position:absolute;top:-10px;left:0;right:0;text-align:center;font-size:6.4px;color:#5A6562;font-weight:700}
 .bars .bar em{position:absolute;bottom:-12px;left:0;right:0;text-align:center;font-size:6px;color:#8B918D;font-style:normal}
-.why{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:6px}
+.why{display:grid;grid-template-columns:repeat(2,1fr);gap:5px;margin-top:4px}
 .why div{border-left:2px solid var(--gold);padding-left:6px;font-size:7.4px;line-height:1.4;color:#2A3532}
 .why b{color:var(--green);display:block;font-size:7.8px}
 
@@ -138,6 +143,9 @@ h1 em{font-style:normal;color:var(--gold)}
   .prob .pt{font-size:9.4px}
   .prob .pn{width:15px;height:15px;font-size:8.5px}
   .one{font-size:9.4px}
+  .split3{font-size:9px}
+  .voice{font-size:9.4px}
+  .voice span{font-size:8px}
   .why div{font-size:8.6px}
   .why b{font-size:9px}
   .bars .bar span{font-size:7.4px}
@@ -207,6 +215,7 @@ h1 em{font-style:normal;color:var(--gold)}
             <h3 class="atitle">학교·사무실 공기를<br><span>센서 하나로 관리합니다</span></h3>
             <p class="lead2">IoT 센서 + 관제 클라우드. 설치 3시간, 월 9만 원부터.</p>
             <div class="goldline"></div>
+            <div class="split3"><span><b>어린이집</b> 620곳</span><i></i><span><b>초·중·고</b> 380곳</span><i></i><span><b>사무실</b> 200곳</span></div>
             <div class="nums3">
               <div class="n"><b>1,200곳</b><small>누적 설치<br>학교·어린이집</small></div>
               <div class="n"><b>68%</b><small>설치 2년 뒤<br>재계약률</small></div>
@@ -257,6 +266,7 @@ h1 em{font-style:normal;color:var(--gold)}
               <div class="p"><span class="pn">2</span><span class="pt"><b>사람이 없습니다.</b> 학교·어린이집은 관리 인력 1명이 시설 전체를 맡습니다.</span></div>
               <div class="p"><span class="pn">3</span><span class="pt"><b>예산은 한정</b> — 장비를 새로 사는 방식으로는 3년마다 반복됩니다.</span></div>
             </div>
+            <blockquote class="voice">“측정기는 샀는데, 3년 뒤엔 아무도 안 봤어요.”<span>— 어린이집 원장 상담 중 (요지)</span></blockquote>
             <div class="one"><b>그래서 우리는</b> — 측정기 판매가 아니라 <b>월 9만 원 관리 구독</b>으로 팝니다. 설치 3시간, 이후는 클라우드가 합니다.</div>
           </div>
         </div>
@@ -301,11 +311,11 @@ h1 em{font-style:normal;color:var(--gold)}
             <h3 class="atitle">매출 3배, <span>재계약률 68%</span></h3>
             <p class="lead2">설치가 늘수록 해지가 줄었습니다 — 이게 이 사업의 핵심 숫자입니다.</p>
             <div class="bars">
-              <div class="bar low"><span>3.1</span><em>2021</em></div>
-              <div class="bar"><span>4.8</span><em>2022</em></div>
-              <div class="bar"><span>6.2</span><em>2023</em></div>
-              <div class="bar"><span>8.0</span><em>2024</em></div>
-              <div class="bar"><span>9.4</span><em>2025</em></div>
+              <div class="bar low" style="height:33%"><span>3.1</span><em>2021</em></div>
+              <div class="bar" style="height:51%"><span>4.8</span><em>2022</em></div>
+              <div class="bar" style="height:66%"><span>6.2</span><em>2023</em></div>
+              <div class="bar" style="height:85%"><span>8.0</span><em>2024</em></div>
+              <div class="bar" style="height:100%"><span>9.4</span><em>2025</em></div>
             </div>
             <div class="why">
               <div><b>왜 늘었나</b>학교 1곳 → 인근 3곳으로 번지는 소개 구조</div>
