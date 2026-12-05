@@ -307,6 +307,23 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   .rb-media{order:-1;max-width:100%;justify-self:stretch}
   .rb-copy{max-width:100%}
 }
+
+/* ---------- inside : virgin road band ---------- */
+.insideband{position:relative;background:var(--ivory-2);color:var(--ink);
+  padding:clamp(56px,7.8vw,100px) 0;border-top:1px solid rgba(20,40,29,.07)}
+.insideband .rb-rule{background:rgba(181,148,91,.85)}
+.insideband .eyebrow{color:#9C7C46}
+.insideband .rb-quote{color:var(--forest)}
+.insideband .rb-quote em{color:#A47F42}
+.insideband .rb-body{color:#5C645C}
+.insideband .rb-cap{color:rgba(20,40,29,.52)}
+.insideband .rb-cap .ko{color:rgba(20,40,29,.4)}
+.insideband .rb-media::after{box-shadow:inset 0 0 0 1px rgba(181,148,91,.45)}
+.insideband .rb-media .frame{box-shadow:inset 0 0 0 1px rgba(181,148,91,.22)}
+@media (min-width:861px){
+  .insideband .rb-grid.flip .rb-media{order:1;justify-self:start}
+  .insideband .rb-grid.flip .rb-copy{order:2;justify-self:end}
+}
 </style>
 </head>
 <body>
@@ -372,6 +389,28 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
       <picture>
         <source type="image/webp" srcset="fw-rain.webp">
         <img src="fw-rain.jpg" alt="비 오는 저녁 더포레스트웨딩 외관 — 젖은 바닥에 비친 황금빛 조명" loading="lazy">
+      </picture>
+      <span class="frame"></span>
+    </figure>
+  </div>
+</section>
+
+<!-- INSIDE · VIRGIN ROAD -->
+<section class="insideband" id="inside" aria-label="버진로드 — 더포레스트웨딩 내부 전경">
+  <div class="rb-grid flip">
+    <div class="rb-copy rv">
+      <div class="rb-rule"></div>
+      <p class="eyebrow">Inside &middot; The Virgin Road</p>
+      <p class="rb-quote">문이 열리면,<br><em>길이 됩니다.</em></p>
+      <p class="rb-body">비에 젖은 입구를 지나면 하얀 꽃으로 길을 낸 버진로드가 시작됩니다. 양옆 220석이 마주 보고, 길 끝에는 10m 통창 너머 숲이 서 있습니다.</p>
+      <p class="rb-cap">The Forest Wedding <span class="ko">버진로드 · 내부 전경 · 용인 수지</span></p>
+    </div>
+    <figure class="rb-media rv">
+      <picture>
+        <source media="(max-width:760px)" type="image/webp" srcset="fw-in-m.webp">
+        <source media="(max-width:760px)" srcset="fw-in-m.jpg">
+        <source type="image/webp" srcset="fw-in.webp">
+        <img src="fw-in.jpg" alt="더포레스트웨딩 내부 버진로드 — 하얀 꽃으로 장식된 예식 통로, 금빛 조명과 천장 플라워" loading="lazy">
       </picture>
       <span class="frame"></span>
     </figure>
