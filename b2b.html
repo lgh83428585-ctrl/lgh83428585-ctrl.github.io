@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스토리온 기업·전문직 방 | 4대 무기 단가표와 실행 순서</title>
+<meta name="description" content="병원·법무·세무·에스테틱·제조사에 파는 4가지 — 홍보 영상, 스마트 홈페이지, 기업 제안서 리디자인, 업무 자동화 웹툴. 단가표·Before/After 견본·1·2·3단계 실행 순서·복사용 제안 문구까지 한 장.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스토리온 기업·전문직 방 | 4대 무기 단가표">
+<meta property="og:description" content="기업·전문직 4대 무기 단가표 + 실제로 움직이는 견본 + 초등학생도 따라 하는 3단계. 이 한 장만 들고 나가면 됩니다.">
+<meta property="og:url" content="https://lgh83428585-ctrl.github.io/b2b.html">
+<meta property="og:image" content="https://lgh83428585-ctrl.github.io/so-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0D1B2A">
+<style>
+  :root{
+    --navy:#0D1B2A; --navy2:#132437; --navy3:#182C42;
+    --gold:#D4AF37; --gold-l:#F2E3B3;
+    --ink:#F4F1E8; --mut:#A9B6C6; --line:rgba(212,175,55,.22);
+    --ok:#6FCF97; --warn:#E8A15C; --bad:#E0796B;
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--navy); color:var(--ink); overflow-x:hidden;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:16px; line-height:1.62; word-break:keep-all; overflow-wrap:anywhere; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 500px at 50% -180px, rgba(212,175,55,.16), transparent 70%),
+                     radial-gradient(700px 400px at 100% 0%, rgba(212,175,55,.06), transparent 70%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:920px; margin:0 auto; padding:0 16px 56px;}
+
+  /* top */
+  .top{display:flex; align-items:center; justify-content:space-between; gap:8px;
+       padding:13px 0 10px; position:sticky; top:0; z-index:30;
+       background:rgba(13,27,42,.97); box-shadow:0 1px 0 rgba(212,175,55,.14);}
+  .brand{display:flex; align-items:baseline; gap:7px; min-width:0;}
+  .brand b{font-family:Georgia,"Times New Roman",serif; font-size:16px; letter-spacing:.2em; color:var(--gold-l); font-weight:700; white-space:nowrap;}
+  .brand span{font-size:10.5px; color:var(--mut); letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  @media(max-width:400px){ .brand span{display:none;} }
+  .qnav{display:flex; gap:5px; flex:none;}
+  .qnav a{font-size:11.5px; color:var(--gold-l); text-decoration:none; border:1px solid var(--line);
+          padding:6px 8px; border-radius:999px; white-space:nowrap; background:rgba(212,175,55,.06);}
+  .qnav a.on{background:var(--gold); color:#171d10; border-color:var(--gold); font-weight:800;}
+  .qnav a:active{background:rgba(212,175,55,.22);}
+
+  /* hero */
+  .hero{padding:18px 0 6px;}
+  .eyebrow{margin:0 0 10px; font-size:11px; letter-spacing:.14em; color:var(--gold); font-weight:700;}
+  h1{margin:0 0 12px; font-size:clamp(28px,7.2vw,44px); line-height:1.2; letter-spacing:-.03em; font-weight:800;}
+  h1 em{font-style:normal; color:var(--gold);}
+  .lead{margin:0; color:var(--mut); font-size:14.5px;}
+  .lead b{color:var(--ink);}
+
+  .stats{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:16px 0 4px;}
+  @media(min-width:640px){ .stats{grid-template-columns:repeat(4,1fr);} }
+  .stat{border:1px solid var(--line); border-radius:14px; padding:11px 12px; background:rgba(255,255,255,.03);}
+  .stat b{display:block; font-size:18px; color:var(--gold-l); letter-spacing:-.02em; line-height:1.25;}
+  .stat small{display:block; font-size:11px; color:var(--mut); margin-top:3px;}
+
+  .jump{display:flex; gap:6px; flex-wrap:wrap; margin:14px 0 0;}
+  .jump a{font-size:12px; color:var(--ink); text-decoration:none; border:1px solid var(--line);
+          background:rgba(255,255,255,.03); padding:7px 11px; border-radius:999px; white-space:nowrap;}
+  .jump a b{color:var(--gold); margin-right:4px;}
+  .jump a:active{background:rgba(212,175,55,.14);}
+
+  /* section */
+  section.blk{margin-top:34px;}
+  .sechead{display:flex; align-items:baseline; gap:10px; margin:0 0 6px;}
+  .sechead .n{font-family:Georgia,serif; font-size:13px; color:var(--gold); letter-spacing:.1em; flex:none;}
+  h2{margin:0; font-size:clamp(21px,5.4vw,28px); letter-spacing:-.03em; line-height:1.28; font-weight:800;}
+  .sub{margin:2px 0 16px; color:var(--mut); font-size:13.5px;}
+
+  /* mini price table */
+  .mini{border:1px solid var(--line); border-radius:16px; overflow:hidden; background:rgba(255,255,255,.02);}
+  .mini .row{display:grid; grid-template-columns:1fr auto; gap:8px 12px; align-items:center;
+             padding:11px 13px; border-bottom:1px solid rgba(212,175,55,.12);}
+  .mini .row:last-child{border-bottom:0; background:rgba(212,175,55,.08);}
+  .mini .nm{font-size:13.5px; font-weight:700; line-height:1.35;}
+  .mini .nm small{display:block; font-weight:400; font-size:11px; color:var(--mut); margin-top:2px;}
+  .mini .pr{text-align:right; font-size:14px; color:var(--gold-l); font-weight:800; white-space:nowrap; letter-spacing:-.02em;}
+  .mini .pr small{display:block; font-weight:400; font-size:10.5px; color:var(--mut); letter-spacing:0;}
+  @media(min-width:700px){
+    .mini .row{grid-template-columns:56px 1fr auto auto; padding:12px 15px;}
+    .mini .no{font-family:Georgia,serif; font-size:12px; color:var(--gold);}
+  }
+  @media(max-width:699px){ .mini .no{display:none;} .mini .pr small{display:none;} }
+
+  /* weapon cards */
+  .wgrid{display:grid; grid-template-columns:1fr; gap:10px; margin-top:12px;}
+  @media(min-width:720px){ .wgrid{grid-template-columns:1fr 1fr;} }
+  .wcard{border:1px solid var(--line); border-radius:16px; padding:15px 15px 14px; background:linear-gradient(180deg,rgba(24,44,66,.75),rgba(19,36,55,.5));}
+  .wcard .wh{display:flex; align-items:center; gap:9px; margin-bottom:8px;}
+  .wcard .wh .num{flex:none; width:26px; height:26px; border-radius:8px; display:grid; place-items:center;
+                  background:rgba(212,175,55,.16); color:var(--gold-l); font-family:Georgia,serif; font-size:13px; font-weight:700;}
+  .wcard .wh h3{margin:0; font-size:16px; letter-spacing:-.02em; line-height:1.3;}
+  .wcard .price{font-size:20px; font-weight:800; color:var(--gold-l); letter-spacing:-.03em; line-height:1.3;}
+  .wcard .price span{font-size:12px; color:var(--mut); font-weight:400; letter-spacing:0;}
+  .wcard ul{margin:8px 0 0; padding:0 0 0 16px; font-size:12.8px; color:#DCE3EC; line-height:1.55;}
+  .wcard li{margin:3px 0;}
+  .wcard li b{color:var(--ink);}
+  .chips{display:flex; flex-wrap:wrap; gap:4px; margin-top:9px;}
+  .chips i{font-style:normal; font-size:10.5px; color:var(--gold-l); border:1px solid rgba(212,175,55,.3);
+           background:rgba(212,175,55,.07); padding:2px 7px; border-radius:999px; white-space:nowrap;}
+
+  .pkg{margin-top:10px; border:1px solid rgba(212,175,55,.55); border-radius:16px; padding:15px;
+       background:linear-gradient(135deg,rgba(212,175,55,.18),rgba(212,175,55,.05));}
+  .pkg .pk-top{display:flex; align-items:baseline; justify-content:space-between; gap:10px; flex-wrap:wrap;}
+  .pkg h3{margin:0; font-size:16px; letter-spacing:-.02em;}
+  .pkg .pkp{font-size:22px; font-weight:800; color:var(--gold-l); letter-spacing:-.03em; white-space:nowrap;}
+  .pkg p{margin:7px 0 0; font-size:12.8px; color:#E7DFC9; line-height:1.6;}
+  .pkg .save{display:inline-block; margin-top:8px; font-size:11.5px; color:#171d10; background:var(--gold);
+             font-weight:800; padding:3px 9px; border-radius:999px;}
+
+  /* before after */
+  .ba{margin-top:14px; border:1px solid var(--line); border-radius:18px; padding:15px; background:rgba(255,255,255,.02);}
+  .ba-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;}
+  .ba-head .tag{font-size:10.5px; font-weight:800; letter-spacing:.06em; color:#171d10; background:var(--gold); padding:3px 8px; border-radius:6px;}
+  .ba-head h3{margin:0; font-size:16.5px; letter-spacing:-.02em;}
+  .ba p.bd{margin:6px 0 12px; font-size:12.8px; color:var(--mut);}
+  .slides{display:grid; grid-template-columns:1fr; gap:10px;}
+  @media(min-width:720px){ .slides{grid-template-columns:1fr 1fr;} }
+  .slidebox{position:relative;}
+  .slidebox .lab{display:flex; align-items:center; justify-content:space-between; margin-bottom:5px;}
+  .slidebox .lab b{font-size:11.5px; letter-spacing:.04em;}
+  .slidebox .lab span{font-size:10.5px; color:var(--mut);}
+  .slidebox.before .lab b{color:var(--bad);}
+  .slidebox.after .lab b{color:var(--ok);}
+
+  .slide{aspect-ratio:16/9; border-radius:10px; overflow:hidden; position:relative; container-type:inline-size;}
+  /* before: 빽빽한 옛 장표 */
+  .slide.old{background:#F3F1EC; color:#2B2B2B; border:1px solid #D8D3C8; padding:4.2%;
+              font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;}
+  .slide.old .oh{display:flex; justify-content:space-between; align-items:baseline; border-bottom:1.5px solid #8E8A80; padding-bottom:1.2%;}
+  .slide.old .oh b{font-size:3.5cqw; font-weight:700; letter-spacing:-.02em;}
+  .slide.old .oh span{font-size:2.2cqw; color:#6E6A62;}
+  .slide.old ul{margin:1.6% 0 0; padding-left:3.4%;}
+  .slide.old li{font-size:2.35cqw; line-height:1.45; color:#3B3B3B; margin:.45% 0; list-style:disc;}
+  .slide.old .of{position:absolute; right:3%; bottom:2%; font-size:2cqw; color:#8E8A80;}
+  .slide.old .stamp{position:absolute; right:4%; top:20%; font-size:2.4cqw; color:#C0392B; border:1px solid #C0392B;
+                    padding:.6% 1.4%; transform:rotate(-7deg); opacity:.75;}
+
+  /* after: 숫자 중심 임원 보고 */
+  .slide.new{background:linear-gradient(150deg,#0F2135,#16304A); color:#F4F1E8; border:1px solid rgba(212,175,55,.45); padding:4%;
+              display:flex; flex-direction:column;}
+  .slide.new .nh{display:flex; justify-content:space-between; align-items:baseline;}
+  .slide.new .nh b{font-size:3.6cqw; letter-spacing:-.03em; color:#fff; font-weight:800;}
+  .slide.new .nh b i{font-style:normal; color:var(--gold);}
+  .slide.new .nh span{font-size:1.9cqw; color:#9FB0C4; letter-spacing:.12em;}
+  .slide.new .kpis{display:grid; grid-template-columns:repeat(3,1fr); gap:1.6%; margin-top:3%;}
+  .slide.new .kpi{background:rgba(255,255,255,.06); border-radius:2px; padding:2.2% 2.6%; border-left:2px solid var(--gold);}
+  .slide.new .kpi b{display:block; font-size:4.4cqw; color:#fff; line-height:1.1; letter-spacing:-.04em;}
+  .slide.new .kpi small{display:block; font-size:1.75cqw; color:#9FB0C4; margin-top:2%;}
+  .slide.new .mid{display:grid; grid-template-columns:1.15fr 1fr; gap:3%; margin-top:3.4%; flex:1; min-height:0;}
+  .slide.new .bars{display:flex; align-items:flex-end; gap:5%; height:100%; padding-bottom:2%;}
+  .slide.new .bars i{flex:1; background:linear-gradient(180deg,#E8C766,#B8932B); border-radius:1px 1px 0 0; position:relative;}
+  .slide.new .bars i.h1{height:42%} .slide.new .bars i.h2{height:61%} .slide.new .bars i.h3{height:78%} .slide.new .bars i.h4{height:100%}
+  .slide.new .bars i em{position:absolute; top:-9%; left:0; right:0; text-align:center; font-style:normal; font-size:1.6cqw; color:#F2E3B3;}
+  .slide.new table{width:100%; border-collapse:collapse; font-size:1.85cqw;}
+  .slide.new th{text-align:left; color:#9FB0C4; font-weight:500; border-bottom:1px solid rgba(212,175,55,.35); padding:1.6% 0;}
+  .slide.new td{padding:1.6% 0; border-bottom:1px solid rgba(255,255,255,.08); color:#E9EEF5;}
+  .slide.new td.r{text-align:right; color:var(--gold-l); font-weight:700;}
+  .slide.new .msg{margin-top:2.6%; font-size:2.05cqw; color:#F2E3B3; border-top:1px solid rgba(212,175,55,.3); padding-top:2%;}
+  .slide.new .msg b{color:#fff;}
+
+  .why{margin:12px 0 0; padding:0; list-style:none; counter-reset:w;}
+  .why li{position:relative; padding-left:20px; font-size:12.6px; color:#DCE3EC; margin:5px 0; counter-increment:w;}
+  .why li:before{content:"✓"; position:absolute; left:0; top:0; color:var(--gold); font-weight:800; font-size:12px;}
+  .why li b{color:#fff;}
+
+  /* excel mock */
+  .xl{border-radius:10px; overflow:hidden; background:#fff; color:#1F1F1F; border:1px solid #CFCFCF;
+      font-family:"Malgun Gothic",sans-serif; aspect-ratio:16/9; display:flex; flex-direction:column;
+      container-type:inline-size;}
+  .xl .xlbar{background:#217346; color:#fff; font-size:1.9cqw; padding:1.2% 2%; display:flex; justify-content:space-between;}
+  .xl table{width:100%; border-collapse:collapse; table-layout:fixed; font-size:1.9cqw;}
+  .xl th{background:#EDEDED; border:.5px solid #BFBFBF; padding:1.2% .8%; font-weight:600; color:#444; text-align:center;}
+  .xl td{border:.5px solid #D6D6D6; padding:1.2% .8%; color:#222;}
+  .xl td.e{color:#C0392B; background:#FFF1F0; font-weight:700;}
+  .xl td.n{text-align:right;}
+  .xl .xlfoot{margin-top:auto; background:#F5F5F5; border-top:1px solid #D6D6D6; font-size:1.7cqw; color:#C0392B; padding:1.2% 2%;}
+
+  /* live tool */
+  .tool{border:1px solid rgba(212,175,55,.4); border-radius:12px; background:#0B1726; padding:11px 11px 12px; container-type:inline-size;}
+  .tool .th{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+  .tool .th b{font-size:12px; letter-spacing:-.01em; color:var(--gold-l);}
+  .tool .th span{font-size:10px; color:var(--mut); white-space:nowrap;}
+  .tbl{border:1px solid rgba(255,255,255,.1); border-radius:8px; overflow:hidden;}
+  .tr{display:grid; grid-template-columns:minmax(0,1fr) 38px 62px 66px; gap:3px; padding:4px 5px; align-items:center;
+      border-bottom:1px solid rgba(255,255,255,.07);}
+  .tr:last-child{border-bottom:0;}
+  .tr.hd{background:rgba(212,175,55,.1); border-bottom:1px solid rgba(212,175,55,.25);}
+  .tr.hd span{font-size:9.5px; color:var(--gold-l); text-align:center; letter-spacing:.02em;}
+  .tr.hd span:first-child{text-align:left;}
+  .tr input{width:100%; min-width:0; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+            color:#fff; border-radius:5px; padding:5px 5px; font-size:11.5px; font-family:inherit;}
+  .tr input:focus{outline:none; border-color:var(--gold); background:rgba(212,175,55,.1);}
+  .tr input[type=number]{text-align:right; -moz-appearance:textfield;}
+  .tr input[type=number]::-webkit-outer-spin-button,.tr input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  .tr output{font-size:11px; text-align:right; color:#E9EEF5; font-variant-numeric:tabular-nums; overflow:hidden; white-space:nowrap;}
+  .sums{margin-top:8px; border-top:1px dashed rgba(212,175,55,.3); padding-top:7px;}
+  .sumline{display:flex; justify-content:space-between; align-items:baseline; font-size:11.5px; color:#CFD8E3; padding:2px 1px;}
+  .sumline b{font-variant-numeric:tabular-nums; color:#fff;}
+  .sumline.big{font-size:13px; margin-top:3px;}
+  .sumline.big b{font-size:16px; color:var(--gold-l); letter-spacing:-.02em;}
+  .costrow{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px;
+           background:rgba(255,255,255,.04); border-radius:7px; padding:6px 8px;}
+  .costrow label{font-size:10.5px; color:var(--mut); white-space:nowrap;}
+  .costrow input{width:88px; min-width:0; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12);
+                 color:#fff; border-radius:5px; padding:4px 5px; font-size:11px; text-align:right;}
+  .costrow output{font-size:11.5px; color:var(--ok); font-weight:700; white-space:nowrap;}
+  .btns{display:flex; gap:6px; margin-top:9px;}
+  .btns button{flex:1; font-family:inherit; font-size:11.5px; font-weight:700; border-radius:8px; padding:9px 6px; cursor:pointer; border:1px solid transparent;}
+  .btns .go{background:var(--gold); color:#171d10;}
+  .btns .go:active{background:#E8C766;}
+  .btns .re{background:transparent; color:var(--gold-l); border-color:var(--line);}
+  .tool .hint{margin:7px 0 0; font-size:10px; color:#7F8EA0; line-height:1.5;}
+
+  /* howto accordions */
+  .howtop{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 10px; flex-wrap:wrap;}
+  .howtop .allbtn{font-family:inherit; font-size:11.5px; color:var(--gold-l); background:rgba(212,175,55,.08);
+                  border:1px solid var(--line); border-radius:999px; padding:7px 12px; cursor:pointer;}
+  details.acc{border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.025); margin-bottom:9px; overflow:hidden;}
+  details.acc[open]{background:rgba(24,44,66,.55); border-color:rgba(212,175,55,.4);}
+  details.acc summary{list-style:none; cursor:pointer; padding:13px 14px; display:flex; align-items:center; gap:10px;}
+  details.acc summary::-webkit-details-marker{display:none;}
+  details.acc summary .no{flex:none; width:27px; height:27px; border-radius:8px; display:grid; place-items:center;
+                          background:rgba(212,175,55,.16); color:var(--gold-l); font-family:Georgia,serif; font-size:13px; font-weight:700;}
+  details.acc summary .st{flex:1; min-width:0;}
+  details.acc summary .st b{display:block; font-size:14.2px; letter-spacing:-.02em; line-height:1.35;}
+  details.acc summary .st small{display:block; font-size:10.8px; color:var(--mut); margin-top:2px;}
+  details.acc summary .p{font-size:12.5px; font-weight:800; color:var(--gold-l); white-space:nowrap; letter-spacing:-.02em;}
+  details.acc summary .ar{flex:none; width:18px; text-align:center; color:var(--gold); font-size:12px; transition:transform .2s;}
+  details.acc[open] summary .ar{transform:rotate(180deg);}
+  .accbody{padding:2px 14px 15px; border-top:1px solid rgba(212,175,55,.14);}
+
+  .stage{margin-top:13px;}
+  .stage .sh{display:flex; align-items:center; gap:7px; margin-bottom:6px;}
+  .stage .sh i{font-style:normal; flex:none; font-size:10px; font-weight:800; letter-spacing:.04em; color:#171d10;
+               background:var(--gold); border-radius:5px; padding:2px 7px;}
+  .stage .sh b{font-size:13px; letter-spacing:-.01em;}
+  .stage ol{margin:0; padding-left:19px; font-size:12.6px; color:#DCE3EC; line-height:1.62;}
+  .stage ol li{margin:4px 0;}
+  .stage ol li b{color:#fff;}
+  .stage ul{margin:0; padding-left:17px; font-size:12.6px; color:#DCE3EC; line-height:1.62;}
+  .stage ul li{margin:4px 0;}
+  .stage .need{display:grid; gap:5px; margin-top:2px;}
+  .stage .need div{font-size:12.4px; color:#DCE3EC; background:rgba(255,255,255,.035); border-left:2px solid rgba(212,175,55,.5);
+                   padding:6px 9px; border-radius:0 7px 7px 0;}
+  .stage .need div b{color:#fff;}
+
+  .quotebox{position:relative; margin-top:6px; border:1px solid rgba(212,175,55,.3); border-radius:10px; background:#0B1726; padding:11px 11px 8px;}
+  .quotebox pre{margin:0; white-space:pre-wrap; word-break:break-word; font-family:"Malgun Gothic","Apple SD Gothic Neo",monospace;
+                font-size:11.8px; line-height:1.65; color:#E9EEF5;}
+  .copybar{display:flex; justify-content:flex-end; margin-top:7px;}
+  .copybar button{font-family:inherit; font-size:11.5px; font-weight:800; color:#171d10; background:var(--gold);
+                  border:0; border-radius:7px; padding:7px 12px; cursor:pointer;}
+  .copybar button.ok{background:var(--ok);}
+
+  .warnbox{margin-top:11px; border:1px solid rgba(224,121,107,.35); border-radius:10px; background:rgba(224,121,107,.07); padding:9px 11px;}
+  .warnbox b.t{display:block; font-size:11.5px; color:#F0A79B; letter-spacing:.03em; margin-bottom:4px;}
+  .warnbox ul{margin:0; padding-left:16px; font-size:12px; color:#EBD9D5; line-height:1.6;}
+  .warnbox ul li{margin:3px 0;}
+
+  .deliv{display:flex; gap:6px; flex-wrap:wrap; margin-top:9px;}
+  .deliv span{font-size:10.5px; color:#CFD8E3; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.09);
+              padding:3px 8px; border-radius:999px;}
+  .deliv span b{color:var(--gold-l);}
+
+  /* sales order */
+  .sgrid{display:grid; grid-template-columns:1fr; gap:8px;}
+  @media(min-width:720px){ .sgrid{grid-template-columns:1fr 1fr;} }
+  .scard{border:1px solid var(--line); border-radius:14px; padding:12px 13px; background:rgba(255,255,255,.025);}
+  .scard .sn{font-family:Georgia,serif; font-size:11.5px; color:var(--gold);}
+  .scard b{display:block; font-size:13.5px; margin:2px 0 3px; letter-spacing:-.01em;}
+  .scard p{margin:0; font-size:12.3px; color:var(--mut); line-height:1.58;}
+  .scard p em{font-style:normal; color:#E9EEF5;}
+
+  /* room nav */
+  .rooms{margin-top:34px; border-top:1px solid var(--line); padding-top:18px;}
+  .rooms .rt{font-size:11px; letter-spacing:.12em; color:var(--gold); font-weight:700; margin:0 0 9px;}
+  .roombtns{display:grid; grid-template-columns:1fr; gap:8px;}
+  @media(min-width:640px){ .roombtns{grid-template-columns:1fr 1fr;} }
+  .roombtns a{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--ink);
+              border:1px solid var(--line); background:rgba(255,255,255,.03); border-radius:14px; padding:12px 14px;}
+  .roombtns a:active{background:rgba(212,175,55,.12);}
+  .roombtns .ic{flex:none; width:32px; height:32px; border-radius:9px; display:grid; place-items:center;
+                background:rgba(212,175,55,.14); color:var(--gold-l); font-family:Georgia,serif; font-size:14px; font-weight:700;}
+  .roombtns b{display:block; font-size:13.5px; letter-spacing:-.01em;}
+  .roombtns small{display:block; font-size:10.8px; color:var(--mut); margin-top:1px;}
+  .roombtns .go{margin-left:auto; color:var(--gold); font-size:14px; flex:none;}
+
+  footer{margin-top:22px; padding-top:16px; border-top:1px solid rgba(212,175,55,.14);
+         font-size:11.8px; color:var(--mut); line-height:1.75; text-align:center;}
+  footer b{color:var(--gold-l); letter-spacing:.14em; font-family:Georgia,serif;}
+  footer a{color:var(--gold-l); text-decoration:none;}
+  .fine{margin-top:14px; font-size:10.6px; color:#7F8EA0; line-height:1.6;}
+
+  .toast{position:fixed; left:50%; bottom:22px; transform:translate(-50%,14px); opacity:0; pointer-events:none;
+         background:var(--gold); color:#171d10; font-size:12px; font-weight:800; padding:9px 16px; border-radius:999px;
+         transition:.25s; z-index:60; white-space:nowrap; box-shadow:0 8px 24px rgba(0,0,0,.35);}
+  .toast.on{opacity:1; transform:translate(-50%,0);}
+
+  /* print sheet */
+  #printSheet{display:none;}
+  @media print{
+    html,body{background:#fff !important; color:#111 !important;}
+    .wrap{display:none !important;}
+    #printSheet{display:block !important; padding:22px 26px; font-size:12px; color:#111;
+                font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;}
+    #printSheet h1{font-size:22px; letter-spacing:.3em; color:#111; margin:0 0 4px;}
+    #printSheet .psub{font-size:11px; color:#555; margin:0 0 16px;}
+    #printSheet table{width:100%; border-collapse:collapse; font-size:11.5px; margin-top:8px;}
+    #printSheet th,#printSheet td{border:1px solid #999; padding:6px 7px;}
+    #printSheet th{background:#F0F0F0; font-weight:700;}
+    #printSheet td.r{text-align:right;}
+    #printSheet .tot{text-align:right; margin-top:10px; font-size:12.5px; line-height:1.9;}
+    #printSheet .tot b{font-size:15px;}
+    #printSheet .note2{margin-top:18px; font-size:10.5px; color:#444; line-height:1.7; border-top:1px solid #bbb; padding-top:8px;}
+    #printSheet .sign{margin-top:26px; display:flex; justify-content:space-between; font-size:11px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ================= TOP ================= -->
+  <div class="top">
+    <div class="brand"><b>STORYON</b><span>기업·전문직 방</span></div>
+    <nav class="qnav">
+      <a href="https://lgh83428585-ctrl.github.io/storyon.html">1번 방</a>
+      <a href="https://lgh83428585-ctrl.github.io/profit-model.html">수익화</a>
+      <a href="tel:01083428585">☎</a>
+    </nav>
+  </div>
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <p class="eyebrow">STORYON · 기업·전문직 전용 자료방 · 2026.12.06</p>
+    <h1>병원·법무·세무·제조는<br><em>한 번에 네 개</em>를 삽니다</h1>
+    <p class="lead">영상 하나, 홈페이지 하나, 제안서 한 부, 업무툴 하나. 하나씩 팔면 30만 원이지만, <b>네 개를 묶으면 200만 원</b>입니다. 이 한 장에 <b>단가표 · 실제 견본 · 초등학생도 따라 하는 순서 · 복사용 문구</b>를 다 넣었습니다.</p>
+
+    <div class="stats">
+      <div class="stat"><b>4종</b><small>기업·전문직 무기</small></div>
+      <div class="stat"><b>15만~</b><small>가장 낮은 단가</small></div>
+      <div class="stat"><b>200만~</b><small>4종 풀패키지</small></div>
+      <div class="stat"><b>0원</b><small>서버비·재료비</small></div>
+    </div>
+
+    <nav class="jump">
+      <a href="#weapons"><b>1</b>단가표</a>
+      <a href="#beforeafter"><b>2</b>Before·After</a>
+      <a href="#howto"><b>3</b>실행 3단계</a>
+      <a href="#sales"><b>4</b>영업 순서</a>
+    </nav>
+  </section>
+
+  <!-- ================= 1. 단가표 ================= -->
+  <section class="blk" id="weapons">
+    <div class="sechead"><span class="n">01</span><h2>4대 무기 — 단가 한눈에</h2></div>
+    <p class="sub">가격은 2026년 12월 기준, 부가세 별도. 아래 숫자 그대로 부르시면 됩니다. 깎아 달라면 <b>수정 횟수나 납기</b>로 맞바꾸세요 — 가격은 마지막까지 지킵니다.</p>
+
+    <div class="mini">
+      <div class="row">
+        <div class="no">01</div>
+        <div class="nm">기업·전문직 홍보 쇼츠<small>병원·변호사·세무·에스테틱·제조/B2B</small></div>
+        <div class="pr">25~30만<small>편당 / 10편 200~330만</small></div>
+      </div>
+      <div class="row">
+        <div class="no">02</div>
+        <div class="nm">스마트 올인원 홈페이지<small>영상 + 상담 버튼 + 오시는 길, 한 장</small></div>
+        <div class="pr">30~80만<small>건당 / 서버비 0원</small></div>
+      </div>
+      <div class="row">
+        <div class="no">03</div>
+        <div class="nm">기업 제안서·PPT 리디자인 (7호)<small>IR·입찰·정부지원·회사소개</small></div>
+        <div class="pr">30~80만<small>20장 기준 / 앞 3장 무료</small></div>
+      </div>
+      <div class="row">
+        <div class="no">04</div>
+        <div class="nm">B2B 업무 자동화 웹툴 (6호)<small>견적서·정산표·재고표·발주서</small></div>
+        <div class="pr">15~25만<small>건당 + 월 3~5만</small></div>
+      </div>
+      <div class="row">
+        <div class="no">ALL</div>
+        <div class="nm">4종 올인원 B2B 풀패키지<small>쇼츠 10편 + 홈페이지 + 제안서 20장 + 웹툴 1종</small></div>
+        <div class="pr">200만~<small>따로 발주하면 275만~</small></div>
+      </div>
+    </div>
+
+    <div class="wgrid">
+      <article class="wcard">
+        <div class="wh"><span class="num">01</span><h3>기업·전문직 홍보 쇼츠</h3></div>
+        <div class="price">편당 25~30만 <span>/ 10편 200~330만</span></div>
+        <ul>
+          <li><b>납기</b> 1편 3~5일 · 10편 2주</li>
+          <li><b>들어가는 것</b> 30초 대본 · 자막 · 세로 9:16 + 가로 16:9 · 썸네일 1장 · 수정 2회</li>
+          <li><b>왜 사나</b> 상담 전에 신뢰를 미리 쌓는 용도. 원장님 얼굴과 실제 공간이 가장 강합니다.</li>
+        </ul>
+        <div class="chips"><i>병원·의원</i><i>법무법인</i><i>세무·회계</i><i>에스테틱</i><i>제조 중소기업</i></div>
+      </article>
+
+      <article class="wcard">
+        <div class="wh"><span class="num">02</span><h3>스마트 올인원 홈페이지</h3></div>
+        <div class="price">30~80만 <span>/ 서버비 0원</span></div>
+        <ul>
+          <li><b>납기</b> 3~7일</li>
+          <li><b>들어가는 것</b> 첫 화면 30초 영상 · 상담·전화 버튼 · 오시는 길·주차 · 후기 · 모바일 최적화 · 검색 등록</li>
+          <li><b>주소</b> 무료 영구 주소(가게이름.github.io) 또는 고객 명의 도메인(연 1~2만 원)</li>
+        </ul>
+        <div class="chips"><i>병원·치과</i><i>법무·세무</i><i>학원</i><i>제조사 납품 페이지</i></div>
+      </article>
+
+      <article class="wcard">
+        <div class="wh"><span class="num">03</span><h3>기업 제안서·PPT 리디자인</h3></div>
+        <div class="price">30~80만 <span>/ 20장 기준</span></div>
+        <ul>
+          <li><b>앞 3장 무료 시안</b> 표지 · 한 장 요약 · 핵심 숫자</li>
+          <li><b>납기</b> 1~2일 · 48시간 급행은 +10만</li>
+          <li><b>들어가는 것</b> 장표 구조 · 표·그래프 · 이미지 · PPTX + PDF · 수정 2회</li>
+        </ul>
+        <div class="chips"><i>IR·투자유치</i><i>입찰·정부지원</i><i>회사소개서</i><i>영업 제안</i></div>
+      </article>
+
+      <article class="wcard">
+        <div class="wh"><span class="num">04</span><h3>B2B 업무 자동화 웹툴</h3></div>
+        <div class="price">15~25만 <span>/ 월 유지 3~5만</span></div>
+        <ul>
+          <li><b>납기</b> 1~2일</li>
+          <li><b>들어가는 것</b> 파일 넣고 클릭 한 번 → 표·합계·마진·PDF 인쇄까지 되는 웹툴 1개</li>
+          <li><b>왜 반복되나</b> 양식·단가가 바뀔 때마다 손봐야 해서 월 유지비가 자연히 붙습니다</li>
+        </ul>
+        <div class="chips"><i>견적서</i><i>정산표</i><i>재고표</i><i>발주서</i><i>거래명세서</i></div>
+      </article>
+    </div>
+
+    <div class="pkg">
+      <div class="pk-top">
+        <h3>4종 올인원 B2B 풀패키지</h3>
+        <div class="pkp">200만 원~</div>
+      </div>
+      <p>쇼츠 10편 + 스마트 홈페이지 1개 + 제안서 20장 + 업무 웹툴 1종 + <b>월 유지 3개월</b>.<br>
+         따로 발주하면 최저 <b>275만 원</b> — 묶으면 200만 원부터. 한 회사에서 4개를 다 받으면 담당자도 한 명, 결재도 한 번입니다.</p>
+      <span class="save">한 번 결재로 4개 납품 · 개별 발주 대비 75만 원 이상</span>
+    </div>
+  </section>
+
+  <!-- ================= 2. Before / After ================= -->
+  <section class="blk" id="beforeafter">
+    <div class="sechead"><span class="n">02</span><h2>말보다 견본 — 눈으로 먼저</h2></div>
+    <p class="sub">고객 앞에서 설명하지 마시고, 이 화면을 그대로 보여주세요. “지금 쓰시는 게 왼쪽, 바뀌면 오른쪽” — 이 한 마디로 끝납니다. 아래 견적 계산기는 <b>진짜로 움직입니다</b>.</p>
+
+    <!-- 7호 PPT -->
+    <div class="ba">
+      <div class="ba-head"><span class="tag">7호</span><h3>기업 제안서·PPT 리디자인</h3></div>
+      <p class="bd">같은 내용, 같은 숫자입니다. 바뀐 건 <b>읽히는 순서</b>뿐 — 표지 다음 한 장에 결론, 그다음 숫자, 그다음 근거.</p>
+
+      <div class="slides">
+        <div class="slidebox before">
+          <div class="lab"><b>Before</b><span>글자만 빽빽한 일반 장표</span></div>
+          <div class="slide old">
+            <div class="oh"><b>2025년 상반기 경영실적 보고</b><span>기획팀</span></div>
+            <ul>
+              <li>상반기 매출은 전년 동기 대비 소폭 증가하였으며 이는 신규 거래처 확대에 기인함.</li>
+              <li>영업이익률은 원자재 단가 상승에도 불구하고 판관비 절감 노력으로 전년 수준을 유지함.</li>
+              <li>신규 채널은 병원·요양 분야 중심으로 개척되었고 하반기 추가 확대가 예상됨.</li>
+              <li>재고자산 회전율은 전분기 대비 개선되었으나 여전히 업계 평균을 하회하고 있음.</li>
+              <li>인력 운영은 생산직 중심으로 충원하였으며 교육 체계 정비를 병행하였음.</li>
+              <li>리스크 요인으로는 환율 변동성과 주요 거래처의 발주 지연이 있음.</li>
+              <li>하반기 중 장기 과제로 설비 자동화와 물류 거점 통합을 검토할 예정임.</li>
+              <li>이상과 같이 상반기 실적을 보고드리며 세부 자료는 별첨과 같음.</li>
+            </ul>
+            <div class="of">- 7 -</div>
+            <div class="stamp">수정 요망</div>
+          </div>
+        </div>
+
+        <div class="slidebox after">
+          <div class="lab"><b>After</b><span>숫자·표·그래프 중심 임원 보고</span></div>
+          <div class="slide new">
+            <div class="nh"><b>상반기 매출 <i>38.4%</i> 성장</b><span>2025 H1</span></div>
+            <div class="kpis">
+              <div class="kpi"><b>38.4%</b><small>매출 성장</small></div>
+              <div class="kpi"><b>12.1%</b><small>영업이익률</small></div>
+              <div class="kpi"><b>+9</b><small>신규 거래처</small></div>
+            </div>
+            <div class="mid">
+              <div class="bars">
+                <i class="h1"><em>62</em></i><i class="h2"><em>71</em></i><i class="h3"><em>84</em></i><i class="h4"><em>98</em></i>
+              </div>
+              <table>
+                <tr><th>구분</th><th style="text-align:right">금액</th></tr>
+                <tr><td>기존 채널</td><td class="r">59억</td></tr>
+                <tr><td>신규 병원</td><td class="r">31억</td></tr>
+                <tr><td>수출</td><td class="r">8억</td></tr>
+              </table>
+            </div>
+            <div class="msg">한 줄 결론 — 성장의 <b>72%</b>는 신규 병원 채널. 하반기는 이 채널에 집중.</div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="why">
+        <li><b>첫 3장이 결재를 바꿉니다.</b> 표지·요약·핵심 숫자만 먼저 무료로 바꿔 보여주고, 마음에 들 때 전체 견적을 냅니다.</li>
+        <li><b>“예쁘게”가 아니라 “통과”.</b> 투자·입찰·영업에서 읽히는 장표인지로 말합니다.</li>
+        <li><b>1~2일 납품.</b> 기존 초안을 받아 구조만 다시 세우면 됩니다. 백지 기획은 받지 않습니다.</li>
+      </ul>
+      <p style="margin:11px 0 0"><a class="btn" href="https://lgh83428585-ctrl.github.io/ppt-sample.html" target="_blank" rel="noopener"
+        style="display:inline-block;text-decoration:none;color:#171d10;background:var(--gold);font-weight:800;font-size:12px;padding:9px 14px;border-radius:9px">완성 견본 3장 실제로 보기 →</a></p>
+    </div>
+
+    <!-- 6호 웹툴 -->
+    <div class="ba">
+      <div class="ba-head"><span class="tag">6호</span><h3>B2B 업무 자동화 웹툴</h3></div>
+      <p class="bd">왼쪽은 매일 밤 30분씩 붙잡는 엑셀, 오른쪽은 숫자만 넣으면 끝나는 화면. <b>아래 계산기는 지금 눌러서 직접 해 보세요.</b></p>
+
+      <div class="slides">
+        <div class="slidebox before">
+          <div class="lab"><b>Before</b><span>수식 깨지는 복잡한 엑셀</span></div>
+          <div class="xl">
+            <div class="xlbar"><span>견적서_최종_진짜최종_v7.xlsx</span><span>수식 오류</span></div>
+            <table>
+              <tr><th style="width:34%">품목</th><th>수량</th><th>단가</th><th>금액</th></tr>
+              <tr><td>현수막</td><td class="n">1</td><td class="n">180,000</td><td class="e">#REF!</td></tr>
+              <tr><td>배너</td><td class="n">3</td><td class="n">45,000</td><td class="e">#VALUE!</td></tr>
+              <tr><td>시안</td><td class="n">2</td><td class="n">60,000</td><td class="e">#REF!</td></tr>
+              <tr><td>운반비</td><td class="n">1</td><td class="n">80,000</td><td class="e">#REF!</td></tr>
+              <tr><td>철거·원상복구</td><td class="n">2</td><td class="n">55,000</td><td class="e">#VALUE!</td></tr>
+              <tr><td>합계</td><td class="n"></td><td class="n"></td><td class="e">0</td></tr>
+            </table>
+            <div class="xlfoot">순환 참조가 발견되었습니다 · 3개 셀을 확인하세요</div>
+          </div>
+        </div>
+
+        <div class="slidebox after">
+          <div class="lab"><b>After</b><span>클릭 한 번 웹툴 (실제 동작)</span></div>
+          <div class="tool" id="tool">
+            <div class="th"><b>견적서 자동 계산기</b><span>숫자를 바꿔 보세요</span></div>
+            <div class="tbl">
+              <div class="tr hd"><span>품목</span><span>수량</span><span>단가</span><span>금액</span></div>
+              <div class="tr item">
+                <input type="text" value="현수막 제작" aria-label="품목 1">
+                <input type="number" value="1" min="0" step="1" inputmode="numeric" aria-label="수량 1">
+                <input type="number" value="180000" min="0" step="1000" inputmode="numeric" aria-label="단가 1">
+                <output>0</output>
+              </div>
+              <div class="tr item">
+                <input type="text" value="배너 설치" aria-label="품목 2">
+                <input type="number" value="3" min="0" step="1" inputmode="numeric" aria-label="수량 2">
+                <input type="number" value="45000" min="0" step="1000" inputmode="numeric" aria-label="단가 2">
+                <output>0</output>
+              </div>
+              <div class="tr item">
+                <input type="text" value="디자인 시안" aria-label="품목 3">
+                <input type="number" value="2" min="0" step="1" inputmode="numeric" aria-label="수량 3">
+                <input type="number" value="60000" min="0" step="1000" inputmode="numeric" aria-label="단가 3">
+                <output>0</output>
+              </div>
+            </div>
+            <div class="sums">
+              <div class="sumline"><span>공급가액</span><b><span id="supply">0</span>원</b></div>
+              <div class="sumline"><span>부가세 10%</span><b><span id="vat">0</span>원</b></div>
+              <div class="sumline big"><span>합계</span><b><span id="total">0</span>원</b></div>
+            </div>
+            <div class="costrow">
+              <label for="cost">원가 합계(선택)</label>
+              <input id="cost" type="number" value="250000" min="0" step="1000" inputmode="numeric">
+              <output id="margin">마진 0%</output>
+            </div>
+            <div class="btns">
+              <button type="button" class="go" id="printBtn">견적서 인쇄 / PDF 저장</button>
+              <button type="button" class="re" id="resetBtn">초기화</button>
+            </div>
+            <p class="hint">※ 휴대폰·노트북 어디서나 열리고, 인쇄 창에서 “PDF로 저장”을 고르면 견적서 파일이 됩니다. 서버에 저장되는 값은 없습니다.</p>
+          </div>
+        </div>
+      </div>
+
+      <ul class="why">
+        <li><b>매일 30분 → 클릭 한 번.</b> 사장님이 사는 건 프로그램이 아니라 “내일이 편해지는 것”입니다.</li>
+        <li><b>양식만 바꿔 주면 월 3~5만.</b> 한 번 만들고 끝이 아니라 매달 들어오는 구조입니다.</li>
+        <li><b>파일은 저장하지 않습니다.</b> 서버·로그인·DB 없이 브라우저에서만 계산 — 개인정보 걱정을 먼저 없앱니다.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ================= 3. 실행 3단계 ================= -->
+  <section class="blk" id="howto">
+    <div class="sechead"><span class="n">03</span><h2>초등학생도 따라 하는 3단계</h2></div>
+    <p class="sub">상품마다 <b>받을 것 → 만들고 보낼 순서 → 그대로 붙여 넣을 첫 문장</b>입니다. 문장은 [복사하기]를 누르면 카톡에 바로 붙습니다.</p>
+
+    <div class="howtop">
+      <span style="font-size:12px;color:var(--mut)">필요한 상품만 펼쳐 보세요</span>
+      <button type="button" class="allbtn" id="openAll">전체 펼치기</button>
+    </div>
+
+    <!-- ① 쇼츠 -->
+    <details class="acc" open>
+      <summary>
+        <span class="no">01</span>
+        <span class="st"><b>기업·전문직 홍보 쇼츠</b><small>편당 25~30만 · 10편 200~330만 · 3~5일</small></span>
+        <span class="p">25만~</span><span class="ar">▾</span>
+      </summary>
+      <div class="accbody">
+        <div class="stage">
+          <div class="sh"><i>1단계</i><b>준비물 — 고객에게 받을 3가지</b></div>
+          <div class="need">
+            <div><b>① 실제 사진 5장</b> — 원장님·대표님 얼굴, 공간, 시술·제품. 핸드폰 사진 그대로면 됩니다.</div>
+            <div><b>② 소개 3줄</b> — 무엇을, 누구에게, 왜 우리인지. 말로 해 주시면 받아 적습니다.</div>
+            <div><b>③ 실제 후기 2개 + 상호·전화·주소</b> — 이름은 가려도 됩니다. 지어내지 않습니다.</div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="sh"><i>2단계</i><b>제작 &amp; 전달 — 이 순서 그대로</b></div>
+          <ol>
+            <li>카톡으로 위 3가지를 요청합니다. <b>“이 세 가지만 보내주시면 오늘 바로 시작합니다”</b>까지 붙입니다.</li>
+            <li>받은 자료를 30초 대본 4단으로 정리 — <b>문제 → 해결 → 증거(후기·숫자) → 행동(예약·전화)</b>.</li>
+            <li>세로 9:16 1편 + 가로 16:9 1편으로 편집. 자막은 폰에서도 읽히게 크게.</li>
+            <li>첫 시안은 <b>워터마크를 넣어</b> 카톡으로 먼저 보냅니다. 결정 전 원본은 넘기지 않습니다.</li>
+            <li>수정 2회 반영 후 <b>MP4 원본 + 업로드용 파일</b>을 전달하고, 사용법 3줄을 같이 보냅니다.</li>
+          </ol>
+        </div>
+
+        <div class="stage">
+          <div class="sh"><i>3단계</i><b>첫 제안·견적 문구 — 복사해서 카톡에</b></div>
+          <div class="quotebox">
+            <pre id="q1">원장님, 안녕하세요. 스토리온 이규호 실장입니다.
+
+환자분들은 상담 전에 이미 영상으로 분위기를 봅니다.
+지금 쓰고 계신 사진 5장과 소개 3줄만 보내주시면
+30초 소개 영상 시안 1편을 먼저 만들어 보여드리겠습니다.
+
+· 편당 25만 원 / 10편 200만 원부터
+· 납기 3~5일, 수정 2회 포함
+· 시안은 무료, 마음에 드실 때만 진행합니다
+
+보내주실 것: ① 실제 사진 5장 ② 소개 3줄 ③ 후기 2개</pre>
+            <div class="copybar"><button type="button" data-copy="q1">복사하기</button></div>
+          </div>
+        </div>
+
+        <div class="warnbox">
+          <b class="t">주의사항 — 이건 꼭 지키세요</b>
+          <ul>
+            <li><b>조회수·환불 보증은 절대 넣지 않습니다.</b> “조회수 몇 회” 약속은 지킬 수 없고, 분쟁만 만듭니다.</li>
+            <li>의료광고 표현 금지 — “최고·100%·부작용 없음·완치”는 쓰지 않습니다.</li>
+            <li>사진·영상 사용권은 고객이 가지고 있는 것만. 초상권 확인을 먼저 받습니다.</li>
+            <li>수정 2회 포함, 이후 1회당 3만 원. 처음에 말하지 않으면 무료로 계속 해 주게 됩니다.</li>
+          </ul>
+        </div>
+        <div class="deliv"><span><b>받는 돈</b> 25~30만</span><span><b>내 원가</b> 0원</span><span><b>걸리는 시간</b> 3~4시간</span><span><b>결정권자</b> 원장·대표 1명</span></div>
+      </div>
+    </details>
+
+    <!-- ② 홈페이지 -->
+    <details class="acc">
+      <summary>
+        <span class="no">02</span>
+        <span class="st"><b>스마트 올인원 홈페이지</b><small>건당 30~80만 · 3~7일 · 서버비 0원</small></span>
+        <span class="p">30만~</span><span class="ar">▾</span>
+      </summary>
+      <div class="accbody">
+        <div class="stage">
+          <div class="sh"><i>1단계</i><b>준비물 — 고객에게 받을 3가지</b></div>
+          <div class="need">
+            <div><b>① 상호·로고·대표자명</b> — 로고가 없으면 이름을 글자로 예쁘게 잡습니다.</div>
+            <div><b>② 영업시간·주소·전화·주차 안내</b> — 지도에 그대로 넣습니다.</div>
+            <div><b>③ 사진 8~10장 + 후기 2~3개</b> — 공간·제품·사람. 후기는 캡처보다 글자로 정리해 주세요.</div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="sh"><i>2단계</i><b>제작 &amp; 전달 — 이 순서 그대로</b></div>
+          <ol>
+            <li>카톡이나 메일로 자료를 받고, <b>“3일 안에 폰에서 보실 수 있는 링크로 보내드립니다”</b>라고 답합니다.</li>
+            <li>첫 화면에 30초 영상, 그 아래 <b>상담 버튼 하나</b>. 메뉴는 3개를 넘기지 않습니다.</li>
+            <li>1차 시안을 링크로 보냅니다. 고객이 폰에서 바로 열 수 있어야 합니다 — 파일 첨부는 안 됩니다.</li>
+            <li>수정 2회 반영 → 주소를 연결합니다. 무료 영구 주소 또는 <b>고객 명의 도메인</b>(연 1~2만 원, 고객 결제).</li>
+            <li>네이버·구글 검색 등록을 대신 해 드리고, <b>수정하는 방법 3줄</b>을 카톡으로 남깁니다.</li>
+          </ol>
+        </div>
+
+        <div class="stage">
+          <div class="sh"><i>3단계</i><b>첫 제안·견적 문구 — 복사해서 카톡에</b></div>
+          <div class="quotebox">
+            <pre id="q2">대표님, 손님이 검색해서 들어왔을 때 3초 안에 "여기다" 하게 만드는
+1장짜리 홈페이지를 만들어 드립니다.
+
+첫 화면에 30초 영상, 그 아래 상담 버튼 하나. 서버비 0원으로
+주소는 계속 살아 있습니다(원하시면 대표님 명의 도메인도 연결).
+
+· 30만 원부터 (영상 포함 50만 원부터)
+· 납기 3~7일, 수정 2회
+· 지금 쓰시는 사진과 소개만 주시면 첫 화면을 먼저 보여드립니다</pre>
+            <div class="copybar"><button type="button" data-copy="q2">복사하기</button></div>
+          </div>
+        </div>
+
+        <div class="warnbox">
+          <b class="t">주의사항 — 이건 꼭 지키세요</b>
+          <ul>
+            <li><b>도메인·서버 비용은 고객 부담</b>이라고 견적서에 적습니다. 대신 서버비 0원인 구조로 만들어 드립니다.</li>
+            <li>도메인 소유자는 반드시 고객. 내 이름으로 만들면 나중에 넘겨줄 때 문제가 생깁니다.</li>
+            <li>예약·결제·회원 기능은 범위 밖. 필요하면 별도 견적으로 분리합니다.</li>
+            <li>수정 2회 이후 변경은 월 3만 원 유지보수로 안내합니다.</li>
+          </ul>
+        </div>
+        <div class="deliv"><span><b>받는 돈</b> 30~80만</span><span><b>내 원가</b> 0원</span><span><b>걸리는 시간</b> 4~8시간</span><span><b>업셀</b> 영상·관리 월 3만</span></div>
+      </div>
+    </details>
+
+    <!-- ③ PPT -->
+    <details class="acc">
+      <summary>
+        <span class="no">03</span>
+        <span class="st"><b>기업 제안서·PPT 리디자인 (7호)</b><small>20장 기준 30~80만 · 1~2일 · 앞 3장 무료</small></span>
+        <span class="p">30만~</span><span class="ar">▾</span>
+      </summary>
+      <div class="accbody">
+        <div class="stage">
+          <div class="sh"><i>1단계</i><b>준비물 — 고객에게 받을 3가지</b></div>
+          <div class="need">
+            <div><b>① 기존 발표자료 원본</b> — PPT·한글·PDF 아무거나. “지금 쓰시는 그 파일”이면 됩니다.</div>
+            <div><b>② 꼭 보여야 할 숫자 3개</b> — 매출·성장률·고객 수·수주 금액. 없는 숫자는 만들지 않습니다.</div>
+            <div><b>③ 발표 대상과 시간</b> — 투자자·발주처·심사위원, 10분인지 30분인지.</div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="sh"><i>2단계</i><b>제작 &amp; 전달 — 이 순서 그대로</b></div>
+          <ol>
+            <li>원본을 받고 <b>앞 3장만</b> 먼저 다시 만듭니다 — 표지 · 한 장 요약 · 핵심 숫자.</li>
+            <li>PDF로 카톡에 보냅니다. <b>“이 세 장만 보시고 결정하세요”</b>라고 씁니다.</li>
+            <li>마음에 든다고 하면 전체 장수와 가격을 확정합니다 (20장 기준 30만 원부터).</li>
+            <li>1~2일 안에 전체를 만들고, 장표마다 <b>결론 한 줄</b>을 맨 위에 답니다.</li>
+            <li>PPTX(수정용) + PDF(발표용) 두 가지로 전달. 발표 리허설이 필요하면 별도.</li>
+          </ol>
+        </div>
+
+        <div class="stage">
+          <div class="sh"><i>3단계</i><b>첫 제안·견적 문구 — 복사해서 카톡에</b></div>
+          <div class="quotebox">
+            <pre id="q3">대표님, 기존 회사소개서 앞 3장만 먼저 바꿔서 보내드리겠습니다.
+
+표지 · 한 장 요약 · 핵심 숫자. 이 세 장만 봐도 결재가 달라집니다.
+마음에 드시면 전체로 진행하시면 됩니다.
+
+· 20장 기준 30만 원부터
+· 앞 3장 시안 무료 · 납기 1~2일 · 수정 2회
+· 원본 파일과 꼭 보여야 할 숫자 3개만 주세요</pre>
+            <div class="copybar"><button type="button" data-copy="q3">복사하기</button></div>
+          </div>
+        </div>
+
+        <div class="warnbox">
+          <b class="t">주의사항 — 이건 꼭 지키세요</b>
+          <ul>
+            <li><b>숫자를 지어내지 않습니다.</b> 받은 숫자만 씁니다. 투자설명서로 오인될 표현은 넣지 않습니다.</li>
+            <li>기밀 자료는 <b>비밀유지 약속</b>을 먼저 하고, 작업이 끝나면 원본을 삭제합니다.</li>
+            <li>수정 2회 포함, 이후 장당 1만 원. “글자만 조금”이 열 번 오면 남는 게 없습니다.</li>
+            <li>백지 기획은 받지 않습니다. 기존 초안이 있어야 1~2일에 끝납니다.</li>
+          </ul>
+        </div>
+        <div class="deliv"><span><b>받는 돈</b> 30~80만</span><span><b>내 원가</b> 0원</span><span><b>걸리는 시간</b> 5~8시간</span><span><b>업셀</b> 발표자료·상세페이지</span></div>
+      </div>
+    </details>
+
+    <!-- ④ 웹툴 -->
+    <details class="acc">
+      <summary>
+        <span class="no">04</span>
+        <span class="st"><b>B2B 업무 자동화 웹툴 (6호)</b><small>건당 15~25만 + 월 3~5만 · 1~2일</small></span>
+        <span class="p">15만~</span><span class="ar">▾</span>
+      </summary>
+      <div class="accbody">
+        <div class="stage">
+          <div class="sh"><i>1단계</i><b>준비물 — 고객에게 받을 3가지</b></div>
+          <div class="need">
+            <div><b>① 지금 쓰는 엑셀 1개</b> — 이름·연락처는 지운 사본으로. “이거 그대로 쓰고 있습니다”가 시작입니다.</div>
+            <div><b>② 매일 반복하는 순서 3줄</b> — “주문서 받아서 → 발주서에 옮기고 → 마진 계산한다” 식으로.</div>
+            <div><b>③ 결과물 예시 1장</b> — 지금 쓰는 견적서·정산표 PDF나 사진.</div>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div class="sh"><i>2단계</i><b>제작 &amp; 전달 — 이 순서 그대로</b></div>
+          <ol>
+            <li>엑셀을 받고 <b>“양식 그대로, 클릭 한 번으로 만들어 보여드리겠습니다”</b>라고 답합니다.</li>
+            <li>1~2일 안에 똑같은 양식의 웹툴을 만듭니다. 숫자만 넣으면 합계·부가세·마진이 자동.</li>
+            <li>링크를 보내 <b>폰에서 직접 눌러 보게</b> 합니다. 설명보다 손이 먼저 움직여야 계약이 됩니다.</li>
+            <li>고객 양식과 다른 부분 1회 수정 → 영구 주소 전달 + <b>사용법 3줄</b>.</li>
+            <li>양식·단가가 바뀔 때마다 월 3만~5만 원으로 유지. 첫 3개월은 패키지에 포함해도 됩니다.</li>
+          </ol>
+        </div>
+
+        <div class="stage">
+          <div class="sh"><i>3단계</i><b>첫 제안·견적 문구 — 복사해서 카톡에</b></div>
+          <div class="quotebox">
+            <pre id="q4">사장님, 매일 30분씩 하시는 견적서·정산표 정리, 클릭 한 번에 끝내 드립니다.
+
+지금 쓰시는 엑셀 한 장만 보내주시면 같은 양식으로 먼저 만들어 보여드립니다.
+숫자만 넣으면 합계·부가세·마진이 자동으로 나오고 PDF로 바로 인쇄됩니다.
+
+· 15만 원부터 (1~2일)
+· 양식이 바뀔 때 월 3만~5만 원
+· 보내주신 파일은 제 쪽에 저장하지 않습니다</pre>
+            <div class="copybar"><button type="button" data-copy="q4">복사하기</button></div>
+          </div>
+        </div>
+
+        <div class="warnbox">
+          <b class="t">주의사항 — 이건 꼭 지키세요</b>
+          <ul>
+            <li><b>로그인·서버·DB가 필요한 일은 받지 않습니다.</b> 그 순간 유지보수 지옥이 열립니다.</li>
+            <li>개인정보는 받은 자리에서만 처리하고 저장하지 않는다고 <b>먼저</b> 약속합니다.</li>
+            <li>계산 결과의 최종 확인은 고객 책임. 세무·법률 판단은 해 주지 않습니다.</li>
+            <li>무료는 샘플 1건만. 무료로 납품하면 유지보수도 무료가 됩니다.</li>
+          </ul>
+        </div>
+        <div class="deliv"><span><b>받는 돈</b> 15~25만</span><span><b>매달</b> 3~5만</span><span><b>걸리는 시간</b> 2~3시간</span><span><b>5곳이면</b> 월 15~25만</span></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ================= 4. 영업 순서 ================= -->
+  <section class="blk" id="sales">
+    <div class="sechead"><span class="n">04</span><h2>오늘 나가면 이 순서</h2></div>
+    <p class="sub">기업은 “싸다”로 안 움직입니다. <b>결재하는 사람 한 명</b>과 <b>자료 모으는 실무자 한 명</b>만 잡으면 됩니다.</p>
+
+    <div class="sgrid">
+      <div class="scard">
+        <div class="sn">STEP 1</div>
+        <b>어디서 찾나 — 4곳만</b>
+        <p>① 병원·의원: 네이버 플레이스에 <em>영상이 없는 곳</em><br>
+           ② 법무·세무법인: 홈페이지가 <em>2015년 그대로</em>인 곳<br>
+           ③ 에스테틱·피부과: 인스타는 하는데 <em>정리가 안 된 곳</em><br>
+           ④ 제조 중소기업: 견적서를 <em>엑셀로 밤에 정리</em>하는 곳</p>
+      </div>
+      <div class="scard">
+        <div class="sn">STEP 2</div>
+        <b>첫 마디는 딱 두 문장</b>
+        <p>“원장님 병원 영상, 제가 30초로 <em>하나만 먼저 만들어</em> 보내드려도 될까요?”<br>
+           “지금 쓰시는 사진 3장만 주시면 됩니다. <em>돈은 보시고 결정</em>하세요.”</p>
+      </div>
+      <div class="scard">
+        <div class="sn">STEP 3</div>
+        <b>실무자에게 먼저, 대표에게 결정</b>
+        <p>간호부장·총무·비서에게 <em>PDF 견본</em>을 보내고, “대표님께 5분만 보여주실 수 있나요”라고 부탁합니다. 실무자가 발을 빼면 결재선이 안 열립니다.</p>
+      </div>
+      <div class="scard">
+        <div class="sn">STEP 4</div>
+        <b>한 번에 네 개를 제안</b>
+        <p>영상 하나로 끝내지 말고 <em>“홈페이지에 이 영상 그대로 넣고, 제안서도 같이”</em>로 이어 붙입니다. 4종 묶으면 200만 원 — 한 번 결재로 끝납니다.</p>
+      </div>
+    </div>
+
+    <div class="pkg" style="margin-top:10px">
+      <div class="pk-top"><h3>가격을 깎아 달라고 할 때</h3><div class="pkp" style="font-size:15px">이렇게 맞바꾸세요</div></div>
+      <p>· 가격 대신 <b>납기</b>를 늘린다 (3일 → 1주)<br>
+         · 가격 대신 <b>수정 횟수</b>를 줄인다 (2회 → 1회)<br>
+         · 가격 대신 <b>범위</b>를 줄인다 (10편 → 5편, 20장 → 12장)<br>
+         <b>현금 가격은 마지막까지 지킵니다.</b> 한 번 깎이면 그 회사에서는 계속 깎입니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 방 이동 ================= -->
+  <div class="rooms">
+    <p class="rt">다른 방으로 이동</p>
+    <div class="roombtns">
+      <a href="https://lgh83428585-ctrl.github.io/storyon.html">
+        <span class="ic">1</span>
+        <span><b>1번 방 · 가게·소상공인</b><small>쇼츠·플레이스·랜딩·샘플 영상</small></span>
+        <span class="go">→</span>
+      </a>
+      <a href="https://lgh83428585-ctrl.github.io/profit-model.html">
+        <span class="ic">₩</span>
+        <span><b>수익화 모델 방</b><small>4개 모델 단가표·마진·실행 순서</small></span>
+        <span class="go">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <b>STORYON</b> · 기업·전문직 방<br>
+    이규호 실장 · <a href="tel:01083428585">010-8342-8585</a> · <a href="mailto:lgh83428585@gmail.com">lgh83428585@gmail.com</a><br>
+    <span style="opacity:.75">이 주소에 자료가 계속 쌓입니다 · b2b.html</span>
+    <p class="fine">가격은 2026년 12월 기준이며 부가세 별도입니다. 실제 견적은 범위·장수·납기에 따라 확정됩니다. 조회수·성과·환불을 보증하지 않으며, 수정은 2회 포함입니다. 의료·법률·세무 관련 표현과 판단은 해당 전문가의 확인을 거쳐야 합니다.</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사했습니다</div>
+
+<!-- 인쇄용 견적서 (화면에는 보이지 않음) -->
+<div id="printSheet"></div>
+
+<script>
+(function(){
+  /* ---------- 복사 ---------- */
+  var toast = document.getElementById('toast');
+  function show(msg){
+    toast.textContent = msg || '복사했습니다';
+    toast.classList.add('on');
+    clearTimeout(show._t);
+    show._t = setTimeout(function(){ toast.classList.remove('on'); }, 1600);
+  }
+  function fallbackCopy(text){
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch(e){ ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-copy]');
+    if(!btn) return;
+    var el = document.getElementById(btn.getAttribute('data-copy'));
+    var text = el ? el.innerText.trim() : '';
+    if(!text) return;
+    function done(){
+      var old = btn.textContent;
+      btn.classList.add('ok'); btn.textContent = '복사됨 ✓'; show('복사했습니다');
+      setTimeout(function(){ btn.classList.remove('ok'); btn.textContent = old; }, 1800);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){
+        if(fallbackCopy(text)) done(); else show('길게 눌러 직접 복사해 주세요');
+      });
+    } else {
+      if(fallbackCopy(text)) done(); else show('길게 눌러 직접 복사해 주세요');
+    }
+  });
+
+  /* ---------- 전체 펼치기 ---------- */
+  var allBtn = document.getElementById('openAll');
+  if(allBtn){
+    allBtn.addEventListener('click', function(){
+      var all = document.querySelectorAll('details.acc');
+      var anyClosed = false;
+      for(var i=0;i<all.length;i++){ if(!all[i].open) anyClosed = true; }
+      for(var j=0;j<all.length;j++){ all[j].open = anyClosed; }
+      allBtn.textContent = anyClosed ? '전체 접기' : '전체 펼치기';
+    });
+  }
+
+  /* ---------- 견적 계산기 ---------- */
+  var tool = document.getElementById('tool');
+  if(tool){
+    var rows = tool.querySelectorAll('.tr.item');
+    var supplyEl = document.getElementById('supply');
+    var vatEl = document.getElementById('vat');
+    var totalEl = document.getElementById('total');
+    var costEl = document.getElementById('cost');
+    var marginEl = document.getElementById('margin');
+
+    function num(v){ var n = parseFloat(String(v).replace(/[^0-9.\-]/g,'')); return isFinite(n) ? n : 0; }
+    function comma(n){ return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+
+    function calc(){
+      var supply = 0;
+      for(var i=0;i<rows.length;i++){
+        var q = rows[i].querySelectorAll('input')[1];
+        var p = rows[i].querySelectorAll('input')[2];
+        var out = rows[i].querySelector('output');
+        var amt = num(q.value) * num(p.value);
+        out.textContent = comma(amt) + '원';
+        supply += amt;
+      }
+      var vat = Math.round(supply * 0.1);
+      supplyEl.textContent = comma(supply);
+      vatEl.textContent = comma(vat);
+      totalEl.textContent = comma(supply + vat);
+
+      var cost = num(costEl.value);
+      var margin = supply > 0 ? ((supply - cost) / supply * 100) : 0;
+      marginEl.textContent = '마진 ' + margin.toFixed(1) + '%';
+      marginEl.style.color = margin >= 30 ? 'var(--ok)' : (margin > 0 ? 'var(--warn)' : 'var(--bad)');
+      return { supply: supply, vat: vat, total: supply + vat, cost: cost, margin: margin };
+    }
+
+    tool.addEventListener('input', calc);
+    calc();
+
+    document.getElementById('resetBtn').addEventListener('click', function(){
+      var def = [['현수막 제작',1,180000],['배너 설치',3,45000],['디자인 시안',2,60000]];
+      for(var i=0;i<rows.length;i++){
+        var ins = rows[i].querySelectorAll('input');
+        ins[0].value = def[i][0]; ins[1].value = def[i][1]; ins[2].value = def[i][2];
+      }
+      costEl.value = 250000;
+      calc();
+      show('처음 값으로 되돌렸습니다');
+    });
+
+    /* 인쇄용 견적서 */
+    function esc(s){
+      return String(s).replace(/[&<>"]/g, function(c){
+        return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];
+      });
+    }
+    function buildSheet(){
+      var r = calc();
+      var d = new Date();
+      var dateStr = d.getFullYear() + '년 ' + (d.getMonth()+1) + '월 ' + d.getDate() + '일';
+      var body = '';
+      for(var i=0;i<rows.length;i++){
+        var ins = rows[i].querySelectorAll('input');
+        var amt = num(ins[1].value) * num(ins[2].value);
+        body += '<tr><td>' + (i+1) + '</td><td>' + esc(ins[0].value || '품목') + '</td>' +
+                '<td class="r">' + comma(num(ins[1].value)) + '</td>' +
+                '<td class="r">' + comma(num(ins[2].value)) + '</td>' +
+                '<td class="r">' + comma(amt) + '</td></tr>';
+      }
+      var html =
+        '<h1>견 적 서</h1>' +
+        '<p class="psub">STORYON · 이규호 실장 · 010-8342-8585 · lgh83428585@gmail.com</p>' +
+        '<table><tr><th style="width:22%">공급받는 자</th><td></td><th style="width:22%">작성일</th><td>' + dateStr + '</td></tr>' +
+        '<tr><th>견적 유효기간</th><td>7일</td><th>납기</th><td>협의 (기본 3~5일)</td></tr></table>' +
+        '<table><tr><th style="width:8%">No</th><th>품목</th><th style="width:14%">수량</th><th style="width:20%">단가</th><th style="width:20%">금액</th></tr>' +
+        body + '</table>' +
+        '<div class="tot">공급가액 ' + comma(r.supply) + '원<br>' +
+        '부가세(10%) ' + comma(r.vat) + '원<br><b>합계 ' + comma(r.total) + '원</b></div>' +
+        '<div class="note2">· 수정 2회 포함, 이후 1회당 별도 협의<br>' +
+        '· 견적 금액은 부가세 별도 표기 기준이며, 위 합계는 부가세 포함 금액입니다.<br>' +
+        '· 조회수·성과·환불은 보증하지 않습니다.<br>' +
+        '· 납품 후 양식·단가 변경은 월 유지보수로 진행됩니다.</div>' +
+        '<div class="sign"><span>공급자 : STORYON 이규호</span><span>서명 ________________</span></div>';
+      document.getElementById('printSheet').innerHTML = html;
+    }
+
+    document.getElementById('printBtn').addEventListener('click', function(){
+      buildSheet();
+      setTimeout(function(){ window.print(); }, 60);
+    });
+  }
+})();
+</script>
+</body>
+</html>
