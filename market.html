@@ -3,585 +3,501 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>4번 방 · 농수산물·특산물 전용 자료방 | 산지직송</title>
-<meta name="description" content="사입 없이 산지직송 — 스마트스토어·당근마켓·오프라인 납품 3단 구조, 15초 산지 쇼츠 공식, 공구 모집 문구 3종, 100점 상품·스토어 진단 체크리스트, 팜모닝으로 1차 산지 직통과 당근 단골 맺기 무료 알림 전략, 유튜브에서 건진 3원칙(대표 1~2품목 집중 · 당근 직거래·15초 쇼츠 유입 · 낙수효과 키워드 편승)과 당근 직거래 실전 팁 2(당근페이 선입금→농가 직발송 무자본 회전 · 투박한 폰 실사 2장+짧은 두 줄)(12/03), 나물투데이 각색 손질·데친 3종 세트(겨울나물 봄동·세발나물·햇매생이 / 설 제사·비빔밥 취나물·고사리·도라지 25,000~29,000원 무료배송, 후기 10건 선확보)(12/04).">
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FBF7EF">
+<title>4번 방 · 산지직송·특산물 파는 순서 | 스토리온</title>
+<meta name="description" content="사입 0원 산지직송. 당근 → 스마트스토어 → 식당 납품 순서와 수익 계산, 이번 주 할 일 네 가지.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="4번 방 · 산지직송·특산물 파는 순서 | 스토리온">
+<meta property="og:description" content="사입 0원 산지직송. 당근 → 스마트스토어 → 식당 납품 순서와 수익 계산, 이번 주 할 일 네 가지.">
+<meta property="og:url" content="https://lgh83428585-ctrl.github.io/market.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071310'/%3E%3Cpath d='M22 42V22h9l3 12 3-12h9v20h-5V28l-3 14h-8l-3-14v14z' fill='%23D9B25F'/%3E%3C/svg%3E">
 <style>
   :root{
-    --bg:#FBF7EF; --paper:#FFFFFF; --paper2:#F6F1E6;
-    --green:#14432B; --green2:#1F5C3A; --leaf:#4E8B3C;
-    --orange:#E4702A; --orange-d:#C4561A; --butter:#FFE7C2;
-    --ink:#1B2A21; --ink2:#3E5044; --mut:#7A8A7E; --line:#E3DCCB; --line2:#EFE8DA;
+    --acc:#C4561A; --acc-l:#E4702A; --acc-d:#8F3D10; --acc2:#14432B;
+    --ink:#1B2A21; --mut:#6C7B70;
+    --line:rgba(20,67,43,.18); --line2:rgba(20,67,43,.10); --card:#FBF6EC; --card2:#FDF0DC;
+    --hl:#C4561A; --btntx:#FFFFFF;
+    --pg:radial-gradient(120% 100% at 50% -10%, #F6EFE0 0%, #FBF7EF 55%, #F3EADA 100%);
+    --deckbg:linear-gradient(158deg,#FFFFFF 0%,#FFFCF6 46%,#FBF5E8 100%);
+    --glow1:rgba(228,112,42,.10); --glow2:rgba(78,139,60,.10);
+    --nav:linear-gradient(0deg,rgba(251,247,239,.97),rgba(251,247,239,0));
+    --toast:#E4702A;
   }
-  *{box-sizing:border-box;-webkit-text-size-adjust:100%}
-  html{scroll-behavior:smooth}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
   body{
-    margin:0; background:var(--bg); color:var(--ink); font-size:16px; line-height:1.62; word-break:keep-all;
-    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
-    -webkit-font-smoothing:antialiased;
-    background-image:radial-gradient(760px 420px at 8% -120px, rgba(78,139,60,.13), transparent 70%),
-                     radial-gradient(680px 380px at 96% -60px, rgba(228,112,42,.12), transparent 70%);
-    background-repeat:no-repeat;
+    background:var(--pg);color:var(--ink);
+    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',system-ui,sans-serif;
+    display:grid;place-items:center;overflow:hidden;
+    -webkit-font-smoothing:antialiased;word-break:keep-all;
   }
-  .wrap{max-width:900px;margin:0 auto;padding:0 16px 64px}
+  .deck{
+    position:relative;
+    width:min(96vw,1280px,calc(94dvh * 16 / 9));
+    aspect-ratio:16/9;
+    background:var(--deckbg);
+    border:1px solid var(--line);
+    border-radius:20px;overflow:hidden;
+    box-shadow:0 44px 90px -34px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.05);
+  }
+  .deck::before{
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(60% 80% at 90% -10%, var(--glow1), transparent 62%),
+      radial-gradient(52% 72% at -8% 108%, var(--glow2), transparent 60%);
+  }
+  .slide{
+    position:absolute;inset:0;
+    padding:clamp(16px,3.2vw,42px) clamp(16px,3.8vw,52px) 58px;
+    display:flex;flex-direction:column;
+    opacity:0;transform:translateX(7%) scale(.986);
+    transition:opacity .38s ease, transform .55s cubic-bezier(.22,.8,.2,1);
+    pointer-events:none;z-index:1;
+  }
+  .slide.on{opacity:1;transform:none;pointer-events:auto;z-index:2}
+  .slide.out{transform:translateX(-7%) scale(.986)}
 
-  /* top */
-  .top{position:sticky;top:0;z-index:30;background:rgba(251,247,239,.95);
-       -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-  .topin{max-width:900px;margin:0 auto;padding:11px 16px;display:flex;align-items:center;gap:12px;justify-content:space-between}
-  .brand{display:flex;align-items:center;gap:8px;min-width:0}
-  .brand b{font-size:15px;font-weight:900;letter-spacing:-.02em;white-space:nowrap;color:var(--green)}
-  .brand b i{font-style:normal;color:var(--orange)}
-  .brand span{font-size:11px;color:var(--mut);white-space:nowrap}
-  .rooms{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:1px}
-  .rooms::-webkit-scrollbar{display:none}
-  .rooms a{flex:0 0 auto;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--mut);
-           border:1px solid var(--line);border-radius:999px;padding:5px 9px;white-space:nowrap;background:#fff}
-  .rooms a b{color:var(--green2);margin-right:3px}
-  .rooms a.on{color:#fff;background:var(--green);border-color:var(--green)}
-  .rooms a.on b{color:#FFD9A6}
-  @media(max-width:620px){ .topin{flex-wrap:wrap;row-gap:7px} .brand span{display:none} .brand b{font-size:14px}
-    .rooms{width:100%;overflow:visible;justify-content:space-between;gap:4px} .rooms a{flex:1 1 0;min-width:0;text-align:center;font-size:10.5px;padding:5px 3px} }
+  .kick{font-size:clamp(10px,.98vw,12.5px);letter-spacing:.2em;color:var(--acc);font-weight:700}
+  .kick i{font-style:normal;color:var(--mut);letter-spacing:.05em;margin-left:8px;font-weight:500}
 
-  /* hero */
-  .hero{padding:26px 0 8px}
-  .eyebrow{margin:0 0 10px;font-size:11px;letter-spacing:.16em;color:var(--orange-d);font-weight:800}
-  h1{margin:0 0 12px;font-size:clamp(27px,7vw,43px);line-height:1.2;letter-spacing:-.035em;font-weight:900;color:var(--green)}
-  h1 em{font-style:normal;color:var(--orange)}
-  h1 .sm{display:block;font-size:.5em;color:var(--green2);letter-spacing:-.01em;margin-top:6px;font-weight:800}
-  .lead{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.7}
-  .lead b{color:var(--green);background:linear-gradient(transparent 62%,var(--butter) 62%)}
-  .kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 4px}
-  .kpi div{background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px 10px}
-  .kpi strong{display:block;font-size:19px;color:var(--orange-d);letter-spacing:-.02em;line-height:1.2}
-  .kpi small{display:block;font-size:10.5px;color:var(--mut);margin-top:3px;line-height:1.35}
-  @media(max-width:400px){ .kpi strong{font-size:17px} }
-  .jump{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px}
-  .jump::-webkit-scrollbar{display:none}
-  .jump a{flex:0 0 auto;font-size:12.5px;color:var(--green2);text-decoration:none;border:1px solid var(--line);
-          border-radius:999px;padding:7px 12px;white-space:nowrap;background:#fff}
-  .jump a b{color:var(--orange);margin-right:5px}
+  h1,h2{line-height:1.16;font-weight:800;letter-spacing:-.025em}
+  h1{font-size:clamp(27px,4.6vw,62px)}
+  h2{font-size:clamp(20px,2.9vw,38px)}
+  .g{color:var(--hl)}
+  .rule{height:1px;background:linear-gradient(90deg,var(--acc),transparent);margin-top:clamp(7px,.9vw,12px);width:min(100%,300px);opacity:.7}
+  .lead{color:var(--mut);font-size:clamp(12px,1.15vw,16px);margin-top:clamp(6px,.9vw,12px);line-height:1.6}
+  .lead b{color:var(--ink)}
+  .body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:clamp(8px,1.2vw,16px);overflow:hidden}
 
-  /* cards */
-  .card{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;scroll-margin-top:94px;
-        box-shadow:0 1px 0 rgba(20,67,43,.03)}
-  .head{display:flex;gap:12px;align-items:flex-start;padding:16px 16px 10px;background:linear-gradient(180deg,#fff,#FCF9F3)}
-  .num{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;
-       background:var(--green);color:#FFD9A6;font-weight:900;font-size:15px}
-  .head h2{margin:0;font-size:18px;letter-spacing:-.025em;line-height:1.35;color:var(--green)}
-  .head p{margin:3px 0 0;font-size:12px;color:var(--mut)}
-  .body{padding:2px 16px 18px}
-  @media(min-width:720px){ .head{padding:20px 22px 10px} .body{padding:4px 22px 22px} .head h2{font-size:20px}
-    .card{scroll-margin-top:68px} }
+  /* ---------- 표지 ---------- */
+  .cover{justify-content:center}
+  .cover .num{
+    position:absolute;right:2%;top:50%;transform:translateY(-50%);
+    font-family:Georgia,'Times New Roman',serif;font-size:clamp(190px,28vw,380px);
+    line-height:.78;color:transparent;-webkit-text-stroke:1.3px var(--line);
+    pointer-events:none;user-select:none;
+  }
+  .cover h1{max-width:78%;margin-top:clamp(9px,1.4vw,18px);position:relative;z-index:1}
+  .cover .lead{max-width:66%;position:relative;z-index:1}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(13px,2vw,24px);position:relative;z-index:1}
+  .chip{font-size:clamp(10px,1.02vw,13.5px);font-weight:700;padding:7px 13px;border-radius:999px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .chip.k{background:var(--acc);color:var(--btntx);border-color:var(--acc)}
+  .hint{position:absolute;left:clamp(16px,3.8vw,52px);bottom:clamp(16px,2.3vw,26px);
+    font-size:clamp(10px,.95vw,12px);color:var(--mut)}
+  .hint b{color:var(--acc)}
 
-  h3{margin:18px 0 8px;font-size:13.5px;color:var(--green);display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
-  h3::before{content:"";width:3px;height:13px;border-radius:2px;background:var(--orange)}
-  h3:first-child{margin-top:0}
-  p{margin:8px 0;font-size:14.5px;color:var(--ink2)}
-  .note{font-size:12.5px;color:var(--mut);line-height:1.6}
-  .note b{color:var(--ink2)}
+  /* ---------- 3칸 흐름 ---------- */
+  .flow3{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:clamp(6px,.9vw,12px);align-items:stretch}
+  .card3{border:1px solid var(--line);border-radius:14px;background:var(--card);
+    padding:clamp(10px,1.4vw,20px) clamp(10px,1.2vw,18px);display:flex;flex-direction:column;gap:3px}
+  .card3 .no{font-family:Georgia,serif;font-size:clamp(18px,2.1vw,30px);line-height:1;color:var(--acc);margin-bottom:2px}
+  .card3 b{font-size:clamp(13px,1.5vw,21px);letter-spacing:-.02em}
+  .card3 .sub{font-size:clamp(10.5px,1.02vw,14px);color:var(--mut);line-height:1.45}
+  .card3 .tagline{margin-top:auto;padding-top:6px;font-size:clamp(10px,.95vw,12.5px);color:var(--acc);font-weight:700}
+  .card3.hot{background:linear-gradient(160deg,var(--card2),var(--card));border-color:var(--acc)}
+  .arw{display:grid;place-items:center;font-size:clamp(13px,1.5vw,20px);color:var(--acc);opacity:.85}
+  .footline{font-size:clamp(11px,1.1vw,15px);color:var(--ink);border-left:3px solid var(--acc);
+    padding:7px 0 7px 11px;line-height:1.5;background:linear-gradient(90deg,var(--card),transparent)}
+  .footline b{color:var(--hl)}
 
-  /* 3-step */
-  .step{position:relative;border:1px solid var(--line);border-radius:15px;padding:14px 14px 13px;margin-bottom:10px;background:#fff}
-  .step::before{content:attr(data-n);position:absolute;right:12px;top:-13px;width:30px;height:30px;border-radius:50%;
-       background:var(--orange);color:#fff;font-size:14px;font-weight:900;display:grid;place-items:center;
-       box-shadow:0 4px 12px rgba(228,112,42,.3)}
-  .step .st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
-  .step .st b{font-size:15.5px;letter-spacing:-.02em;color:var(--green)}
-  .step .st .tag{font-size:10px;font-weight:800;letter-spacing:.04em;color:#fff;background:var(--leaf);border-radius:999px;padding:2px 8px}
-  .step .st .tag.o{background:var(--orange)}
-  .step .st .tag.g{background:var(--green2)}
-  .step p{margin:5px 0;font-size:13.8px}
-  .grid2{display:grid;grid-template-columns:1fr;gap:7px;margin-top:8px}
-  @media(min-width:620px){ .grid2{grid-template-columns:1fr 1fr} }
-  .cell{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;background:var(--paper2)}
-  .cell .k{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--orange-d);margin-bottom:2px}
-  .cell .v{font-size:12.5px;line-height:1.5;color:var(--ink2)}
-  .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 2px}
-  .chain span{font-size:12px;font-weight:800;color:var(--green);background:#EFF6EA;border:1px solid #D8E7CC;border-radius:9px;padding:7px 10px}
-  .chain i{font-style:normal;color:var(--orange);font-weight:900;font-size:12px}
+  /* ---------- 노출 4곳 ---------- */
+  .expose{display:grid;gap:clamp(7px,.9vw,12px)}
+  .home{display:flex;align-items:center;gap:clamp(9px,1.2vw,16px);border:1px solid var(--acc);
+    border-radius:14px;padding:clamp(9px,1.1vw,15px) clamp(11px,1.4vw,20px);
+    background:linear-gradient(120deg,var(--card2),var(--card))}
+  .home .ic{font-size:clamp(20px,2.2vw,30px);line-height:1}
+  .home b{display:block;font-size:clamp(14px,1.6vw,22px);letter-spacing:-.02em}
+  .home small{display:block;font-size:clamp(10px,.95vw,12.5px);color:var(--mut);margin-top:2px}
+  .exp4{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,.8vw,10px)}
+  .node{border:1px solid var(--line);border-radius:12px;background:var(--card);
+    padding:clamp(8px,1vw,14px) 6px;text-align:center}
+  .node .ic{font-size:clamp(17px,1.9vw,26px);line-height:1}
+  .node b{display:block;font-size:clamp(10.5px,1.05vw,14.5px);margin-top:3px}
+  .node small{display:block;font-size:clamp(9px,.82vw,11px);color:var(--mut);margin-top:1px;line-height:1.3}
+  .openlink{justify-self:start;align-self:center;display:inline-flex;align-items:center;gap:7px;text-decoration:none;
+    font-size:clamp(11px,1.05vw,14px);font-weight:800;color:var(--btntx);background:var(--acc);
+    padding:9px 15px;border-radius:999px}
+  .openlink span{font-weight:700;opacity:.75;font-size:.9em}
 
-  /* timeline */
-  .tline{position:relative;margin:10px 0 0;padding-left:18px}
-  .tline::before{content:"";position:absolute;left:5px;top:6px;bottom:8px;width:2px;background:linear-gradient(var(--orange),#E9B26A)}
-  .tli{position:relative;padding:0 0 13px 8px}
-  .tli::before{content:"";position:absolute;left:-17px;top:6px;width:9px;height:9px;border-radius:50%;background:var(--orange);border:2px solid #fff;box-shadow:0 0 0 2px #F6D7BC}
-  .tli .tt{font-size:11px;font-weight:900;color:var(--orange-d);letter-spacing:.04em}
-  .tli b{display:block;font-size:14px;color:var(--green);margin:1px 0 2px;letter-spacing:-.01em}
-  .tli p{margin:0;font-size:13.2px}
+  /* ---------- 가격 ---------- */
+  .tiers{display:grid;gap:clamp(6px,.8vw,10px)}
+  .tier{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(9px,1.2vw,18px);
+    padding:clamp(9px,1.1vw,15px) clamp(10px,1.3vw,18px);border:1px solid var(--line);
+    border-radius:13px;background:var(--card)}
+  .tier .no{width:clamp(24px,2.3vw,32px);height:clamp(24px,2.3vw,32px);border-radius:50%;
+    display:grid;place-items:center;font-family:Georgia,serif;font-size:clamp(12px,1.15vw,16px);
+    color:var(--btntx);background:var(--acc);font-weight:700}
+  .tier > div > b{display:block;font-size:clamp(13px,1.4vw,19px);letter-spacing:-.01em}
+  .tier .ds b{display:inline;font-size:inherit;color:var(--hl);font-weight:800}
+  .tier .ds{display:block;font-size:clamp(10px,1vw,13.5px);color:var(--mut);line-height:1.4;margin-top:2px}
+  .tier .pr{text-align:right;white-space:nowrap}
+  .tier .pr b{font-family:Georgia,serif;font-size:clamp(20px,2.5vw,34px);color:var(--hl);font-weight:400;line-height:1}
+  .tier .pr i{font-style:normal;display:block;font-size:clamp(9px,.88vw,11.5px);color:var(--mut);margin-top:2px}
+  .tier.one{border-color:var(--acc);background:linear-gradient(120deg,var(--card2),var(--card))}
+  .strip{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;padding:clamp(7px,.9vw,11px) clamp(9px,1.1vw,14px);
+    border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:clamp(10px,1vw,13.5px);font-weight:700}
+  .strip .k{color:var(--acc);letter-spacing:.08em}
+  .strip span+span::before{content:"· ";color:var(--acc);font-weight:900}
 
-  /* copy boxes */
-  .tagbox{position:relative;border:1px dashed #DCCEB4;border-radius:12px;padding:11px 12px 12px;background:#FDF8EE;margin-bottom:9px}
-  .tagbox .lb{font-size:10.5px;font-weight:800;letter-spacing:.08em;color:var(--orange-d);margin-bottom:5px;padding-right:52px}
-  .tagbox p{margin:0;font-size:12.6px;line-height:1.7;color:#3B3A31;white-space:pre-line}
-  .tagbox .btn{position:absolute;right:8px;top:8px;padding:5px 9px;font-size:11px}
+  /* ---------- 접수 ---------- */
+  .acts{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.9vw,10px)}
+  .act{display:flex;flex-direction:column;gap:1px;text-decoration:none;color:var(--ink);
+    padding:clamp(9px,1.2vw,16px) clamp(9px,1.1vw,15px);border:1px solid var(--line);
+    border-radius:12px;background:var(--card);transition:.18s}
+  .act:hover,.act:focus-visible{border-color:var(--acc)}
+  .act.primary{background:var(--acc);border-color:var(--acc);color:var(--btntx)}
+  .act .k{font-size:clamp(9px,.84vw,11px);letter-spacing:.14em;color:var(--acc);font-weight:800}
+  .act.primary .k{color:var(--btntx);opacity:.7}
+  .act .v{font-size:clamp(12px,1.3vw,18px);font-weight:800}
+  .act .s{font-size:clamp(9px,.85vw,11.5px);opacity:.7}
+  .cps{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(6px,.9vw,10px)}
+  .cps.one{grid-template-columns:1fr}
+  .cp{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--card);
+    padding:clamp(8px,1vw,13px) clamp(9px,1.1vw,14px)}
+  .cp .lab{font-size:clamp(9px,.86vw,11px);letter-spacing:.1em;color:var(--acc);font-weight:800;
+    padding-right:64px;margin-bottom:3px}
+  .cp p{font-size:clamp(10.5px,1.02vw,13.5px);line-height:1.58;color:var(--ink)}
+  .cp .cbtn{position:absolute;right:7px;top:7px;border:1px solid var(--line);background:var(--card2);
+    color:var(--acc);font-family:inherit;font-weight:800;font-size:clamp(9px,.82vw,11px);
+    padding:4px 8px;border-radius:7px;cursor:pointer;transition:.18s}
+  .cp .cbtn:hover{background:var(--acc);color:var(--btntx);border-color:var(--acc)}
+  .cp .cbtn.done{background:var(--acc);color:var(--btntx);border-color:var(--acc)}
 
-  /* buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;flex:0 0 auto;
-       font-size:12.5px;font-weight:800;letter-spacing:-.01em;padding:8px 12px;border-radius:10px;border:1px solid var(--line);
-       color:var(--green);background:#fff;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent}
-  .btn:active{transform:translateY(1px)}
-  .btn.o{background:var(--orange);color:#fff;border-color:var(--orange)}
-  .btn.big{width:100%;padding:13px;font-size:14.5px;border-radius:12px;margin-top:10px}
+  /* ---------- 비교/계산 ---------- */
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;gap:clamp(6px,.9vw,12px)}
+  .vcol{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:clamp(9px,1.2vw,17px)}
+  .vcol .h{font-size:clamp(10px,.9vw,12px);letter-spacing:.1em;color:var(--mut);font-weight:800}
+  .vcol .big{font-family:Georgia,serif;font-size:clamp(24px,2.9vw,42px);line-height:1.05;margin:3px 0 4px}
+  .vcol p{font-size:clamp(10.5px,1vw,13.5px);line-height:1.5;color:var(--mut)}
+  .vcol.bad .big{color:var(--mut)}
+  .vcol.good{border-color:var(--acc);background:linear-gradient(160deg,var(--card2),var(--card))}
+  .vcol.good .big{color:var(--hl)}
+  .vcol.good p{color:var(--ink)}
+  .varrow{display:grid;place-items:center;font-size:clamp(16px,2vw,28px);color:var(--acc)}
 
-  /* checklist */
-  .chk{display:flex;align-items:flex-start;gap:10px;padding:9px 11px;border:1px solid var(--line);border-radius:11px;
-       margin-bottom:7px;background:#fff;cursor:pointer}
-  .chk input{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:20px;height:20px;margin:1px 0 0;
-             border:1.5px solid #BCCBB6;border-radius:6px;background:#fff;position:relative}
-  .chk input:checked{background:var(--leaf);border-color:var(--leaf)}
+  /* ---------- 표 ---------- */
+  table.spec{width:100%;border-collapse:collapse}
+  .spec th,.spec td{border:1px solid var(--line);padding:clamp(5px,.7vw,9px) clamp(6px,.9vw,11px);
+    font-size:clamp(10.5px,1.02vw,13.5px);line-height:1.45;text-align:left;vertical-align:top}
+  .spec th{background:var(--card2);color:var(--acc);font-size:clamp(9.5px,.9vw,12px);white-space:nowrap;font-weight:800}
+  .spec td b{color:var(--hl);font-weight:800}
+
+  /* ---------- 체크 ---------- */
+  .chk{display:flex;align-items:flex-start;gap:10px;padding:clamp(7px,.9vw,12px) clamp(9px,1.1vw,14px);
+    border:1px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer}
+  .chk input{appearance:none;-webkit-appearance:none;flex:none;width:20px;height:20px;margin:0;
+    border:1.6px solid var(--acc);border-radius:6px;position:relative;background:transparent}
+  .chk input:checked{background:var(--acc)}
   .chk input:checked::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;
-             border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
-  .chk span{font-size:13.6px;line-height:1.45;color:var(--ink)}
-  .chk small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
-  .scorebox{display:flex;align-items:center;gap:12px;margin-top:12px;border:1px solid var(--line);border-radius:14px;
-            padding:12px 14px;background:linear-gradient(90deg,#F0F7EA,#FFF3E2)}
-  .scorebox strong{font-size:30px;letter-spacing:-.04em;color:var(--green);line-height:1}
-  .scorebox strong small{font-size:13px;color:var(--mut);margin-left:2px}
-  .scorebox .vd{font-size:12.5px;color:var(--ink2);line-height:1.5}
-  .scorebox .vd b{color:var(--orange-d)}
+    border:solid var(--btntx);border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+  .chk span{font-size:clamp(11px,1.1vw,15px);line-height:1.45}
+  .chk small{display:block;font-size:clamp(9.5px,.85vw,11.5px);color:var(--mut);margin-top:1px}
+  .chk.done span{text-decoration:line-through;color:var(--mut)}
 
-  /* files */
-  .filebox{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;
-           margin-bottom:7px;background:#fff;text-decoration:none;color:var(--ink)}
-  .filebox .fi{flex:0 0 auto;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:#EFF6EA;font-size:16px}
-  .filebox .ft{min-width:0}
-  .filebox .ft b{display:block;font-size:13.2px;letter-spacing:-.01em}
-  .filebox .ft small{display:block;font-size:10.8px;color:var(--mut);line-height:1.4;overflow-wrap:anywhere}
-  .filebox .go{margin-left:auto;flex:0 0 auto;font-size:11px;color:var(--orange-d);font-weight:800;white-space:nowrap}
+  /* ---------- 작은 링크 ---------- */
+  .rooms{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:clamp(9.5px,.85vw,11.5px);color:var(--mut)}
+  .rooms a{color:var(--mut);text-decoration:none;border-bottom:1px solid var(--line)}
+  .rooms a.on{color:var(--acc);border-color:var(--acc);font-weight:800}
 
-  ol.steps{margin:6px 0 0;padding-left:0;list-style:none;counter-reset:s}
-  ol.steps li{position:relative;padding:0 0 11px 30px;font-size:13.6px;color:var(--ink2);line-height:1.55}
-  ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:1px;width:21px;height:21px;border-radius:50%;
-       background:var(--leaf);color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center}
-  ol.steps li b{color:var(--green)}
-
-  .warn{border-left:3px solid var(--orange);background:#FFF4E7;border-radius:0 10px 10px 0;padding:9px 12px;margin-top:10px;
-        font-size:12.4px;color:#6B4326;line-height:1.6}
-  .warn b{color:var(--orange-d)}
-  .foot{margin-top:26px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--mut);line-height:1.7}
-  .foot b{color:var(--green)}
-  .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
-         background:var(--green);color:#FFF6E8;border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;
-         transition:.2s;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  /* ---------- nav ---------- */
+  .nav{position:absolute;left:0;right:0;bottom:0;height:52px;z-index:5;display:flex;align-items:center;
+    justify-content:center;gap:14px;background:var(--nav);padding:0 clamp(12px,2vw,22px)}
+  .nav button{width:32px;height:32px;border-radius:50%;cursor:pointer;border:1px solid var(--line);
+    background:var(--card);color:var(--acc);font-size:14px;line-height:1;display:grid;place-items:center;
+    transition:.18s;flex:none}
+  .nav button:hover:not(:disabled){background:var(--acc);color:var(--btntx)}
+  .nav button:disabled{opacity:.3;cursor:default}
+  .dots{display:flex;align-items:center;gap:7px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--line);cursor:pointer;transition:.22s;display:block}
+  .dots i.on{background:var(--acc);width:20px;border-radius:4px}
+  .count{position:absolute;right:clamp(12px,2vw,22px);top:50%;transform:translateY(-50%);
+    font-family:Georgia,serif;font-size:11px;letter-spacing:.12em;color:var(--mut)}
+  .toast{position:absolute;left:50%;bottom:62px;transform:translate(-50%,10px);background:var(--acc);
+    color:var(--btntx);font-weight:800;font-size:12px;padding:7px 15px;border-radius:999px;
+    opacity:0;pointer-events:none;transition:.25s;z-index:9}
   .toast.on{opacity:1;transform:translate(-50%,0)}
 
-  /* 12/03 신규 전략 */
-  .card.fresh{border-color:#EDC79B;box-shadow:0 0 0 1px rgba(228,112,42,.08)}
-  .card.fresh .head{background:linear-gradient(180deg,#FFF6E9,#FCF9F3)}
-  .card.fresh .num{background:var(--orange);color:#fff;font-size:10px;letter-spacing:.04em}
-  .jump a.new{background:#FFF4E4;border-color:#EDC79B;color:var(--orange-d)}
-  .card.fresh .step{border-color:#EDDCBF}
-  .pcard{display:flex;gap:11px;border:1px solid #EDDCBF;border-radius:14px;padding:11px 13px 12px;background:#fff;margin-bottom:8px}
-  .pcard .pn{flex:0 0 auto;width:26px;height:26px;border-radius:8px;background:var(--orange);color:#fff;
-             font-weight:900;font-size:13px;display:grid;place-items:center;margin-top:1px}
-  .pcard > div > b{display:block;font-size:14.5px;letter-spacing:-.02em;color:var(--green);line-height:1.4}
-  .pcard p{margin:3px 0 0;font-size:13.2px;line-height:1.62}
-  .pcard .one{display:block;margin-top:5px;font-size:11.8px;font-weight:800;color:var(--orange-d);line-height:1.45}
+  /* ---------- mobile ---------- */
+  @media (max-width:760px), (max-aspect-ratio:4/5){
+    .deck{width:100vw;height:100dvh;aspect-ratio:auto;border-radius:0;border:0}
+    .slide{padding:max(18px,env(safe-area-inset-top)) 18px calc(64px + env(safe-area-inset-bottom))}
+    .cover .num{display:block;top:auto;bottom:9%;right:2%;transform:none;font-size:42vw}
+    .cover h1{max-width:100%;font-size:clamp(27px,8vw,36px)}
+    .cover .lead{max-width:100%;font-size:13.5px}
+    .hint{bottom:calc(64px + env(safe-area-inset-bottom));left:18px}
+    h2{font-size:clamp(20px,5.9vw,26px)}
+    .lead{font-size:12.5px}
+    .body{justify-content:flex-start;gap:8px;padding-top:2px}
+    .flow3{grid-template-columns:1fr;gap:6px}
+    .arw{transform:none;font-size:0;line-height:1}
+    .arw::after{content:"↓";font-size:14px;color:var(--acc)}
+    .card3{padding:9px 12px;display:block;line-height:1.45}
+    .card3 .no{display:inline-block;font-size:17px;margin:0 7px 0 0;vertical-align:-1px}
+    .card3 b{display:inline}
+    .card3 .sub{margin-top:2px;font-size:11.5px}
+    .card3 .tagline{padding-top:3px}
+    .expose{gap:8px}
+    .home{padding:9px 12px}
+    .home b{font-size:14px}
+    .exp4{grid-template-columns:repeat(2,1fr);gap:7px}
+    .node{padding:8px 4px}
+    .node b{font-size:11.5px}
+    .openlink{font-size:11.5px;padding:8px 13px}
+    .tier{padding:8px 10px;gap:8px}
+    .tier > div > b{font-size:14px}
+    .tier .ds{font-size:11px}
+    .tier .pr b{font-size:19px}
+    .tier .no{width:23px;height:23px;font-size:11.5px}
+    .strip{font-size:11px;gap:2px 10px;padding:7px 9px}
+    .acts{grid-template-columns:1fr;gap:6px}
+    .act{flex-direction:row;align-items:center;justify-content:space-between;padding:8px 12px}
+    .act .k{order:2;font-size:9px}
+    .act .s{font-size:9.5px}
+    .act .v{font-size:14.5px}
+    .cps{grid-template-columns:1fr;gap:7px}
+    .cp p{font-size:12px;line-height:1.55}
+    .vs{grid-template-columns:1fr;gap:6px}
+    .varrow{transform:none;font-size:0;align-self:center}
+    .varrow::after{content:"↓";font-size:17px;line-height:1;color:var(--acc)}
+    .vcol{padding:8px 11px}
+    .vcol .big{font-size:24px}
+    .spec th,.spec td{font-size:11px;padding:5px 7px}
+    .chk{padding:7px 10px}
+    .chk span{font-size:12.5px}
+    .chk input{width:18px;height:18px}
+    .footline{font-size:11px;padding:6px 0 6px 9px}
+    .rooms{display:none}
+  }
+  @media (max-width:380px){
+    .cp p{font-size:11.5px;line-height:1.5}
+    .act{padding:6px 10px}
+    .act .v{font-size:13.5px}
+    .tier .ds{font-size:10.5px}
+    .chk span{font-size:12px}
+  }
+  @media (max-height:640px) and (min-aspect-ratio:4/5){
+    h1{font-size:clamp(24px,3.8vw,40px)}
+    h2{font-size:clamp(18px,2.5vw,30px)}
+    .slide{padding-top:24px}
+    .body{gap:8px}
+  }
 </style>
 </head>
 <body>
-
-<header class="top">
-  <div class="topin">
-    <div class="brand"><b><i>4</i>번 방 · 농수산물</b><span>산지직송 · 특산물</span></div>
-    <nav class="rooms">
-      <a href="https://lgh83428585-ctrl.github.io/storyon.html"><b>1</b>스토리온</a>
-      <a href="https://lgh83428585-ctrl.github.io/smartclean.html"><b>2</b>스마트크린</a>
-      <a href="https://lgh83428585-ctrl.github.io/travel.html"><b>3</b>여행·펜션</a>
-      <a class="on" href="https://lgh83428585-ctrl.github.io/market.html"><b>4</b>농수산물</a>
-    </nav>
+<div class="deck" id="deck">
+  <section class="slide cover on" aria-label="표지">
+    <div class="num" aria-hidden="true">4</div>
+    <div class="kick">4번 방 <i>산지직송 · 특산물</i></div>
+    <h1>창고 없이,<br>밭에서 <span class="g">손님 밥상</span>까지</h1>
+    <div class="rule"></div>
+    <p class="lead">먼저 사는 물건이 없습니다. 주문이 오면 <b>농가가 바로 보냅니다.</b></p>
+    <div class="chips">
+      <span class="chip k">먼저 사는 돈 0원</span>
+      <span class="chip">한 건 3~5만 원</span>
+      <span class="chip">15초 영상</span>
+      <span class="chip">동네부터</span>
+    </div>
+    <div class="hint">옆으로 넘겨 보세요 <b>→</b></div>
+  </section>
+  <section class="slide" aria-label="왜 산지직송">
+    <div class="kick">01 <i>왜 이걸 하나</i></div>
+    <h2>창고도 재고도 없이 <span class="g">돈이 됩니다</span></h2>
+    <div class="body">
+      <div class="flow3">
+        <div class="card3">
+          <div class="no">0원</div>
+          <b>먼저 사는 돈</b>
+          <div class="sub">창고도 재고도 없습니다. 주문이 오면 농가가 바로 보냅니다.</div>
+          <div class="tagline">떼일 위험이 없습니다</div>
+        </div>
+        <div class="arw">→</div>
+        <div class="card3 hot">
+          <div class="no">3~5만</div>
+          <b>한 건에 파는 값</b>
+          <div class="sub">나물 3종 세트 25,000~29,000원. 무료배송.</div>
+          <div class="tagline">한 건에 1만 원쯤 남습니다</div>
+        </div>
+        <div class="arw">→</div>
+        <div class="card3">
+          <div class="no">바로</div>
+          <b>동네는 돈이 바로</b>
+          <div class="sub">당근은 손님 돈을 먼저 받고 농가에 주문합니다.</div>
+          <div class="tagline">한 달 기다리지 않습니다</div>
+        </div>
+      </div>
+      <div class="footline">마트는 물건을 먼저 사고, 우리는 <b>손님 돈을 먼저 받습니다.</b></div>
+    </div>
+  </section>
+  <section class="slide" aria-label="파는 순서">
+    <div class="kick">02 <i>파는 순서</i></div>
+    <h2>동네 → 인터넷 → 식당, <span class="g">이 순서</span>가 편합니다</h2>
+    <div class="body">
+      <div class="flow3">
+        <div class="card3 hot">
+          <div class="no">1</div>
+          <b>당근 (동네)</b>
+          <div class="sub">이웃에게 먼저 팝니다. 픽업이라 배송비도 안 듭니다.</div>
+          <div class="tagline">이번 주 현금 · 이웃 30명 · 첫 공구 10건</div>
+        </div>
+        <div class="arw">→</div>
+        <div class="card3">
+          <div class="no">2</div>
+          <b>스마트스토어 (인터넷)</b>
+          <div class="sub">가게 얼굴을 만들어 둡니다. 잘 팔린 것만 올립니다.</div>
+          <div class="tagline">상품 3개부터 · 후기 3건</div>
+        </div>
+        <div class="arw">→</div>
+        <div class="card3">
+          <div class="no">3</div>
+          <b>식당·카페 (납품)</b>
+          <div class="sub">같은 요일, 같은 물량으로 넣습니다.</div>
+          <div class="tagline">매달 반복되는 돈</div>
+        </div>
+      </div>
+      <div class="footline">당근으로 이번 주 돈을 만들고, 스토어는 천천히, 납품은 <b>매달 반복</b>합니다.</div>
+    </div>
+  </section>
+  <section class="slide" aria-label="얼마 남나">
+    <div class="kick">03 <i>얼마 남나</i></div>
+    <h2>단품 10건보다 <span class="g">세트 3건</span></h2>
+    <div class="body">
+      <div class="vs">
+        <div class="vcol bad">
+          <div class="h">단품 1봉</div>
+          <div class="big">3,500원</div>
+          <p>택배비 3,000원을 빼면 남는 게 없습니다.</p>
+        </div>
+        <div class="varrow">→</div>
+        <div class="vcol good">
+          <div class="h">손질·데친 3종 세트</div>
+          <div class="big">25,000원</div>
+          <p>무료배송. 한 건에 1만 원쯤 남습니다.</p>
+        </div>
+      </div>
+      <div class="strip"><span class="k">같은 시간</span><span>단품 10건 뛰는 사이에 세트 3건이면 끝</span><span>공구 10건 모이면 배송비 0원</span></div>
+      <div class="footline">처음엔 <b>지인 실구매 10건 → 후기 10건.</b> 후기가 쌓인 다음에 소식을 올립니다.</div>
+    </div>
+  </section>
+  <section class="slide" aria-label="이번 주">
+    <div class="kick">04 <i>이번 주</i></div>
+    <h2>이번 주 <span class="g">네 가지</span></h2>
+    <div class="body">
+      <div>
+        <label class="chk"><input type="checkbox"><span>월 — 당근에 공구 1번 올리기<small>사진 2장 + 가격, 보정 없이 폰으로</small></span></label>
+        <label class="chk" style="margin-top:6px"><input type="checkbox"><span>화 — 15초 영상 1편<small>당근·인스타에 같은 영상 그대로</small></span></label>
+        <label class="chk" style="margin-top:6px"><input type="checkbox"><span>수 — 식당·카페 2곳에 샘플 1박스<small>"같은 요일 같은 물량"으로 제안</small></span></label>
+        <label class="chk" style="margin-top:6px"><input type="checkbox"><span>주말 — 스토어에는 잘 팔린 것 2개만<small>안 팔린 건 숨깁니다</small></span></label>
+      </div>
+      <div class="cp">
+        <div class="lab">카톡·문자에 그대로 <button class="cbtn" data-copy-target="mline" type="button">복사</button></div>
+        <p id="mline">이번 주 {품목} 공구합니다. {수확일}에 딴 것만 {중량} {가격}에 드립니다. 10건 모이면 바로 보냅니다. 댓글에 '참여' 남겨주세요.</p>
+      </div>
+      <div class="rooms">
+        <a href="storyon.html">1 스토리온</a><a href="smartclean.html">2 스마트크린</a><a href="travel.html">3 여행·펜션</a><a class="on" href="market.html">4 농수산물</a><a href="waiting.html">5 대기방</a>
+      </div>
+    </div>
+  </section>
+  <div class="toast" id="toast">복사됐습니다</div>
+  <div class="nav">
+    <button id="prev" type="button" aria-label="이전 장">←</button>
+    <div class="dots" id="dots"></div>
+    <button id="next" type="button" aria-label="다음 장">→</button>
+    <span class="count" id="count">1 / 5</span>
   </div>
-</header>
-
-<main class="wrap">
-
-  <section class="hero">
-    <p class="eyebrow">4번 방 · FARM TO TABLE</p>
-    <h1>사입 없이, <em>밭에서</em> 손님 밥상까지.<span class="sm">스마트스토어 · 당근 · 오프라인, 3단으로 겁니다.</span></h1>
-    <p class="lead">재고를 안고 시작하지 않습니다. <b>산지에서 바로 출고되는 위탁 판매</b>로 스토어를 채우고, <b>동네 공구</b>로 택배비를 줄이고, <b>식당·카페 납품</b>으로 매달 반복되는 물량을 만듭니다. 파는 물건보다 <b>파는 순서</b>가 남는 장사를 만듭니다.</p>
-
-    <div class="kpi">
-      <div><strong>3단</strong><small>스토어 · 당근<br>· 오프라인 납품</small></div>
-      <div><strong>0원</strong><small>사입·재고 없이<br>산지직송 위탁</small></div>
-      <div><strong>15초</strong><small>밭에서 찍는<br>산지 쇼츠 공식</small></div>
-    </div>
-
-    <nav class="jump">
-      <a href="#s1"><b>①</b>3단 구조</a>
-      <a href="#s2"><b>②</b>15초 쇼츠</a>
-      <a href="#s3"><b>③</b>공구 문구</a>
-      <a href="#s4"><b>④</b>100점 진단</a>
-      <a href="#s5"><b>⑤</b>이번 주 실행</a>
-      <a href="#new" class="new"><b>🔥</b>12/03 팜모닝·단골</a>
-      <a href="#yt" class="new"><b>🔥</b>3원칙·당근팁</a>
-      <a href="#namul" class="new"><b>🥬</b>나물 3종 세트</a>
-    </nav>
-  </section>
-
-  <!-- NEW · 12/03 팜모닝·단골 전략 -->
-  <section class="card fresh" id="new">
-    <div class="head"><div class="num">NEW</div><div><h2>🌾 팜모닝 1차 산지 직통 + 당근 비즈프로필 무료 단골 전략 (12/03 추가)</h2><p>중간 도매상 없이 농부님과 직통, 단골은 광고비 0원으로 다시 부릅니다.</p></div></div>
-    <div class="body">
-      <div class="chain">
-        <span>팜모닝 검색</span><i>→</i><span>농부님 직통</span><i>→</i><span>위탁 직송 단가</span><i>→</i><span>당근 소식</span><i>→</i><span>단골 맺기</span><i>→</i><span>무료 알림</span>
-      </div>
-
-      <div class="step" data-n="1">
-        <div class="st"><b>1차 산지 직접 뚫기 · 팜모닝</b><span class="tag o">단가</span></div>
-        <p>중간 도매상 없이 <b>팜모닝 앱·사이트</b>에서 제철 작물을 검색해 <b>농부님 직통 번호</b>로 연락합니다. <b>“당근·스토어에 팔아드리겠다”</b>며 1차 위탁 직송 단가를 받아내면, 도매상 마진이 그대로 내 몫이 됩니다.</p>
-        <div class="grid2">
-          <div class="cell"><div class="k">세금</div><div class="v">농산물은 <b>부가세 면세</b>일 뿐, <b>종합소득세 신고 대상</b>입니다. “세금 없다”는 말은 반만 맞습니다.</div></div>
-          <div class="cell"><div class="k">CS</div><div class="v">생과일은 무르기 쉬우니 <b>농가 100% 재발송·환불</b>을 계약 전에 서면(문자)으로 확약받습니다.</div></div>
-          <div class="cell"><div class="k">품목</div><div class="v"><b>김·꿀·건어물</b> 같이 상하지 않는 특산물부터. 파손 CS가 없어 첫 거래가 안 끊깁니다.</div></div>
-          <div class="cell"><div class="k">첫 목표</div><div class="v">품목 1개 × 농가 2곳. 샘플 1박스 먼저 주문해 단면·포장을 찍어 둡니다.</div></div>
-        </div>
-      </div>
-
-      <div class="step" data-n="2">
-        <div class="st"><b>당근 비즈프로필 ‘소식 + 단골 맺기’</b><span class="tag">무료 알림</span></div>
-        <p>상세페이지 없이 <b>사진 2장 + 한 줄</b>로 <b>소식</b>을 올리고 <b>‘단골 맺기’(예: 2,000원 할인 쿠폰)</b>를 걸어 둡니다. 그러면 다음에 새 특산물을 올릴 때마다 단골에게 <b>광고비 0원 무료 알림</b>이 자동으로 갑니다.</p>
-        <div class="grid2">
-          <div class="cell"><div class="k">하는 일</div><div class="v">주 1회 소식. 사진 2장(밭·단면) + 한 줄(품목·중량·가격) + 단골 쿠폰.</div></div>
-          <div class="cell"><div class="k">돈</div><div class="v">알림·노출이 0원. 쿠폰은 다음 주문에서만 쓰이니 <b>재구매가 먼저</b> 생깁니다.</div></div>
-          <div class="cell"><div class="k">주의</div><div class="v">쿠폰은 한 달 안에 쓸 수 있게 짧게. 조건(최소 주문금액)은 첫 줄에 씁니다.</div></div>
-          <div class="cell"><div class="k">첫 목표</div><div class="v">단골 30명. 그다음 소식 1회에 주문 3건이면 성공입니다.</div></div>
-        </div>
-      </div>
-
-      <div class="step" data-n="3">
-        <div class="st"><b>선물용 ‘특품’ 위주 판매</b><span class="tag g">재구매</span></div>
-        <p>싼 저가 과일은 한 번 사고 끝입니다. <b>지인 선물용 로얄과·특품</b>을 팔아야 <b>재구매와 입소문</b>이 붙습니다. 같은 농가에서 특품만 골라 받으면 단가는 올라가도 반품이 줄어 남는 장사가 됩니다.</p>
-        <p class="note">가격 문구는 <b>“1박스에 ○○개, 선물 포장 포함”</b>처럼 개수로 보여주세요. 선물은 무게보다 ‘몇 개 들었나’로 사게 됩니다.</p>
-      </div>
-
-      <h3>농가 연락 멘트 (전화·문자 그대로)</h3>
-      <div class="tagbox"><div class="lb">농부님께 보낼 문자 1종</div><p id="farmmsg">사장님 안녕하세요. {지역}에서 당근·스마트스토어로 제철 특산물 파는 사람입니다.
-{품목} 위탁 직송이 가능할까요?
-- 주문 들어오면 농가에서 바로 발송, 저는 판매·문의 응대만 맡습니다.
-- 단가는 농가 출하 단가로 맞추고, 제 몫은 판매가에만 붙입니다.
-- 파손·변질은 농가 100% 재발송·환불 조건으로 하고 그 기준으로 팔겠습니다.
-가능하시면 수확일이랑 1박스(중량·단가)만 문자로 알려주세요. 샘플 1박스 먼저 주문하겠습니다.</p><button class="btn" data-copy-target="farmmsg" type="button">복사</button></div>
-
-      <div class="warn"><b>한 줄 체크</b> — 팜모닝에서 받은 농가 연락처·단가는 <b>그 농가의 것</b>입니다. 다른 곳에 뿌리거나 단가를 인터넷에 올리면 다음 거래가 끊깁니다. 문자로 받은 확약(재발송·환불)은 지우지 말고 남겨 두세요.</div>
-    </div>
-  </section>
-
-  <!-- NEW · 12/03 유튜브 피드백 3원칙 -->
-  <section class="card fresh" id="yt">
-    <div class="head"><div class="num">NEW</div><div><h2>🔥 유튜브에서 건진 3원칙 (12/03 추가)</h2><p>김치로 40억 · 건강기능식품 사례에서 과장 빼고 남은 알맹이만.</p></div></div>
-    <div class="body">
-      <div class="pcard">
-        <div class="pn">1</div>
-        <div><b>대표 1~2품목만 뚫는다</b>
-          <p>100개 올리면 100개 다 죽습니다. 결제가 나온 <b>1~2개만</b> 남기세요. 기준은 <b>계절 안 타고 · 상하지 않고 · 한 달마다 재주문</b> — 김치·건어물·꿀·특산물. 40억 사례도 “매출 나오는 식품은 딱 1~2개”라고 말합니다.</p>
-          <span class="one">→ 이번 주: 팔린 품목 2개만 남기고 나머지는 숨기기</span>
-        </div>
-      </div>
-      <div class="pcard">
-        <div class="pn">2</div>
-        <div><b>손님은 당근 직거래 + 15초 쇼츠로 데려온다</b>
-          <p>오픈마켓은 정산이 늦고 광고비를 태워야 손님이 옵니다. <b>당근 단골·지역 직거래</b>는 현금이 바로 돌고, <b>15초 산지 쇼츠</b>가 밖에서 손님을 끌어옵니다. 상세페이지보다 이 두 개를 먼저 돌리세요.</p>
-          <span class="one">→ 이번 주: 당근 소식 1회 + 쇼츠 1편, 같은 품목으로</span>
-        </div>
-      </div>
-      <div class="pcard">
-        <div class="pn">3</div>
-        <div><b>낙수효과 — 키워드는 남이 키워놓은 옆자리에</b>
-          <p>TV·홈쇼핑·대형 브랜드가 <b>광고비로 키워놓은 검색어·품목</b>이 이미 있습니다. 그 옆에 <b>“산지직송 가성비”</b>로 붙으면 광고비 0원으로 유입을 받습니다. 예: TV에서 김치·건강식품 광고가 돌 때 같은 품목 검색에 산지 직송 상품을 올려 두기.</p>
-          <span class="one">→ 브랜드명은 상품명에 쓰지 말고 품목·특징 키워드만 (예: 저염 김치 · 국산 건어물)</span>
-        </div>
-      </div>
-      <h3>🥕 당근 직거래 실전 팁 2 — 오늘 바로 쓰는 것</h3>
-      <div class="pcard">
-        <div class="pn">4</div>
-        <div><b>당근페이 선입금 → 농가 직발송 (무자본 회전)</b>
-          <p>쿠팡·스토어는 정산까지 한 달을 기다립니다. 당근은 <b>손님에게 당근페이로 먼저 입금</b>받고, 그 돈으로 농가에 주문하면서 <b>받는 주소를 농가에 그대로</b> 넘깁니다. 내 통장에서 먼저 나가는 돈이 없으니 <b>무자본으로 계속 돌아갑니다</b>. 손님이 걱정하는 건 “돈 먼저 보냈는데 안 오면?”이니, <b>수확일·발송일·농가 재발송 보장</b>을 채팅에 남겨 안심시키세요.</p>
-          <span class="one">→ 이번 주: 공구 공지에 “당근페이 선입금 → 수확 다음 날 농가 직발송” 한 줄 박기</span>
-        </div>
-      </div>
-      <div class="pcard">
-        <div class="pn">5</div>
-        <div><b>투박한 폰 실사 2장 + 짧은 두 줄</b>
-          <p>꾸민 상세페이지 사진은 <b>광고로 읽혀</b> 스크롤됩니다. <b>식탁·현장에서 폰으로 직접 찍은 실사 2장</b>(밭·수확 장면 + 박스 뜯은 단면)에 <b>투박한 한두 줄</b>만 붙이면 이웃이 올린 글로 보여 <b>채팅 전환이 훨씬 높습니다</b>. 단, 개인 계정으로 반복 판매하면 <b>정지</b>될 수 있으니 <b>당근 비즈프로필</b>로 운영하세요.</p>
-          <span class="one">→ 이번 주: 보정 없이 폰 실사 2장 + “{품목} {중량} {가격}, 오늘 수확” 두 줄로 소식 1회</span>
-        </div>
-      </div>
-      <div class="warn"><b>영상 속 과장은 빼고 봅니다</b> — “세금 없음”은 부가세 면세일 뿐 소득세는 신고 대상이고, 식품 마진은 <b>10% 안팎</b>입니다. 쿠팡·스토어는 <b>정산이 늦는 동안 공장 물건값·광고비가 먼저</b> 나가니, 첫 단계는 현금이 바로 들어오는 <b>당근 직거래</b>부터. 건강기능식품 OEM은 초기 생산비 수천만 원이라 지금 단계에선 건질 아이디어(낙수효과)만 가져옵니다.</div>
-    </div>
-  </section>
-
-  <!-- NEW · 12/04 나물투데이 각색 · 데친 나물 3종 세트 -->
-  <section class="card fresh" id="namul">
-    <div class="head"><div class="num">NEW</div><div><h2>🥬 나물투데이 각색 · 데친 나물 3종 세트 (12/04 추가)</h2><p>단품 3,500원은 택배비 빼면 남는 게 없습니다. 손질·데친 3종 세트로 객단가부터 올립니다.</p></div></div>
-    <div class="body">
-      <div class="chain">
-        <span>나물투데이 베스트</span><i>→</i><span>우리 동네 각색</span><i>→</i><span>3종 세트</span><i>→</i><span>당근·스레드</span><i>→</i><span>후기 10건</span>
-      </div>
-
-      <p class="note">출처 — 유튜브 <b>나물투데이</b>(280억 공급처 대표 인터뷰) 영상 <a href="https://www.youtube.com/watch?v=AZIPf1ITrHY" style="color:var(--orange-d)">youtube.com/watch?v=AZIPf1ITrHY</a> + 자사몰 베스트 품목. 영상 자체는 <b>셀러 모집 홍보</b>라, 여기서는 <b>품목·구성·가격 구조만</b> 가져오고 파는 방식은 늘 하던 <b>당근 직거래</b>로 갑니다.</p>
-
-      <div class="pcard">
-        <div class="pn">1</div>
-        <div><b>12월 1순위 — 겨울나물 3종 세트</b>
-          <p><b>봄동 · 세발나물 · 햇매생이</b>. 지금이 제철이라 검색량이 높고, 한 번 사면 다음 주에 또 찾는 품목입니다. 흔한 과일보다 <b>‘이맘때만 나오는 것’</b>이 당근에서 먼저 반응합니다.</p>
-          <span class="one">→ 이번 주: 세 가지를 한 끼 분량으로 소분해 사진 2장(밭·데친 단면)</span>
-        </div>
-      </div>
-
-      <div class="pcard">
-        <div class="pn">2</div>
-        <div><b>설 대목 1순위 — 손질·데친 제사·비빔밥 3종</b>
-          <p><b>취나물 · 고사리 · 도라지</b>. 구정(설)은 제사상·비빔밥 수요가 한꺼번에 몰리는 때입니다. <b>지금 단골 10명만 깔아두면</b> 설 직전에 그 명단으로 주문이 터집니다. 제철이 지나도 팔리는 유일한 나물 세트입니다.</p>
-          <span class="one">→ 12월 말부터 ‘설 예약 공구’로 미리 받아 두기 (당일 물량은 없습니다)</span>
-        </div>
-      </div>
-
-      <div class="pcard">
-        <div class="pn">3</div>
-        <div><b>왜 세트인가 — 단품 3,500원은 남는 게 없습니다</b>
-          <p>나물 1봉지 3,500원에서 택배비 3,000원을 빼면 손에 쥐는 게 없습니다. 같은 나물을 <b>손질·데친 3종 세트 25,000~29,000원 무료배송</b>으로 묶으면, <b>한 건에 만 원 안팎</b>이 남습니다. 단품 10건 뛰는 시간에 세트 3건이면 끝납니다.</p>
-          <div class="grid2">
-            <div class="cell"><div class="k">팔 때</div><div class="v"><b>“다듬고 데칠 필요 없이 참기름만 둘러 5분 완성”</b> — 사는 사람은 나물이 아니라 <b>시간</b>을 삽니다.</div></div>
-            <div class="cell"><div class="k">구성</div><div class="v">3종 × 한 끼 분량(2~3인). 데친 뒤 물기 짜서 소분 → 진공·지퍼백. 손에 든 컷이 상세컷보다 잘 팔립니다.</div></div>
-            <div class="cell"><div class="k">가격</div><div class="v">겨울나물 3종 <b>25,000원</b> / 제사·비빔밥 3종 <b>29,000원</b>. 둘 다 <b>무료배송</b> — 배송비를 따로 받으면 단품으로 보입니다.</div></div>
-            <div class="cell"><div class="k">주의</div><div class="v">데친 나물은 <b>2~3일</b>이 한계. 냉장·아이스팩 필수, <b>새벽에 데쳐 오전 발송</b>이 원칙입니다. 금요일 발송은 월요일 도착이니 피하세요.</div></div>
-          </div>
-        </div>
-      </div>
-
-      <h3>후기 10건 먼저 — 리뷰 0개는 텅 빈 식당</h3>
-      <div class="step" data-n="1">
-        <div class="st"><b>지인 실구매 10건 → 후기 10건</b><span class="tag o">초기</span></div>
-        <p>아무리 좋은 세트도 <b>후기 0개</b>면 아무도 첫 주문을 안 합니다. <b>지인 10명에게 정가로 실제 결제</b>받아 보내고, 받은 뒤에 <b>후기를 남겨 달라고</b> 부탁하세요. 돈을 안 받고 보내면 후기가 안 남고, “홍보”로 보입니다.</p>
-        <p class="note">가짜 후기(사지 않은 사람이 다는 후기·대가성 표시 없는 체험단)는 <b>계정 정지·과태료</b>로 돌아옵니다. 지인 후기도 <b>“지인”이라고 표시</b>하는 게 안전합니다.</p>
-      </div>
-      <div class="step" data-n="2">
-        <div class="st"><b>그다음에 당근 소식 공개</b><span class="tag">순서</span></div>
-        <p>후기 10건이 쌓인 뒤에 소식을 올립니다. 첫 화면에 <b>후기 캡처 3장 + 세트 사진 2장 + 가격</b>. 순서를 뒤집으면 첫 소식이 광고로 읽히고 그대로 묻힙니다.</p>
-      </div>
-
-      <h3>당근·스레드 첫 문장 (그대로 복사)</h3>
-      <div class="tagbox"><div class="lb">당근 · 겨울나물 3종</div><p id="namulA">오늘 새벽 데쳐서 보냅니다. 봄동·세발나물·매생이 3종 한 끼 세트, 다듬을 필요 없이 바로 무쳐 드세요.
-참기름만 둘러 5분이면 반찬 하나 끝납니다.
-3종 25,000원 · 무료배송 / {지역} 픽업 가능</p><button class="btn" data-copy-target="namulA" type="button">복사</button></div>
-      <div class="tagbox"><div class="lb">당근 · 제사·비빔밥 3종</div><p id="namulB">설 제사상 나물, 이제 다듬고 데치지 마세요.
-취나물·고사리·도라지 손질·데친 3종 세트, 봉지 뜯어 참기름만 두르면 됩니다.
-3종 29,000원 · 무료배송 / 설 전 물량은 예약만 받습니다</p><button class="btn" data-copy-target="namulB" type="button">복사</button></div>
-      <div class="tagbox"><div class="lb">스레드 · 한 줄 훅</div><p id="namulC">나물은 사서 다듬는 게 일이지, 먹는 게 일이 아닙니다.
-새벽에 데친 봄동·세발나물·매생이, 참기름만 둘러 5분.
-3종 25,000원 무료배송 — {지역}은 픽업 됩니다.</p><button class="btn" data-copy-target="namulC" type="button">복사</button></div>
-
-      <div class="warn"><b>한 줄 체크</b> — 데친 나물은 <b>상하기 전에 도착해야</b> 하는 물건입니다. 생과일처럼 “파손 100% 재발송”이 안 통합니다(도착했을 때 상태를 다투게 됩니다). <b>농가에서 데친 당일 발송</b>이 되는 곳만 받고, 첫 10건은 <b>무료배송이어도 반값도 안 되는 손해</b>로 보세요 — 그 돈이 후기 10건 값입니다. 나물도 부가세는 면세지만 <b>소득세 신고 대상</b>입니다.</div>
-    </div>
-  </section>
-
-  <!-- ① 3단 구조 -->
-  <section class="card" id="s1">
-    <div class="head"><div class="num">1</div><div><h2>3단 결합 판매 구조</h2><p>1단은 얼굴, 2단은 단골, 3단은 반복 매출입니다.</p></div></div>
-    <div class="body">
-      <div class="chain">
-        <span>1단 스마트스토어</span><i>→</i><span>2단 당근마켓</span><i>→</i><span>3단 오프라인 납품</span>
-      </div>
-
-      <div class="step" data-n="1">
-        <div class="st"><b>온라인 · 네이버 스마트스토어</b><span class="tag">얼굴</span></div>
-        <p>이미 개설된 스마트스토어를 그대로 씁니다. <b>사입·재고 없이 산지직송 위탁 판매</b> — 주문이 들어오면 산지에서 택배로 직발송하고, 정산만 내 계정으로 받습니다.</p>
-        <div class="grid2">
-          <div class="cell"><div class="k">하는 일</div><div class="v">상품 3개부터. 대표 이미지 + 상세페이지 + 상품명(품목+산지+중량).</div></div>
-          <div class="cell"><div class="k">돈</div><div class="v">결제·매출연동 수수료가 붙습니다(카드·네이버페이 3%대 + 네이버쇼핑 유입 2% 수준). 정확한 요율은 스마트스토어 센터 공지에서 확인.</div></div>
-          <div class="cell"><div class="k">주의</div><div class="v">원산지·중량·수확일 표기. 없으면 문의와 반품으로 시간이 다 갑니다.</div></div>
-          <div class="cell"><div class="k">첫 목표</div><div class="v">상품 3개 등록 + 첫 후기 3건. 광고는 그다음입니다.</div></div>
-        </div>
-      </div>
-
-      <div class="step" data-n="2">
-        <div class="st"><b>동네 온라인 · 당근마켓</b><span class="tag o">단골</span></div>
-        <p>동네 생활·비즈프로필로 <b>‘산지직송 제철 과일·야채 이웃 공동구매’</b>를 엽니다. 10건이 모이면 산지에서 한 번에 받으니 <b>택배비가 줄고</b>, 픽업하러 온 이웃이 그 자리에서 단골이 됩니다.</p>
-        <div class="grid2">
-          <div class="cell"><div class="k">하는 일</div><div class="v">주 1회 공구. 공지 1개 + 사진 3장 + 가격. 댓글 ‘참여’로 순서 관리.</div></div>
-          <div class="cell"><div class="k">돈</div><div class="v">동네 직배·픽업이라 배송비가 거의 0원. 마진은 상품가에만 붙입니다.</div></div>
-          <div class="cell"><div class="k">주의</div><div class="v">수확일과 수량을 정확히. 모자라면 자체 취소된다고 먼저 알립니다.</div></div>
-          <div class="cell"><div class="k">첫 목표</div><div class="v">이웃 30명에게 노출, 첫 공구 10건.</div></div>
-        </div>
-      </div>
-
-      <div class="step" data-n="3">
-        <div class="st"><b>오프라인 · 현장 직거래·식당/카페 납품</b><span class="tag g">반복</span></div>
-        <p>단골 장터·지역 매장에 직접 납품합니다. 특히 <b>스마트 크린(세척기)을 쓰는 식당·카페</b>는 과일·야채 소비가 많은 곳이라 그대로 납품처가 됩니다. 세척기 설치처 명단이 곧 거래처 명단입니다.</p>
-        <div class="grid2">
-          <div class="cell"><div class="k">하는 일</div><div class="v">주 1~2회 정기 납품. 품목 2~3개로 시작(예: 상추·깻잎·방울토마토).</div></div>
-          <div class="cell"><div class="k">돈</div><div class="v">매주 같은 요일 같은 물량 = 예측 가능한 반복 매출. 단가보다 ‘꾸준함’으로 잡습니다.</div></div>
-          <div class="cell"><div class="k">주의</div><div class="v">세금계산서·현금영수증 발행 여부를 먼저 합의. 사업자 없이 받는 건 한계가 있습니다.</div></div>
-          <div class="cell"><div class="k">첫 목표</div><div class="v">스마트 크린 설치처 중 2곳에 샘플 1박스.</div></div>
-        </div>
-      </div>
-
-      <div class="warn"><b>순서가 중요합니다</b> — 1단(스토어)은 만들고 관리할 것이 많아 초반에 시간을 먹습니다. <b>2단(당근)으로 이번 주 현금을 먼저 만들고</b>, 3단(납품)으로 매달 반복을 잡은 뒤, 1단을 천천히 채우는 편이 덜 지칩니다.</div>
-    </div>
-  </section>
-
-  <!-- ② 15초 쇼츠 -->
-  <section class="card" id="s2">
-    <div class="head"><div class="num">2</div><div><h2>15초 산지 쇼츠 공식</h2><p>1초 훅 → 단면 클로즈업 → 가격·공구. 이 순서만 지키면 됩니다.</p></div></div>
-    <div class="body">
-      <div class="tline">
-        <div class="tli"><div class="tt">0 ~ 1초 · 컷 1</div><b>밭·수확 현장 훅</b><p>흙 묻은 손으로 상품을 들고 “이거 오늘 아침에 딴 겁니다.” 밭이 없으면 마트 진열대·택배 박스 개봉도 됩니다. <b>움직임과 손</b>이 있어야 스크롤이 멈춥니다.</p></div>
-        <div class="tli"><div class="tt">1 ~ 6초 · 컷 2</div><b>신선도·단면 클로즈업</b><p>물방울, 칼로 자르는 단면, 손으로 쪼개는 컷. <b>자르는 소리</b>를 그대로 넣으세요 — AI 보이스보다 이 소리가 신선함을 팝니다.</p></div>
-        <div class="tli"><div class="tt">6 ~ 13초 · 컷 3</div><b>가격·공동구매 안내</b><p>“이번 주 {중량} {가격}. 동네 {n}명 모이면 배송비 0원.” 숫자를 자막으로 크게. 말로만 하지 마세요.</p></div>
-        <div class="tli"><div class="tt">13 ~ 15초 · 아웃트로</div><b>지역·연락·프로필</b><p>“{지역} 픽업 가능, 전국 택배.” 프로필 링크 한 줄. 로고는 없어도 됩니다.</p></div>
-      </div>
-
-      <h3>자막 3줄 (그대로 복사)</h3>
-      <div class="tagbox"><div class="lb">컷 1 자막</div><p id="cap1">이거 마트 거 아니고,
-오늘 아침에 밭에서 딴 겁니다</p><button class="btn" data-copy-target="cap1" type="button">복사</button></div>
-      <div class="tagbox"><div class="lb">컷 2 자막</div><p id="cap2">자르면 이렇게 물이 떨어집니다
-수확한 지 24시간 안에 보냅니다</p><button class="btn" data-copy-target="cap2" type="button">복사</button></div>
-      <div class="tagbox"><div class="lb">컷 3 자막</div><p id="cap3">{중량} {가격} · 이번 주만
-동네 10명 모이면 배송비 0원</p><button class="btn" data-copy-target="cap3" type="button">복사</button></div>
-
-      <h3>촬영 팁 5가지</h3>
-      <p class="note">
-        ① 세로 9:16, 폰 기본 카메라로 충분합니다 · ② 첫 1초에 얼굴이나 손이 움직여야 합니다 · ③ 자막은 화면 아래 1/3, 한 줄에 12자 이내 · ④ 실제 소리(자르기·포장·바스락) 3초는 꼭 살립니다 · ⑤ 같은 영상을 <b>당근·스레드·인스타</b>에 그대로 돌려 씁니다(다시 찍지 않습니다).
-      </p>
-    </div>
-  </section>
-
-  <!-- ③ 공구 문구 -->
-  <section class="card" id="s3">
-    <div class="head"><div class="num">3</div><div><h2>공구 모집 문구 3종 + 해시태그</h2><p>{ } 안만 바꿔서 그대로 올리면 됩니다.</p></div></div>
-    <div class="body">
-      <h3>① 당근마켓 이웃 공구</h3>
-      <div class="tagbox"><div class="lb">제목 + 본문</div><p id="tpl1">[{지역}] {품목} 산지직송 공구 — {수확일} 수확분
-
-안녕하세요, 이웃님들. {품목} 공구합니다.
-{수확일} 새벽에 밭에서 딴 것만 {중량} {가격}에 드립니다.
-10건 모이면 산지에서 바로 배송하고, 모자라면 자체 취소됩니다.
-픽업: {픽업장소} / 문의: {연락처}
-
-댓글에 ‘참여’ 남겨주시면 순서대로 안내드릴게요.</p><button class="btn" data-copy-target="tpl1" type="button">복사</button></div>
-
-      <h3>② 스레드</h3>
-      <div class="tagbox"><div class="lb">3줄 + 가격</div><p id="tpl2">{수확일} 아침에 딴 {품목}, {중량} {가격}.
-산지에서 바로 보내니까 마트보다 하루 빠릅니다.
-{지역} 근처면 픽업도 됩니다. 댓글 주세요.</p><button class="btn" data-copy-target="tpl2" type="button">복사</button></div>
-
-      <h3>③ 인스타 릴스 캡션</h3>
-      <div class="tagbox"><div class="lb">훅 1줄 + 안내 + 태그</div><p id="tpl3">이거 마트 거 아니고, 오늘 아침 밭에서 딴 겁니다.
-{품목} {중량} {가격} — {수확일} 수확분만 준비했습니다.
-{지역} 픽업 가능, 전국은 택배로 갑니다.
-주문은 프로필 링크 / DM에 ‘{품목}’ 남겨주세요.
-
-#산지직송 #{품목} #제철과일 #동네공구 #{지역}과일 #농수산물 #특산물 #과일주문 #새벽수확</p><button class="btn" data-copy-target="tpl3" type="button">복사</button></div>
-
-      <h3>해시태그 세트</h3>
-      <div class="tagbox"><div class="lb">당근·스레드</div><p id="tagA">#산지직송 #동네공구 #제철과일 #과일공구 #{지역} #농수산물 #특산물 #이웃공구 #직거래</p><button class="btn" data-copy-target="tagA" type="button">복사</button></div>
-      <div class="tagbox"><div class="lb">인스타·릴스</div><p id="tagB">#산지직송 #제철과일 #과일스타그램 #농수산물 #특산물 #동네장사 #소농 #직거래 #새벽수확 #밭에서바로 #{지역}맛집</p><button class="btn" data-copy-target="tagB" type="button">복사</button></div>
-      <p class="note">문구에서 <b>가격·수확일·중량</b>은 절대 비우지 마세요. 이 세 개가 없으면 ‘또 광고’로 읽힙니다.</p>
-    </div>
-  </section>
-
-  <!-- ④ 100점 진단 -->
-  <section class="card" id="s4">
-    <div class="head"><div class="num">4</div><div><h2>100점 상품·스토어 진단 체크리스트</h2><p>올리기 전에 60점 아래면, 팔수록 시간만 나갑니다.</p></div></div>
-    <div class="body">
-      <p class="note">스토어 상품 페이지를 열어 두고 <b>있으면 체크</b>. 항목당 10점입니다.</p>
-      <div id="chklist">
-        <label class="chk"><input type="checkbox"><span>대표 이미지가 상품 100% + 깔끔한 배경이다</span></label>
-        <label class="chk"><input type="checkbox"><span>첫 이미지에 중량과 가격이 보인다<small>손님이 두 번 클릭하지 않게.</small></span></label>
-        <label class="chk"><input type="checkbox"><span>상세 첫 화면에 산지와 수확일이 적혀 있다</span></label>
-        <label class="chk"><input type="checkbox"><span>상세컷이 5장 이상이다 (단면·박스·손에 든 컷)</span></label>
-        <label class="chk"><input type="checkbox"><span>후기가 10건 이상이다</span></label>
-        <label class="chk"><input type="checkbox"><span>배송비 조건이 첫 화면에 있다<small>“몇 개 이상 무료”를 숨기면 이탈합니다.</small></span></label>
-        <label class="chk"><input type="checkbox"><span>상품명에 품목 + 산지 + 중량이 들어 있다</span></label>
-        <label class="chk"><input type="checkbox"><span>출고일·재고 안내가 있다 (예: 월·수 출고)</span></label>
-        <label class="chk"><input type="checkbox"><span>문의에 24시간 안에 답한다</span></label>
-        <label class="chk"><input type="checkbox"><span>최근 2주 안에 공구·이벤트 공지가 올라왔다</span></label>
-      </div>
-      <div class="scorebox">
-        <strong><span id="score">0</span><small>/100</small></strong>
-        <div class="vd" id="verdict">체크하면 판정이 나옵니다.<br><b>60점 아래</b>면 이미지·제목부터 고칩니다.</div>
-      </div>
-      <button class="btn big o" id="diagcopy" type="button">진단 결과 복사 (부족한 항목까지)</button>
-    </div>
-  </section>
-
-  <!-- ⑤ 실행 -->
-  <section class="card" id="s5">
-    <div class="head"><div class="num">5</div><div><h2>이번 주 실행 · 참고 자산</h2><p>3일 안에 첫 매출이 나오는 순서입니다.</p></div></div>
-    <div class="body">
-      <ol class="steps">
-        <li><b>월요일 — 당근 공구 1회.</b> 품목 1개, {중량} {가격} 확정. 사진 3장(밭·단면·박스) 찍고 위 문구로 올립니다.</li>
-        <li><b>화요일 — 15초 쇼츠 1편.</b> 같은 사진으로 컷 3개. 당근·스레드·인스타에 동시에 올립니다.</li>
-        <li><b>수요일 — 납품처 2곳.</b> 스마트 크린 설치 식당·카페에 샘플 1박스. “주 1회 같은 요일”로 제안합니다.</li>
-        <li><b>주말 — 스토어 상품 3개.</b> 공구에서 반응 좋았던 품목만 올립니다. 반응 없는 품목은 올리지 않습니다.</li>
-      </ol>
-
-      <h3>참고 자산 ( downloads 폴더 )</h3>
-      <div class="filebox"><span class="fi">🖼️</span><span class="ft"><b>시안1 · 밭고랑 화살표</b><small>밭에서바로_CI_시안1_밭고랑화살표.png · downloads 폴더</small></span><span class="go">노트북</span></div>
-      <div class="filebox"><span class="fi">🖼️</span><span class="ft"><b>시안2 · 밭과 집</b><small>밭에서바로_CI_시안2_밭과집.png · downloads 폴더</small></span><span class="go">노트북</span></div>
-      <div class="filebox"><span class="fi">🖼️</span><span class="ft"><b>시안3 · 바구니 엠블럼</b><small>밭에서바로_CI_시안3_바구니엠블럼.png · downloads 폴더</small></span><span class="go">노트북</span></div>
-      <div class="filebox"><span class="fi">🖼️</span><span class="ft"><b>친근1 · 트럭</b><small>밭에서바로_CI_친근1_트럭.png · downloads 폴더</small></span><span class="go">노트북</span></div>
-      <div class="filebox"><span class="fi">🖼️</span><span class="ft"><b>친근2 · 따뜻한 손</b><small>밭에서바로_CI_친근2_따뜻한손.png · downloads 폴더</small></span><span class="go">노트북</span></div>
-      <div class="filebox"><span class="fi">🖼️</span><span class="ft"><b>산지 시안1 · 화살표 잎</b><small>산지에서바로_CI_시안1_화살표잎.png · downloads 폴더</small></span><span class="go">노트북</span></div>
-      <div class="filebox"><span class="fi">🖼️</span><span class="ft"><b>산지 시안2 · 산길</b><small>산지에서바로_CI_시안2_산길.png · downloads 폴더</small></span><span class="go">노트북</span></div>
-      <div class="filebox"><span class="fi">🖼️</span><span class="ft"><b>산지 시안3 · 스탬프</b><small>산지에서바로_CI_시안3_스탬프.png · downloads 폴더</small></span><span class="go">노트북</span></div>
-
-      <div class="warn"><b>한 줄 체크</b> — 판매 대금이 본인 명의 계정으로 정산되면 소득으로 잡힙니다. 첫 정산 전에 지금 받는 지원과 어떻게 부딪히는지 한 번만 확인해 두세요. (매달 반복되는 납품은 특히 금액이 커집니다.)</div>
-    </div>
-  </section>
-
-  <p class="foot">
-    <b>4번 방 · 농수산물·특산물 전용 자료방</b> · 2026.12.04 갱신 · 스토리온 이규호 실장 010-8342-8585<br>
-    이 주소에 새 품목·공구 문구가 나올 때마다 계속 추가됩니다<br>
-    수수료·정산 조건은 스마트스토어 센터와 산지 거래처 계약서에서 최종 확인하세요.
-  </p>
-</main>
-
-<div class="toast" id="toast">복사했습니다</div>
-
+</div>
 <script>
 (function(){
-  var toast=document.getElementById('toast'),tt;
-  function show(){toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},1400)}
-  function copy(text){
-    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(show,function(){fb(text)})}
-    else{fb(text)}
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots = document.getElementById('dots');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var count = document.getElementById('count');
+  var i = 0;
+
+  slides.forEach(function(_, n){
+    var d = document.createElement('i');
+    d.addEventListener('click', function(){ go(n); });
+    dots.appendChild(d);
+  });
+  var dotEls = dots.querySelectorAll('i');
+
+  function go(n){
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === i && slides[i].classList.contains('on')) return;
+    slides.forEach(function(s, k){
+      s.classList.remove('on','out');
+      if (k === n) s.classList.add('on');
+      else if (k < n) s.classList.add('out');
+    });
+    dotEls.forEach(function(d, k){ d.classList.toggle('on', k === n); });
+    prev.disabled = (n === 0);
+    next.disabled = (n === slides.length - 1);
+    count.textContent = (n + 1) + ' / ' + slides.length;
+    i = n;
+    try { history.replaceState(null, '', '#' + (n + 1)); } catch(e) {}
   }
-  function fb(text){
-    var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
-    ta.style.position='fixed';ta.style.top='-1000px';document.body.appendChild(ta);
-    ta.select();ta.setSelectionRange(0,ta.value.length);
-    try{document.execCommand('copy');show()}catch(e){alert('복사가 안 되면 길게 눌러 선택하세요.')}
-    document.body.removeChild(ta);
-  }
-  document.addEventListener('click',function(e){
-    var b=e.target.closest('[data-copy],[data-copy-target]');if(!b)return;
-    var t=b.getAttribute('data-copy');
-    if(!t){var el=document.getElementById(b.getAttribute('data-copy-target'));if(!el)return;t=el.innerText}
-    copy(t);
+  prev.addEventListener('click', function(){ go(i - 1); });
+  next.addEventListener('click', function(){ go(i + 1); });
+
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') { go(0); }
+    else if (e.key === 'End') { go(slides.length - 1); }
   });
 
-  var boxes=[].slice.call(document.querySelectorAll('#chklist input'));
-  var scoreEl=document.getElementById('score'),vd=document.getElementById('verdict');
-  function calc(){
-    var s=0,any=false;
-    boxes.forEach(function(b){if(b.checked){any=true;s+=10}});
-    scoreEl.textContent=s;
-    if(!any){vd.innerHTML='체크하면 판정이 나옵니다.<br><b>60점 아래</b>면 이미지·제목부터 고칩니다.'}
-    else if(s<60){vd.innerHTML='<b>지금 팔면 문의·반품으로 시간이 다 갑니다.</b> 대표 이미지와 산지·수확일부터.'}
-    else if(s<80){vd.innerHTML='<b>제목·대표 이미지만 고치면 됩니다.</b> 그다음 공구를 돌리세요.'}
-    else{vd.innerHTML='<b>공구만 돌려도 됩니다.</b> 매주 같은 요일 같은 품목으로 반복하세요.'}
-    return {s:s,bad:boxes.filter(function(b){return !b.checked}).map(function(b){return b.parentNode.querySelector('span').childNodes[0].textContent.trim()})};
+  var x0 = null, y0 = null, t0 = 0;
+  var deck = document.getElementById('deck');
+  deck.addEventListener('touchstart', function(e){
+    if (e.touches.length !== 1) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, {passive:true});
+  deck.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - x0, dy = t.clientY - y0;
+    x0 = null;
+    if (Date.now() - t0 > 900) return;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.35) go(i + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+
+  var toast = document.getElementById('toast');
+  function say(msg){
+    toast.textContent = msg; toast.classList.add('on');
+    clearTimeout(toast._h);
+    toast._h = setTimeout(function(){ toast.classList.remove('on'); }, 1500);
   }
-  boxes.forEach(function(b){b.addEventListener('change',calc)});
-  document.getElementById('diagcopy').addEventListener('click',function(){
-    var r=calc(),lines=['[농수산물 상품·스토어 100점 진단]','점수: '+r.s+'/100'];
-    if(r.bad.length){lines.push('','부족한 항목:');r.bad.forEach(function(t,i){lines.push((i+1)+'. '+t)})}
-    lines.push('','→ 가격·수확일·중량이 첫 화면에 보이게만 해도 문의가 달라집니다.');
-    copy(lines.join('\n'));
+  function copy(text, btn, msg){
+    function done(){ btn.classList.add('done');
+      setTimeout(function(){ btn.classList.remove('done'); }, 1500); say(msg); }
+    function fb(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='-1000px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+      try { document.execCommand('copy'); done(); } catch(e) { say('길게 눌러 복사해 주세요'); }
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, fb);
+    } else { fb(); }
+  }
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('[data-copy],[data-copy-target]');
+    if (!b) return;
+    var t = b.getAttribute('data-copy');
+    if (!t){
+      var el = document.getElementById(b.getAttribute('data-copy-target'));
+      if (!el) return;
+      t = el.innerText;
+    }
+    copy(t, b, '복사됐습니다');
   });
-  calc();
+
+  var start = parseInt((location.hash || '').replace('#', ''), 10);
+  go(isNaN(start) ? 0 : start - 1);
 })();
 </script>
 </body>
