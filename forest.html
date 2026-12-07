@@ -440,6 +440,28 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   font-size:14px;font-weight:700;padding:12px 16px;
   border-radius:12px;text-decoration:none;letter-spacing:-.02em;
 }
+.modal-ended-overlay{
+  position:absolute;inset:0;z-index:20;
+  background:rgba(11,19,14,.86);backdrop-filter:blur(8px);
+  display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:24px;text-align:center;
+}
+.modal-ended-overlay.show{display:flex;}
+.modal-ended-title{
+  color:#F6F1E7;font-size:20px;font-weight:700;line-height:1.45;
+  margin-bottom:20px;letter-spacing:-.02em;word-break:keep-all;
+}
+.modal-ended-btns{
+  display:flex;flex-direction:column;gap:10px;width:100%;max-width:240px;
+}
+.modal-ended-go{
+  background:#B5945B;color:#0B130E;border:none;border-radius:12px;
+  padding:14px 18px;font-size:15px;font-weight:700;cursor:pointer;
+}
+.modal-ended-replay{
+  background:transparent;color:#C8C2B6;border:1px solid rgba(255,255,255,.22);
+  border-radius:12px;padding:11px 16px;font-size:13px;font-weight:500;cursor:pointer;
+}
 </style>
 </head>
 <body>
@@ -678,6 +700,13 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/></svg>
           탭하여 소리 켜기
         </button>
+        <div id="modalEndedOverlay" class="modal-ended-overlay" aria-hidden="true">
+          <p class="modal-ended-title">메인 홈페이지를 보시겠습니까?</p>
+          <div class="modal-ended-btns">
+            <button id="modalGoHome" class="modal-ended-go" type="button">홈페이지 보기</button>
+            <button id="modalReplay" class="modal-ended-replay" type="button">영상 다시 보기</button>
+          </div>
+        </div>
       </div>
       <div class="phone-footer">
         <a class="modal-cta-btn" href="#tour">500만 원 할인 투어 문의하기</a>
@@ -895,10 +924,37 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   });
 
   var secLeft = 0;
+  var endedOverlay = document.getElementById('modalEndedOverlay');
+  var modalGoHome = document.getElementById('modalGoHome');
+  var modalReplay = document.getElementById('modalReplay');
   openVideoModal(false);
   if(modalVid){
     modalVid.addEventListener('ended', function(){
+      if(endedOverlay){
+        endedOverlay.classList.add('show');
+        endedOverlay.setAttribute('aria-hidden', 'false');
+      } else {
+        closeVideoModal();
+      }
+    });
+  }
+  if(modalGoHome){
+    modalGoHome.addEventListener('click', function(){
+      if(endedOverlay){
+        endedOverlay.classList.remove('show');
+        endedOverlay.setAttribute('aria-hidden', 'true');
+      }
       closeVideoModal();
+    });
+  }
+  if(modalReplay && modalVid){
+    modalReplay.addEventListener('click', function(){
+      if(endedOverlay){
+        endedOverlay.classList.remove('show');
+        endedOverlay.setAttribute('aria-hidden', 'true');
+      }
+      modalVid.currentTime = 0;
+      modalVid.play().catch(function(){});
     });
   }
 })();
