@@ -324,6 +324,124 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   .insideband .rb-grid.flip .rb-media{order:1;justify-self:start}
   .insideband .rb-grid.flip .rb-copy{order:2;justify-self:end}
 }
+
+/* ---------- hero hook & fullscreen modal ---------- */
+.hero-hook-box{
+  background:rgba(12,21,16,.72);
+  border:1px solid rgba(232,199,150,.45);
+  border-radius:14px;
+  padding:13px 18px;
+  margin-bottom:20px;
+  backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);
+  box-shadow:0 12px 32px rgba(0,0,0,.35);
+  max-width:460px;
+}
+.hero-hook-box .hook-main{
+  font-size:14.5px;
+  font-weight:700;
+  color:#E7CD9F;
+  margin:0 0 4px;
+  letter-spacing:-.02em;
+  display:flex;
+  align-items:center;
+  gap:7px;
+}
+.hero-hook-box .hook-sub{
+  font-size:13px;
+  color:rgba(246,241,230,.9);
+  margin:0;
+  letter-spacing:-.01em;
+  line-height:1.5;
+}
+.hero-hook-box .hook-sub strong{
+  color:#FFF;
+  border-bottom:1.5px solid #E7CD9F;
+  padding-bottom:1px;
+}
+.hplayer{cursor:pointer}
+.hplayer-expand{
+  position:absolute;top:12px;right:12px;z-index:8;
+  background:rgba(12,21,16,.78);color:#E7CD9F;
+  border:1px solid rgba(232,199,150,.45);
+  border-radius:20px;padding:5px 11px;font-size:11px;font-weight:600;
+  display:inline-flex;align-items:center;gap:5px;
+  backdrop-filter:blur(6px);cursor:pointer;
+}
+.hplayer-expand svg{width:13px;height:13px}
+.video-modal{
+  position:fixed;inset:0;z-index:99999;
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;visibility:hidden;
+  transition:opacity .35s ease,visibility .35s ease;
+}
+.video-modal.active{opacity:1;visibility:visible}
+.modal-backdrop{
+  position:absolute;inset:0;
+  background:rgba(5,10,7,.9);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+}
+.modal-content{
+  position:relative;z-index:2;
+  width:min(92vw,410px);
+  max-height:94vh;
+  display:flex;flex-direction:column;
+  animation:modalPop .38s cubic-bezier(.16,1,.3,1);
+}
+@keyframes modalPop{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.phone-frame{
+  background:#0B130E;
+  border-radius:28px;
+  border:1.5px solid rgba(232,199,150,.45);
+  box-shadow:0 28px 70px rgba(0,0,0,.85);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.phone-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;
+  background:rgba(12,21,16,.96);
+  border-bottom:1px solid rgba(232,199,150,.18);
+}
+.phone-badge{
+  font-family:var(--latin);font-size:11px;letter-spacing:.15em;
+  color:#E7CD9F;font-weight:600;
+}
+.modal-close{
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);
+  color:#FFF;width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:background .2s;
+}
+.modal-close:hover{background:rgba(232,199,150,.35)}
+.modal-close svg{width:16px;height:16px}
+.modal-video-wrap{
+  position:relative;width:100%;aspect-ratio:9/16;max-height:68vh;background:#000;
+}
+.modal-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
+.modal-sound-btn{
+  position:absolute;bottom:16px;left:50%;transform:translateX(-50%);
+  background:rgba(12,21,16,.88);color:#E7CD9F;
+  border:1px solid rgba(232,199,150,.55);
+  padding:8px 18px;border-radius:30px;font-size:13px;font-weight:600;
+  display:flex;align-items:center;gap:6px;cursor:pointer;
+  backdrop-filter:blur(8px);z-index:10;transition:all .2s;
+  white-space:nowrap;
+}
+.modal-sound-btn.unmuted{background:rgba(232,199,150,.22);color:#FFF}
+.modal-sound-btn svg{width:16px;height:16px}
+.phone-footer{
+  padding:12px 18px 16px;
+  background:rgba(12,21,16,.96);
+  border-top:1px solid rgba(232,199,150,.18);
+}
+.modal-cta-btn{
+  display:block;text-align:center;
+  background:#B5945B;color:#0B130E;
+  font-size:14px;font-weight:700;padding:12px 16px;
+  border-radius:12px;text-decoration:none;letter-spacing:-.02em;
+}
 </style>
 </head>
 <body>
@@ -343,6 +461,10 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   <div class="hero-in">
     <div class="hero-grid">
       <div class="hero-copy">
+        <div class="hero-hook-box">
+          <p class="hook-main">⚡ 바쁜 시간, 여기저기 검색하실 필요 없습니다.</p>
+          <p class="hook-sub">회사·상품 소개 일일이 누르지 마세요. <strong><span id="autoTimerSec">10</span>초 뒤</strong> 30초 핵심 영상이 바로 열립니다.</p>
+        </div>
         <p class="eyebrow">Suji, Yongin &middot; House Wedding</p>
         <h1>인생의 단 하루,<span class="l2">공장이 아닌 숲에서.</span></h1>
         <p class="hero-sub">10m 통창 너머 사계절 산. 하루 세 팀만, 세 시간 온전히.</p>
@@ -355,7 +477,11 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
         </div>
       </div>
       <div class="hero-film">
-        <div class="hplayer">
+        <div class="hplayer" id="hplayerBox">
+          <button class="hplayer-expand" id="expandBtn" type="button" aria-label="전체 화면으로 보기">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>
+            전체화면
+          </button>
           <video id="film-v" playsinline webkit-playsinline muted autoplay preload="auto" controls
                  poster="fw-poster.jpg?v=20261205b" src="fw-video.mp4?v=20261205b"
                  aria-label="더포레스트웨딩 30초 영상 — 대낮 10m 통창 홀에서 비 오는 날 외관, 밤 버진로드까지"></video>
@@ -667,7 +793,123 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   };
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
+
+  // 10초 자동 풀스크린 팝업 & 클릭 시 즉시 풀스크린 모달
+  var modal = document.getElementById('videoModal');
+  var modalVid = document.getElementById('modalVideo');
+  var modalClose = document.getElementById('modalClose');
+  var modalSound = document.getElementById('modalSound');
+  var expandBtn = document.getElementById('expandBtn');
+  var hplayerBox = document.getElementById('hplayerBox');
+  var countdownEl = document.getElementById('autoTimerSec');
+  var modalClosedByUser = false;
+
+  function openVideoModal(fromUser){
+    if(!modal || !modalVid) return;
+    if(modal.classList.contains('active')) return;
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    if(v){
+      try{ modalVid.currentTime = v.currentTime || 0; }catch(e){}
+      v.pause();
+    }
+    if(fromUser){
+      modalVid.muted = false;
+      if(modalSound){ modalSound.classList.add('unmuted'); modalSound.innerHTML = '🔊 소리 켜짐 (클릭 시 음소거)'; }
+    } else {
+      modalVid.muted = true;
+      if(modalSound){ modalSound.classList.remove('unmuted'); modalSound.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/></svg> 탭하여 소리 켜기'; }
+    }
+    var p = modalVid.play();
+    if(p && p.catch){ p.catch(function(){ modalVid.muted = true; modalVid.play(); }); }
+  }
+
+  function closeVideoModal(){
+    if(!modal || !modalVid) return;
+    modalClosedByUser = true;
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    modalVid.pause();
+    if(v){ v.play().catch(function(){}); }
+  }
+
+  if(modalClose) modalClose.addEventListener('click', closeVideoModal);
+  var backdrop = modal ? modal.querySelector('.modal-backdrop') : null;
+  if(backdrop) backdrop.addEventListener('click', closeVideoModal);
+  var modalCta = modal ? modal.querySelector('.modal-cta-btn') : null;
+  if(modalCta) modalCta.addEventListener('click', closeVideoModal);
+
+  if(modalSound && modalVid){
+    modalSound.addEventListener('click', function(){
+      modalVid.muted = !modalVid.muted;
+      if(modalVid.muted){
+        modalSound.classList.remove('unmuted');
+        modalSound.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/></svg> 탭하여 소리 켜기';
+      } else {
+        modalSound.classList.add('unmuted');
+        modalSound.innerHTML = '🔊 소리 켜짐 (클릭 시 음소거)';
+      }
+    });
+  }
+
+  if(expandBtn){
+    expandBtn.addEventListener('click', function(e){
+      e.stopPropagation();
+      openVideoModal(true);
+    });
+  }
+  if(hplayerBox){
+    hplayerBox.addEventListener('click', function(e){
+      if(e.target && (e.target.id === 'sound' || e.target.closest('#sound'))) return;
+      openVideoModal(true);
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-play]'), function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      openVideoModal(true);
+    });
+  });
+
+  var secLeft = 10;
+  var autoTimer = setInterval(function(){
+    if(modalClosedByUser || (modal && modal.classList.contains('active'))){
+      clearInterval(autoTimer);
+      return;
+    }
+    secLeft--;
+    if(countdownEl) countdownEl.textContent = secLeft;
+    if(secLeft <= 0){
+      clearInterval(autoTimer);
+      openVideoModal(false);
+    }
+  }, 1000);
 })();
 </script>
+
+<!-- FULLSCREEN VIDEO MODAL -->
+<div id="videoModal" class="video-modal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <div class="phone-frame">
+      <div class="phone-header">
+        <span class="phone-badge">THE FOREST WEDDING &middot; 30 SEC</span>
+        <button id="modalClose" class="modal-close" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-video-wrap">
+        <video id="modalVideo" playsinline webkit-playsinline preload="auto" loop controls poster="fw-poster.jpg?v=20261205b" src="fw-video.mp4?v=20261205b"></video>
+        <button id="modalSound" class="modal-sound-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/></svg>
+          탭하여 소리 켜기
+        </button>
+      </div>
+      <div class="phone-footer">
+        <a class="modal-cta-btn" href="#tour">500만 원 할인 투어 문의하기</a>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
