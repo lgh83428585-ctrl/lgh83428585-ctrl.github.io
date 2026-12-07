@@ -945,12 +945,7 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
       }
     });
     modalVid.addEventListener('ended', function(){
-      if(endedOverlay){
-        endedOverlay.classList.add('show');
-        endedOverlay.setAttribute('aria-hidden', 'false');
-      } else {
-        closeVideoModal();
-      }
+      closeVideoModal();
     });
   }
   if(modalPreGoHome){
