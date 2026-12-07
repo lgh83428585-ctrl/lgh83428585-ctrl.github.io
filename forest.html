@@ -663,6 +663,31 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   </a>
 </div>
 
+<!-- FULLSCREEN VIDEO MODAL -->
+<div id="videoModal" class="video-modal" aria-hidden="true">
+  <div class="modal-backdrop"></div>
+  <div class="modal-content">
+    <div class="phone-frame">
+      <div class="phone-header">
+        <span class="phone-badge">THE FOREST WEDDING &middot; 30 SEC</span>
+        <button id="modalClose" class="modal-close" type="button" aria-label="닫기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-video-wrap">
+        <video id="modalVideo" playsinline webkit-playsinline preload="auto" loop controls poster="fw-poster.jpg?v=20261205b" src="fw-video.mp4?v=20261205b"></video>
+        <button id="modalSound" class="modal-sound-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/></svg>
+          탭하여 소리 켜기
+        </button>
+      </div>
+      <div class="phone-footer">
+        <a class="modal-cta-btn" href="#tour">500만 원 할인 투어 문의하기</a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
 (function(){
   var v = document.getElementById('film-v'),
@@ -886,30 +911,5 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   }, 1000);
 })();
 </script>
-
-<!-- FULLSCREEN VIDEO MODAL -->
-<div id="videoModal" class="video-modal" aria-hidden="true">
-  <div class="modal-backdrop"></div>
-  <div class="modal-content">
-    <div class="phone-frame">
-      <div class="phone-header">
-        <span class="phone-badge">THE FOREST WEDDING &middot; 30 SEC</span>
-        <button id="modalClose" class="modal-close" type="button" aria-label="닫기">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 6L6 18M6 6l12 12"/></svg>
-        </button>
-      </div>
-      <div class="modal-video-wrap">
-        <video id="modalVideo" playsinline webkit-playsinline preload="auto" loop controls poster="fw-poster.jpg?v=20261205b" src="fw-video.mp4?v=20261205b"></video>
-        <button id="modalSound" class="modal-sound-btn" type="button">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19.5 6.5a8 8 0 0 1 0 11"/></svg>
-          탭하여 소리 켜기
-        </button>
-      </div>
-      <div class="phone-footer">
-        <a class="modal-cta-btn" href="#tour">500만 원 할인 투어 문의하기</a>
-      </div>
-    </div>
-  </div>
-</div>
 </body>
 </html>
