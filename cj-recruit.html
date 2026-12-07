@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B0D12">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>CJ홀딩스 채용 랜딩 시안 | 투자 컨설턴트 모집</title>
+<meta name="description" content="CJ홀딩스와 함께 성장할 투자 컨설턴트를 찾습니다. 신입·경력 무관, 주 5일 10:30~16:00, 수원시청역 도보 1분, 월 180만원 + α.">
+<meta property="og:title" content="CJ홀딩스 채용 | 투자 컨설턴트 모집">
+<meta property="og:description" content="하루 5시간 반, 월 180만원으로 시작하는 토지 투자 컨설턴트. 수원시청역 도보 1분 · 신입·경력 무관">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0D12'/%3E%3Cpath d='M20 44V20h9c2 0 3 1 3 3v18h-4V24h-4v20z' fill='%23C9A45C'/%3E%3Cpath d='M40 20h4v24h-4z' fill='%23C9A45C'/%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0B0D12; --ink2:#12161E; --ink3:#1A1F29;
+  --gold:#C9A45C; --gold-l:#E7D3A5; --gold-d:#9C7A34;
+  --cream:#F6F1E7; --paper:#FFFDF9; --white:#fff;
+  --tx:#171A20; --muted:#6B675F; --line:rgba(23,26,32,.1);
+  --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{margin:0;padding:0}
+body{
+  background:var(--cream); color:var(--tx); font-size:16px; line-height:1.6;
+  font-family:"Pretendard","Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;letter-spacing:inherit}
+h1,h2,h3,h4,p{margin:0}
+.wrap{width:100%;max-width:760px;margin:0 auto;padding:0 20px}
+section{scroll-margin-top:64px}
+
+/* ── 상단 바 ── */
+.top{position:sticky;top:0;z-index:60;background:rgba(11,13,18,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,164,92,.18)}
+.top .in{max-width:760px;margin:0 auto;padding:11px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:baseline;gap:8px;color:#fff;min-width:0}
+.brand b{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.brand span{font-size:9.5px;letter-spacing:.26em;color:var(--gold);font-weight:700}
+.top .go{flex:0 0 auto;background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#1a1408;font-weight:800;font-size:12.5px;padding:8px 14px;border-radius:9px;border:0}
+
+/* ── 히어로 ── */
+.hero{position:relative;background:var(--ink);color:#fff;overflow:hidden;padding:52px 0 0}
+.hero:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(1100px 520px at 82% -8%, rgba(201,164,92,.20), transparent 62%),
+  radial-gradient(760px 420px at 6% 108%, rgba(201,164,92,.10), transparent 65%);}
+.hero:after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,rgba(201,164,92,.5),transparent)}
+.hero .in{position:relative;z-index:2}
+.sky{position:absolute;right:0;bottom:0;width:560px;max-width:52%;opacity:.16;z-index:1;display:none;pointer-events:none}
+@media(min-width:900px){.sky{display:block}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:800;letter-spacing:.2em;color:var(--gold)}
+.eyebrow:before{content:"";width:18px;height:1px;background:var(--gold);display:inline-block}
+.hero .cond{display:inline-block;border:1px solid rgba(201,164,92,.4);color:var(--gold-l);font-size:11.5px;font-weight:700;padding:6px 11px;border-radius:999px;margin-bottom:18px;letter-spacing:0}
+.hero h1{font-size:clamp(29px,8.2vw,44px);line-height:1.24;font-weight:900;letter-spacing:-.045em;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--gold)}
+.hero .lead{font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.74);max-width:30em}
+.hero .cta{display:flex;gap:9px;margin-top:24px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:11px;font-weight:800;font-size:14px;padding:14px 22px;border:1px solid transparent;cursor:pointer;transition:transform .15s ease,filter .15s}
+.btn:active{transform:translateY(1px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#1a1408;box-shadow:0 8px 22px rgba(201,164,92,.22)}
+.btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+.btn-line{background:#fff;color:var(--ink);border-color:var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:34px;border-top:1px solid rgba(255,255,255,.1)}
+.stats div{padding:18px 8px;border-right:1px solid rgba(255,255,255,.1)}
+.stats div:last-child{border-right:0}
+.stats small{display:block;font-size:10.5px;color:rgba(255,255,255,.5);letter-spacing:.06em;margin-bottom:5px}
+.stats b{font-size:15px;font-weight:800;color:var(--gold-l);letter-spacing:-.02em;line-height:1.35;display:block}
+.stats b i{font-style:normal;font-size:11px;color:rgba(255,255,255,.55);font-weight:600;display:block;margin-top:2px}
+
+/* ── 공통 섹션 ── */
+.sec{padding:56px 0}
+.sec.tight{padding:44px 0}
+.sec.paper{background:var(--paper)}
+.sec.dark{background:var(--ink);color:#fff}
+.sec.cream2{background:#EFE8DB}
+.kicker{font-size:10.5px;font-weight:800;letter-spacing:.22em;color:var(--gold-d);margin-bottom:12px;display:block}
+.dark .kicker{color:var(--gold)}
+.sec h2{font-size:clamp(22px,5.8vw,30px);line-height:1.36;font-weight:900;letter-spacing:-.04em;margin-bottom:12px}
+.sec h2 em{font-style:normal;color:var(--gold-d)}
+.dark h2 em{color:var(--gold)}
+.sec .sub{font-size:14px;color:var(--muted);line-height:1.72}
+.dark .sub{color:rgba(255,255,255,.62)}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.reveal.on{opacity:1;transform:none}
+
+/* ── 회사 소개 ── */
+.duo{display:grid;gap:10px;margin-top:26px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.card .num{font-size:11px;font-weight:800;color:var(--gold-d);letter-spacing:.14em}
+.card h3{font-size:16.5px;font-weight:800;margin:7px 0 6px;letter-spacing:-.03em}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.68}
+.dark .card{background:var(--ink3);border-color:rgba(255,255,255,.08)}
+.dark .card h3{color:#fff}
+.dark .card p{color:rgba(255,255,255,.6)}
+
+/* ── 실적 ── */
+.awards{display:grid;gap:8px;margin-top:24px}
+.award{display:flex;align-items:center;gap:11px;background:var(--ink3);border:1px solid rgba(201,164,92,.16);border-radius:12px;padding:13px 15px;font-size:13.5px;font-weight:700;color:#F3EEE2}
+.award svg{flex:0 0 auto;color:var(--gold)}
+.bignums{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.bignum{background:rgba(201,164,92,.08);border:1px solid rgba(201,164,92,.22);border-radius:14px;padding:18px 16px}
+.bignum b{display:block;font-size:30px;line-height:1;font-weight:900;color:var(--gold);letter-spacing:-.03em}
+.bignum b i{font-style:normal;font-size:14px;margin-left:2px}
+.bignum span{display:block;font-size:12px;color:rgba(255,255,255,.62);margin-top:8px;line-height:1.5}
+.fine{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.6}
+.dark .fine{color:rgba(255,255,255,.38)}
+
+/* ── 보상 ── */
+.paycard{background:var(--ink);color:#fff;border-radius:20px;padding:30px 22px;text-align:center;margin-top:22px;position:relative;overflow:hidden}
+.paycard:before{content:"";position:absolute;inset:0;background:radial-gradient(520px 240px at 50% 0%,rgba(201,164,92,.22),transparent 70%)}
+.paycard>*{position:relative}
+.paycard small{font-size:11.5px;letter-spacing:.16em;color:rgba(255,255,255,.6);font-weight:700}
+.paycard b{display:block;font-size:clamp(30px,9vw,42px);font-weight:900;letter-spacing:-.04em;margin-top:8px}
+.paycard b em{font-style:normal;color:var(--gold)}
+.paycard p{font-size:12.5px;color:rgba(255,255,255,.55);margin-top:8px}
+
+/* ── 혜택 ── */
+.feat{background:linear-gradient(135deg,#141821,#0B0D12);border:1px solid rgba(201,164,92,.2);border-radius:18px;padding:24px 20px;margin-top:22px;color:#fff}
+.feat .tag{font-size:10px;font-weight:800;letter-spacing:.2em;color:var(--gold)}
+.feat h3{font-size:19px;font-weight:900;margin:8px 0 8px;letter-spacing:-.03em}
+.feat p{font-size:13px;color:rgba(255,255,255,.62);line-height:1.7}
+.icons{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+.icon{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:14px 12px}
+.icon svg{color:var(--gold);margin-bottom:8px}
+.icon b{display:block;font-size:13px;font-weight:800;color:#F3EEE2;letter-spacing:-.02em}
+.icon span{display:block;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:3px;line-height:1.5}
+
+/* ── 교육 ── */
+.edu{display:grid;gap:9px;margin-top:22px}
+.edu .card{display:flex;gap:14px;align-items:flex-start}
+.edu .ic{flex:0 0 42px;height:42px;border-radius:12px;background:rgba(201,164,92,.13);display:grid;place-items:center;color:var(--gold-d)}
+.edu .card h3{margin:2px 0 4px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:18px}
+.step{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 10px;text-align:center}
+.step small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--gold-d)}
+.step b{display:block;font-size:12.5px;font-weight:800;margin-top:5px;line-height:1.4}
+.step.goal{background:var(--ink);border-color:var(--ink)}
+.step.goal small{color:var(--gold)}
+.step.goal b{color:#fff}
+
+/* ── 모집요강 ── */
+.spec{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:22px}
+.spec .job{background:var(--ink);color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.spec .job b{font-size:16px;font-weight:900;letter-spacing:-.02em}
+.spec .job span{font-size:11.5px;color:var(--gold-l)}
+.spec dl{margin:0}
+.spec .row{display:grid;grid-template-columns:88px 1fr;gap:12px;padding:13px 18px;border-bottom:1px solid var(--line)}
+.spec .row:last-child{border-bottom:0}
+.spec dt{font-size:12.5px;font-weight:800;color:var(--muted)}
+.spec dd{margin:0;font-size:13.5px;font-weight:600;line-height:1.55}
+.spec dd em{font-style:normal;color:var(--gold-d);font-weight:800}
+.duties{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:6px 18px}
+.duty{display:grid;grid-template-columns:26px 84px 1fr;gap:10px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.duty:last-child{border-bottom:0}
+.duty i{font-style:normal;font-size:11px;font-weight:800;color:var(--gold-d)}
+.duty b{font-size:13px;font-weight:800}
+.duty span{font-size:12.5px;color:var(--muted)}
+
+/* ── 근무지 ── */
+.loc{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:22px}
+.loc .addr{display:flex;gap:11px;align-items:flex-start}
+.loc .addr svg{flex:0 0 auto;color:var(--gold-d);margin-top:2px}
+.loc b{font-size:14.5px;font-weight:800;display:block;line-height:1.5}
+.loc p{font-size:12.5px;color:var(--muted);margin-top:4px}
+.loc .map{margin-top:14px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#EDE7DA}
+.loc .links{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.loc .links a{font-size:12px;font-weight:800;border:1px solid var(--line);border-radius:9px;padding:8px 12px;color:var(--tx);background:#fff}
+
+/* ── 이런 분 ── */
+.want{display:grid;gap:8px;margin-top:22px}
+.want div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;gap:10px;align-items:center;font-size:14px;font-weight:700}
+.want svg{flex:0 0 auto;color:var(--gold-d)}
+
+/* ── 체크포인트 ── */
+.checks{margin-top:24px;border-top:1px solid var(--line)}
+.check{padding:18px 0;border-bottom:1px solid var(--line)}
+.check .h{display:flex;gap:10px;align-items:baseline;margin-bottom:6px}
+.check .h i{font-style:normal;font-size:11px;font-weight:900;letter-spacing:.06em;color:var(--gold-d)}
+.check .h b{font-size:15.5px;font-weight:900;letter-spacing:-.03em}
+.check p{font-size:13px;color:var(--muted);line-height:1.7;padding-left:2px}
+.check p mark{background:rgba(201,164,92,.2);color:var(--tx);font-weight:800;padding:1px 4px;border-radius:4px}
+
+/* ── 절차 ── */
+.proc{display:flex;align-items:center;gap:8px;margin-top:22px}
+.proc .p{flex:1;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 10px;text-align:center}
+.proc .p small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--gold-d)}
+.proc .p b{display:block;font-size:14px;font-weight:900;margin-top:6px}
+.proc .arrow{flex:0 0 auto;color:rgba(23,26,32,.25)}
+
+/* ── FAQ ── */
+.faq{margin-top:22px;border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line);padding:15px 2px}
+summary{list-style:none;cursor:pointer;display:flex;gap:11px;align-items:flex-start;font-size:14px;font-weight:800;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary .q{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--gold-d);margin-top:2px}
+summary .ar{margin-left:auto;flex:0 0 auto;transition:transform .2s;color:var(--muted)}
+details[open] summary .ar{transform:rotate(180deg)}
+details .a{padding:11px 0 2px 23px;font-size:13px;color:var(--muted);line-height:1.75}
+details .a b{color:var(--tx)}
+
+/* ── 지원 ── */
+.apply{background:var(--ink);color:#fff;padding:54px 0 40px;position:relative;overflow:hidden}
+.apply:before{content:"";position:absolute;inset:0;background:radial-gradient(700px 340px at 50% -6%,rgba(201,164,92,.2),transparent 66%)}
+.apply .in{position:relative}
+.apply h2{font-size:clamp(23px,6vw,32px);font-weight:900;letter-spacing:-.04em;line-height:1.34}
+.apply .sub{color:rgba(255,255,255,.62);font-size:13.5px;margin-top:10px;line-height:1.75}
+form{margin-top:24px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:20px 16px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12px;font-weight:800;color:rgba(255,255,255,.72);margin-bottom:7px;letter-spacing:0}
+.field label em{font-style:normal;color:var(--gold)}
+.field input[type=text],.field input[type=tel],.field select{
+  width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:10px;
+  color:#fff;padding:13px 14px;font-size:15px;outline:none;transition:border-color .15s,background .15s;
+}
+.field input::placeholder{color:rgba(255,255,255,.3)}
+.field input:focus,.field select:focus{border-color:var(--gold);background:rgba(255,255,255,.09)}
+.field select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23C9A45C' stroke-width='2.2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.field select option{color:#111}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:9px;align-items:flex-start;font-size:11.5px;color:rgba(255,255,255,.6);line-height:1.6;margin:4px 0 16px;cursor:pointer}
+.chk input{margin:2px 0 0;accent-color:var(--gold);width:15px;height:15px;flex:0 0 auto}
+.chk b{color:rgba(255,255,255,.86);font-weight:700}
+form .btn{width:100%;padding:16px}
+form .note{font-size:11px;color:rgba(255,255,255,.34);margin-top:10px;line-height:1.6;text-align:center}
+.done{display:none;text-align:center;padding:26px 8px}
+.done.on{display:block}
+.done .ok{width:54px;height:54px;border-radius:50%;background:rgba(201,164,92,.16);color:var(--gold);display:grid;place-items:center;margin:0 auto 14px}
+.done h3{font-size:18px;font-weight:900}
+.done p{font-size:13px;color:rgba(255,255,255,.6);margin-top:8px;line-height:1.7}
+.other{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.other div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:14px}
+.other small{display:block;font-size:9.5px;font-weight:800;letter-spacing:.16em;color:var(--gold)}
+.other b{display:block;font-size:13px;font-weight:800;margin:6px 0 4px}
+.other p{font-size:11.5px;color:rgba(255,255,255,.5);line-height:1.55}
+
+/* ── 푸터 ── */
+footer{background:#07090D;color:rgba(255,255,255,.42);padding:28px 0 92px;font-size:11.5px;line-height:1.8}
+footer b{color:rgba(255,255,255,.8);font-size:13px;letter-spacing:-.02em}
+footer .fine2{margin-top:10px;max-width:44em}
+footer .credit{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);color:rgba(255,255,255,.28);font-size:10.5px}
+
+/* ── 모바일 하단 고정 CTA ── */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(11,13,18,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(201,164,92,.22)}
+.dock .btn{flex:1;padding:13px 10px;font-size:13.5px}
+
+@media(min-width:640px){
+  .duo{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:repeat(4,1fr);gap:6px}
+  .icons{grid-template-columns:repeat(3,1fr)}
+  .hero{padding:70px 0 0}
+  .hero .in{max-width:760px}
+  .sec{padding:68px 0}
+  .duty{grid-template-columns:30px 96px 1fr}
+}
+@media(max-width:639px){
+  .dock{display:flex}
+  .stats b{font-size:13.5px}
+}
+/* ── 시안 워터마크 ── */
+.wm{position:fixed;inset:0;z-index:45;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='220'%3E%3Cg transform='rotate(-24 160 110)'%3E%3Ctext x='160' y='112' text-anchor='middle' font-family='sans-serif' font-size='21' font-weight='700' fill='%23000000' fill-opacity='0.055'%3ESAMPLE%20%C2%B7%20%EC%8B%9C%EC%95%88%3C/text%3E%3C/g%3E%3C/svg%3E");background-repeat:repeat}
+.badge-sample{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.1em;color:#0B0D12;background:var(--gold);border-radius:6px;padding:3px 7px;margin-left:6px;vertical-align:2px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="in">
+    <div class="brand"><b>CJ홀딩스</b><span>RECRUIT</span><i class="badge-sample">시안 v1</i></div>
+    <a class="go" href="#apply">지원하기</a>
+  </div>
+</div>
+<div class="wm" aria-hidden="true"></div>
+
+<!-- HERO -->
+<header class="hero">
+  <svg class="sky" viewBox="0 0 560 260" fill="none" aria-hidden="true">
+    <g stroke="#C9A45C" stroke-width="2" stroke-linejoin="round">
+      <path d="M40 260V150h44v110M84 260V120h52v140M136 260V96h38v164M186 260V140h60v120M246 260V70h34v190M280 260V110h48v150M328 260V60h40v200M368 260V126h54v134M422 260V88h36v172M458 260V148h44v112M502 260V116h34v144"/>
+      <path d="M20 260h540" stroke-width="3"/>
+    </g>
+    <g fill="#C9A45C" opacity=".5">
+      <rect x="96" y="136" width="7" height="9"/><rect x="112" y="136" width="7" height="9"/><rect x="96" y="154" width="7" height="9"/><rect x="112" y="154" width="7" height="9"/>
+      <rect x="258" y="88" width="6" height="8"/><rect x="268" y="88" width="6" height="8"/><rect x="258" y="104" width="6" height="8"/><rect x="268" y="104" width="6" height="8"/>
+      <rect x="340" y="78" width="7" height="9"/><rect x="354" y="78" width="7" height="9"/><rect x="340" y="96" width="7" height="9"/><rect x="354" y="96" width="7" height="9"/>
+      <rect x="434" y="104" width="6" height="8"/><rect x="446" y="104" width="6" height="8"/><rect x="434" y="120" width="6" height="8"/><rect x="446" y="120" width="6" height="8"/>
+    </g>
+  </svg>
+  <div class="wrap in">
+    <div class="cond">수원시청역 도보 1분 · 주 5일 10:30–16:00 · 신입·경력 무관</div>
+    <span class="eyebrow">INVESTMENT CONSULTANT</span>
+    <h1>하루 5시간 반,<br><em>월 180만원</em>으로<br>시작하는 전문직</h1>
+    <p class="lead">CJ홀딩스와 함께 성장할 <b>투자 컨설턴트</b>를 찾습니다.<br>고객의 토지 투자를 돕는 일, 토지·자산관리 전문가로 성장하세요.</p>
+    <div class="cta">
+      <a class="btn btn-gold" href="#apply">채용 지원하기</a>
+      <a class="btn btn-ghost" href="#position">모집 요강 보기</a>
+    </div>
+    <div class="stats">
+      <div><small>지급 조건</small><b>월 180만원 <em style="color:var(--gold);font-style:normal">+α</em><i>기본급 + 수수료</i></b></div>
+      <div><small>근무 시간</small><b>10:30–16:00<i>주 5일 근무</i></b></div>
+      <div><small>경력</small><b>신입·경력 무관<i>영업 경력자 우대</i></b></div>
+    </div>
+  </div>
+</header>
+
+<!-- ABOUT -->
+<section class="sec paper" id="about">
+  <div class="wrap">
+    <span class="kicker">ABOUT US</span>
+    <h2 class="reveal">CJ홀딩스는 고객의 자산을 함께 키우는<br><em>토지 투자 컨설팅 전문 기업</em>입니다</h2>
+    <p class="sub reveal">막연한 기대가 아닌 명확한 근거를 바탕으로 투자 상담을 하고,<br>고객 한 분 한 분에게 맞춘 투자·자산관리 컨설팅을 제공합니다.</p>
+    <div class="duo">
+      <div class="card reveal">
+        <span class="num">01</span>
+        <h3>근거 기반 투자 상담</h3>
+        <p>명확한 근거와 자료로 고객이 납득할 수 있게 설명합니다.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">02</span>
+        <h3>개인 맞춤형 자산관리</h3>
+        <p>고객의 상황과 목표에 맞춘 투자·자산관리 컨설팅을 합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECORD -->
+<section class="sec dark" id="record">
+  <div class="wrap">
+    <span class="kicker">AWARDS &amp; RECORD</span>
+    <h2 class="reveal">숫자와 수상으로 증명하는<br><em>15년의 토지 투자 경험</em></h2>
+    <div class="awards reveal">
+      <div class="award">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        2026 대한민국 고객만족지수 1위
+      </div>
+      <div class="award">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        2026 대한민국 소비자 만족 브랜드 1위
+      </div>
+      <div class="award">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>
+        2026 대한민국 고객감동 브랜드 대상
+      </div>
+    </div>
+    <div class="bignums reveal">
+      <div class="bignum"><b>15<i>년</i></b><span>수도권 토지 투자 컨설팅 업력</span></div>
+      <div class="bignum"><b>21,362<i>건</i></b><span>토지 검토 · 컨설팅 사례</span></div>
+    </div>
+    <p class="fine">※ 전신 회사 (주)더에스케이의 수상·실적을 포함합니다. (2026.07.05 기준)</p>
+  </div>
+</section>
+
+<!-- REWARD -->
+<section class="sec" id="reward">
+  <div class="wrap">
+    <span class="kicker">REWARD</span>
+    <h2 class="reveal">일한 만큼,<br><em>확실하게</em> 보상합니다</h2>
+    <div class="paycard reveal">
+      <small>지금 조건</small>
+      <b>월 <em>180만원</em> + α</b>
+      <p>기본 지급액에 계약 성과 수수료가 더해집니다</p>
+    </div>
+    <div class="duo">
+      <div class="card reveal">
+        <span class="num">FIXED</span>
+        <h3>기본 월 180만원</h3>
+        <p>기본 지급액으로 안정적으로 시작합니다.</p>
+      </div>
+      <div class="card reveal">
+        <span class="num">INCENTIVE</span>
+        <h3>업계 최고 수준 수수료</h3>
+        <p>계약 성과에 따라 수수료가 더해집니다.</p>
+      </div>
+    </div>
+    <p class="fine">※ 위촉 계약 기준이며, 지급액은 사업소득세(3.3%) 공제 후 지급됩니다.</p>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="sec dark" id="benefit">
+  <div class="wrap">
+    <span class="kicker">BENEFITS</span>
+    <h2 class="reveal">노력한 만큼 돌아오는 곳,<br><em>잘한 만큼 보상도 확실하게</em></h2>
+    <div class="feat reveal">
+      <span class="tag">SPECIAL BENEFIT</span>
+      <h3>함께 떠나는 해외여행</h3>
+      <p>열심히 일한 동료들과 함께 해외로 떠납니다. 여행 경비는 회사가 지원합니다.</p>
+    </div>
+    <div class="icons reveal">
+      <div class="icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/></svg>
+        <b>현금 프로모션</b><span>좋은 성과에는 확실한 보상</span>
+      </div>
+      <div class="icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6.1.8-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.4l6.1-.8z"/></svg>
+        <b>정착 지원금</b><span>새 환경에 안정적으로 적응</span>
+      </div>
+      <div class="icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9h13v7a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M17 10h2a2 2 0 0 1 0 4h-2"/><path d="M7 5.5c0-1 1-1.5 1-2.5M11 5.5c0-1 1-1.5 1-2.5"/></svg>
+        <b>넉넉한 휴게시간</b><span>점심시간과 별도 휴게시간</span>
+      </div>
+      <div class="icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 8l9 5 9-5"/></svg>
+        <b>업무 지원금</b><span>업무에 필요한 비용 부담 없이</span>
+      </div>
+      <div class="icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8v12M3 12h18M12 8c-2.5 0-4-1.2-4-2.6C8 4.2 9 3 10.3 3 12 3 12 6 12 8zM12 8c2.5 0 4-1.2 4-2.6C16 4.2 15 3 13.7 3 12 3 12 6 12 8z"/></svg>
+        <b>명절 선물</b><span>감사한 마음을 담은 선물</span>
+      </div>
+      <div class="icon">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 5.6a5 5 0 0 0-7.1 0L12 7.3l-1.7-1.7a5 5 0 0 0-7.1 7.1L12 21l8.8-8.3a5 5 0 0 0 0-7.1z"/></svg>
+        <b>경조사 지원</b><span>기쁨과 슬픔의 순간을 함께</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section class="sec paper" id="edu">
+  <div class="wrap">
+    <span class="kicker">EDUCATION</span>
+    <h2 class="reveal">처음이어도 괜찮습니다<br><em>매일, 1:1로</em> 가르쳐 드립니다</h2>
+    <div class="edu">
+      <div class="card reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <div><h3>매일 1시간 교육</h3><p>매일 진행되는 실전 교육으로 기본을 탄탄하게 잡습니다.</p></div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></div>
+        <div><h3>상담 대본</h3><p>첫날부터 그대로 따라 할 수 있는 상담 스크립트를 드립니다.</p></div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.4 2.7-5.6 6-5.6s6 2.2 6 5.6"/><path d="M17 8.5a3 3 0 0 1 0 6"/><path d="M19.5 20c0-2.4-1-4-2.5-4.8"/></svg></div>
+        <div><h3>1:1 지도</h3><p>상담부터 계약까지 담당자가 직접 붙어서 함께합니다.</p></div>
+      </div>
+    </div>
+    <div class="steps reveal">
+      <div class="step"><small>STEP 1</small><b>입사</b></div>
+      <div class="step"><small>STEP 2</small><b>매일 교육<br>+ 1:1 지도</b></div>
+      <div class="step"><small>STEP 3</small><b>실전 상담</b></div>
+      <div class="step goal"><small>GOAL</small><b>토지·자산관리<br>전문가</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITION -->
+<section class="sec" id="position">
+  <div class="wrap">
+    <span class="kicker">POSITION</span>
+    <h2 class="reveal">모집 분야와 담당 업무</h2>
+    <div class="spec reveal">
+      <div class="job"><b>투자 컨설턴트</b><span>토지분양 · 투자 상담</span></div>
+      <dl>
+        <div class="row"><dt>모집 분야</dt><dd>투자 컨설턴트 <span style="color:var(--muted);font-weight:600">(토지분양·투자 상담)</span></dd></div>
+        <div class="row"><dt>취급 상품</dt><dd>투자 목적 토지 (토지분양)</dd></div>
+        <div class="row"><dt>경력</dt><dd>신입 · 경력 무관 <span style="color:var(--muted);font-weight:600">(영업 경력자 우대)</span></dd></div>
+        <div class="row"><dt>고용 형태</dt><dd>위촉직 (프리랜서)</dd></div>
+        <div class="row"><dt>근무 시간</dt><dd>주 5일 · 10:30 ~ 16:00</dd></div>
+        <div class="row"><dt>근무지</dt><dd>수원시청역 도보 1분</dd></div>
+        <div class="row"><dt>지급 조건</dt><dd><em>월 180만원 + α</em></dd></div>
+        <div class="row"><dt>모집 기간</dt><dd>채용 시 마감</dd></div>
+      </dl>
+    </div>
+    <div class="duties reveal">
+      <div class="duty"><i>01</i><b>토지 분양</b><span>투자 목적 토지 분양 및 안내</span></div>
+      <div class="duty"><i>02</i><b>투자 컨설팅</b><span>고객 상황 맞춤 개인 투자 상담</span></div>
+      <div class="duty"><i>03</i><b>전화 영업</b><span>고객 전화 상담 및 안내</span></div>
+      <div class="duty"><i>04</i><b>외부 홍보</b><span>상품 및 회사 홍보 활동</span></div>
+      <div class="duty"><i>05</i><b>계약 관리</b><span>계약 진행 및 고객 사후 관리</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="sec cream2" id="location">
+  <div class="wrap">
+    <span class="kicker">LOCATION</span>
+    <h2 class="reveal">근무 위치</h2>
+    <div class="loc reveal">
+      <div class="addr">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <div>
+          <b>경기 수원시 팔달구 효원로 295, 6층</b>
+          <p>수원시청역(수인분당선) 도보 1분 · 수원시청 인근</p>
+        </div>
+      </div>
+      <div class="map">
+        <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="근무지 약도">
+          <rect width="640" height="300" fill="#EDE7DA"/>
+          <path d="M-20 240 L320 160 L660 90" stroke="#E7B84B" stroke-width="14" fill="none" opacity=".85"/>
+          <path d="M320 160 L660 90" stroke="#F6F1E7" stroke-width="3.5" stroke-dasharray="11 9" fill="none"/>
+          <rect x="70" y="30" width="150" height="58" rx="9" fill="#DCD5C6"/>
+          <rect x="420" y="180" width="170" height="70" rx="9" fill="#DCD5C6"/>
+          <rect x="395" y="25" width="82" height="72" rx="9" fill="#D9E4CE"/>
+          <circle cx="352" cy="150" r="8" fill="#0B0D12"/>
+          <circle cx="352" cy="150" r="17" fill="none" stroke="#0B0D12" stroke-opacity=".22" stroke-width="2.5"/>
+          <rect x="376" y="118" width="176" height="40" rx="9" fill="#0B0D12"/>
+          <text x="464" y="144" text-anchor="middle" font-size="16" font-weight="700" fill="#E7D3A5" font-family="sans-serif">CJ홀딩스 6층</text>
+          <rect x="188" y="170" width="130" height="38" rx="9" fill="#fff" stroke="#0B0D12" stroke-opacity=".18"/>
+          <text x="253" y="195" text-anchor="middle" font-size="15" font-weight="700" fill="#171A20" font-family="sans-serif">수원시청역</text>
+          <text x="112" y="66" text-anchor="middle" font-size="14" fill="#6B675F" font-family="sans-serif">수원시청</text>
+          <text x="556" y="206" font-size="14" fill="#6B675F" font-family="sans-serif">효원로</text>
+          <text x="40" y="232" font-size="14" fill="#6B675F" font-family="sans-serif">수원올림픽공원</text>
+          <text x="428" y="52" font-size="14" fill="#6B675F" font-family="sans-serif">회원공원</text>
+        </svg>
+      </div>
+      <div class="links">
+        <a href="https://map.kakao.com/link/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%9A%A8%EC%9B%90%EB%A1%9C%20295" target="_blank" rel="noopener">카카오맵에서 보기</a>
+        <a href="https://map.naver.com/p/search/%EA%B2%BD%EA%B8%B0%20%EC%88%98%EC%9B%90%EC%8B%9C%20%ED%8C%94%EB%8B%AC%EA%B5%AC%20%ED%9A%A8%EC%9B%90%EB%A1%9C%20295" target="_blank" rel="noopener">네이버지도에서 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section class="sec paper" id="who">
+  <div class="wrap">
+    <span class="kicker">WHO WE WANT</span>
+    <h2 class="reveal">이런 분을 찾습니다</h2>
+    <div class="want reveal">
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></svg>토지·부동산 전문가로 성장하고 싶은 분</div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></svg>꼼꼼하고 집중력이 좋은 분</div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></svg>쉽게 포기하지 않는 끈기 있는 분</div>
+      <div><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.6"/></svg>책임감 있게, 자신의 일에 적극적인 분</div>
+    </div>
+
+    <span class="kicker" style="margin-top:44px;display:block">CHECK POINT</span>
+    <h2 class="reveal">지원 전, 꼭 확인하세요</h2>
+    <div class="checks">
+      <div class="check reveal">
+        <div class="h"><i>CHECK 1</i><b>투자 목적의 토지를 분양합니다</b></div>
+        <p>고객에게 투자 목적의 토지를 분양하고, 맞춤형 부동산 투자·자산관리 상담을 제공하는 투자 컨설턴트 업무입니다.</p>
+      </div>
+      <div class="check reveal">
+        <div class="h"><i>CHECK 2</i><b>처음이어도 괜찮습니다</b></div>
+        <p>담당자가 상담부터 계약까지 1:1로 지도하고, 상담 대본과 매일 1시간 교육으로 단계별로 알려드립니다. <mark>성실함과 적극적인 자세만 있다면 충분합니다.</mark></p>
+      </div>
+      <div class="check reveal">
+        <div class="h"><i>CHECK 3</i><b>일한 만큼, 확실한 수수료</b></div>
+        <p>계약 성과에 따라 업계 최고 수준의 수수료를 드립니다. <mark>성과가 곧 수입이 되는 구조입니다.</mark></p>
+      </div>
+      <div class="check reveal">
+        <div class="h"><i>CHECK 4</i><b>짧고 굵게, 10:30 ~ 16:00</b></div>
+        <p>주 5일, 오전 10시 30분부터 오후 4시까지 근무합니다. 퇴근 후 시간은 온전히 나를 위해 쓸 수 있습니다. <mark>일할 때는 집중해서, 쉴 때는 편하게!</mark></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" id="process">
+  <div class="wrap">
+    <span class="kicker">PROCESS</span>
+    <h2 class="reveal">채용 절차</h2>
+    <div class="proc reveal">
+      <div class="p"><small>01</small><b>서류 전형</b></div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg>
+      <div class="p"><small>02</small><b>면접</b></div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M9 5l7 7-7 7"/></svg>
+      <div class="p" style="background:var(--ink);border-color:var(--ink)"><small style="color:var(--gold)">03</small><b style="color:#fff">입사 및 교육</b></div>
+    </div>
+
+    <span class="kicker" style="margin-top:44px;display:block">FAQ</span>
+    <h2 class="reveal">자주 묻는 질문</h2>
+    <div class="faq">
+      <details>
+        <summary><span class="q">Q</span>영업 경험이 없어도 지원할 수 있나요?
+          <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="a">네. <b>신입·경력 무관</b>으로 모집합니다. 입사 후 상담 대본과 매일 1시간 교육, 담당자 1:1 지도로 상담부터 계약까지 단계별로 배우며 시작합니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>근무 시간과 휴게시간은 어떻게 되나요?
+          <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="a"><b>주 5일 10:30~16:00</b> 근무이며, 점심시간과 별도의 휴게시간이 있습니다. 퇴근 후 시간은 개인 시간으로 온전히 쓸 수 있습니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>수입은 어떻게 구성되나요?
+          <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="a"><b>기본 월 180만원</b>에 계약 성과에 따른 <b>수수료(α)</b>가 더해집니다. 위촉 계약 기준이며, 지급액은 사업소득세 3.3% 공제 후 지급됩니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>구체적으로 어떤 일을 하나요?
+          <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="a">투자 목적 토지의 분양 안내, 고객 상황에 맞춘 투자 상담, 전화 상담, 상품·회사 홍보, 계약 진행과 사후 관리까지 맡습니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>고용 형태가 어떻게 되나요?
+          <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="a"><b>위촉직(프리랜서) 계약</b>으로, 근로계약이 아니며 4대보험은 적용되지 않습니다. 활동 조건과 수수료 기준은 면접 시 상세히 안내드립니다.</div>
+      </details>
+      <details>
+        <summary><span class="q">Q</span>지원은 어떻게 하나요?
+          <svg class="ar" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div class="a">아래 <b>지원하기</b>에 이름과 연락처를 남겨주시면 확인 후 순차적으로 연락드립니다. 온라인 채용사이트와 문자 지원도 함께 운영하고 있습니다.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply" id="apply">
+  <div class="wrap in">
+    <span class="kicker" style="color:var(--gold)">APPLY</span>
+    <h2>CJ홀딩스와 함께할<br>토지·자산관리 전문가를 기다립니다</h2>
+    <p class="sub">지금 당장 결정할 필요는 없습니다. 먼저 알아보고, 편하게 이야기해 보세요.</p>
+
+    <form id="applyForm" novalidate>
+      <div class="field">
+        <label for="nm">이름 <em>*</em></label>
+        <input type="text" id="nm" name="name" placeholder="성함을 입력해 주세요" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="hp">연락처 <em>*</em></label>
+        <input type="tel" id="hp" name="phone" placeholder="010-0000-0000" autocomplete="tel" inputmode="numeric" required>
+      </div>
+      <div class="two">
+        <div class="field">
+          <label for="ex">경력 구분</label>
+          <select id="ex" name="exp">
+            <option>신입</option>
+            <option>경력</option>
+            <option>경력 무관</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="tm">통화 희망 시간</label>
+          <select id="tm" name="time">
+            <option>언제든 괜찮아요</option>
+            <option>오전 (9~12시)</option>
+            <option>오후 (12~18시)</option>
+            <option>저녁 (18시 이후)</option>
+          </select>
+        </div>
+      </div>
+      <label class="chk"><input type="checkbox" id="ag" required><span><b>개인정보 수집 및 이용에 동의합니다. (필수)</b><br>이름·연락처는 채용 상담 목적으로만 사용하며, 상담 종료 후 파기합니다.</span></label>
+      <button type="submit" class="btn btn-gold">지원하기</button>
+      <p class="note">※ 현재 시안 화면으로, 실제 접수 연동(문자·메일·채용사이트)은 협의 후 연결됩니다.</p>
+    </form>
+
+    <div class="done" id="done">
+      <div class="ok"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+      <h3>지원서가 접수되었습니다</h3>
+      <p>확인 후 순차적으로 연락드리겠습니다.<br>남겨주신 통화 희망 시간에 맞춰 연락드릴게요.</p>
+    </div>
+
+    <div class="other">
+      <div><small>ONLINE</small><b>온라인 지원</b><p>사람인 · 잡코리아 · 알바몬에서도 지원할 수 있습니다.</p></div>
+      <div><small>CALL · SMS</small><b>문자 지원</b><p>성함과 지원 분야를 남겨주시면 확인 후 연락드립니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>(주)CJ홀딩스</b><br>
+    경기 수원시 팔달구 효원로 295, 6층 · 수원시청역 도보 1분
+    <div class="fine2">
+      ※ 본 페이지는 <b style="color:rgba(255,255,255,.7)">채용 랜딩페이지 시안</b>이며, 실제 채용 공고가 아닙니다.<br>
+      ※ 본 채용은 위촉직(프리랜서) 계약으로 근로관계가 아니며, 4대보험이 적용되지 않습니다.<br>
+      ※ 지급 조건과 수수료는 계약 조건·실적에 따라 달라질 수 있고, 소득을 보장하지 않습니다.<br>
+      ※ 수상·실적 표기는 전신 회사 (주)더에스케이 기준을 포함합니다. (2026.07.05)
+    </div>
+    <div class="credit">채용 랜딩페이지 시안 · 스토리온</div>
+  </div>
+</footer>
+
+<div class="dock">
+  <a class="btn btn-ghost" href="#position">모집 요강</a>
+  <a class="btn btn-gold" href="#apply">지원하기</a>
+</div>
+
+<script>
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  if(!('IntersectionObserver' in window)){ els.forEach(function(e){e.classList.add('on')}); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('on'); io.unobserve(en.target); } });
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  els.forEach(function(e){ io.observe(e); });
+
+  var form = document.getElementById('applyForm');
+  var done = document.getElementById('done');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nm = document.getElementById('nm'), hp = document.getElementById('hp'), ag = document.getElementById('ag');
+    var digits = hp.value.replace(/[^0-9]/g,'');
+    if(!nm.value.trim()){ nm.focus(); nm.style.borderColor='#E0755B'; return; }
+    if(digits.length < 9){ hp.focus(); hp.style.borderColor='#E0755B'; return; }
+    if(!ag.checked){ ag.focus(); return; }
+    form.style.display = 'none';
+    done.classList.add('on');
+    done.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+})();
+</script>
+</body>
+</html>
