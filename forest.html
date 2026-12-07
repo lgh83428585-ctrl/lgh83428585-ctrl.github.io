@@ -708,12 +708,9 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
           </div>
         </div>
       </div>
-      <div class="phone-footer" id="phoneFooter">
-        <a class="modal-cta-btn" id="modalCtaDefault" href="#tour">500만 원 할인 투어 문의하기</a>
-        <div class="modal-preend-bar" id="modalPreEndBar" style="display:none;align-items:center;justify-content:space-between;gap:10px;">
-          <span style="color:#F6F1E7;font-size:13px;font-weight:600;letter-spacing:-.02em;">메인 홈페이지를 보시겠습니까?</span>
-          <button id="modalPreGoHome" type="button" style="background:#B5945B;color:#0B130E;border:none;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">홈페이지 보기</button>
-        </div>
+      <div class="phone-footer" id="phoneFooter" style="display:flex;gap:10px;">
+        <button id="modalFooterReplay" type="button" style="flex:1;background:transparent;color:#F6F1E7;border:1px solid rgba(181,148,91,.55);border-radius:12px;padding:12px 10px;font-size:14px;font-weight:600;cursor:pointer;">쇼츠 다시 보기</button>
+        <button id="modalFooterHome" type="button" style="flex:1;background:#B5945B;color:#0B130E;border:none;border-radius:12px;padding:12px 10px;font-size:14px;font-weight:700;cursor:pointer;">홈페이지 보기</button>
       </div>
     </div>
   </div>
@@ -928,48 +925,23 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
   });
 
   var secLeft = 0;
-  var endedOverlay = document.getElementById('modalEndedOverlay');
-  var modalGoHome = document.getElementById('modalGoHome');
-  var modalReplay = document.getElementById('modalReplay');
-  var modalCtaDefault = document.getElementById('modalCtaDefault');
-  var modalPreEndBar = document.getElementById('modalPreEndBar');
-  var modalPreGoHome = document.getElementById('modalPreGoHome');
-  var preEndShown = false;
+  var modalFooterReplay = document.getElementById('modalFooterReplay');
+  var modalFooterHome = document.getElementById('modalFooterHome');
   openVideoModal(false);
   if(modalVid){
-    modalVid.addEventListener('timeupdate', function(){
-      if(!preEndShown && modalVid.duration && (modalVid.duration - modalVid.currentTime <= 10)){
-        preEndShown = true;
-        if(modalCtaDefault) modalCtaDefault.style.display = 'none';
-        if(modalPreEndBar) modalPreEndBar.style.display = 'flex';
-      }
-    });
     modalVid.addEventListener('ended', function(){
       closeVideoModal();
     });
   }
-  if(modalPreGoHome){
-    modalPreGoHome.addEventListener('click', function(){
-      closeVideoModal();
-    });
-  }
-  if(modalGoHome){
-    modalGoHome.addEventListener('click', function(){
-      if(endedOverlay){
-        endedOverlay.classList.remove('show');
-        endedOverlay.setAttribute('aria-hidden', 'true');
-      }
-      closeVideoModal();
-    });
-  }
-  if(modalReplay && modalVid){
-    modalReplay.addEventListener('click', function(){
-      if(endedOverlay){
-        endedOverlay.classList.remove('show');
-        endedOverlay.setAttribute('aria-hidden', 'true');
-      }
+  if(modalFooterReplay && modalVid){
+    modalFooterReplay.addEventListener('click', function(){
       modalVid.currentTime = 0;
       modalVid.play().catch(function(){});
+    });
+  }
+  if(modalFooterHome){
+    modalFooterHome.addEventListener('click', function(){
+      closeVideoModal();
     });
   }
 })();
