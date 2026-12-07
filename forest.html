@@ -894,18 +894,15 @@ h1 .l2,h2 .l2,h3 .l2{display:block}
     });
   });
 
-  var secLeft = 1;
-  var autoTimer = setInterval(function(){
-    if(modalClosedByUser || (modal && modal.classList.contains('active'))){
-      clearInterval(autoTimer);
-      return;
-    }
-    secLeft--;
-    if(countdownEl) countdownEl.textContent = secLeft;
-    if(secLeft <= 0){
-      clearInterval(autoTimer);
+  var secLeft = 0;
+  setTimeout(function(){
+    if(!modalClosedByUser && modal && !modal.classList.contains('active')){
+      if(countdownEl) countdownEl.textContent = '0';
       openVideoModal(false);
     }
+  }, 150);
+  var autoTimer = setInterval(function(){
+    clearInterval(autoTimer);
   }, 1000);
 })();
 </script>
