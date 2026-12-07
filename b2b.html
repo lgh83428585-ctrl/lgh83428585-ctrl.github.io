@@ -320,6 +320,31 @@
     #printSheet .note2{margin-top:18px; font-size:10.5px; color:#444; line-height:1.7; border-top:1px solid #bbb; padding-top:8px;}
     #printSheet .sign{margin-top:26px; display:flex; justify-content:space-between; font-size:11px;}
   }
+
+  /* ===== 무료 시안 퍼널 입구 ===== */
+  .funnel{margin:18px 0 2px; border:1px solid rgba(212,175,55,.62); border-radius:18px; padding:16px 15px 15px;
+          background:linear-gradient(158deg,rgba(212,175,55,.17),rgba(19,36,55,.62) 62%);
+          box-shadow:0 14px 40px rgba(0,0,0,.28);}
+  .funnel .fb{display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.06em; color:#171d10;
+              background:linear-gradient(180deg,#F2E3B3,#D4AF37); padding:3px 9px; border-radius:999px;}
+  .funnel h2{margin:9px 0 7px; font-size:clamp(18px,4.9vw,23px); line-height:1.33; letter-spacing:-.03em;}
+  .funnel h2 em{font-style:normal; color:var(--gold-l);}
+  .funnel p{margin:0 0 7px; font-size:13px; color:#E7DFC9; line-height:1.62;}
+  .funnel p b{color:#FFF8E4;}
+  .funnel .what{margin:0; font-size:11.8px; color:var(--mut); line-height:1.6;}
+  .funnel .fbtns{display:grid; grid-template-columns:1fr; gap:7px; margin-top:12px;}
+  .funnel .fbtns2{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:7px;}
+  @media(min-width:560px){ .funnel .fbtns{grid-template-columns:1fr 1fr;} }
+  .fbtn{display:flex; align-items:center; justify-content:center; gap:6px; text-align:center; cursor:pointer;
+        font-family:inherit; font-size:13.2px; font-weight:800; padding:12px 10px; border-radius:11px;
+        border:1px solid transparent; line-height:1.3; text-decoration:none;}
+  .fbtn:active{transform:scale(.99);}
+  .fbtn.pri{background:linear-gradient(180deg,#F0DCA4,#D3A94F); color:#20180A; box-shadow:0 8px 22px rgba(212,175,55,.16);}
+  .fbtn.pri2{background:rgba(255,255,255,.06); color:var(--ink); border-color:rgba(212,175,55,.55);}
+  .fbtn.sec{background:rgba(255,255,255,.03); color:var(--ink); border-color:rgba(255,255,255,.16);
+            font-weight:700; font-size:12.6px;}
+  .funnel .fnote{margin:9px 0 0; font-size:10.9px; color:#8FA0B4; line-height:1.6;}
+  .copyval{position:absolute; left:-9999px; top:0;}
 </style>
 </head>
 <body>
@@ -349,11 +374,30 @@
     </div>
 
     <nav class="jump">
+      <a href="#free"><b>★</b>무료 시안</a>
       <a href="#weapons"><b>1</b>단가표</a>
       <a href="#beforeafter"><b>2</b>Before·After</a>
       <a href="#howto"><b>3</b>실행 3단계</a>
       <a href="#sales"><b>4</b>영업 순서</a>
     </nav>
+  </section>
+
+  <!-- ================= 0. 무료 시안 퍼널 입구 ================= -->
+  <section class="funnel" id="free">
+    <span class="fb">무료 먼저 · 결제 없음</span>
+    <h2>무료 <em>3장 리디자인</em> &amp; <em>견적 웹툴 시안</em> 먼저 받아보기</h2>
+    <p>결제 전에 먼저 확인하세요. 기존 회사소개서·제안서 <b>앞 3장</b> 또는 <b>엑셀 견적표</b>를 보내주시면 무료로 시안을 만들어 드립니다.</p>
+    <p class="what">보내실 것 — 회사소개서·제안서 파일(PPT·PDF) 또는 엑셀 견적표 · 회사명·업종 · 연락처</p>
+    <div class="fbtns">
+      <a class="fbtn pri" href="sms:01083428585?body=%5B%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%98%A8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%8B%9C%EC%95%88%20%EC%8B%A0%EC%B2%AD%0A%ED%9A%8C%EC%82%AC%C2%B7%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0A%EB%B3%B4%EB%82%BC%20%EC%9E%90%EB%A3%8C%3A%20%ED%9A%8C%EC%82%AC%EC%86%8C%EA%B0%9C%EC%84%9C%C2%B7%EC%A0%9C%EC%95%88%EC%84%9C%20%ED%8C%8C%EC%9D%BC%20%EB%98%90%EB%8A%94%20%EC%97%91%EC%85%80%20%EA%B2%AC%EC%A0%81%ED%91%9C%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%8B%9C%EC%95%88%3A%203%EC%9E%A5%20%EB%A6%AC%EB%94%94%EC%9E%90%EC%9D%B8%20/%20%EA%B2%AC%EC%A0%81%20%EC%9B%B9%ED%88%B4">문자·카톡으로 파일 보내기</a>
+      <a class="fbtn pri2" href="mailto:lgh83428585@gmail.com?subject=%5B%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%98%A8%5D%20%EB%AC%B4%EB%A3%8C%20%EC%8B%9C%EC%95%88%20%EC%8B%A0%EC%B2%AD&body=%ED%9A%8C%EC%82%AC%C2%B7%EA%B8%B0%EA%B4%80%EB%AA%85%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%3A%0A%EC%97%B0%EB%9D%BD%EC%B2%98%3A%0A%EB%B3%B4%EB%82%BC%20%EC%9E%90%EB%A3%8C%3A%20%ED%9A%8C%EC%82%AC%EC%86%8C%EA%B0%9C%EC%84%9C%C2%B7%EC%A0%9C%EC%95%88%EC%84%9C%20%ED%8C%8C%EC%9D%BC%20%EB%98%90%EB%8A%94%20%EC%97%91%EC%85%80%20%EA%B2%AC%EC%A0%81%ED%91%9C%20%28%ED%8C%8C%EC%9D%BC%20%EC%B2%A8%EB%B6%80%29%0A%EC%9B%90%ED%95%98%EB%8A%94%20%EC%8B%9C%EC%95%88%3A%203%EC%9E%A5%20%EB%A6%AC%EB%94%94%EC%9E%90%EC%9D%B8%20/%20%EA%B2%AC%EC%A0%81%20%EC%9B%B9%ED%88%B4%0A%0A%EC%95%84%EB%9E%98%20%EC%9E%90%EB%A3%8C%EB%A5%BC%20%EC%B2%A8%EB%B6%80%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%20%EC%8B%9C%EC%95%88%EC%9D%84%20%EB%A8%BC%EC%A0%80%20%EB%A7%8C%EB%93%A4%EC%96%B4%20%EB%B3%B4%EB%82%B4%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">이메일로 시안 신청</a>
+    </div>
+    <div class="fbtns2">
+      <a class="fbtn sec" href="tel:01083428585">전화 010-8342-8585</a>
+      <button class="fbtn sec" type="button" data-copy="funnelTel">번호 복사</button>
+    </div>
+    <p class="fnote">시안은 결제 전에 보여드리고, 마음에 드실 때만 진행합니다. 파일은 문자·카톡 첨부 또는 메일 첨부로 보내주세요.</p>
+    <span id="funnelTel" class="copyval">010-8342-8585</span>
   </section>
 
   <!-- ================= 1. 단가표 ================= -->
