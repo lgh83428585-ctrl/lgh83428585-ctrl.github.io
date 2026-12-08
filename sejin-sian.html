@@ -173,6 +173,19 @@ svg{display:block}
   border:1px solid #e2eef6; font-size:11.5px; color:#41637a; line-height:1.55;
 }
 
+/* ── 매장 소식 ── */
+.news{margin-top:12px}
+.newslist{list-style:none;margin:10px 0 0;padding:0}
+.newslist li{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid var(--line2)}
+.newslist li:last-child{border-bottom:0;padding-bottom:0}
+.newslist .nd{
+  flex:0 0 auto; min-width:34px; height:22px; padding:0 7px; border-radius:7px;
+  background:var(--ice); color:#1a6fa3; font-size:10.5px; font-weight:800;
+  display:flex; align-items:center; justify-content:center; margin-top:1px;
+}
+.newslist b{display:block; font-size:12.8px; font-weight:800; color:var(--ink); letter-spacing:-.2px}
+.newslist p{margin:2px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5}
+
 /* ── 도장판 ── */
 .stampwrap{margin-top:13px; display:flex; align-items:center; gap:12px}
 .qrbox{
@@ -429,6 +442,15 @@ svg{display:block}
     <div class="sb"><b>초북로 27</b><span>초전동 1층</span></div>
   </div>
 
+  <div class="card news">
+    <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h11l5 5v9H4z"/><path d="M8 10h6M8 14h7"/></svg></span>매장 소식</h3>
+    <ul class="newslist">
+      <li><span class="nd" id="todayLabel">오늘</span><div><b id="newsOpen">오늘도 정상 영업</b><p>11:00 – 22:00 · 월요일 휴무 · 사정에 따라 변동</p></div></li>
+      <li><span class="nd">회</span><div><b>그날 들어온 회만 손질합니다</b><p>종류와 가격은 매장 앞 게시판에서 확인해 주세요.</p></div></li>
+      <li><span class="nd">포장</span><div><b>전화 주시면 30분 뒤에 바로</b><p>손질 시간이 있어 30분쯤 여유를 두고 주문해 주세요.</p></div></li>
+    </ul>
+  </div>
+
   <div class="sec">
     <div class="eyebrow"><i></i>단골 적립</div>
     <h2>테이블 QR 한 장으로<br>단골도, 소개도, 리뷰도</h2>
@@ -518,41 +540,39 @@ svg{display:block}
     </div>
 
     <div class="mapcard">
-      <svg viewBox="0 0 360 190" role="img" aria-label="세진막썰이회 약도">
-        <rect width="360" height="190" fill="#eaf5fb"/>
+      <svg viewBox="0 0 360 200" role="img" aria-label="세진막썰이회 약도">
+        <rect width="360" height="200" fill="#eaf5fb"/>
         <g fill="#dcedf6">
           <rect x="12" y="16" width="70" height="46" rx="5"/>
-          <rect x="12" y="72" width="70" height="44" rx="5"/>
-          <rect x="12" y="126" width="70" height="48" rx="5"/>
-          <rect x="272" y="16" width="76" height="46" rx="5"/>
-          <rect x="272" y="72" width="76" height="44" rx="5"/>
-          <rect x="272" y="126" width="76" height="48" rx="5"/>
-          <rect x="104" y="16" width="60" height="40" rx="5"/>
-          <rect x="196" y="134" width="60" height="40" rx="5"/>
+          <rect x="12" y="74" width="70" height="44" rx="5"/>
+          <rect x="12" y="132" width="70" height="48" rx="5"/>
+          <rect x="278" y="16" width="70" height="46" rx="5"/>
+          <rect x="278" y="74" width="70" height="44" rx="5"/>
+          <rect x="278" y="132" width="70" height="48" rx="5"/>
+          <rect x="102" y="18" width="58" height="38" rx="5"/>
+          <rect x="196" y="140" width="64" height="40" rx="5"/>
         </g>
-        <text x="47" y="43" font-size="8.5" fill="#7ba3b9" text-anchor="middle">아파트</text>
-        <text x="134" y="40" font-size="8.5" fill="#7ba3b9" text-anchor="middle">초전초</text>
-        <text x="310" y="43" font-size="8.5" fill="#7ba3b9" text-anchor="middle">아파트</text>
-        <text x="226" y="158" font-size="8.5" fill="#7ba3b9" text-anchor="middle">초전아름공원</text>
-        <rect x="0" y="82" width="360" height="26" fill="#cfe4f0"/>
-        <line x1="0" y1="95" x2="360" y2="95" stroke="#fff" stroke-width="2" stroke-dasharray="10 12"/>
-        <text x="30" y="78" font-size="10" fill="#4d7f99" font-weight="700">초 북 로</text>
+        <text x="47" y="43" font-size="9" fill="#7ba3b9" text-anchor="middle">아파트</text>
+        <text x="131" y="41" font-size="9" fill="#7ba3b9" text-anchor="middle">초전초</text>
+        <text x="313" y="43" font-size="9" fill="#7ba3b9" text-anchor="middle">아파트</text>
+        <text x="228" y="164" font-size="9" fill="#7ba3b9" text-anchor="middle">초전아름공원</text>
+        <rect x="0" y="88" width="360" height="26" fill="#cfe4f0"/>
+        <line x1="0" y1="101" x2="360" y2="101" stroke="#fff" stroke-width="2" stroke-dasharray="10 12"/>
+        <text x="28" y="84" font-size="10.5" fill="#4d7f99" font-weight="700">초 북 로</text>
         <g>
-          <circle cx="120" cy="95" r="5" fill="#fff" stroke="#1a6fa3" stroke-width="2"/>
-          <text x="120" y="116" font-size="8" fill="#4d7f99" text-anchor="middle">초전푸르지오</text>
-        </g>
-        <g>
-          <circle cx="300" cy="95" r="5" fill="#fff" stroke="#1a6fa3" stroke-width="2"/>
-          <text x="300" y="116" font-size="8" fill="#4d7f99" text-anchor="middle">초북사거리</text>
+          <circle cx="120" cy="101" r="5" fill="#fff" stroke="#1a6fa3" stroke-width="2"/>
+          <text x="120" y="122" font-size="8.5" fill="#4d7f99" text-anchor="middle">초전푸르지오</text>
         </g>
         <g>
-          <path d="M214 95 L226 74 L238 95 Z" fill="#d9503a"/>
-          <circle cx="226" cy="76" r="11" fill="#d9503a" opacity=".14"/>
-          <text x="226" y="66" font-size="11" fill="#b53c28" font-weight="800" text-anchor="middle">세진막썰이회</text>
-          <text x="226" y="46" font-size="8" fill="#8a6a5e" text-anchor="middle">초북로 27 · 1층</text>
+          <circle cx="300" cy="101" r="5" fill="#fff" stroke="#1a6fa3" stroke-width="2"/>
+          <text x="300" y="122" font-size="8.5" fill="#4d7f99" text-anchor="middle">초북사거리</text>
         </g>
-        <path d="M226 95 L226 108" stroke="#d9503a" stroke-width="1.5" stroke-dasharray="3 3"/>
-        <circle cx="226" cy="95" r="3.5" fill="#d9503a"/>
+        <circle cx="226" cy="101" r="13" fill="#d9503a" opacity=".12"/>
+        <path d="M226 101 L217 84 L235 84 Z" fill="#d9503a"/>
+        <circle cx="226" cy="84" r="4.5" fill="#fff" stroke="#d9503a" stroke-width="2.5"/>
+        <text x="226" y="74" font-size="10.5" fill="#b53c28" font-weight="800" text-anchor="middle">세진막썰이회</text>
+        <text x="226" y="58" font-size="8.5" fill="#8a6a5e" text-anchor="middle">초북로 27 · 1층</text>
+        <text x="352" y="192" font-size="8" fill="#9dbccd" text-anchor="end">약도</text>
       </svg>
     </div>
 
@@ -634,11 +654,26 @@ svg{display:block}
     var open=document.getElementById('openText');
     var dot=document.getElementById('openDot');
     var hours=document.getElementById('hoursText');
-    if(day===1){ open.textContent='오늘 휴무'; dot.className='dot off'; hours.textContent='월요일 정기 휴무'; return; }
+    var wd=['일','월','화','수','목','금','토'][day];
+    var tl=document.getElementById('todayLabel');
+    if(tl) tl.textContent=(d.getMonth()+1)+'/'+d.getDate()+' ('+wd+')';
+    var nl=document.getElementById('newsOpen');
+    if(day===1){
+      open.textContent='오늘 휴무'; dot.className='dot off'; hours.textContent='월요일 정기 휴무';
+      if(nl) nl.textContent='오늘은 정기 휴무입니다';
+      return;
+    }
     var now=h*60+m, s=11*60, e=22*60;
-    if(now>=s && now<e){ open.textContent='영업 중'; dot.className='dot'; hours.textContent='오늘 22:00까지'; }
-    else if(now<s){ open.textContent='11:00 오픈'; dot.className='dot off'; hours.textContent='오늘 11:00 – 22:00'; }
-    else { open.textContent='오늘 영업 종료'; dot.className='dot off'; hours.textContent='내일 11:00 오픈'; }
+    if(now>=s && now<e){
+      open.textContent='영업 중'; dot.className='dot'; hours.textContent='오늘 22:00까지';
+      if(nl) nl.textContent='지금 영업 중입니다';
+    } else if(now<s){
+      open.textContent='11:00 오픈'; dot.className='dot off'; hours.textContent='오늘 11:00 – 22:00';
+      if(nl) nl.textContent='오늘 11:00에 문 열습니다';
+    } else {
+      open.textContent='오늘 영업 종료'; dot.className='dot off'; hours.textContent='내일 11:00 오픈';
+      if(nl) nl.textContent='오늘 영업이 끝났습니다';
+    }
   }
   status();
 
