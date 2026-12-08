@@ -805,10 +805,16 @@ footer{border-top:1px solid var(--line2);padding:34px 0 40px;margin-top:clamp(40
       $("#band").style.left = "0%"; $("#band").style.width = "0%";
       $("#rateTxt").textContent = "0%";
     } else {
-      $("#resTitle").textContent = c.ind.label + " 가게, 한 달에 이만큼 새고 있습니다.";
-      $("#resSub").textContent = "입력하신 조건으로 계산한 추정치입니다. 아래 세 곳 중 비어 있는 곳에서 돈이 나갑니다.";
       numEl.textContent = man(c.low) + "만 ~ " + man(c.high) + "만";
       $("#leakSub").textContent = "단골로 남을 손님과 함께 나가는 돈입니다.";
+      if (c.high / c.rev < 0.03){
+        $("#resTitle").textContent = c.ind.label + " 가게, 새는 곳은 크지 않습니다.";
+        $("#resSub").textContent = "지금 구조는 대부분 갖춰져 있습니다. 남은 건 단골을 더 모으고 소개를 붙이는 쪽입니다.";
+        $("#leakSub").textContent = "작은 틈으로도 이만큼은 나가고 있습니다.";
+      } else {
+        $("#resTitle").textContent = c.ind.label + " 가게, 한 달에 이만큼 새고 있습니다.";
+        $("#resSub").textContent = "입력하신 조건으로 계산한 추정치입니다. 아래 세 곳 중 비어 있는 곳에서 돈이 나갑니다.";
+      }
       var lo = (c.low / c.rev) * 100, hi = (c.high / c.rev) * 100;
       var band = $("#band");
       band.style.left = Math.max(0, lo/15*100) + "%";
