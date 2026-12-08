@@ -121,6 +121,14 @@ details p{font-size:12.5px;color:var(--mut);margin:0 0 10px;line-height:1.7}
 .badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:6px;background:rgba(95,179,122,.16);
   color:var(--green);border:1px solid rgba(95,179,122,.35);font-weight:700;margin-left:6px;vertical-align:2px}
 .badge.g{background:rgba(212,175,55,.14);color:var(--gold);border-color:rgba(212,175,55,.4)}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.seg .chip{width:100%;text-align:center;padding:9px 4px;font-size:12.5px}
+.applied{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 10px}
+.pill{font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid rgba(169,182,198,.3);color:var(--mut);line-height:1.4}
+.pill.inc{border-color:rgba(95,179,122,.45);color:#8BD3A3;background:rgba(95,179,122,.1)}
+.pill.exc{border-color:rgba(228,105,74,.45);color:#F09074;background:rgba(228,105,74,.1)}
+.pill.per{border-color:rgba(91,155,213,.45);color:#8FBEE8;background:rgba(91,155,213,.1)}
+.pill.ch{border-color:rgba(212,175,55,.35);color:var(--gold2);background:rgba(212,175,55,.08)}
 </style>
 </head>
 <body>
@@ -131,7 +139,7 @@ details p{font-size:12.5px;color:var(--mut);margin:0 0 10px;line-height:1.7}
 
 <div class="wrap">
   <h1>지역·업종만 고르면 <span>하루 10명</span> 가망 고객</h1>
-  <p class="sub">검색 쿼리 → 수집 링크 → 점수 → DM 문구 → 안전 발송 순서까지 한 화면.</p>
+  <p class="sub">키워드·기간까지 걸어 검색 쿼리 → 수집 링크 → 점수 → DM 문구 → 안전 발송까지 한 화면.</p>
 
   <!-- 1 -->
   <div class="step">
@@ -145,6 +153,16 @@ details p{font-size:12.5px;color:var(--mut);margin:0 0 10px;line-height:1.7}
     <div class="chips" id="jobChips"></div>
     <div class="rowlab">채널 (어디서 캐나)</div>
     <div class="chips" id="chChips"></div>
+
+    <div class="rowlab" style="margin-top:16px">포함 키워드 <span style="font-weight:400;color:var(--mut)">— 결과에 꼭 있었으면 하는 말</span></div>
+    <input type="text" id="incKw" placeholder="예: 홍보, 매출, 상세페이지">
+    <div class="chips" id="incChips" style="margin-top:6px"></div>
+    <div class="rowlab">제외 키워드 <span style="font-weight:400;color:var(--mut)">— 결과에서 빼고 싶은 말</span></div>
+    <input type="text" id="excKw" placeholder="예: 광고, 모집, 체험단, 대행">
+    <div class="chips" id="excChips" style="margin-top:6px"></div>
+    <div class="rowlab">올라온 기간</div>
+    <div class="seg" id="periodSeg"></div>
+    <p class="hint" id="kwHint">제외어는 구글·유튜브에서 <b>-광고</b>처럼 빠집니다. 네이버는 기간·최신순으로 거릅니다(지도 검색은 업종+지역만).</p>
     <button class="btn gold blk" id="build" style="margin-top:12px">검색 쿼리 만들기 →</button>
   </div>
 
@@ -152,6 +170,7 @@ details p{font-size:12.5px;color:var(--mut);margin:0 0 10px;line-height:1.7}
   <div class="step">
     <h2><span class="num">2</span> 캐러 가기 <span class="badge" id="qcnt">0개</span></h2>
     <p class="hint">버튼을 누르면 그 채널의 검색 결과가 바로 열립니다. 상호·전화만 복사해 아래에 붙이면 끝.</p>
+    <div class="applied" id="applied"></div>
     <div id="queries"></div>
   </div>
 
@@ -295,7 +314,10 @@ const INDUSTRIES = {
 };
 
 const JOBS = ['자영업 사장','회사 대표','마케팅 담당자','온라인 셀러','원장','실무 담당'];
-const CHANNELS = ['네이버지도','카카오맵','구글맵','네이버검색','유튜브','스레드','인스타','구인공고','기업지원공고'];
+const CHANNELS = ['네이버지도','카카오맵','구글맵','네이버검색','유튜브','스레드','인스타','구인공고','기업지원공고','네이버 카페/블로그 고민글','네이버 지식iN/커뮤니티'];
+const INC_HINTS = ['홍보','매출','상세페이지','예약','리뷰','오픈'];
+const EXC_HINTS = ['광고','모집','체험단','대행','알바','구인'];
+const PERIODS = [['all','전체'],['d','최근 24시간'],['w','최근 1주']];
 
 /* 오늘(2026-12-09) 실제 확인된 실전 DB 12곳 — 카카오/구글 지도 등록정보에서 확인한 값만. 영상 유무는 '확인 필요'로 남김 */
 const PRESET = [
@@ -318,11 +340,11 @@ const PRESET = [
    ============================================================ */
 const S = {
   region:'용인시 수지구', ind:'횟집', job:'자영업 사장', ch:['네이버지도','카카오맵','구글맵'],
-  rows:[], queue:[], qIdx:0
+  inc:'', exc:'', period:'all', rows:[], queue:[], qIdx:0
 };
 const KEY = 'storyon-db-extractor-v1';
 
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify({region:S.region,ind:S.ind,job:S.job,ch:S.ch,rows:S.rows,queue:S.queue})); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({region:S.region,ind:S.ind,job:S.job,ch:S.ch,inc:S.inc,exc:S.exc,period:S.period,rows:S.rows,queue:S.queue})); }catch(e){} }
 function load(){
   try{
     const raw = localStorage.getItem(KEY); if(!raw) return;
@@ -331,6 +353,9 @@ function load(){
     if(d.ind) S.ind = d.ind;
     if(d.job) S.job = d.job;
     if(Array.isArray(d.ch)&&d.ch.length) S.ch = d.ch;
+    if(typeof d.inc==='string') S.inc = d.inc;
+    if(typeof d.exc==='string') S.exc = d.exc;
+    if(d.period==='d'||d.period==='w'||d.period==='all') S.period = d.period;
     if(Array.isArray(d.rows)) S.rows = d.rows;
     if(Array.isArray(d.queue)) S.queue = d.queue;
   }catch(e){}
@@ -358,10 +383,10 @@ function chip(text,on,fn){
 }
 function renderChips(){
   const rc=$('regionChips'); rc.innerHTML='';
-  REGIONS.forEach(r=>rc.appendChild(chip(r, S.region===r, ()=>{ S.region=r; $('region').value=r; renderChips(); save(); })));
+  REGIONS.forEach(r=>rc.appendChild(chip(r, S.region===r, ()=>{ S.region=r; $('region').value=r; renderChips(); renderQueries(); save(); })));
 
   const ic=$('indChips'); ic.innerHTML='';
-  Object.keys(INDUSTRIES).forEach(k=>ic.appendChild(chip(k, S.ind===k, ()=>{ S.ind=k; renderChips(); save(); })));
+  Object.keys(INDUSTRIES).forEach(k=>ic.appendChild(chip(k, S.ind===k, ()=>{ S.ind=k; renderChips(); renderQueries(); save(); })));
 
   const jc=$('jobChips'); jc.innerHTML='';
   JOBS.forEach(j=>jc.appendChild(chip(j, S.job===j, ()=>{ S.job=j; renderChips(); save(); })));
@@ -369,7 +394,29 @@ function renderChips(){
   const cc=$('chChips'); cc.innerHTML='';
   CHANNELS.forEach(c=>cc.appendChild(chip(c, S.ch.includes(c), ()=>{
     if(S.ch.includes(c)) S.ch = S.ch.filter(x=>x!==c); else S.ch.push(c);
-    renderChips(); save();
+    renderChips(); renderQueries(); save();
+  })));
+
+  renderKwChips('incChips', INC_HINTS, 'inc', 'incKw');
+  renderKwChips('excChips', EXC_HINTS, 'exc', 'excKw');
+
+  const seg=$('periodSeg'); seg.innerHTML='';
+  PERIODS.forEach(([v,label])=>seg.appendChild(chip(label, S.period===v, ()=>{
+    S.period=v; renderChips(); renderQueries(); save();
+  })));
+}
+
+function renderKwChips(boxId, hints, key, inputId){
+  const box=$(boxId); if(!box) return;
+  box.innerHTML='';
+  const cur = kwList(S[key]);
+  hints.forEach(k=>box.appendChild(chip(k, cur.includes(k), ()=>{
+    const arr = kwList(S[key]);
+    const i = arr.indexOf(k);
+    if(i>=0) arr.splice(i,1); else arr.push(k);
+    S[key] = arr.join(' ');
+    $(inputId).value = S[key];
+    renderChips(); renderQueries(); save();
   })));
 }
 
@@ -377,38 +424,61 @@ function renderChips(){
    검색 쿼리
    ============================================================ */
 function place(region){ return region.replace(/\s+/g,' ').trim(); }
+function kwList(s){ return String(s==null?'':s).split(/[,\n]+|\s+/).map(x=>x.trim()).filter(Boolean); }
+function withExc(text){
+  const base = String(text||'').replace(/\s+/g,' ').trim();
+  const exc = kwList(S.exc).filter(k=>base.indexOf(k)<0);
+  return (base + (exc.length?' '+exc.map(k=>'-'+k).join(' '):'')).trim();
+}
+function withKw(text){
+  const base = String(text||'').replace(/\s+/g,' ').trim();
+  const inc = kwList(S.inc).filter(k=>base.indexOf(k)<0);
+  return withExc(base + (inc.length?' '+inc.join(' '):''));
+}
+function gPeriod(){ return S.period==='d'?'&tbs=qdr:d':S.period==='w'?'&tbs=qdr:w':''; }
+function nPeriod(){ return S.period==='d'?'&nso=so:dd,p:1d':S.period==='w'?'&nso=so:dd,p:1w':''; }
+function nURL(tab, q){ return 'https://m.search.naver.com/search.naver?ssc=tab.'+tab+'.all&where='+tab+'&query='+enc(q)+nPeriod(); }
+function ytSp(){ return S.period==='d'?'EgIIAg%3D%3D':S.period==='w'?'EgIIAw%3D%3D':'CAI%3D'; }
+function painKw(ind){
+  if(ind==='쇼핑몰·공구 셀러') return '상세페이지 매출';
+  if(ind==='일반 기업'||ind==='정책자금·B2B') return '홍보 영상';
+  return '홍보 매출';
+}
 function queries(){
-  const r = $('region').value.trim() || S.region;
-  const ind = S.ind; const I = INDUSTRIES[ind]; const job = S.job;
+  const r = place($('region').value.trim() || S.region);
+  const ind = S.ind; const I = INDUSTRIES[ind] || INDUSTRIES['일반 기업'];
   const out = [];
-  const base = (I.q ? I.q : (ind==='정책자금·B2B' ? '지원사업' : ind)) + ' ' + r;
+  const local = (I.q ? I.q : (ind==='정책자금·B2B' ? '지원사업' : ind)) + ' ' + r;
+  const bq = withKw(local);                       // 업종+지역+포함/제외 키워드
+  const ask = withExc(I.keys[0] + ' ' + painKw(ind)); // 고민글용: 업종 + 고민 단어
 
   if(S.ch.includes('네이버지도'))
-    out.push({t:'네이버 지도 · 업종×지역', q:base, links:[
-      ['열기','https://map.naver.com/p/search/'+enc(base)],
-      ['저장순','https://map.naver.com/p/search/'+enc(base)+'?c=15.00,0,0,0,dh']
+    out.push({t:'네이버 지도 · 업종×지역', q:local, links:[
+      ['열기','https://map.naver.com/p/search/'+enc(local)],
+      ['좋은 곳','https://map.naver.com/p/search/'+enc(local)+'?c=15.00,0,0,0,dh']
     ]});
   if(S.ch.includes('카카오맵'))
-    out.push({t:'카카오 지도', q:base, links:[
-      ['열기','https://map.kakao.com/?q='+enc(base)],
+    out.push({t:'카카오 지도', q:local, links:[
+      ['열기','https://map.kakao.com/?q='+enc(local)],
       ['키워드','https://map.kakao.com/?q='+enc(I.keys[0]+' '+r)]
     ]});
   if(S.ch.includes('구글맵'))
-    out.push({t:'구글 지도', q:base, links:[
-      ['열기','https://www.google.com/maps/search/'+enc(base)],
-      ['사진 적은 곳','https://www.google.com/maps/search/'+enc(base+' 사진없음')],
-      ['웹사이트 없음','https://www.google.com/search?q='+enc(r+' '+I.q+' -site:instagram.com -site:blog.naver.com')]
+    out.push({t:'구글 지도', q:local, links:[
+      ['열기','https://www.google.com/maps/search/'+enc(local)],
+      ['사진 적은 곳','https://www.google.com/maps/search/'+enc(local+' 사진없음')],
+      ['홈페이지 없음','https://www.google.com/search?q='+enc(bq+' -site:instagram.com -site:blog.naver.com')+gPeriod()]
     ]});
   if(S.ch.includes('네이버검색'))
-    out.push({t:'네이버 통합 · 업종+지역+신호어', q:r+' '+I.q+' 신규오픈', links:[
-      ['신규오픈','https://search.naver.com/search.naver?where=view&query='+enc(r+' '+I.q+' 오픈')],
-      ['블로그만','https://search.naver.com/search.naver?where=blog&query='+enc(r+' '+I.q)]
+    out.push({t:'네이버 블로그 · 업종+지역', q:bq, links:[
+      ['신규오픈', nURL('m_blog', withKw(local+' 오픈'))],
+      ['블로그만', nURL('m_blog', bq)],
+      ['카페', nURL('m_cafe', bq)]
     ]});
   if(S.ch.includes('유튜브'))
-    out.push({t:'유튜브 · 이 업종이 이미 하는가', q:r+' '+I.q, links:[
-      ['검색','https://www.youtube.com/results?search_query='+enc(r+' '+I.q)+'&sp=CAI%253D'],
-      ['쇼츠','https://www.youtube.com/results?search_query='+enc(r+' '+I.q+' 쇼츠')],
-      ['지역 채널','https://www.youtube.com/results?search_query='+enc(r+' 맛집 vlog')]
+    out.push({t:'유튜브 · 이 업종이 이미 하는가', q:bq+(' (업로드 '+(S.period==='d'?'24시간':S.period==='w'?'1주':'최신순')+')'), links:[
+      ['검색', ytURL(bq)],
+      ['쇼츠', ytURL(bq+' 쇼츠')],
+      ['지역 채널', ytURL(r+' 맛집 vlog')]
     ]});
   if(S.ch.includes('스레드'))
     out.push({t:'스레드 · 고민 글 찾기', q:I.keys[0]+' '+r, links:[
@@ -423,26 +493,46 @@ function queries(){
       ['지역+동','https://www.instagram.com/explore/tags/'+enc(r.split(' ').pop()+I.q)+'/']
     ]});
   if(S.ch.includes('구인공고'))
-    out.push({t:'구인공고 = 살아있는 회사', q:r+' '+I.q+' 채용', links:[
+    out.push({t:'구인공고 = 살아있는 회사', q:withKw(r+' '+I.q+' 채용'), links:[
       ['잡코리아','https://www.jobkorea.co.kr/Search/?stext='+enc(r+' '+I.q)],
       ['사람인','https://www.saramin.co.kr/zf_user/search?searchword='+enc(r+' '+I.q)],
       ['알바천국','https://www.albamon.com/search?searchWord='+enc(r+' '+I.q)],
       ['숨고 요청서','https://soomgo.com/']
     ]});
   if(S.ch.includes('기업지원공고'))
-    out.push({t:'기업·정책자금 신호', q:r+' 지원사업 공고', links:[
-      ['기업마당 검색','https://www.google.com/search?q='+enc('site:bizinfo.go.kr '+r+' 지원사업')],
+    out.push({t:'기업·정책자금 신호', q:withKw(r+' 지원사업 공고'), links:[
+      ['기업마당 검색','https://www.google.com/search?q='+enc('site:bizinfo.go.kr '+r+' 지원사업')+gPeriod()],
       ['기업마당','https://www.bizinfo.go.kr/'],
       ['K-스타트업','https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do'],
       ['나라장터','https://www.g2b.go.kr/'],
       ['소상공인24','https://www.sbiz24.kr/']
     ]});
+  if(S.ch.includes('네이버 카페/블로그 고민글'))
+    out.push({t:'네이버 카페/블로그 고민글', q:ask, links:[
+      ['카페 최신', nURL('m_cafe', ask)],
+      ['블로그 고민', nURL('m_blog', ask+' 어떻게')],
+      ['카페 통합', 'https://section.cafe.naver.com/ca-fe/home/search/articles?q='+enc(ask)]
+    ]});
+  if(S.ch.includes('네이버 지식iN/커뮤니티'))
+    out.push({t:'네이버 지식iN/커뮤니티', q:ask, links:[
+      ['지식iN', nURL('m_kin', ask)],
+      ['다음 카페', 'https://search.daum.net/search?w=cafe&q='+enc(ask)],
+      ['다음 블로그', 'https://search.daum.net/search?w=blog&q='+enc(ask)]
+    ]});
   return out;
 }
+function ytURL(q){ return 'https://www.youtube.com/results?search_query='+enc(q)+'&sp='+ytSp(); }
 
 function renderQueries(){
   const list = queries();
   $('qcnt').textContent = list.length + '개';
+  const inc = kwList(S.inc), exc = kwList(S.exc);
+  const per = S.period==='d'?'최근 24시간':S.period==='w'?'최근 1주':'전체 기간';
+  $('applied').innerHTML =
+    `<span class="pill per">⏱ ${per}</span>` +
+    inc.map(k=>`<span class="pill inc">+${esc(k)}</span>`).join('') +
+    exc.map(k=>`<span class="pill exc">-${esc(k)}</span>`).join('') +
+    `<span class="pill ch">${S.ch.length}채널</span>`;
   $('queries').innerHTML = list.map(x=>`
     <div class="qcard">
       <div class="qt">${esc(x.t)}</div>
@@ -676,6 +766,10 @@ $('addOne').onclick = ()=>{
 /* 시작 */
 load();
 $('region').value = S.region;
+$('incKw').value = S.inc;
+$('excKw').value = S.exc;
+$('incKw').addEventListener('input', ()=>{ S.inc=$('incKw').value; renderKwChips('incChips',INC_HINTS,'inc','incKw'); renderQueries(); save(); });
+$('excKw').addEventListener('input', ()=>{ S.exc=$('excKw').value; renderKwChips('excChips',EXC_HINTS,'exc','excKw'); renderQueries(); save(); });
 renderChips();
 renderQueries();
 if(!S.rows.length){ PRESET.forEach(p=>S.rows.push({id:'p'+Math.random().toString(36).slice(2,8), ...p, today:true})); save(); }
