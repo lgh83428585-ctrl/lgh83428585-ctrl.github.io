@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>크몽·숨고 매출 TOP 3 — 우리가 이기는 조건 | 부업 15호</title>
+<meta name="description" content="크몽·숨고에서 실제로 가장 많이 팔린 우리 분야 TOP 3와 우리 조건. 홈페이지·상세페이지·로고명함+숏폼.">
+<meta name="theme-color" content="#0B1714">
+<style>
+  :root{
+    --bg:#0B1714; --panel:#12251F; --panel2:#17302A; --line:#2A463D;
+    --text:#F4F1E7; --muted:#A9BDB3; --gold:#E7CE96; --gold2:#C9A961;
+    --green:#5ACBA5; --red:#E3A08A;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,-apple-system,sans-serif;
+    font-size:17px; line-height:1.6; word-break:keep-all;
+    background-image:radial-gradient(760px 420px at 10% -120px, rgba(231,206,150,.16), transparent 62%),
+                     radial-gradient(680px 380px at 100% -60px, rgba(90,203,165,.12), transparent 58%);
+    background-repeat:no-repeat;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:22px 16px 56px}
+  .kick{font-size:12px; letter-spacing:.22em; color:var(--gold2); font-weight:800}
+  h1{font-size:clamp(26px,7vw,38px); line-height:1.22; margin:10px 0 8px; letter-spacing:-.02em}
+  h1 em{font-style:normal; color:var(--gold)}
+  .sub{color:var(--muted); font-size:15.5px; margin:0 0 18px}
+  .badge{display:inline-flex; align-items:center; gap:7px; background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:#0B1714; font-weight:800; font-size:14px; padding:7px 13px; border-radius:999px}
+  h2{font-size:15px; letter-spacing:.06em; color:var(--gold2); margin:30px 0 10px; font-weight:800}
+
+  .top{background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:16px 16px 14px; margin:0 0 12px}
+  .top .rank{display:flex; align-items:center; gap:9px; margin-bottom:8px}
+  .top .rank b{width:26px; height:26px; border-radius:8px; background:linear-gradient(135deg,var(--gold),var(--gold2));
+    color:#0B1714; font-size:15px; display:grid; place-items:center; font-weight:900}
+  .top .rank span{font-size:12.5px; color:var(--muted); letter-spacing:.04em}
+  .top h3{font-size:21px; margin:0 0 4px; letter-spacing:-.01em}
+  .top .price{color:var(--gold); font-weight:800; font-size:16px; margin:0 0 10px}
+  .row{display:grid; gap:7px}
+  .line{display:grid; grid-template-columns:38px 1fr; gap:10px; font-size:15px; padding:7px 0; border-top:1px dashed var(--line)}
+  .line:first-child{border-top:0}
+  .line i{font-style:normal; font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:.04em; padding-top:3px}
+  .line.we i{color:var(--gold2)}
+  .line p{margin:0}
+  .line.we p{color:var(--gold)}
+  .line b{color:var(--text)}
+
+  .stat{background:linear-gradient(135deg,#1B3A31,#12251F); border:1px solid #3A5E51; border-radius:16px; padding:16px; margin-top:8px}
+  .stat .bt{font-size:13px; color:var(--green); font-weight:800; letter-spacing:.05em; margin-bottom:10px}
+  .bars{display:grid; gap:9px}
+  .bar{display:grid; grid-template-columns:64px 1fr 62px; align-items:center; gap:10px; font-size:13.5px}
+  .bar .t{color:var(--muted)}
+  .bar .g{height:16px; background:#0E1D18; border-radius:5px; overflow:hidden}
+  .bar .g i{display:block; height:100%; border-radius:5px}
+  .bar .v{text-align:right; font-weight:800}
+  .b1 i{width:28%; background:#5A6E66}
+  .b2 i{width:47%; background:#9FBF7A}
+  .b3 i{width:53%; background:var(--green)}
+  .stat .note{color:var(--muted); font-size:12.5px; margin:10px 0 0}
+
+  .secret{border:1px solid #6B4A3E; background:linear-gradient(135deg,#241A15,#1A1210); border-radius:16px; padding:16px; margin-top:8px}
+  .secret .lock{font-size:13px; color:var(--red); font-weight:800; letter-spacing:.05em}
+  .secret h3{font-size:18px; margin:7px 0 6px}
+  .secret p{margin:0 0 8px; font-size:14.5px; color:#F0DED2}
+  .secret .no{font-size:13.5px; color:var(--red); border-top:1px dashed #6B4A3E; padding-top:9px; margin:0}
+
+  .rules{background:var(--panel2); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:14px; color:var(--muted)}
+  .rules b{color:var(--text)}
+  .rules p{margin:0 0 6px}
+  .rules p:last-child{margin:0}
+
+  .src{font-size:13px; color:var(--muted); line-height:1.75}
+  .src a{color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(231,206,150,.35)}
+  .foot{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); color:#7E958B; font-size:12.5px}
+  @media print{
+    body{background:#fff; color:#111}
+    .wrap{max-width:none}
+    .top,.stat,.secret,.rules{border-color:#ccc; background:#fff}
+    .line.we p,.top .price,h1 em{color:#7A5C1B}
+    .secret p{color:#111}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kick">부업 15호 · 2026.12.09</div>
+  <h1>크몽·숨고 매출 TOP 3<br><em>남들이 못 주는 조건</em>으로 들어간다</h1>
+  <p class="sub">리뷰·판매액·거래량으로 지금 실제로 제일 많이 팔리는 우리 분야 3개. 값은 그대로 두고 <b>얹어서</b> 이깁니다.</p>
+  <div><span class="badge">● 오늘 바로 올리는 상품</span></div>
+
+  <div class="top">
+    <div class="rank"><b>1</b><span>객단가 1등</span></div>
+    <h3>홈페이지 · 랜딩페이지 제작</h3>
+    <p class="price">29.9만 ~ 132만 원</p>
+    <div class="row">
+      <div class="line"><i>시장</i><p>크몽 '홈페이지 제작' 인기 상품 <b>리뷰 300~1,072건</b>, 실제 팔린 상품 1건당 <b>97~151만 원</b></p></div>
+      <div class="line we"><i>우리</i><p>같은 값에 <b>설치 없는 웹 견적·정산 도구 무료</b> + <b>15초 홍보 쇼츠 1편</b> + 시안 추가</p></div>
+    </div>
+  </div>
+
+  <div class="top">
+    <div class="rank"><b>2</b><span>주문이 가장 꾸준함</span></div>
+    <h3>제품 상세페이지 기획·제작</h3>
+    <p class="price">15만 ~ 50만 원</p>
+    <div class="row">
+      <div class="line"><i>시장</i><p>크몽 인기 상품 <b>리뷰 245~519건</b>, 숨고 최상위권 — 한 번 물리면 계속 다시 찾는 자리</p></div>
+      <div class="line we"><i>우리</i><p>같은 값에 <b>시안 추가</b> + <b>웹 견적·정산 도구 무료</b> + 사진 보정·구매 문구까지</p></div>
+    </div>
+  </div>
+
+  <div class="top">
+    <div class="rank"><b>3</b><span>요청이 제일 많은 자리</span></div>
+    <h3>로고 · 명함 + 숏폼</h3>
+    <p class="price">로고 평균 10만 / 명함 평균 4.9만 / 영상 편집 평균 13만</p>
+    <div class="row">
+      <div class="line"><i>시장</i><p>숨고 로고 <b>누적 요청 11.9만 건</b>·평균 10만(5~30만) · 명함 요청 5.4만 건 · 크몽 숏폼 거래량 <b>전년 대비 9배</b></p></div>
+      <div class="line we"><i>우리</i><p>남들이 로고만 15만 받을 때 <b>로고 + 모바일 명함 + 15초 쇼츠 + 시안 3개 = 9.9만부터</b> (19만 · 35만 단계)</p></div>
+    </div>
+  </div>
+
+  <h2>왜 4~5개를 깔아야 하나</h2>
+  <div class="stat">
+    <div class="bt">크몽 공개 목록 전수 150,501건 분석 (2026-09)</div>
+    <div class="bars">
+      <div class="bar b1"><span class="t">1개만</span><span class="g"><i></i></span><span class="v">15.7%</span></div>
+      <div class="bar b2"><span class="t">4개</span><span class="g"><i></i></span><span class="v">46.9%</span></div>
+      <div class="bar b3"><span class="t">5개 이상</span><span class="g"><i></i></span><span class="v">52.6%</span></div>
+    </div>
+    <p class="note">상품을 <b>1개만 올린 판매자 84%가 한 건도 못 팔았습니다.</b> 4개면 46.9%, 5개 이상이면 52.6%가 최소 1건을 팔았습니다. <b>5개를 넘기면 효율이 꺾이니 4~5개가 최적</b>입니다.</p>
+  </div>
+
+  <h2>1:1 상담 전용 카드 — 공개 금지</h2>
+  <div class="secret">
+    <div class="lock">🔒 상담 창에서만 꺼냅니다</div>
+    <h3>30만 원 이상 건 — 착수금 반절 먼저, 잔금은 다음 주</h3>
+    <p>값을 깎아 달라는 손님이 아니라 <b>지금 목돈이 부담스러운 손님</b>에게 씁니다. 먼저 반을 받고 시작하면 우리도 손님도 부담이 반으로 줄어 성사가 빨라집니다.</p>
+    <p class="no">상품 페이지·썸네일·광고 문구·프로필에는 <b>절대 쓰지 않습니다.</b> 크몽 안전결제 틀 안에서 일정만 나누는 방식이고, 외부 계좌·외부 결제로 유도하지 않습니다.</p>
+  </div>
+
+  <h2>지킬 선</h2>
+  <div class="rules">
+    <p><b>값은 안 내립니다.</b> 같은 값에 더 얹습니다 — 한 번 내린 값은 되돌릴 수 없습니다.</p>
+    <p><b>'당일·24시간·무조건'은 안 씁니다.</b> 실제로 지킬 수 있는 날짜만 적습니다.</p>
+    <p><b>포트폴리오는 실제 제작물만.</b> 후기·리뷰·거래 조작은 계정 정지 사유입니다.</p>
+    <p><b>정산은 본인 명의로 잡힙니다.</b> 소득에 반영되니 첫 건 전에 명의·시기를 정해 둡니다.</p>
+  </div>
+
+  <h2>근거 링크</h2>
+  <div class="src">
+    · 크몽 '홈페이지 제작' BEST — <a href="https://kmong.com/article/3301--%ED%81%AC%EB%AA%BD%EC%9D%B4-%EC%B6%94%EC%B2%9C%ED%95%98%EB%8A%94-%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80-%EC%A0%9C%EC%9E%91-BEST-%EC%84%9C%EB%B9%84%EC%8A%A4" target="_blank" rel="noopener">리뷰·판매가</a><br>
+    · 크몽 보도자료 — <a href="https://kmong.com/article/2347--%EB%B3%B4%EB%8F%84%EC%9E%90%EB%A3%8C-%ED%81%AC%EB%AA%BD-%EC%88%8F%ED%8F%BC-AI-%EB%85%B8%EC%BD%94%EB%93%9C-%EB%93%B1-2024-%EA%B8%89%EB%B6%80%EC%83%81-%EB%B9%84%EC%A6%88%EB%8B%88%EC%8A%A4-%ED%8A%B8%EB%A0%8C%EB%93%9C-%EB%B0%9C%ED%91%9C" target="_blank" rel="noopener">숏폼 거래량 9배</a><br>
+    · 숨고 — <a href="https://soomgo.com/prices/%EB%A1%9C%EA%B3%A0-%EB%94%94%EC%9E%90%EC%9D%B8" target="_blank" rel="noopener">로고 평균 10만</a> · <a href="https://soomgo.com/prices/%EB%AA%85%ED%95%A8-%EB%94%94%EC%9E%90%EC%9D%B8" target="_blank" rel="noopener">명함 평균 4.9만</a> · <a href="https://soomgo.com/hire/%EC%98%81%EC%83%81-%ED%8E%B8%EC%A7%91" target="_blank" rel="noopener">영상 편집 평균 13만</a><br>
+    · 상품 수별 판매율 — <a href="https://www.sgkstudio.co.kr/engineering/kmong-new-seller-category-stats" target="_blank" rel="noopener">크몽 전수 분석</a>
+  </div>
+
+  <p class="foot">2026.12.09 확인 · 스토리온 · 값과 확률은 플랫폼 공개 자료이며 실제 성과를 보장하지 않습니다.</p>
+</div>
+</body>
+</html>
