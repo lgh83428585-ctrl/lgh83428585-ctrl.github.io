@@ -12,7 +12,7 @@ f.addEventListener('load', function(){
   try{
     var d = f.contentDocument;
     var s = d.createElement('style');
-    s.textContent = '.wm{position:absolute !important;}';
+    s.textContent = '.wm{position:absolute !important;} .actionbar{display:none !important;}';
     d.head.appendChild(s);
   }catch(e){}
 });

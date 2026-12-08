@@ -759,6 +759,93 @@ svg{display:block}
     if(p && p.catch){ p.catch(function(){ ph.classList.add('show'); }); }
     setTimeout(function(){ if(v.paused) ph.classList.add('show'); },900);
   }
+  /* ── 바닷가 앰비언스 (파도 + 갈매기, Web Audio 합성) ── */
+  var AC=null, master=null, lfos=[], noises=[], ambOn=false, gullTimer=null, gullAlive=[];
+  function makeNoiseBuffer(sec, brown){
+    var len=Math.floor(AC.sampleRate*sec), buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0);
+    var last=0;
+    for(var i=0;i<len;i++){
+      var w=Math.random()*2-1;
+      if(brown){ last=(last+0.02*w)/1.02; d[i]=last*3.2; }
+      else { d[i]=w*0.6; }
+    }
+    return buf;
+  }
+  function initAmbience(){
+    if(AC) return;
+    var Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx) return;
+    AC=new Ctx();
+    master=AC.createGain(); master.gain.value=0.0001; master.connect(AC.destination);
+
+    /* 파도 1: 낮은 너울 */
+    var s1=AC.createBufferSource(); s1.buffer=makeNoiseBuffer(6,true); s1.loop=true;
+    var lp=AC.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=520; lp.Q.value=0.6;
+    var g1=AC.createGain(); g1.gain.value=0.075;
+    s1.connect(lp); lp.connect(g1); g1.connect(master);
+    var l1=AC.createOscillator(); l1.type='sine'; l1.frequency.value=0.07;
+    var lg1=AC.createGain(); lg1.gain.value=0.055;
+    l1.connect(lg1); lg1.connect(g1.gain);
+    var l1b=AC.createOscillator(); l1b.type='sine'; l1b.frequency.value=0.023;
+    var lg1b=AC.createGain(); lg1b.gain.value=220;
+    l1b.connect(lg1b); lg1b.connect(lp.frequency);
+
+    /* 파도 2: 철썩이는 물거품 */
+    var s2=AC.createBufferSource(); s2.buffer=makeNoiseBuffer(5,false); s2.loop=true;
+    var bp=AC.createBiquadFilter(); bp.type='bandpass'; bp.frequency.value=2100; bp.Q.value=0.8;
+    var g2=AC.createGain(); g2.gain.value=0.022;
+    s2.connect(bp); bp.connect(g2); g2.connect(master);
+    var l2=AC.createOscillator(); l2.type='sine'; l2.frequency.value=0.052;
+    var lg2=AC.createGain(); lg2.gain.value=0.02;
+    l2.connect(lg2); lg2.connect(g2.gain);
+    var l3=AC.createOscillator(); l3.type='triangle'; l3.frequency.value=0.031;
+    var lg3=AC.createGain(); lg3.gain.value=0.012;
+    l3.connect(lg3); lg3.connect(g2.gain);
+
+    [s1,s2,l1,l1b,l2,l3].forEach(function(n){ try{ n.start(); }catch(e){} });
+    noises=[s1,s2]; lfos=[l1,l1b,l2,l3];
+  }
+  function gull(){
+    if(!AC || !ambOn) return;
+    var t0=AC.currentTime+0.05;
+    var n=2+Math.floor(Math.random()*2);
+    for(var i=0;i<n;i++){
+      var t=t0+i*(0.40+Math.random()*0.08);
+      var base=1080+Math.random()*320;
+      var o=AC.createOscillator(); o.type='sawtooth';
+      o.frequency.setValueAtTime(base*1.06,t);
+      o.frequency.exponentialRampToValueAtTime(base*0.60,t+0.26);
+      var f=AC.createBiquadFilter(); f.type='bandpass'; f.frequency.value=1750; f.Q.value=7;
+      var g=AC.createGain();
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(0.075,t+0.035);
+      g.gain.exponentialRampToValueAtTime(0.0006,t+0.33);
+      o.connect(f); f.connect(g); g.connect(master);
+      o.start(t); o.stop(t+0.38);
+    }
+    gullTimer=setTimeout(gull, 8000+Math.random()*13000);
+  }
+  function ambStart(){
+    initAmbience();
+    if(!AC) return;
+    if(AC.state==='suspended'){ AC.resume(); }
+    ambOn=true;
+    master.gain.cancelScheduledValues(AC.currentTime);
+    master.gain.setValueAtTime(Math.max(master.gain.value,0.0001),AC.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.85, AC.currentTime+1.4);
+    clearTimeout(gullTimer);
+    gullTimer=setTimeout(gull, 2200);
+  }
+  function ambStop(){
+    ambOn=false;
+    clearTimeout(gullTimer);
+    if(AC && master){
+      master.gain.cancelScheduledValues(AC.currentTime);
+      master.gain.setValueAtTime(master.gain.value,AC.currentTime);
+      master.gain.exponentialRampToValueAtTime(0.0001, AC.currentTime+0.7);
+    }
+  }
+
   function setSound(on){
     v.muted=!on;
     if(on){
@@ -768,10 +855,13 @@ svg{display:block}
       sLabel.textContent='소리 켜짐';
       sIcon.innerHTML=ICON_ON;
       ph.classList.remove('show');
+      ambStart();
+      toast('파도·갈매기 소리와 영상 음향을 함께 켰습니다');
     } else {
       sBtn.classList.remove('on'); sBtn.setAttribute('aria-pressed','false');
       sLabel.textContent='소리 켜기';
       sIcon.innerHTML=ICON_OFF;
+      ambStop();
     }
   }
   checkPlay();
