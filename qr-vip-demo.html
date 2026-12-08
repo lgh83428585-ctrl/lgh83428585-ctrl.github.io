@@ -99,6 +99,7 @@ svg{display:block}
   border:1.5px solid rgba(255,255,255,.9); background:var(--stamp); color:#fff8f2;
   transform:rotate(var(--rot,-4deg)); box-shadow:inset 0 0 0 2px rgba(255,255,255,.3), 0 3px 8px rgba(140,45,25,.22);
 }
+.slot.on.bonus{background:#8a6a2c; box-shadow:inset 0 0 0 2px rgba(255,255,255,.3), 0 3px 8px rgba(110,80,25,.22)}
 .slot.on .dt{
   font-size:8.5px; font-weight:800; letter-spacing:0; margin-top:1px; opacity:.92;
   font-variant-numeric:tabular-nums;
@@ -191,6 +192,64 @@ svg{display:block}
 .cpBtn.lock{background:#f0eae1; color:#a2917f; box-shadow:none; font-size:11px; cursor:default}
 .cpBtn.done{background:transparent; color:#a2917f; box-shadow:none; font-size:11px; cursor:default;
   display:flex; align-items:center; gap:4px}
+
+/* ── 지인 소개(바이럴) ── */
+.viral{
+  margin:0 14px; background:var(--card); border:1px solid var(--line); border-radius:18px;
+  padding:15px 15px 14px; box-shadow:var(--shadow); position:relative; overflow:hidden;
+}
+.viral::after{
+  content:""; position:absolute; right:-34px; top:-34px; width:120px; height:120px; border-radius:50%;
+  background:radial-gradient(circle,rgba(185,138,68,.18),transparent 70%); pointer-events:none;
+}
+.vHead{display:flex; gap:10px; align-items:flex-start; position:relative}
+.vIco{
+  width:37px; height:37px; border-radius:11px; flex:0 0 auto; display:flex; align-items:center;
+  justify-content:center; background:#f8f1e4; color:var(--gold-d);
+}
+.vHead b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.4px; line-height:1.4}
+.vHead p{margin:4px 0 0; font-size:11.5px; color:var(--muted); line-height:1.55}
+.vHead p em{font-style:normal; color:var(--stamp); font-weight:800}
+.vBar{display:flex; align-items:center; gap:5px; margin-top:13px}
+.vDot{flex:1; height:7px; border-radius:999px; background:#efe7da; transition:background .25s}
+.vDot.on{background:linear-gradient(90deg,#c79a54,#b0472f)}
+.vCount{flex:0 0 auto; margin-left:4px; font-size:11px; font-weight:800; color:var(--gold-d); font-variant-numeric:tabular-nums}
+.vCodeRow{
+  display:flex; align-items:center; gap:8px; margin-top:12px;
+  background:#fbf6ec; border:1px dashed #e3d3ba; border-radius:11px; padding:9px 11px;
+}
+.vCodeRow span{font-size:10.5px; color:var(--muted); font-weight:700; flex:0 0 auto}
+.vCodeRow b{
+  flex:1; min-width:0; font-size:13px; letter-spacing:1.2px; color:#4a3828;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-weight:800;
+}
+.vCopy{
+  flex:0 0 auto; font-size:10.5px; font-weight:800; color:var(--gold-d);
+  border:1px solid #e3d3ba; border-radius:8px; padding:5px 9px; background:#fff;
+}
+.shareBtn{
+  width:100%; margin-top:10px; border-radius:13px; padding:14px 12px;
+  background:linear-gradient(160deg,#43301f,#241811); color:#f6e2b8;
+  font-size:14.5px; font-weight:800; letter-spacing:-.3px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow:0 8px 18px rgba(45,30,18,.2);
+}
+.shareBtn:active{transform:scale(.99)}
+.shareBtn svg{width:18px; height:18px}
+.shareSub{display:flex; gap:7px; margin-top:7px}
+.shareSub button{
+  flex:1; border:1px solid var(--line); background:#fff; border-radius:11px; padding:11px 8px;
+  font-size:12px; font-weight:800; color:var(--ink2); letter-spacing:-.2px;
+  box-shadow:0 3px 9px rgba(74,52,30,.04);
+}
+.vNote{margin:10px 2px 0; font-size:10.5px; color:var(--muted); text-align:center; line-height:1.55}
+.refBanner{
+  display:none; margin:12px 14px 0; border-radius:14px; padding:11px 13px;
+  background:#eef5ec; border:1px solid #d9e7d4; color:#4c6845; font-size:12px;
+  font-weight:700; line-height:1.55;
+}
+.refBanner.on{display:block}
+.refBanner b{color:#3c5a36}
 
 /* ── 리뷰·소식 ── */
 .review{padding:0 14px}
@@ -401,6 +460,10 @@ svg{display:block}
     </button>
   </div>
 
+  <div class="refBanner" id="refBanner">
+    <b>소개로 오셨네요.</b> 첫 도장을 찍으면 소개해 주신 분 도장판에도 한 칸이 쌓여요.
+  </div>
+
   <section class="hero">
     <p class="hello" id="helloLine">오늘도 다녀가 주셔서 <em>고맙습니다</em></p>
     <p class="helloSub" id="heroSub">방문 도장을 찍으면 웰컴 쿠폰이 열려요.</p>
@@ -433,6 +496,42 @@ svg{display:block}
       <span class="pill" id="couponCount">0장 사용 가능</span>
     </div>
     <div class="coupons" id="couponList"></div>
+  </section>
+
+  <section class="sec" id="shareSec">
+    <div class="secHead">
+      <h2>지인에게 알려 주기</h2>
+      <span class="pill" id="refPill">보너스 도장</span>
+    </div>
+    <div class="viral">
+      <div class="vHead">
+        <div class="vIco">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c.6-3 2.8-4.6 5.5-4.6s4.9 1.6 5.5 4.6"/><path d="M16 5.4a3 3 0 0 1 0 5.6M17.6 15.2c1.7.5 2.6 1.9 2.9 4.3"/></svg>
+        </div>
+        <div>
+          <b>소개하면 우리 둘 다 도장이 쌓여요</b>
+          <p>내 소개 링크로 지인이 들어와 첫 도장을 찍으면, <em>내 도장판에도 한 칸</em>이 쌓입니다.</p>
+        </div>
+      </div>
+      <div class="vBar">
+        <span class="vDot"></span><span class="vDot"></span><span class="vDot"></span><span class="vDot"></span><span class="vDot"></span>
+        <span class="vCount" id="refCount">0 / 5</span>
+      </div>
+      <div class="vCodeRow">
+        <span>내 소개 코드</span>
+        <b id="myCode">DN-0000</b>
+        <button class="vCopy" id="copyCode">복사</button>
+      </div>
+      <button class="shareBtn" id="shareBtn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M8 7.5L12 3.5l4 4"/><path d="M5 14v4.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V14"/></svg>
+        카카오톡·문자로 소개하기
+      </button>
+      <div class="shareSub">
+        <button id="copyLink">소개 링크 복사</button>
+        <button id="shareGuide">보내는 방법</button>
+      </div>
+      <p class="vNote" id="refNote">한 판에 소개 보너스는 5칸까지 쌓여요. 보너스 도장도 5칸·10칸 혜택에 그대로 들어갑니다.</p>
+    </div>
   </section>
 
   <section class="sec" id="reviewSec">
@@ -486,6 +585,7 @@ svg{display:block}
         <li>적립용 <b>태블릿·리더기 구입 없이</b> 손님 휴대폰 QR로 바로 시작</li>
         <li><b>쇼츠 영상 · 홈페이지 · 단골 QR</b>까지 한 번에 세팅</li>
         <li><b>바로 예약 패키지 50만 원</b> · 월 관리 30만 원 (리뷰·단골 QR 관리 포함)</li>
+        <li><b>지인 소개 바이럴</b>까지 — 손님이 먼저 가게를 알리는 구조</li>
         <li>가게 이름과 혜택만 바꾸면, 이 화면 그대로 쓰실 수 있습니다</li>
       </ul>
       <div class="bizFoot">
@@ -508,6 +608,7 @@ svg{display:block}
   <button data-demo="1">도장 +1</button>
   <button data-demo="5">5칸 채우기</button>
   <button data-demo="10">10칸 채우기</button>
+  <button data-demo="ref">지인 소개 +1</button>
   <button data-demo="reset">처음으로</button>
 </div>
 
@@ -566,7 +667,21 @@ svg{display:block}
   var lastAdded = null;
   var toastTimer = null;
 
-  function blank(){ return { visits: [], unlocked: {}, used: {}, codes: {}, boards: 0 }; }
+  /* 내 소개 코드 · 소개로 들어온 경우 처리 */
+  if(!S.code){ S.code = 'DN-' + String(Math.floor(1000 + Math.random() * 9000)); save(); }
+  (function(){
+    var m = /[?&]ref=([A-Za-z0-9\-]{2,20})/.exec(location.search);
+    if(m){
+      var ref = decodeURIComponent(m[1]);
+      if(ref && ref !== S.code){ S.viaRef = ref; save(); }
+    }
+  })();
+  (function(){
+    var pend = takeCredits();
+    if(pend > 0) addBonusStamps(pend, false);
+  })();
+
+  function blank(){ return { visits: [], unlocked: {}, used: {}, codes: {}, boards: 0, code:'', bonus: [], refCount: 0, viaRef: '', refCredited: false }; }
   function load(){
     try{
       var raw = localStorage.getItem(KEY);
@@ -575,6 +690,11 @@ svg{display:block}
       if(!v || !Array.isArray(v.visits)) return blank();
       v.unlocked = v.unlocked || {}; v.used = v.used || {}; v.codes = v.codes || {};
       v.boards = v.boards || 0;
+      v.code = v.code || '';
+      v.bonus = Array.isArray(v.bonus) ? v.bonus : [];
+      v.refCount = v.refCount || 0;
+      v.viaRef = v.viaRef || '';
+      v.refCredited = !!v.refCredited;
       v.visits = v.visits.filter(function(x){ return /^\d{4}-\d{2}-\d{2}$/.test(x); }).sort();
       if(v.visits.length > 10) v.visits = v.visits.slice(-10);
       return v;
@@ -629,9 +749,11 @@ svg{display:block}
       el.className = 'slot';
       if(v){
         var rot = ((i * 7) % 9) - 4;
+        var isBonus = S.bonus.indexOf(v) !== -1;
         el.className += ' on';
+        if(isBonus) el.classList.add('bonus');
         el.style.setProperty('--rot', rot + 'deg');
-        el.innerHTML = CUP + '<span class="dt">' + mmdd(v) + '</span>';
+        el.innerHTML = CUP + '<span class="dt">' + (isBonus ? '지인' : mmdd(v)) + '</span>';
         if(popIndex === i) el.classList.add('pop');
       }else{
         el.innerHTML = '<span class="num">' + (i+1) + '</span>';
@@ -761,6 +883,7 @@ svg{display:block}
     renderStamps(popIndex);
     renderStampArea();
     couponsRender();
+    renderRef();
     heroText();
   }
 
@@ -779,6 +902,10 @@ svg{display:block}
     S.visits.sort();
     var newIdx = S.visits.indexOf(t);
     unlockCheck(true);
+    if(S.viaRef && !S.refCredited){
+      creditRef(S.viaRef, 1);
+      S.refCredited = true;
+    }
     save();
     if(navigator.vibrate) { try{ navigator.vibrate(28); }catch(e){} }
     render(newIdx);
@@ -876,12 +1003,118 @@ svg{display:block}
     }
   });
 
+  /* ── 지인 소개(바이럴) ── */
+  function refKey(c){ return 'daon_refq_' + c; }
+
+  function creditRef(code, n){
+    try{
+      var k = refKey(code);
+      var v = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+      localStorage.setItem(k, String(v + n));
+    }catch(e){}
+  }
+
+  function takeCredits(){
+    try{
+      var k = refKey(S.code);
+      var v = parseInt(localStorage.getItem(k) || '0', 10) || 0;
+      if(v > 0){ localStorage.removeItem(k); return v; }
+    }catch(e){}
+    return 0;
+  }
+
+  function addBonusStamps(n, announce){
+    var room = Math.min(5 - S.refCount, 10 - S.visits.length);
+    n = Math.min(n, room);
+    var added = 0;
+    for(var i = 0; i < n; i++){
+      var d = shift(todayStr(), -1);
+      while(S.visits.indexOf(d) !== -1) d = shift(d, -1);
+      S.visits.push(d);
+      S.bonus.push(d);
+      added++;
+    }
+    if(added){
+      S.visits.sort();
+      S.refCount += added;
+      unlockCheck(false);
+      save();
+      if(announce) toast('지인 소개 보너스 도장 ' + added + '칸이 쌓였어요!');
+    }else if(announce){
+      toast('지금은 소개 보너스를 더 받을 수 없어요.');
+    }
+    return added;
+  }
+
+  function renderRef(){
+    var dots = document.querySelectorAll('.vDot');
+    for(var i = 0; i < dots.length; i++){
+      if(i < S.refCount) dots[i].classList.add('on');
+      else dots[i].classList.remove('on');
+    }
+    var rc = document.getElementById('refCount');
+    if(rc) rc.textContent = S.refCount + ' / 5';
+    var mc = document.getElementById('myCode');
+    if(mc) mc.textContent = S.code;
+    var rb = document.getElementById('refBanner');
+    if(rb){
+      if(S.viaRef && !S.refCredited) rb.classList.add('on');
+      else rb.classList.remove('on');
+    }
+  }
+
+  function shareUrl(){
+    return location.origin + location.pathname + '?ref=' + encodeURIComponent(S.code);
+  }
+
+  function fallbackCopy(t){
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select(); ta.setSelectionRange(0, t.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+
+  function copyText(t){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(t).then(function(){ return true; }).catch(function(){ return fallbackCopy(t); });
+    }
+    return Promise.resolve(fallbackCopy(t));
+  }
+
+  function doShare(){
+    var data = {
+      title: '수지 다온카페 단골 적립',
+      text: '수지 다온카페 단골 도장 찍고 쿠폰 받아 가요. 내 링크로 들어오면 서로 도장이 쌓여요!',
+      url: shareUrl()
+    };
+    if(navigator.share){
+      navigator.share(data).catch(function(err){
+        if(err && err.name === 'AbortError') return;
+        copyText(shareUrl()).then(function(ok){
+          toast(ok ? '소개 링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.' : '링크를 길게 눌러 복사해 주세요.');
+        });
+      });
+      return;
+    }
+    copyText(shareUrl()).then(function(ok){
+      toast(ok ? '소개 링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.' : '링크를 길게 눌러 복사해 주세요.');
+    });
+  }
+
   /* ── 하단 시연 패널 ── */
   function demoFill(n){
     var t = todayStr();
     var arr = [];
     for(var i = n - 1; i >= 0; i--) arr.push(shift(t, -i));
     S.visits = arr;
+    S.bonus = [];
+    S.refCount = 0;
     unlockCheck(false);
     save();
     render(arr.length - 1);
@@ -910,11 +1143,16 @@ svg{display:block}
       var v = this.getAttribute('data-demo');
       if(v === 'reset'){
         S = blank();
+        if(!S.code) S.code = 'DN-' + String(Math.floor(1000 + Math.random() * 9000));
         save();
         render();
         toast('처음 상태로 되돌렸어요.');
       }else if(v === '1'){
         demoOne();
+      }else if(v === 'ref'){
+        var got = addBonusStamps(1, false);
+        render();
+        toast(got ? '지인 한 명이 소개로 들어온 것으로 처리했어요.' : '소개 보너스는 5칸까지예요.');
       }else{
         demoFill(parseInt(v, 10));
       }
@@ -926,6 +1164,8 @@ svg{display:block}
     if(S.visits.length >= 10 && S.visits.indexOf(todayStr()) !== -1){
       S.boards += 1;
       S.visits = [];
+      S.bonus = [];
+      S.refCount = 0;
       save();
       render();
       toast('새 도장판을 시작했어요. 1칸부터 다시 모아요.');
@@ -945,6 +1185,19 @@ svg{display:block}
   $('goCoupon').addEventListener('click', function(){
     var el = $('coupons');
     el.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+
+  $('shareBtn').addEventListener('click', doShare);
+  $('copyLink').addEventListener('click', function(){
+    copyText(shareUrl()).then(function(ok){
+      toast(ok ? '소개 링크를 복사했어요. 카톡에 붙여 넣어 보내 주세요.' : '링크를 길게 눌러 복사해 주세요.');
+    });
+  });
+  $('copyCode').addEventListener('click', function(){
+    copyText(S.code).then(function(ok){ toast(ok ? '소개 코드를 복사했어요.' : '코드를 길게 눌러 복사해 주세요.'); });
+  });
+  $('shareGuide').addEventListener('click', function(){
+    toast('링크를 복사해 카톡 단톡방에 보내면, 받은 분이 그 링크로 들어와 도장을 찍습니다.');
   });
 
   document.addEventListener('keydown', function(e){
