@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스토리온 DB 추출기 | 지역·업종·직무 → 하루 10명 가망 고객</title>
+<meta name="description" content="지역·업종·직무·채널을 고르면 타깃 검색 쿼리·수집 링크·리드 채점·맞춤 DM 문구·안전 발송 큐가 한 번에 나오는 실전 고객 발굴 도구.">
+<meta name="theme-color" content="#0D1B2A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D1B2A'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23D4AF37'%3E◎%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --navy:#0D1B2A; --navy2:#132437; --navy3:#182C42; --navy4:#1E3550;
+  --gold:#D4AF37; --gold2:#F2E3B3; --ink:#F4F1E8; --mut:#A9B6C6;
+  --line:rgba(212,175,55,.22); --red:#E4694A; --green:#5FB37A; --blue:#5B9BD5;
+  --r:14px;
+}
+*{box-sizing:border-box;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--navy);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:16px;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 460px at 50% -180px,rgba(212,175,55,.14),transparent 70%);
+  background-repeat:no-repeat;padding-bottom:90px;
+}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+.top{position:sticky;top:0;z-index:30;background:rgba(13,27,42,.94);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);padding:10px 0 8px}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.brand{font-weight:800;letter-spacing:.02em;font-size:15px}
+.brand b{color:var(--gold)}
+.top .cnt{font-size:12px;color:var(--mut)}
+h1{font-size:21px;line-height:1.3;margin:16px 0 4px;letter-spacing:-.01em}
+h1 span{color:var(--gold)}
+.sub{color:var(--mut);font-size:13px;margin:0 0 14px}
+.step{background:linear-gradient(180deg,var(--navy2),var(--navy3));border:1px solid var(--line);
+  border-radius:var(--r);padding:13px 13px 15px;margin:0 0 12px}
+.step h2{font-size:15px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+.num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:8px;
+  background:var(--gold);color:#1A1200;font-weight:800;font-size:13px;flex:0 0 auto}
+.hint{font-size:12px;color:var(--mut);margin:6px 0 0}
+.rowlab{font-size:12px;color:var(--gold2);font-weight:700;margin:10px 0 6px;letter-spacing:.02em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid rgba(169,182,198,.32);background:rgba(255,255,255,.03);color:var(--ink);
+  border-radius:999px;padding:8px 12px;font-size:13.5px;font-family:inherit;cursor:pointer;line-height:1.2}
+.chip.on{border-color:var(--gold);background:rgba(212,175,55,.18);color:#fff;font-weight:700}
+input[type=text],textarea,select{
+  width:100%;background:rgba(0,0,0,.28);border:1px solid rgba(169,182,198,.3);color:var(--ink);
+  border-radius:10px;padding:11px 12px;font-family:inherit;font-size:15px;
+}
+textarea{resize:vertical;min-height:88px;line-height:1.6;font-size:14px}
+input:focus,textarea:focus,select:focus{outline:2px solid rgba(212,175,55,.5);outline-offset:1px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border-radius:11px;
+  border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);
+  padding:11px 13px;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn:active{transform:scale(.985)}
+.btn.gold{background:linear-gradient(180deg,#E7C457,#C9A02C);border-color:#E7C457;color:#1A1200}
+.btn.ghost{background:transparent}
+.btn.sm{padding:7px 10px;font-size:12.5px;border-radius:9px;font-weight:600}
+.btn.blk{width:100%}
+.qcard{border:1px solid rgba(169,182,198,.2);border-radius:12px;padding:10px 11px;margin:0 0 8px;
+  background:rgba(0,0,0,.18)}
+.qcard .qt{font-size:11.5px;color:var(--gold2);font-weight:700;letter-spacing:.04em}
+.qcard .qq{font-size:14.5px;margin:3px 0 8px;word-break:break-all}
+.qcard .qb{display:flex;flex-wrap:wrap;gap:6px}
+.qcard .qb a{font-size:12.5px;padding:7px 10px;border-radius:8px;border:1px solid rgba(212,175,55,.35);
+  color:var(--gold2);text-decoration:none;background:rgba(212,175,55,.07)}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid rgba(169,182,198,.18)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+th,td{padding:8px 9px;border-bottom:1px solid rgba(169,182,198,.14);text-align:left;vertical-align:top}
+th{background:rgba(212,175,55,.1);color:var(--gold2);font-size:11.5px;letter-spacing:.03em;white-space:nowrap}
+td.nm{font-weight:700;min-width:118px}
+td .tel{color:var(--gold);text-decoration:none}
+.gap{color:var(--mut);font-size:12px}
+.sc{font-weight:800;font-size:13px}
+.sc.a{color:var(--green)} .sc.b{color:var(--gold)} .sc.c{color:var(--red)}
+.empty{padding:18px;text-align:center;color:var(--mut);font-size:13px}
+.dmout{background:#0A1622;border:1px dashed rgba(212,175,55,.4);border-radius:12px;padding:12px;
+  font-size:14px;white-space:pre-wrap;line-height:1.65;min-height:120px}
+.queue{margin-top:8px}
+.qrow{display:flex;align-items:center;gap:8px;padding:9px 10px;border:1px solid rgba(169,182,198,.18);
+  border-radius:10px;margin-bottom:6px;background:rgba(0,0,0,.16);font-size:13.5px}
+.qrow .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrow.done{opacity:.45;text-decoration:line-through}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:var(--gold);font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--gold);color:#1A1200;
+  padding:11px 16px;border-radius:12px;font-weight:800;font-size:13.5px;opacity:0;pointer-events:none;
+  transition:.25s;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.foot{color:#7F8DA0;font-size:11.5px;line-height:1.7;margin:18px 0 0;padding:0 2px}
+.foot b{color:var(--mut)}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(13,27,42,.96);
+  backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom))}
+.sticky .wrap{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:7px;padding:0}
+.sticky .btn{padding:12px 8px;font-size:13px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.stat div{flex:1;min-width:88px;background:rgba(0,0,0,.22);border:1px solid rgba(169,182,198,.18);
+  border-radius:11px;padding:9px 10px}
+.stat b{display:block;font-size:20px;color:var(--gold);line-height:1.15}
+.stat span{font-size:11px;color:var(--mut)}
+details{border:1px solid rgba(169,182,198,.2);border-radius:11px;padding:0 11px;margin-top:8px;background:rgba(0,0,0,.14)}
+details summary{cursor:pointer;padding:10px 0;font-size:13px;font-weight:700;color:var(--gold2);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details p{font-size:12.5px;color:var(--mut);margin:0 0 10px;line-height:1.7}
+.badge{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:6px;background:rgba(95,179,122,.16);
+  color:var(--green);border:1px solid rgba(95,179,122,.35);font-weight:700;margin-left:6px;vertical-align:2px}
+.badge.g{background:rgba(212,175,55,.14);color:var(--gold);border-color:rgba(212,175,55,.4)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <div class="brand">스토리온 <b>DB 추출기</b></div>
+  <div class="cnt" id="cntTop">오늘 0명</div>
+</div></div>
+
+<div class="wrap">
+  <h1>지역·업종만 고르면 <span>하루 10명</span> 가망 고객</h1>
+  <p class="sub">검색 쿼리 → 수집 링크 → 점수 → DM 문구 → 안전 발송 순서까지 한 화면.</p>
+
+  <!-- 1 -->
+  <div class="step">
+    <h2><span class="num">1</span> 어디서 · 누구를</h2>
+    <div class="rowlab">지역 (직접 입력)</div>
+    <input type="text" id="region" value="용인시 수지구" placeholder="예: 강남구, 용인시 수지구, 성남 분당">
+    <div class="chips" id="regionChips" style="margin-top:6px"></div>
+    <div class="rowlab">업종</div>
+    <div class="chips" id="indChips"></div>
+    <div class="rowlab">직무 (누구에게 말을 거나)</div>
+    <div class="chips" id="jobChips"></div>
+    <div class="rowlab">채널 (어디서 캐나)</div>
+    <div class="chips" id="chChips"></div>
+    <button class="btn gold blk" id="build" style="margin-top:12px">검색 쿼리 만들기 →</button>
+  </div>
+
+  <!-- 2 -->
+  <div class="step">
+    <h2><span class="num">2</span> 캐러 가기 <span class="badge" id="qcnt">0개</span></h2>
+    <p class="hint">버튼을 누르면 그 채널의 검색 결과가 바로 열립니다. 상호·전화만 복사해 아래에 붙이면 끝.</p>
+    <div id="queries"></div>
+  </div>
+
+  <!-- 3 -->
+  <div class="step">
+    <h2><span class="num">3</span> DB · 점수 <span class="badge g" id="dbcnt">0명</span></h2>
+    <div class="stat">
+      <div><b id="sTotal">0</b><span>수집</span></div>
+      <div><b id="sA">0</b><span>A급(70+)</span></div>
+      <div><b id="sToday">0</b><span>오늘 찌를 곳</span></div>
+    </div>
+    <textarea id="paste" placeholder="여기에 긁어 붙이면 자동으로 나눕니다&#10;예) 회사가고싶은날 031-264-4314 만현로 82-4 / 홈페이지 없음" style="min-height:74px"></textarea>
+    <div class="grid2" style="margin-top:7px">
+      <button class="btn" id="addPaste">붙인 줄 추가</button>
+      <button class="btn ghost" id="addOne">한 곳 직접 추가</button>
+    </div>
+    <details>
+      <summary>점수는 이렇게 매깁니다 (총 100)</summary>
+      <p>연락처 확인 25 · 빈틈(홈페이지 없음 15 / 영상 없음 10 / 리뷰·사진 부족 10) · 살아있음(최근 오픈·구인·공고 20) · 업종 적합 20.<br>70점 이상이면 오늘 바로 연락, 50~69는 2차 후보, 49 이하는 보류.</p>
+    </details>
+    <div class="tblwrap" style="margin-top:10px">
+      <table id="db"><thead><tr>
+        <th>상호</th><th>접점</th><th>빈틈</th><th>점수</th><th></th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <div class="step">
+    <h2><span class="num">4</span> DM 문구 → 발송 큐</h2>
+    <div class="grid2" style="margin-bottom:8px">
+      <select id="dmTo"><option value="">— 대상 선택 —</option></select>
+      <select id="dmTone">
+        <option value="first">첫 마디</option>
+        <option value="soft">3일 뒤 재접촉</option>
+        <option value="last">마지막 한 번</option>
+      </select>
+    </div>
+    <textarea id="dmBox" style="min-height:150px"></textarea>
+    <div class="grid3" style="margin-top:7px">
+      <button class="btn" id="dmGen">문구 생성</button>
+      <button class="btn" id="dmCopy">복사</button>
+      <button class="btn ghost" id="dmEnq">큐에 넣기</button>
+    </div>
+    <div class="rowlab" style="margin-top:14px">오늘 발송 큐</div>
+    <div class="grid2" style="margin-bottom:8px">
+      <label class="hint">하루 상한 <input type="text" id="cap" value="12" style="padding:7px;margin-top:3px"></label>
+      <label class="hint">간격(분) <input type="text" id="gap" value="4" style="padding:7px;margin-top:3px"></label>
+    </div>
+    <div class="queue" id="queue"></div>
+    <div class="grid2" style="margin-top:6px">
+      <button class="btn gold" id="startQ">▶ 다음 한 명</button>
+      <button class="btn ghost" id="resetQ">큐 비우기</button>
+    </div>
+    <p class="hint" id="qhint">한 명 보낼 때마다 알람이 울립니다. 복사 → 그 채널에 붙여넣기 → 보냄 → 체크.</p>
+  </div>
+
+  <!-- 5 -->
+  <div class="step">
+    <h2><span class="num">5</span> 공동 쇼츠 <span class="badge g">한 편을 3곳에</span></h2>
+    <p class="hint">같은 업종 3곳을 한 편에 담아 ‘○○ 3대’로 만들면, 한 번 만들어 3번 받습니다(각 3.9만).</p>
+    <button class="btn gold blk" id="coop" style="margin-top:8px">같은 업종 3곳 뽑기 →</button>
+    <textarea id="coopBox" style="margin-top:8px;min-height:150px" placeholder="버튼을 누르면 오늘 보낼 ‘3대’ 문자가 나옵니다"></textarea>
+    <div class="grid2" style="margin-top:7px">
+      <button class="btn" id="coopCopy">복사</button>
+      <button class="btn ghost" id="coopIntro">미끼 링크 열기</button>
+    </div>
+  </div>
+
+  <div class="foot">
+    <b>쓰는 순서 3줄</b> — ① 지역·업종 고르고 쿼리 열기 ② 전화·상호만 붙여 넣기 ③ A급부터 DM 복사·발송.<br>
+    <b>안전선</b> — 하루 10~15곳, 같은 문구 도배 금지(한 곳씩 다르게), 인스타·스레드는 링크 1개만. 자동 대량 발송 프로그램은 계정 정지 사유라 쓰지 않습니다. 이 도구는 <b>복사·타이머</b> 방식입니다.<br>
+    <b>미끼 링크</b> — https://lgh83428585-ctrl.github.io/intro.html (대표작 2편). 문구에 이 주소 하나만 붙입니다.
+  </div>
+</div>
+
+<div class="sticky"><div class="wrap">
+  <button class="btn" id="csvBtn">CSV 저장</button>
+  <button class="btn" id="openIntro">미끼 링크</button>
+  <button class="btn gold" id="topBtn">위로</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   데이터
+   ============================================================ */
+const INTRO = 'https://lgh83428585-ctrl.github.io/intro.html';
+
+const REGIONS = ['용인시 수지구','강남구','성남시 분당구','수원시 광교','서울 마포구','전국'];
+
+const INDUSTRIES = {
+  '횟집':      {q:'횟집', keys:['횟집','활어회','물회'],
+    pain:'회 사진이 흔들리고 지도에 사진 몇 장뿐이라, 손님이 예약 전에 망설입니다.',
+    bait:'시그니처 회 한 접시를 15초 세로 영상 1편으로 만들어 먼저 보여드립니다',
+    hook:'회 한 접시가 나오는 15초'},
+  '중국집':    {q:'중국집', keys:['중국집','짬뽕','탕수육'],
+    pain:'배달앱 사진이 남의 사진 같아서, 우리 집 맛이 전달되지 않습니다.',
+    bait:'불맛 나는 순간 한 컷만 15초로 뽑아 먼저 보여드립니다',
+    hook:'불맛 터지는 3초'},
+  '카페':      {q:'카페', keys:['카페','디저트카페','브런치'],
+    pain:'인스타에 올릴 사진이 매번 똑같아서 저장이 안 됩니다.',
+    bait:'계절 메뉴 1개로 15초 릴스 1편을 먼저 만들어 드립니다',
+    hook:'한 잔이 나오는 15초'},
+  '미용실':    {q:'미용실', keys:['미용실','헤어샵'],
+    pain:'머리 바뀐 사진은 많은데, 영상이 없어서 새 손님이 오지 않습니다.',
+    bait:'시술 전·후 15초 릴스 1편을 무료로 만들어 드립니다',
+    hook:'바뀌는 15초'},
+  '뷰티·네일': {q:'네일샵', keys:['네일','속눈썹','피부관리'],
+    pain:'작업 사진은 많은데 영상이 없어 예약 전환에서 멈춥니다.',
+    bait:'손끝 클로즈업 15초 영상 1편을 먼저 만들어 드립니다',
+    hook:'손끝 클로즈업 15초'},
+  '학원':      {q:'학원', keys:['학원','교습소','공부방'],
+    pain:'설명이 글로만 있어서 학부모가 3초 만에 나갑니다.',
+    bait:'원장님 20초 인터뷰 1편을 찍어 학부모용으로 만들어 드립니다',
+    hook:'원장님 20초'},
+  '병원·한의원':{q:'한의원', keys:['한의원','치과','피부과'],
+    pain:'지도 사진과 진료과목 글자만 있어 신뢰가 쌓이지 않습니다.',
+    bait:'진료실·장비 소개 15초 1편을 광고 없는 정보 영상으로 만들어 드립니다',
+    hook:'진료실 15초'},
+  '인테리어·철거':{q:'인테리어', keys:['인테리어','철거','원상복구'],
+    pain:'시공 사진이 흩어져 있어 상담 전에 실력을 못 보여줍니다.',
+    bait:'현장 비포·애프터 15초 1편을 포트폴리오로 만들어 드립니다',
+    hook:'철거 전·후 15초'},
+  '세차·세척':  {q:'세차장', keys:['세차','손세차','실내크리닝'],
+    pain:'깨끗해지는 과정이 영상으로 없어서 값어치가 전달되지 않습니다.',
+    bait:'물때 벗겨지는 15초 1편을 먼저 만들어 드립니다',
+    hook:'물때 벗겨지는 15초'},
+  '쇼핑몰·공구 셀러':{q:'공구', keys:['공구','공동구매','스마트스토어'],
+    pain:'상세페이지 사진만 있고 15초 쇼츠가 없어 유입이 안 됩니다.',
+    bait:'대표 상품 1개 15초 쇼핑 쇼츠를 먼저 만들어 드립니다',
+    hook:'상품 15초 쇼츠'},
+  '일반 기업': {q:'', keys:['회사소개서','기업','제조'],
+    pain:'회사소개서는 있는데 영상이 없어 처음 보는 사람이 기억하지 못합니다.',
+    bait:'사업장 30초 소개 영상 1편을 먼저 만들어 드립니다',
+    hook:'회사 30초 소개'},
+  '정책자금·B2B':{q:'', keys:['지원사업','정책자금','입찰'],
+    pain:'지원사업에 붙고도 결과 보고용 자료가 없어 다음 사업에서 또 처음부터 합니다.',
+    bait:'선정·수행 결과를 1분 영상으로 남기는 샘플을 먼저 보여드립니다',
+    hook:'지원사업 결과 1분'}
+};
+
+const JOBS = ['자영업 사장','회사 대표','마케팅 담당자','온라인 셀러','원장','실무 담당'];
+const CHANNELS = ['네이버지도','카카오맵','구글맵','네이버검색','유튜브','스레드','인스타','구인공고','기업지원공고'];
+
+/* 오늘(2026-12-09) 실제 확인된 실전 DB 12곳 — 지도 등록정보 기준 확인 */
+const PRESET = [
+  {name:'회 사가고싶은날', tel:'031-264-4314', addr:'용인시 수지구 만현로 82-4', cat:'횟집', gap:'홈페이지 없음 · 구글 리뷰 13개 · 영상 없음', sc:75, ch:'전화'},
+  {name:'바다횟집', tel:'031-264-0471', addr:'용인시 수지구 풍덕천로148번길 5-2', cat:'횟집', gap:'홈페이지 없음 · 사진 부족', sc:70, ch:'전화'},
+  {name:'광교회수산', tel:'031-211-4550', addr:'용인시 수지구 광교중앙로 294', cat:'횟집', gap:'홈페이지 없음 · 영상 없음', sc:68, ch:'전화'},
+  {name:'함지박', tel:'031-261-0028', addr:'용인시 수지구 풍덕천동 658-1', cat:'중국집', gap:'구글 리뷰 500개인데 영상 0 · 홈페이지 없음', sc:72, ch:'전화'},
+  {name:'교동짬뽕 수지점', tel:'031-272-8851', addr:'용인시 수지구 문정로7번길 16', cat:'중국집', gap:'가맹점인데 우리 지점 영상 없음 · 개인 홈페이지 없음', sc:66, ch:'전화'},
+  {name:'이유헤어', tel:'031-276-2627', addr:'용인시 수지구 신봉동 899', cat:'미용실', gap:'홈페이지 없음 · 구글 리뷰 58개 · 영상 없음', sc:74, ch:'전화'},
+  {name:'헤어플레이', tel:'031-261-4060', addr:'용인시 수지구 죽전동 1375-4', cat:'미용실', gap:'홈페이지 없음 · 리뷰 37개', sc:71, ch:'전화'},
+  {name:'리안헤어 용인동천점', tel:'031-272-2209', addr:'용인시 수지구 손곡로 100', cat:'미용실', gap:'지점 홈페이지 없음 · 지점 영상 없음', sc:64, ch:'전화'},
+  {name:'수지안한의원', tel:'031-8067-7578', addr:'용인시 수지구 만현로 82-4', cat:'병원·한의원', gap:'홈페이지는 있는데 영상 없음 · 리뷰 4개', sc:70, ch:'전화·방문'},
+  {name:'죽전동철거/원상복구', tel:'010-2225-6775', addr:'용인시 수지구 죽전동', cat:'인테리어·철거', gap:'블로그형 홈페이지만 · 비포애프터 영상 없음', sc:78, ch:'전화'},
+  {name:'루에이 인테리어', tel:'010-5150-9464', addr:'용인시 수지구 신봉동', cat:'인테리어·철거', gap:'임시 홈페이지(netlify) · 리뷰 3개', sc:66, ch:'전화·DM'},
+  {name:'디엔디디자인(주)', tel:'031-272-3444', addr:'용인시 수지구 상현1동', cat:'일반 기업', gap:'회사소개 홈페이지뿐 · 영상 없음', sc:73, ch:'전화·메일'}
+];
+
+/* ============================================================
+   상태
+   ============================================================ */
+const S = {
+  region:'용인시 수지구', ind:'횟집', job:'자영업 사장', ch:['네이버지도','카카오맵','구글맵'],
+  rows:[], queue:[], qIdx:0
+};
+const KEY = 'storyon-db-extractor-v1';
+
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify({region:S.region,ind:S.ind,job:S.job,ch:S.ch,rows:S.rows,queue:S.queue})); }catch(e){} }
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY); if(!raw) return;
+    const d = JSON.parse(raw);
+    if(d.region) S.region = d.region;
+    if(d.ind) S.ind = d.ind;
+    if(d.job) S.job = d.job;
+    if(Array.isArray(d.ch)&&d.ch.length) S.ch = d.ch;
+    if(Array.isArray(d.rows)) S.rows = d.rows;
+    if(Array.isArray(d.queue)) S.queue = d.queue;
+  }catch(e){}
+}
+
+/* ============================================================
+   유틸
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const enc = s => encodeURIComponent(s);
+function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1700); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function telHref(t){ return 'tel:' + String(t||'').replace(/[^0-9+]/g,''); }
+function normPhone(s){
+  const m = String(s).match(/(0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}|1[5-9]\d{2}[-.\s]?\d{4}|15\d{2}[-.\s]?\d{4}|0507[-.\s]?\d{4}[-.\s]?\d{4})/);
+  return m ? m[0].replace(/\s+/g,'-') : '';
+}
+
+/* ============================================================
+   선택 UI
+   ============================================================ */
+function chip(text,on,fn){
+  const b=document.createElement('button'); b.className='chip'+(on?' on':''); b.type='button'; b.textContent=text;
+  b.onclick=fn; return b;
+}
+function renderChips(){
+  const rc=$('regionChips'); rc.innerHTML='';
+  REGIONS.forEach(r=>rc.appendChild(chip(r, S.region===r, ()=>{ S.region=r; $('region').value=r; renderChips(); save(); })));
+
+  const ic=$('indChips'); ic.innerHTML='';
+  Object.keys(INDUSTRIES).forEach(k=>ic.appendChild(chip(k, S.ind===k, ()=>{ S.ind=k; renderChips(); save(); })));
+
+  const jc=$('jobChips'); jc.innerHTML='';
+  JOBS.forEach(j=>jc.appendChild(chip(j, S.job===j, ()=>{ S.job=j; renderChips(); save(); })));
+
+  const cc=$('chChips'); cc.innerHTML='';
+  CHANNELS.forEach(c=>cc.appendChild(chip(c, S.ch.includes(c), ()=>{
+    if(S.ch.includes(c)) S.ch = S.ch.filter(x=>x!==c); else S.ch.push(c);
+    renderChips(); save();
+  })));
+}
+
+/* ============================================================
+   검색 쿼리
+   ============================================================ */
+function place(region){ return region.replace(/\s+/g,' ').trim(); }
+function queries(){
+  const r = $('region').value.trim() || S.region;
+  const ind = S.ind; const I = INDUSTRIES[ind]; const job = S.job;
+  const out = [];
+  const base = (I.q ? I.q : (ind==='정책자금·B2B' ? '지원사업' : ind)) + ' ' + r;
+
+  if(S.ch.includes('네이버지도'))
+    out.push({t:'네이버 지도 · 업종×지역', q:base, links:[
+      ['열기','https://map.naver.com/p/search/'+enc(base)],
+      ['저장순','https://map.naver.com/p/search/'+enc(base)+'?c=15.00,0,0,0,dh']
+    ]});
+  if(S.ch.includes('카카오맵'))
+    out.push({t:'카카오 지도', q:base, links:[
+      ['열기','https://map.kakao.com/?q='+enc(base)],
+      ['키워드','https://map.kakao.com/?q='+enc(I.keys[0]+' '+r)]
+    ]});
+  if(S.ch.includes('구글맵'))
+    out.push({t:'구글 지도', q:base, links:[
+      ['열기','https://www.google.com/maps/search/'+enc(base)],
+      ['평점 낮은순(빈틈)','https://www.google.com/maps/search/'+enc(base+' 사진없음')],
+      ['웹사이트 없음','https://www.google.com/search?q='+enc(r+' '+I.q+' -site:instagram.com -site:blog.naver.com')]
+    ]});
+  if(S.ch.includes('네이버검색'))
+    out.push({t:'네이버 통합 · 업종+지역+신호어', q:r+' '+I.q+' 신규오픈', links:[
+      ['신규오픈','https://search.naver.com/search.naver?where=view&query='+enc(r+' '+I.q+' 오픈')],
+      ['블로그만','https://search.naver.com/search.naver?where=blog&query='+enc(r+' '+I.q)]
+    ]});
+  if(S.ch.includes('유튜브'))
+    out.push({t:'유튜브 · 이 업종이 이미 하는가', q:r+' '+I.q, links:[
+      ['검색','https://www.youtube.com/results?search_query='+enc(r+' '+I.q)+'&sp=CAI%253D'],
+      ['쇼츠','https://www.youtube.com/results?search_query='+enc(r+' '+I.q+' 쇼츠')],
+      ['지역 채널','https://www.youtube.com/results?search_query='+enc(r+' 맛집 vlog')]
+    ]});
+  if(S.ch.includes('스레드'))
+    out.push({t:'스레드 · 고민 글 찾기', q:I.keys[0]+' '+r, links:[
+      ['검색','https://www.threads.com/search?q='+enc(I.keys[0]+' '+r)],
+      ['홍보 고민','https://www.threads.com/search?q='+enc('홍보 어떻게 '+I.keys[0])],
+      ['내 계정','https://www.threads.com/@storyon_kr']
+    ]});
+  if(S.ch.includes('인스타'))
+    out.push({t:'인스타 · 해시태그·지역 태그', q:'#'+r.replace(/\s/g,'')+I.q, links:[
+      ['지역태그','https://www.instagram.com/explore/tags/'+enc(r.replace(/\s/g,'')+I.q)+'/'],
+      ['업종태그','https://www.instagram.com/explore/tags/'+enc(I.q)+'/'],
+      ['지역+동','https://www.instagram.com/explore/tags/'+enc(r.split(' ').pop()+I.q)+'/']
+    ]});
+  if(S.ch.includes('구인공고'))
+    out.push({t:'구인공고 = 살아있는 회사', q:r+' '+I.q+' 채용', links:[
+      ['잡코리아','https://www.jobkorea.co.kr/Search/?stext='+enc(r+' '+I.q)],
+      ['사람인','https://www.saramin.co.kr/zf_user/search?searchword='+enc(r+' '+I.q)],
+      ['알바천국','https://www.albamon.com/search?searchWord='+enc(r+' '+I.q)],
+      ['숨고 요청서','https://soomgo.com/']
+    ]});
+  if(S.ch.includes('기업지원공고'))
+    out.push({t:'기업·정책자금 신호', q:r+' 지원사업 공고', links:[
+      ['기업마당 검색','https://www.google.com/search?q='+enc('site:bizinfo.go.kr '+r+' 지원사업')],
+      ['기업마당','https://www.bizinfo.go.kr/'],
+      ['K-스타트업','https://www.k-startup.go.kr/web/contents/bizpbanc-ongoing.do'],
+      ['나라장터','https://www.g2b.go.kr/'],
+      ['소상공인24','https://www.sbiz24.kr/']
+    ]});
+  return out;
+}
+
+function renderQueries(){
+  const list = queries();
+  $('qcnt').textContent = list.length + '개';
+  $('queries').innerHTML = list.map(x=>`
+    <div class="qcard">
+      <div class="qt">${esc(x.t)}</div>
+      <div class="qq">${esc(x.q)}</div>
+      <div class="qb">${x.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join('')}</div>
+    </div>`).join('');
+}
+
+/* ============================================================
+   DB
+   ============================================================ */
+function score(r){ return Math.max(0, Math.min(100, Math.round(r.sc||0))); }
+function grade(sc){ return sc>=70?'A':sc>=50?'B':'C'; }
+
+function addRow(r){
+  const tel = normPhone(r.tel||'') || (r.tel||'');
+  S.rows.unshift({
+    id: 'r'+Date.now()+Math.floor(Math.random()*99),
+    name: (r.name||'이름없음').trim(),
+    tel, addr:(r.addr||'').trim(), cat:r.cat||S.ind, ch:r.ch||'전화',
+    gap:(r.gap||'확인 필요').trim(), sc:r.sc==null?(r.tel?55:35):r.sc,
+    today: r.today!==false
+  });
+  save(); renderDB(); renderDmOptions();
+}
+
+function parsePaste(text){
+  return text.split(/\n+/).map(l=>l.trim()).filter(Boolean).map(line=>{
+    const tel = normPhone(line);
+    let name = line.replace(tel,'').split(/[\t|,/]/)[0].trim();
+    name = name.replace(/[0-9]{2,}/g,'').trim().slice(0,28);
+    const gapM = line.match(/홈페이지 없음|영상 없음|리뷰\s*\d*|블로그만|사진 없음|인스타만/);
+    return {name: name||'이름없음', tel, addr:'', cat:S.ind, gap: gapM?gapM[0]:'확인 필요', sc: tel?55:35};
+  });
+}
+
+function renderDB(){
+  const tb = $('db').querySelector('tbody');
+  const rows = S.rows.slice().sort((a,b)=>score(b)-score(a));
+  tb.innerHTML = rows.length ? rows.map(r=>{
+    const sc = score(r), g = grade(sc);
+    return `<tr data-id="${r.id}">
+      <td class="nm">${esc(r.name)}${r.ch&&r.ch!=='전화'?`<div class="gap">${esc(r.ch)}</div>`:''}</td>
+      <td>${r.tel?`<a class="tel" href="${telHref(r.tel)}">${esc(r.tel)}</a>`:'<span class="gap">-</span>'}
+        ${r.addr?`<div class="gap">${esc(r.addr).slice(0,26)}</div>`:''}</td>
+      <td class="gap">${esc(r.gap)}</td>
+      <td><span class="sc ${g.toLowerCase()}">${sc}</span><div class="gap">${g}급</div></td>
+      <td style="white-space:nowrap">
+        <button class="btn sm" data-act="dm" data-id="${r.id}">DM</button>
+        <button class="btn sm ghost" data-act="del" data-id="${r.id}">×</button>
+      </td></tr>`;
+  }).join('') : `<tr><td colspan="5" class="empty">아직 없습니다. 2번에서 긁어 3번에 붙이면 바로 쌓입니다.</td></tr>`;
+
+  const total = S.rows.length, a = S.rows.filter(r=>score(r)>=70).length, today = S.rows.filter(r=>r.today).length;
+  $('sTotal').textContent = total; $('sA').textContent = a; $('sToday').textContent = today;
+  $('dbcnt').textContent = total + '명'; $('cntTop').textContent = '오늘 ' + today + '명';
+}
+
+$('db').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-act]'); if(!b) return;
+  const id = b.dataset.id;
+  if(b.dataset.act==='del'){ S.rows = S.rows.filter(r=>r.id!==id); S.queue = S.queue.filter(q=>q.id!==id); save(); renderDB(); renderDmOptions(); renderQueue(); }
+  if(b.dataset.act==='dm'){ $('dmTo').value = id; genDm(); $('dmBox').scrollIntoView({behavior:'smooth',block:'center'}); }
+});
+
+/* ============================================================
+   DM
+   ============================================================ */
+function renderDmOptions(){
+  const sel = $('dmTo'); const cur = sel.value;
+  sel.innerHTML = '<option value="">— 대상 선택 —</option>' + S.rows.map(r=>
+    `<option value="${r.id}">${esc(r.name)} · ${esc(r.tel||'연락처없음')}</option>`).join('');
+  if(cur) sel.value = cur;
+}
+
+function dmText(row, tone){
+  const I = INDUSTRIES[row.cat] || INDUSTRIES[S.ind] || INDUSTRIES['일반 기업'];
+  const region = $('region').value.trim() || S.region;
+  const nm = row.name;
+  const bait = I.bait;
+  const pain = I.pain;
+  if(tone==='soft'){
+    return `${nm} 사장님, 지난번에 보내드린 이야기 기억하실까요?\n` +
+      `${I.hook} 하나만 30분 안에 만들어 보여드릴 수 있습니다.\n` +
+      `샘플은 여기 있습니다 → ${INTRO}\n` +
+      `부담 없으시면 "보여주세요" 한마디만 주세요. 스토리온`;
+  }
+  if(tone==='last'){
+    return `${nm} 사장님, 오늘까지만 여쭙고 정리하겠습니다.\n` +
+      `샘플 1편은 계속 무료입니다 → ${INTRO}\n` +
+      `지금 아니어도 괜찮습니다. 성수기·신메뉴 때 다시 연락 주세요. 스토리온`;
+  }
+  return `${nm} 사장님, ${region}에서 ${row.cat} 보고 연락드립니다.\n` +
+    `${pain}\n` +
+    `${bait}. 마음에 드실 때만 진행하시면 됩니다.\n` +
+    `샘플 2편 → ${INTRO}\n` +
+    `전화·선결제·약정 없습니다. 스토리온`;
+}
+
+function genDm(){
+  const id = $('dmTo').value;
+  if(!id){ toast('대상을 먼저 고르세요'); return; }
+  const row = S.rows.find(r=>r.id===id); if(!row) return;
+  $('dmBox').value = dmText(row, $('dmTone').value);
+}
+
+$('dmGen').onclick = genDm;
+$('dmTone').onchange = genDm;
+$('dmTo').onchange = genDm;
+
+$('dmCopy').onclick = async ()=>{
+  const v = $('dmBox').value.trim(); if(!v){ toast('문구가 비어 있습니다'); return; }
+  try{ await navigator.clipboard.writeText(v); toast('복사했습니다 — 그 채널에 붙여넣으세요'); }
+  catch(e){
+    const t=document.createElement('textarea'); t.value=v; document.body.appendChild(t); t.select();
+    try{ document.execCommand('copy'); toast('복사했습니다'); }catch(_){ toast('길게 눌러 직접 복사하세요'); }
+    t.remove();
+  }
+};
+
+$('dmEnq').onclick = ()=>{
+  const id = $('dmTo').value; if(!id){ toast('대상을 고르세요'); return; }
+  const row = S.rows.find(r=>r.id===id); if(!row) return;
+  if(S.queue.some(q=>q.id===id)){ toast('이미 큐에 있습니다'); return; }
+  const cap = parseInt($('cap').value,10)||12;
+  if(S.queue.length >= cap){ toast('하루 상한('+cap+')을 채웠습니다'); return; }
+  S.queue.push({id, name:row.name, tel:row.tel, done:false});
+  save(); renderQueue(); toast('큐에 넣었습니다');
+};
+
+/* ============================================================
+   발송 큐
+   ============================================================ */
+function renderQueue(){
+  const q = S.queue;
+  $('queue').innerHTML = q.length ? q.map((x,i)=>`
+    <div class="qrow ${x.done?'done':''}">
+      <span style="color:var(--mut);font-size:11px;width:16px">${i+1}</span>
+      <span class="who">${esc(x.name)} <span class="gap">${esc(x.tel||'')}</span></span>
+      ${x.tel?`<a class="btn sm ghost" href="${telHref(x.tel)}">전화</a>`:''}
+      <button class="btn sm ${x.done?'':'gold'}" data-q="${i}">${x.done?'완료':'보냄'}</button>
+    </div>`).join('') : '<div class="empty">큐가 비어 있습니다. 4번에서 “큐에 넣기”.</div>';
+  const left = q.filter(x=>!x.done).length;
+  $('qhint').textContent = q.length ? `남은 ${left}명 · 한 명 보낼 때마다 ${$('gap').value||4}분 쉬세요` :
+    '한 명 보낼 때마다 알람이 울립니다. 복사 → 붙여넣기 → 보냄.';
+}
+$('queue').addEventListener('click', e=>{
+  const b = e.target.closest('button[data-q]'); if(!b) return;
+  const i = +b.dataset.q;
+  S.queue[i].done = !S.queue[i].done;
+  if(S.queue[i].done){ const id=S.queue[i].id; const r=S.rows.find(x=>x.id===id); if(r) r.today=false; }
+  save(); renderQueue(); renderDB();
+});
+$('resetQ').onclick = ()=>{ S.queue=[]; save(); renderQueue(); toast('큐를 비웠습니다'); };
+
+let timerId=null;
+$('startQ').onclick = ()=>{
+  const next = S.queue.findIndex(x=>!x.done);
+  if(next<0){ toast('남은 대상이 없습니다'); return; }
+  const row = S.rows.find(r=>r.id===S.queue[next].id);
+  $('dmTo').value = S.queue[next].id;
+  if(row) $('dmBox').value = dmText(row,'first');
+  $('dmBox').scrollIntoView({behavior:'smooth',block:'center'});
+  const mins = Math.max(1, parseInt($('gap').value,10)||4);
+  let left = mins*60;
+  $('startQ').textContent = '⏳ ' + Math.floor(left/60) + ':' + String(left%60).padStart(2,'0');
+  clearInterval(timerId);
+  timerId = setInterval(()=>{
+    left--;
+    $('startQ').textContent = '⏳ ' + Math.floor(Math.max(0,left)/60) + ':' + String(Math.max(0,left)%60).padStart(2,'0');
+    if(left<=0){
+      clearInterval(timerId);
+      $('startQ').textContent = '▶ 다음 한 명';
+      try{ if(navigator.vibrate) navigator.vibrate(220); }catch(e){}
+      toast('다음 한 명 보낼 시간입니다');
+    }
+  },1000);
+};
+
+/* ============================================================
+   CSV·기타
+   ============================================================ */
+function csv(){
+  const head = ['번호','상호','연락처','지역/주소','업종','채널','빈틈','점수','등급','발송여부'];
+  const lines = [head.join(',')].concat(S.rows.map((r,i)=>[
+    i+1, r.name, r.tel, r.addr, r.cat, r.ch, r.gap, score(r), grade(score(r)), r.today?'미발송':'발송'
+  ].map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(',')));
+  const blob = new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='스토리온_DB_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+  toast('CSV로 저장했습니다');
+}
+
+$('coop').onclick = ()=>{
+  const byCat = {};
+  S.rows.forEach(r=>{ (byCat[r.cat] = byCat[r.cat] || []).push(r); });
+  let pick = Object.keys(byCat).sort((a,b)=>byCat[b].length-byCat[a].length)[0];
+  if(!pick){ toast('3번에 DB를 먼저 채우세요'); return; }
+  const three = byCat[pick].slice().sort((a,b)=>score(b)-score(a)).slice(0,3);
+  if(three.length<3){ toast(pick+'가 3곳이 안 됩니다 — 다른 업종을 고르세요'); return; }
+  const region = $('region').value.trim() || S.region;
+  $('coopBox').value = three.map(r=>`${r.name} 사장님, ${region} ${pick} 3곳 중 한 곳으로 넣어 30초 영상을 만들고 있습니다.\n` +
+    `사장님 가게가 3초 나옵니다. 확인만 해보시고, 쓰실 때만 3.9만 원.\n` +
+    `내일 오전에 보내드릴게요. — 스토리온`).join('\n\n────────────────\n\n');
+  toast(three.length+'곳 문구를 만들었습니다');
+};
+$('coopCopy').onclick = async ()=>{
+  const v = $('coopBox').value.trim(); if(!v){ toast('먼저 3곳을 뽑으세요'); return; }
+  try{ await navigator.clipboard.writeText(v); toast('복사했습니다'); }
+  catch(e){ const t=document.createElement('textarea'); t.value=v; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); toast('복사했습니다'); }
+};
+$('coopIntro').onclick = ()=>window.open(INTRO,'_blank');
+
+$('csvBtn').onclick = csv;
+$('openIntro').onclick = ()=>window.open(INTRO,'_blank');
+$('topBtn').onclick = ()=>window.scrollTo({top:0,behavior:'smooth'});
+$('build').onclick = ()=>{ S.region = $('region').value.trim()||S.region; save(); renderQueries(); $('queries').scrollIntoView({behavior:'smooth',block:'start'}); toast('쿼리를 만들었습니다'); };
+$('region').addEventListener('change', ()=>{ S.region=$('region').value.trim()||S.region; save(); renderQueries(); });
+$('addPaste').onclick = ()=>{
+  const rows = parsePaste($('paste').value);
+  if(!rows.length){ toast('붙인 내용이 없습니다'); return; }
+  rows.forEach(r=>addRow(r)); $('paste').value=''; toast(rows.length+'곳 추가');
+};
+$('addOne').onclick = ()=>{
+  const name = prompt('상호 (예: 바다횟집)'); if(!name) return;
+  const tel = prompt('연락처 (없으면 비워두세요)') || '';
+  const gap = prompt('빈틈 (예: 홈페이지 없음 · 영상 없음)') || '확인 필요';
+  addRow({name, tel, gap, sc: tel?62:42});
+};
+
+/* 시작 */
+load();
+$('region').value = S.region;
+renderChips();
+renderQueries();
+if(!S.rows.length){ PRESET.forEach(p=>S.rows.push({id:'p'+Math.random().toString(36).slice(2,8), ...p, today:true})); save(); }
+renderDB(); renderDmOptions(); renderQueue();
+</script>
+</body>
+</html>
