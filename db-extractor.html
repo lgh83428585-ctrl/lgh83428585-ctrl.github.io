@@ -162,7 +162,7 @@ details p{font-size:12.5px;color:var(--mut);margin:0 0 10px;line-height:1.7}
     <div class="chips" id="excChips" style="margin-top:6px"></div>
     <div class="rowlab">올라온 기간</div>
     <div class="seg" id="periodSeg"></div>
-    <p class="hint" id="kwHint">제외어는 구글·유튜브에서 <b>-광고</b>처럼 빠집니다. 네이버는 기간·최신순으로 거릅니다(지도 검색은 업종+지역만).</p>
+    <p class="hint" id="kwHint">제외어는 검색어에 <b>-광고</b>처럼 붙습니다. 기간은 구글·네이버·유튜브에 자동 적용(지도 검색은 업종+지역만).</p>
     <button class="btn gold blk" id="build" style="margin-top:12px">검색 쿼리 만들기 →</button>
   </div>
 
@@ -454,13 +454,12 @@ function queries(){
 
   if(S.ch.includes('네이버지도'))
     out.push({t:'네이버 지도 · 업종×지역', q:local, links:[
-      ['열기','https://map.naver.com/p/search/'+enc(local)],
-      ['좋은 곳','https://map.naver.com/p/search/'+enc(local)+'?c=15.00,0,0,0,dh']
+      ['열기','https://map.naver.com/p/search/'+enc(local)]
     ]});
   if(S.ch.includes('카카오맵'))
     out.push({t:'카카오 지도', q:local, links:[
       ['열기','https://map.kakao.com/?q='+enc(local)],
-      ['키워드','https://map.kakao.com/?q='+enc(I.keys[0]+' '+r)]
+      ['키워드','https://map.kakao.com/?q='+enc((I.keys[1]||I.keys[0])+' '+r)]
     ]});
   if(S.ch.includes('구글맵'))
     out.push({t:'구글 지도', q:local, links:[
