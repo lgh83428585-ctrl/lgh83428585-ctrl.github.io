@@ -50,6 +50,7 @@ svg{display:block}
   background:#fff; display:flex; align-items:center; justify-content:center; color:var(--ink2);
   position:relative;
 }
+.iconBtn .n[hidden]{display:none}
 .iconBtn .n{
   position:absolute; top:-4px; right:-4px; min-width:16px; height:16px; padding:0 4px;
   border-radius:999px; background:var(--stamp); color:#fff; font-size:9.5px; font-weight:800;
@@ -901,24 +902,31 @@ svg{display:block}
     S.visits.push(t);
     S.visits.sort();
     var newIdx = S.visits.indexOf(t);
-    unlockCheck(true);
+    var newly = unlockCheck(false);
+    var referred = false;
     if(S.viaRef && !S.refCredited){
       creditRef(S.viaRef, 1);
       S.refCredited = true;
+      referred = true;
     }
     save();
+    if(referred) toast('도장을 찍었어요. 소개해 주신 분께도 한 칸이 쌓였어요.');
+    else if(newly.length) toast(newly[0].tag + ' · ' + newly[0].name + ' 쿠폰이 열렸어요!');
     if(navigator.vibrate) { try{ navigator.vibrate(28); }catch(e){} }
     render(newIdx);
   }
 
   function unlockCheck(speak){
+    var newly = [];
     COUPONS.forEach(function(c){
       if(!S.unlocked[c.id] && S.visits.length >= c.need){
         S.unlocked[c.id] = todayStr();
         if(!S.codes[c.id]) S.codes[c.id] = makeCode('welcome' === c.id ? 'WC' : (c.id === 'five' ? 'DN' : 'VP'));
-        if(speak) toast(c.tag + ' · ' + c.name + ' 쿠폰이 열렸어요!');
+        newly.push(c);
       }
     });
+    if(speak && newly.length) toast(newly[0].tag + ' · ' + newly[0].name + ' 쿠폰이 열렸어요!');
+    return newly;
   }
 
   function makeCode(prefix){
@@ -1150,9 +1158,15 @@ svg{display:block}
       }else if(v === '1'){
         demoOne();
       }else if(v === 'ref'){
-        var got = addBonusStamps(1, false);
-        render();
-        toast(got ? '지인 한 명이 소개로 들어온 것으로 처리했어요.' : '소개 보너스는 5칸까지예요.');
+        if(S.visits.length >= 10){
+          toast('도장판이 다 찼어요. 새 도장판을 시작한 뒤 시연해 보세요.');
+        }else if(S.refCount >= 5){
+          toast('소개 보너스는 한 판에 5칸까지예요.');
+        }else{
+          addBonusStamps(1, false);
+          render();
+          toast('지인 한 명이 소개로 들어온 것으로 처리했어요.');
+        }
       }else{
         demoFill(parseInt(v, 10));
       }
