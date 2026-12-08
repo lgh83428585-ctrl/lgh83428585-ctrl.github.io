@@ -479,11 +479,12 @@ function newCards(){
     note:'지도 상단 ≡ 필터 → 테마 → 새로오픈. 개업 90일 이내만 뜹니다. 리뷰 0~3개면 바로 A급.',
     links:[['지도 열고 필터 켜기','https://map.naver.com/p/search/'+enc(iq+' '+r)]]});
 
-  out.push({t:'블로그·카페 · 오픈 글 '+spanLabel(), tag:'기간 적용', q:withExc(r+' '+iq+' 오픈'),
-    note:'“오픈했어요/오픈기념” 글 = 사장님이 직접 쓴 신호. 글쓴이 프로필로 업체 확인.',
-    links:[['블로그', nURLn('m_blog', withExc(r+' '+iq+' 오픈'))],
-           ['카페', nURLn('m_cafe', withExc(r+' '+iq+' 오픈'))],
-           ['카페 통합','https://section.cafe.naver.com/ca-fe/home/search/articles?q='+enc(r+' '+iq+' 오픈')]]});
+  const noise = ' -꽃배달 -화환 -부동산 -중개';
+  out.push({t:'블로그·카페 · 오픈 글 '+spanLabel(), tag:'기간 적용', q:withExc(r+' '+iq+' 오픈했어요'),
+    note:'“오픈했어요/신규오픈” 글 = 사장님이 직접 쓴 신호. 꽃배달·부동산 같은 소음은빼둡니다. 글쓴이 프로필로 업체 확인.',
+    links:[['블로그', nURLn('m_blog', r+' '+iq+' 오픈했어요'+noise)],
+           ['신규오픈', nURLn('m_blog', r+' '+iq+' 신규오픈'+noise)],
+           ['카페', nURLn('m_cafe', r+' '+iq+' 오픈')]]});
 
   const areaTag = r.split(' ').pop().replace(/[^가-힣A-Za-z0-9]/g,'');
   const ig = N.tags.slice(0,2).map(t=>['#'+areaTag+t, 'https://www.instagram.com/explore/tags/'+enc(areaTag+t)+'/']);
