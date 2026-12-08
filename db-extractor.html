@@ -480,9 +480,10 @@ function newCards(){
     links:[['지도 열고 필터 켜기','https://map.naver.com/p/search/'+enc(iq+' '+r)]]});
 
   const noise = ' -꽃배달 -화환 -부동산 -중개';
-  out.push({t:'블로그·카페 · 오픈 글 '+spanLabel(), tag:'기간 적용', q:withExc(r+' '+iq+' 오픈했어요'),
-    note:'“오픈했어요/신규오픈” 글 = 사장님이 직접 쓴 신호. 꽃배달·부동산 같은 소음은빼둡니다. 글쓴이 프로필로 업체 확인.',
-    links:[['블로그', nURLn('m_blog', r+' '+iq+' 오픈했어요'+noise)],
+  const q2 = r+' '+iq+' 오픈했어요' + kwList(S.exc).filter(k=>('오픈했어요').indexOf(k)<0).map(k=>' -'+k).join('') + noise;
+  out.push({t:'블로그·카페 · 오픈 글 '+spanLabel(), tag:'기간 적용', q:q2,
+    note:'“오픈했어요/신규오픈” 글 = 사장님이 직접 쓴 신호. 꽃배달·부동산 같은 소음은 자동으로 빼둡니다. 글쓴이 프로필로 업체 확인.',
+    links:[['블로그', nURLn('m_blog', q2)],
            ['신규오픈', nURLn('m_blog', r+' '+iq+' 신규오픈'+noise)],
            ['카페', nURLn('m_cafe', r+' '+iq+' 오픈')]]});
 
