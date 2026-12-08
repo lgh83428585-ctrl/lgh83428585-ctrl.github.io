@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>성과형 영업 6종 — 선입금 0원, 계약될 때만</title>
+<style>
+:root{
+  --deep:#0b2b22; --deep2:#113a2e; --card:#144233; --card2:#10362a;
+  --line:#2f6b55; --gold:#c9a227; --goldl:#e8ca7a; --cream:#f7f3e8;
+  --muted:#9fb6a8; --body:#d7e2da; --red:#e08a68;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:linear-gradient(180deg,#0d3328 0%,#071a14 100%);
+  color:var(--body);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  line-height:1.62; font-size:17px; letter-spacing:-.2px;
+}
+.wrap{max-width:900px;margin:0 auto;padding:28px 18px 70px}
+.kicker{color:var(--goldl);font-weight:800;font-size:13px;letter-spacing:2px}
+h1{font-size:clamp(28px,6.4vw,46px);line-height:1.22;color:var(--cream);margin:10px 0 8px;letter-spacing:-1.5px}
+.lead{color:#b9cbbf;font-size:clamp(15px,3.6vw,19px);margin:0 0 22px}
+.lead b{color:var(--goldl)}
+.meta{display:flex;gap:14px;flex-wrap:wrap;color:#87a393;font-size:13px;border-top:1px solid #224d3d;padding-top:12px;margin-bottom:26px}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 30px}
+.hero div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 12px}
+.hero strong{display:block;color:var(--goldl);font-size:clamp(17px,4.2vw,22px);line-height:1.25;letter-spacing:-.6px}
+.hero small{color:#8fae9c;font-size:12px}
+h2{color:var(--cream);font-size:clamp(21px,4.8vw,27px);margin:44px 0 6px;letter-spacing:-.8px}
+h2 .n{color:var(--gold);font-weight:900;margin-right:8px}
+.sub{color:#89a897;font-size:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;margin:16px 0}
+.card.hi{background:linear-gradient(180deg,#174a38,#123c2e);border-color:#3f8a6c}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.tag{font-size:11px;font-weight:700;color:#0b2b22;background:var(--goldl);border-radius:99px;padding:3px 9px}
+.tag.dark{background:#2b6a52;color:#dff0e5}
+.tag.warn{background:#7a3b2a;color:#ffd9c9}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.kv{background:var(--card2);border:1px solid #2a5f4b;border-radius:12px;padding:10px 12px}
+.kv small{display:block;color:#89a897;font-size:11.5px;letter-spacing:.4px}
+.kv b{display:block;color:var(--cream);font-size:clamp(15px,3.8vw,18px);line-height:1.35;letter-spacing:-.4px}
+.kv b.gold{color:var(--goldl)}
+.quote{margin:12px 0 4px;padding:13px 14px;border-left:4px solid var(--gold);background:#0f3527;border-radius:0 12px 12px 0;color:#eef3ea;font-size:15.5px}
+.quote small{display:block;color:#8fae9c;font-size:11.5px;letter-spacing:.6px;margin-bottom:5px}
+ul.tight{margin:8px 0 0;padding-left:18px}
+ul.tight li{margin:5px 0;font-size:15px}
+ul.tight li b{color:var(--cream)}
+.note{font-size:13.5px;color:#a8bfb0;background:#0e3125;border:1px dashed #336b55;border-radius:12px;padding:10px 12px;margin-top:10px}
+.note b{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #285846;vertical-align:top}
+th{color:#8fae9c;font-weight:700;font-size:12px;letter-spacing:.4px}
+td b{color:var(--cream)}
+a{color:var(--goldl);text-decoration:none;border-bottom:1px dotted #7a6a2c;word-break:break-all}
+.step{display:flex;gap:12px;margin:12px 0}
+.step .d{flex:0 0 52px;height:52px;border-radius:14px;background:var(--gold);color:#0b2b22;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.step .t b{display:block;color:var(--cream);font-size:16px}
+.step .t span{font-size:14px;color:#a8bfb0}
+.foot{margin-top:36px;border-top:1px solid #224d3d;padding-top:14px;color:#7e9a8b;font-size:12.5px}
+@media(max-width:560px){
+  .grid2{grid-template-columns:1fr}
+  .hero{grid-template-columns:1fr 1fr}
+  .hero div:last-child{grid-column:1/-1}
+  body{font-size:16px}
+  table,tr,td{display:block;width:100%}
+  th{display:none}
+  tr{border-bottom:1px solid #285846;padding:10px 0}
+  tr:last-child{border-bottom:0}
+  td{border:0;padding:1px 0}
+  td:first-child{color:var(--cream);font-weight:800;font-size:15.5px;line-height:1.4;margin-bottom:3px}
+  td:last-child{font-size:14px;color:#b6c9bb}
+}
+@media print{
+  body{background:#fff;color:#111}
+  .wrap{max-width:none;padding:0}
+  h1,h2,.kv b,.step .t b{color:#0b2b22}
+  .card,.kv,.hero div{background:#f6f5ef;border-color:#cfd8cf;break-inside:avoid}
+  .quote{background:#f6f5ef;color:#111}
+  a{color:#4a3b00}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="kicker">성과형 영업 6종</div>
+  <h1>선입금 0원,<br>계약될 때만 받습니다</h1>
+  <p class="lead">인테리어·이사·철거 빼고, <b>한 건에 30만~1,500만 원</b>이 남는 업종 6개.
+  시장에 공개된 실제 수수료율로만 계산했습니다.</p>
+  <div class="meta">
+    <span>2026.12.09</span><span>확인 : 각 사 공개 페이지·공식 견적</span><span>대외 발송·계약 없음</span>
+  </div>
+
+  <div class="hero">
+    <div><strong>30만~1,500만</strong><small>한 건에 남는 우리 몫</small></div>
+    <div><strong>0원</strong><small>업체에 먼저 내는 돈</small></div>
+    <div><strong>2~4주</strong><small>첫 현금까지 (방수·행사)</small></div>
+  </div>
+
+  <h2><span class="n">01</span>왜 이 6개만 남겼나</h2>
+  <p class="sub">아래 5개를 다 통과한 업종만 골랐습니다.</p>
+  <div class="card">
+    <ul class="tight">
+      <li><b>단가</b> — 한 건이 수백만~수억. 3~10%만 받아도 30만 원이 안 되면 버렸습니다.</li>
+      <li><b>실제 요율</b> — 업체·플랫폼이 공개한 수수료율이 있는 곳만. 추측으로 만든 표가 아닙니다.</li>
+      <li><b>합법</b> — 소개·알선이 법으로 막힌 업종(의료·보험·부동산 중개·취업·여행)은 전부 뺐습니다.</li>
+      <li><b>영상이 먹히는 곳</b> — 지붕·옥상·주방·기계처럼 30초 화면만으로 견적 문의가 오는 업종.</li>
+      <li><b>7일 뒤 확인이 되는 곳</b> — 계약이 남아 해피콜 한 통으로 성사·뒷거래를 잡을 수 있는 업종.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">02</span>태양광 지붕임대 <span style="font-size:14px;color:#8fae9c">공장·창고·축사</span></h2>
+  <div class="card hi">
+    <div class="tagrow"><span class="tag">1건 200~810만</span><span class="tag dark">3~6주</span><span class="tag dark">설치비 0원</span></div>
+    <div class="grid2">
+      <div class="kv"><small>한 건 계약금액</small><b>100kW 1.4억 / 500평 2.7억</b></div>
+      <div class="kv"><small>공개된 수수료</small><b>1kW당 2~3만 원</b></div>
+      <div class="kv"><small>우리 몫 (1건)</small><b class="gold">100kW 200~300만 · 500kW 1,000~1,500만</b></div>
+      <div class="kv"><small>근거</small><b style="font-size:13px">솔라쉐어 1kW 3만 · 딥리뉴어블스 1kW 2만(동행 5만)</b></div>
+    </div>
+    <div class="quote"><small>사장님께 던질 첫 마디</small>
+    "공장 지붕 300평 비어 있죠? 설치비 0원, 지붕 임대료는 매달 들어옵니다. 저희 몫은 사장님이 아니라 발전사가 냅니다."</div>
+    <ul class="tight">
+      <li><b>피클 무기</b> — 드론 지붕 항공샷 30초 / 지붕 면적 넣으면 예상 임대료가 나오는 접수 페이지 / 산단·공장 DB / 7일 뒤 "제안서 받으셨어요?" 콜</li>
+      <li><b>명단 잠금</b> — 지붕 주소를 우리 접수번호로 묶고, 업체는 그 번호로만 상담. 90일 보호 + 임대차 계약서 사본 + 해피콜.</li>
+      <li><b>주의</b> — 시공은 전기공사업 등록 업체만. 보조금 신청 대행 명목의 선입금은 받지 않습니다.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">03</span>전원주택 · 모듈러 <span style="font-size:14px;color:#8fae9c">30평 시공</span></h2>
+  <div class="card">
+    <div class="tagrow"><span class="tag">1건 450~600만</span><span class="tag dark">4~8주</span><span class="tag dark">계약금이 큼</span></div>
+    <div class="grid2">
+      <div class="kv"><small>한 건 계약금액</small><b>30평 1.5억~2억</b></div>
+      <div class="kv"><small>공개된 수수료</small><b>시공 매칭 1~2% · 대행 1~5%</b></div>
+      <div class="kv"><small>우리 몫 (1건)</small><b class="gold">3% 기준 450~600만</b></div>
+      <div class="kv"><small>근거</small><b style="font-size:13px">건설나라 계약금액 1~2% · 30평 평당 650만 → 1.95억</b></div>
+    </div>
+    <div class="quote"><small>사장님께 던질 첫 마디</small>
+    "상담만 잡아드립니다. 계약 안 되면 한 푼도 안 받습니다. 상담 10건 중 1건만 되면 서로 남는 장사입니다."</div>
+    <ul class="tight">
+      <li><b>피클 무기</b> — 완공까지 하루 1초 타임랩스 쇼츠 / 평수·예산 넣으면 3개 안이 나오는 페이지 / 땅 주인·전원주택 카페 DB / 7일 뒤 "땅 보셨어요?" 콜</li>
+      <li><b>명단 잠금</b> — 견적 요청은 우리 페이지로만. 업체는 견적서를 우리에게 제출하고, 고객과 직접 연락하지 않는 조항을 계약서에 넣습니다.</li>
+      <li><b>주의</b> — 본체 가격와 기초·토목·인허가를 분리해 안내. "계약 보장"이라는 말은 쓰지 않습니다.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">04</span>중고 산업기계 · 장비 <span style="font-size:14px;color:#8fae9c">CNC·사출기·건설장비</span></h2>
+  <div class="card">
+    <div class="tagrow"><span class="tag">1건 50~700만</span><span class="tag dark">2~6주</span><span class="tag dark">재고 0</span></div>
+    <div class="grid2">
+      <div class="kv"><small>한 건 계약금액</small><b>1,000만~1억</b></div>
+      <div class="kv"><small>공개된 수수료</small><b>산업기계 5~7% · 건설장비 7~10%</b></div>
+      <div class="kv"><small>우리 몫 (1건)</small><b class="gold">5,000만이면 300만 · 1.2억이면 720만</b></div>
+      <div class="kv"><small>근거</small><b style="font-size:13px">판매대행 3~15% · 다아라 시세 850만~3,500만 · 사출기 1.2억</b></div>
+    </div>
+    <div class="quote"><small>사장님께 던질 첫 마디</small>
+    "안 쓰는 기계, 창고에 두면 0원입니다. 매수자 붙여 드리고 팔릴 때만 6% 받겠습니다. 안 팔리면 0원입니다."</div>
+    <ul class="tight">
+      <li><b>피클 무기</b> — 기계 시동·가공 장면 30초 / 기계 1대당 제원·사진 10장 페이지 / 전국 공장·정비업 DB / 매수 문의 7일 콜</li>
+      <li><b>명단 잠금</b> — 소유자와 판매대행 계약(90일 독점), 매수 문의는 우리 페이지로만, 명의 이전 서류 확인 뒤 정산.</li>
+      <li><b>주의</b> — 상태·하자 고지, 상차·운반 책임을 계약서에 명시. 매입가와 판매가 차액 구조는 투명하게.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">05</span>기업 행사 · 워크숍 <span style="font-size:14px;color:#8fae9c">송년회·골프·단체버스</span></h2>
+  <div class="card">
+    <div class="tagrow"><span class="tag">1건 50~175만</span><span class="tag dark">2~4주</span><span class="tag dark">결재가 빠름</span></div>
+    <div class="grid2">
+      <div class="kv"><small>한 건 계약금액</small><b>1,000만~3,500만</b></div>
+      <div class="kv"><small>공개된 수수료</small><b>대행 수수료 10% (우리 몫 5%)</b></div>
+      <div class="kv"><small>우리 몫 (1건)</small><b class="gold">1,000만이면 50만 · 3,500만이면 175만</b></div>
+      <div class="kv"><small>근거</small><b style="font-size:13px">행사대행 10% 명시 · 골프행사 3,470만 견적에 대행료 10%</b></div>
+    </div>
+    <div class="quote"><small>사장님께 던질 첫 마디</small>
+    "송년회·워크숍 견적 3곳 돌리셨죠? 저희는 성사될 때만 5% 받습니다. 견적서 한 장으로 결재까지 끝내 드립니다."</div>
+    <ul class="tight">
+      <li><b>피클 무기</b> — 지난 행사 30초 하이라이트 / 인원·예산 넣으면 3개 안이 나오는 페이지 / 총무·인사 담당 DB / 행사 3일 전·7일 뒤 콜</li>
+      <li><b>명단 잠금</b> — 견적 요청서에 우리 접수번호, 업체 견적서에 우리 몫을 항목으로 표기, 계약금 50% 입금 확인.</li>
+      <li><b>주의</b> — 숙박·교통을 직접 알선하지 않고 행사대행사 명의로 계약(여행업 등록 문제 회피). 상품권·리베이트 없음.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">06</span>옥상 · 공장 지붕 방수 <span style="font-size:14px;color:#8fae9c">우레탄·폴리우레아</span></h2>
+  <div class="card">
+    <div class="tagrow"><span class="tag">1건 30~210만</span><span class="tag dark">2~3주 · 가장 빠름</span><span class="tag dark">비수기 지금</span></div>
+    <div class="grid2">
+      <div class="kv"><small>한 건 계약금액</small><b>300만~3,000만</b></div>
+      <div class="kv"><small>공개된 수수료</small><b>건설 영업대행 5~10%</b></div>
+      <div class="kv"><small>우리 몫 (1건)</small><b class="gold">1,500만이면 105만 · 3,000만이면 210만</b></div>
+      <div class="kv"><small>근거</small><b style="font-size:13px">옥상 20평 190~450만 · 130평 1,560~1,950만 · 성사 5% 관행</b></div>
+    </div>
+    <div class="quote"><small>사장님께 던질 첫 마디</small>
+    "비 온 뒤 천장 얼룩 있죠? 이번 비수기에 5년 보증으로 끝내드립니다. 계약될 때만 받습니다."</div>
+    <ul class="tight">
+      <li><b>피클 무기</b> — 누수 부위 Before/After 30초 / 평수 넣으면 견적 범위가 나오는 페이지 / 빌라·상가·공장 건물주 DB / 7일 뒤 "누수 잡히셨어요?" 콜</li>
+      <li><b>명단 잠금</b> — 현장 방문은 우리가 동행, 견적서에 접수번호, 90일 보호, 하자보증서 사본 받기.</li>
+      <li><b>주의</b> — 장마 전 성수기는 업체 일정이 밀립니다. 지금(12~2월)이 비수기라 협상이 쉽고 첫 계약이 빠릅니다.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">07</span>업소용 주방 · 냉난방 <span style="font-size:14px;color:#8fae9c">식당 오픈·교체</span></h2>
+  <div class="card">
+    <div class="tagrow"><span class="tag">1건 30~150만</span><span class="tag dark">2~4주</span><span class="tag dark">반복 수주</span></div>
+    <div class="grid2">
+      <div class="kv"><small>한 건 계약금액</small><b>500만~3,000만</b></div>
+      <div class="kv"><small>공개된 수수료</small><b>3~5% + 기자재 마진</b></div>
+      <div class="kv"><small>우리 몫 (1건)</small><b class="gold">1,500만이면 75만 · 3,000만이면 150만</b></div>
+      <div class="kv"><small>근거</small><b style="font-size:13px">중개 3~5%+1,500원 · 조리기계 대당 40만</b></div>
+    </div>
+    <div class="quote"><small>사장님께 던질 첫 마디</small>
+    "오픈 준비하시죠? 주방·냉난방·A/S 한 업체로 묶어 드립니다. 오픈 날짜에서 역산해 드립니다."</div>
+    <ul class="tight">
+      <li><b>피클 무기</b> — 주방 철거·설치 타임랩스 30초 / 오픈 준비 체크리스트 페이지 / 창업 예정·폐업 매장 DB / 오픈 7일 전 콜</li>
+      <li><b>명단 잠금</b> — 발주서에 우리 접수번호, 설치 완료 사진 제출, 잔금 청구 때 정산.</li>
+      <li><b>주의</b> — 폐업 매장 중고 설비 매입은 별도 계약. 가스·전기 안전 검사 확인.</li>
+    </ul>
+  </div>
+
+  <h2><span class="n">08</span>6개 모두에 걸리는 4중 잠금</h2>
+  <p class="sub">업체를 만나기 전에 이 4개를 종이에 적어 갑니다.</p>
+  <div class="card">
+    <div class="step"><div class="d">1</div><div class="t"><b>성과보수 약정서 1장</b><span>명단을 넘기기 전에 서명. 요율·지급일(고객 입금 후 7일)·고객 보호 90일·위약금 2배를 못 박습니다.</span></div></div>
+    <div class="step"><div class="d">2</div><div class="t"><b>접수번호로 손님을 묶는다</b><span>모든 상담은 우리 페이지로만. 업체는 접수번호가 없으면 상담하지 않는다는 규칙을 첫날 정합니다.</span></div></div>
+    <div class="step"><div class="d">3</div><div class="t"><b>90일 고객 보호</b><span>우리가 데려온 손님은 90일간 우리 몫. 업체끼리 견적 비교도 우리가 배정합니다.</span></div></div>
+    <div class="step"><div class="d">4</div><div class="t"><b>7일·30일 해피콜</b><span>"견적 어떻게 됐나요" 두 번. 계약·취소·미팅일을 한 줄로 남겨 정산 근거로 씁니다.</span></div></div>
+  </div>
+
+  <h2><span class="n">09</span>뺀 업종 — 법으로 막히는 곳</h2>
+  <p class="sub">단가가 커도 손대지 않습니다. 수수료가 형사처벌 대상이 됩니다.</p>
+  <div class="card">
+    <table>
+      <tr><th>업종</th><th>막히는 이유</th></tr>
+      <tr><td><b>치과·안과·모발이식·피부</b></td><td>의료법 제27조③ — 영리 목적 환자 소개·알선 금지, 3년 이하 징역 또는 3천만 원 벌금. 내원 환자 수에 비례한 수수료도 소개비로 봅니다.</td></tr>
+      <tr><td><b>보험·상조·장기렌트</b></td><td>모집 수수료는 자격·등록이 필요하고, 기존 방침에서도 제외한 영역입니다.</td></tr>
+      <tr><td><b>부동산 중개</b></td><td>공인중개사 등록 없이 중개 보수를 받을 수 없습니다.</td></tr>
+      <tr><td><b>취업 알선</b></td><td>유료 직업소개는 등록제(직업안정법)입니다.</td></tr>
+      <tr><td><b>여행 상품 알선</b></td><td>여행업 등록 없이 숙박·교통을 묶어 팔 수 없습니다. 행사는 대행사 명의로만.</td></tr>
+      <tr><td><b>웨딩홀 리베이트</b></td><td>소비자 기만·분쟁 소지가 커서 이번 6개에서 뺐습니다.</td></tr>
+    </table>
+  </div>
+
+  <h2><span class="n">10</span>7일 실행 순서</h2>
+  <div class="card">
+    <div class="step"><div class="d">D1</div><div class="t"><b>방수 또는 행사 하나만 고른다</b><span>업체 10곳 리스트. 수수료율을 먼저 물어보지 않고 "손님 잡아드린다"로 시작.</span></div></div>
+    <div class="step"><div class="d">D2</div><div class="t"><b>3곳 방문 · 약정서 1장</b><span>첫 마디 3초, 요율 5~10%, 90일 보호, 위약금 2배.</span></div></div>
+    <div class="step"><div class="d">D3</div><div class="t"><b>쇼츠 1편 + 접수 페이지 1장</b><span>현장 사진 3장이면 그날 저녁 완성. 업체 이름은 넣되 가격은 넣지 않음.</span></div></div>
+    <div class="step"><div class="d">D4</div><div class="t"><b>지역 DB 100건</b><span>건물주·총무·사장님 연락처. 문자·엽서 문구는 1종만.</span></div></div>
+    <div class="step"><div class="d">D5~7</div><div class="t"><b>접수 → 배정 → 해피콜</b><span>첫 계약 확인. 정산은 세금계산서·3.3%로 남습니다.</span></div></div>
+  </div>
+  <div class="note"><b>정산 주의</b> — 성과 수수료는 세금계산서 또는 3.3% 원천징수로 본인 명의에 잡힙니다. 신용회복 절차·기초수급 소득 반영과 겹치므로 첫 건 전에 정산 명의와 시기를 정해 두세요.</div>
+
+  <h2><span class="n">11</span>출처 (2026-12-09 확인)</h2>
+  <div class="card">
+    <table>
+      <tr><th>무엇</th><th>자료</th></tr>
+      <tr><td>지붕 소개 1kW 3만 원</td><td><a href="https://solarshare.co.kr/roof_introduction/normal">솔라쉐어 라이더</a></td></tr>
+      <tr><td>1kW 2만 원·동행 5만 원</td><td><a href="https://www.todayenergy.kr/news/articleView.html?idxno=297867">투데이에너지 — 솔라리스 메이트</a></td></tr>
+      <tr><td>공장 지붕 30kW 4,930만·210kW 2.73억</td><td><a href="https://hugwangsolar.co.kr/posts/factory-roof-solar-installation-cost-comparison-2026">후광일렉트릭</a></td></tr>
+      <tr><td>시공 매칭 수수료 1~2%</td><td><a href="https://www.connara.com/">건설나라</a></td></tr>
+      <tr><td>30평 평당 650만 → 1.95억</td><td><a href="https://www.wavyroom.com/kr/hub/group-country">웨이비룸 전원주택</a></td></tr>
+      <tr><td>모듈러 20평 1.12억·30평 1.68억부터</td><td><a href="https://www.unithaus.co.kr/modular-house-price-by-size.html">유닛하우스</a></td></tr>
+      <tr><td>행사 대행 수수료 10%</td><td><a href="https://lucir.co.kr/">루씨르</a> · <a href="https://fieldmentor.co.kr/">필드멘토</a></td></tr>
+      <tr><td>중고장비 판매대행 3~15%(산업기계 5~7%)</td><td><a href="https://jeongsung.com/information/exc/%ec%a4%91%ea%b3%a0%ec%9e%a5%eb%b9%84-%ed%8c%90%eb%a7%a4-%ed%94%8c%eb%9e%ab%ed%8f%bc-%ec%b6%94%ec%b2%9c-top-7-%eb%b9%84%ea%b5%90/">중고장비 플랫폼 비교</a> · <a href="https://www.daara.co.kr/sell/s_view.php?no=1095730">다아라 시세</a></td></tr>
+      <tr><td>옥상 방수 20평 190~450만·130평 1,560~1,950만</td><td><a href="https://ggwaterproof.co.kr/guides/waterproofing-estimate-factors">GG그린방수</a> · <a href="https://meritcompany.cloud/blog/rooftop-waterproof-cost/">메리트컴퍼니</a></td></tr>
+      <tr><td>건설 성사 수수료 5% 관행</td><td><a href="https://www.cmk.co.kr/faq">철거마켓 안내</a></td></tr>
+      <tr><td>중개 3~5% · 조리기계 대당 40만</td><td><a href="https://hanyeoreum.co.kr/">한여름</a> · <a href="https://salespick.co.kr/item.php?id=25">세일즈픽</a></td></tr>
+      <tr><td>의료법 제27조③ 벌칙</td><td><a href="https://www.medicallaw.co.kr/qa/57">의료법 해설</a> · <a href="https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&amp;lsJoLnkSeq=1032850135">법령 원문</a></td></tr>
+    </table>
+  </div>
+
+  <div class="foot">
+    수수료율은 공개된 값을 기준으로 잡은 협상 시작선입니다. 실제 요율은 업체와 약정서로 확정합니다.
+    이 문서는 검토용이며, 업체·고객에게 발송하거나 계약을 체결하지 않았습니다. · 2026.12.09
+  </div>
+</div>
+</body>
+</html>
