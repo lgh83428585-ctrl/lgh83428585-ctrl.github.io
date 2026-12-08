@@ -440,9 +440,9 @@ function nPeriod(){ return S.period==='d'?'&nso=so:dd,p:1d':S.period==='w'?'&nso
 function nURL(tab, q){ return 'https://m.search.naver.com/search.naver?ssc=tab.'+tab+'.all&where='+tab+'&query='+enc(q)+nPeriod(); }
 function ytSp(){ return S.period==='d'?'EgIIAg%3D%3D':S.period==='w'?'EgIIAw%3D%3D':'CAI%3D'; }
 function painKw(ind){
-  if(ind==='쇼핑몰·공구 셀러') return '상세페이지 매출';
+  if(ind==='쇼핑몰·공구 셀러') return '상세페이지';
   if(ind==='일반 기업'||ind==='정책자금·B2B') return '홍보 영상';
-  return '홍보 매출';
+  return '홍보';
 }
 function queries(){
   const r = place($('region').value.trim() || S.region);
@@ -450,7 +450,7 @@ function queries(){
   const out = [];
   const local = (I.q ? I.q : (ind==='정책자금·B2B' ? '지원사업' : ind)) + ' ' + r;
   const bq = withKw(local);                       // 업종+지역+포함/제외 키워드
-  const ask = withExc(I.keys[0] + ' ' + painKw(ind)); // 고민글용: 업종 + 고민 단어
+  const ask = withKw(I.keys[0] + ' ' + painKw(ind)); // 고민글용: 업종 + 고민 단어 + 키워드
 
   if(S.ch.includes('네이버지도'))
     out.push({t:'네이버 지도 · 업종×지역', q:local, links:[
