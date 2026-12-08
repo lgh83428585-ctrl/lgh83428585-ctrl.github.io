@@ -949,7 +949,7 @@ function csv(){
   const lines = [head].concat(body).map(cols=>cols.map(v=>`"${String(v==null?'':v).replace(/"/g,'""')}"`).join(','));
   const blob = new Blob(['\ufeff'+lines.join('\n')],{type:'text/csv;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='스토리온_DB_'+new Date().toISOString().slice(0,10)+'.csv'; a.click();
+  a.download='스토리온_DB_'+fmtD(new Date())+'.csv'; a.click();
   toast('CSV로 저장했습니다');
 }
 
