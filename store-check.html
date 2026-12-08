@@ -878,7 +878,8 @@ footer{border-top:1px solid var(--line2);padding:34px 0 40px;margin-top:clamp(40
     var r = document.getElementById("check").getBoundingClientRect();
     var resOn = $("#result").classList.contains("on");
     var inCheck = r.top < window.innerHeight*0.7 && r.bottom > 120;
-    sticky.classList.toggle("hide", inCheck || resOn);
+    var atTop = window.pageYOffset < 480;
+    sticky.classList.toggle("hide", atTop || inCheck || resOn);
   }, {passive:true});
 
   showStep(0);
