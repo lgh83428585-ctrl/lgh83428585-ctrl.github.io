@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#071827">
+<title>세진막썰이회 · 진주 초전동 회 포장·예약</title>
+<meta name="description" content="진주 초전동 세진막썰이회. 손질해서 바로, 포장해 가도 그대로. 테이블 QR로 단골 도장 적립과 지인 소개 혜택까지.">
+<meta property="og:title" content="세진막썰이회 · 진주 초전동 회 포장·예약">
+<meta property="og:description" content="회 드시러 바다까지 멀리 가지 마세요. 진주 초전동 초북로 27.">
+<meta property="og:image" content="https://lgh83428585-ctrl.github.io/sejin-poster.jpg">
+<link rel="image_src" href="sejin-poster.jpg">
+<style>
+:root{
+  --navy:#0b2236; --deep:#061523; --blue:#1a6fa3; --blue-l:#4aa3d3;
+  --ice:#eaf5fb; --paper:#f6fafc; --card:#ffffff;
+  --ink:#0f2231; --ink2:#3b5566; --muted:#7d94a4;
+  --line:#dce9f1; --line2:#eef5f9;
+  --gold:#e8b158; --gold-d:#a97a20; --gold-l:#fdf3de;
+  --coral:#d9503a; --green:#2b8b68;
+  --shadow:0 8px 24px rgba(9,40,62,.09);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:#0a1a26; color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",Roboto,sans-serif;
+  font-size:15px; line-height:1.55; -webkit-text-size-adjust:100%; word-break:keep-all;
+  overflow-x:hidden;
+}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+
+.app{
+  max-width:480px; margin:0 auto; min-height:100vh; min-height:100dvh;
+  background:var(--paper); position:relative; overflow:hidden;
+  box-shadow:0 0 60px rgba(0,0,0,.5);
+}
+
+/* ── 시안 워터마크 (우측 상단 세로) ── */
+.wm{
+  position:fixed; top:64px; right:calc(50% - 240px + 7px); z-index:90;
+  writing-mode:vertical-rl; text-orientation:mixed;
+  font-size:11.5px; font-weight:800; letter-spacing:2.4px;
+  color:#ffe3b6; background:rgba(8,26,40,.72);
+  border:1px solid rgba(232,177,88,.7); border-radius:6px;
+  padding:9px 4px; pointer-events:none;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+  -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px);
+}
+@media (max-width:480px){ .wm{right:7px} }
+
+/* ── 상단 바 ── */
+.appbar{
+  position:sticky; top:0; z-index:60; display:flex; align-items:center; gap:10px;
+  padding:10px 14px; background:rgba(6,21,35,.9);
+  -webkit-backdrop-filter:blur(10px) saturate(1.2); backdrop-filter:blur(10px) saturate(1.2);
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+.mark{
+  width:36px; height:36px; border-radius:11px; flex:0 0 auto;
+  background:linear-gradient(150deg,#11537d,#0a2a44); color:#bfe4ff;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:inset 0 0 0 1px rgba(191,228,255,.25);
+}
+.nm{flex:1; min-width:0}
+.nm b{display:block; font-size:15px; font-weight:800; letter-spacing:-.3px; color:#f2f8fc; line-height:1.2}
+.nm span{display:block; font-size:10.5px; color:#8fb0c4; margin-top:2px; letter-spacing:.1px}
+.badge-sian{
+  flex:0 0 auto; font-size:9.5px; font-weight:800; letter-spacing:.6px;
+  color:#ffe0a8; border:1px solid rgba(232,177,88,.55); border-radius:999px;
+  padding:4px 7px; background:rgba(232,177,88,.12); white-space:nowrap;
+}
+.callbtn{
+  flex:0 0 auto; width:36px; height:36px; border-radius:11px;
+  background:linear-gradient(160deg,#2a90c6,#166a99); color:#fff;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 4px 12px rgba(22,106,153,.4);
+}
+.callbtn svg{width:17px;height:17px}
+
+/* ── 히어로 영상 ── */
+.hero{position:relative; height:min(84vh,720px); min-height:520px; background:var(--deep); overflow:hidden}
+.hero video{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  filter:saturate(1.04) contrast(1.02);
+}
+.hero .veil{
+  position:absolute; inset:0;
+  background:
+    linear-gradient(180deg, rgba(6,21,35,.62) 0%, rgba(6,21,35,.05) 26%, rgba(6,21,35,.12) 52%, rgba(6,21,35,.86) 88%, rgba(6,21,35,.96) 100%);
+}
+.heroInner{
+  position:absolute; left:0; right:0; bottom:0; padding:0 20px 22px; color:#fff;
+}
+.loc{
+  display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700;
+  letter-spacing:.3px; color:#cfe8f7; border:1px solid rgba(207,232,247,.4);
+  background:rgba(6,21,35,.42); border-radius:999px; padding:5px 10px; margin-bottom:12px;
+}
+.loc i{width:5px;height:5px;border-radius:50%;background:#7fd4ff;display:block}
+.hero h1{
+  margin:0; font-size:31px; line-height:1.28; font-weight:900; letter-spacing:-1.4px;
+  text-shadow:0 3px 18px rgba(0,0,0,.55);
+}
+.hero h1 em{font-style:normal; color:#ffd79a}
+.hero .sub{
+  margin:11px 0 0; font-size:13.5px; color:#d5e6f1; line-height:1.6;
+  text-shadow:0 2px 10px rgba(0,0,0,.6);
+}
+.heroBtns{display:flex; gap:9px; margin-top:16px}
+.btn-primary{
+  flex:1.25; display:flex; align-items:center; justify-content:center; gap:7px;
+  height:50px; border-radius:14px; font-size:15.5px; font-weight:800; letter-spacing:-.4px;
+  background:linear-gradient(160deg,#ffcf8a,#e8a94f); color:#3a2408;
+  box-shadow:0 10px 24px rgba(232,169,79,.32);
+}
+.btn-ghost{
+  flex:1; display:flex; align-items:center; justify-content:center; gap:6px;
+  height:50px; border-radius:14px; font-size:14.5px; font-weight:800; letter-spacing:-.3px;
+  color:#e9f5fc; border:1px solid rgba(233,245,252,.4); background:rgba(255,255,255,.07);
+}
+.btn-primary svg,.btn-ghost svg{width:17px;height:17px}
+.playhint{
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  width:60px; height:60px; border-radius:50%; display:none;
+  align-items:center; justify-content:center;
+  background:rgba(6,21,35,.55); border:1px solid rgba(255,255,255,.5); color:#fff;
+}
+.playhint.show{display:flex}
+
+/* ── 상태 띠 ── */
+.statusbar{
+  display:flex; background:#0e2c44; color:#dceef8; border-bottom:1px solid rgba(255,255,255,.07);
+}
+.sb{flex:1; padding:11px 6px 12px; text-align:center; position:relative}
+.sb + .sb{border-left:1px solid rgba(255,255,255,.08)}
+.sb b{display:block; font-size:12.5px; font-weight:800; letter-spacing:-.2px; color:#f3fafe}
+.sb span{display:block; font-size:9.5px; color:#86aec6; margin-top:3px; letter-spacing:.2px}
+.sb .dot{display:inline-block; width:6px; height:6px; border-radius:50%; background:#4ede9f; margin-right:4px; vertical-align:1px}
+.sb .dot.off{background:#f0a03c}
+
+/* ── 공통 ── */
+.sec{padding:22px 16px 4px}
+.sec:first-of-type{padding-top:18px}
+.eyebrow{
+  display:inline-flex; align-items:center; gap:6px; font-size:10.5px; font-weight:800;
+  letter-spacing:1.2px; color:#2585b8; text-transform:uppercase; margin-bottom:7px;
+}
+.eyebrow i{width:14px; height:2px; background:#2585b8; display:block; border-radius:2px}
+.sec h2{margin:0; font-size:21px; font-weight:900; letter-spacing:-1px; line-height:1.35}
+.sec .lead{margin:8px 0 0; font-size:13px; color:var(--ink2); line-height:1.65}
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:18px;
+  margin:12px 16px 0; padding:16px 15px 17px; box-shadow:var(--shadow);
+}
+.card h3{margin:0; font-size:15.5px; font-weight:900; letter-spacing:-.4px; display:flex; align-items:center; gap:7px}
+.card h3 .ico{
+  width:24px;height:24px;border-radius:8px;background:var(--ice);color:#1a6fa3;
+  display:flex;align-items:center;justify-content:center;flex:0 0 auto;
+}
+.card h3 .ico svg{width:14px;height:14px}
+.card p{margin:8px 0 0; font-size:12.5px; color:var(--ink2); line-height:1.62}
+.tiny{font-size:11px; color:var(--muted); line-height:1.55}
+.note-line{
+  margin-top:11px; padding:9px 11px; border-radius:11px; background:#f2f8fc;
+  border:1px solid #e2eef6; font-size:11.5px; color:#41637a; line-height:1.55;
+}
+
+/* ── 도장판 ── */
+.stampwrap{margin-top:13px; display:flex; align-items:center; gap:12px}
+.qrbox{
+  flex:0 0 auto; width:86px; text-align:center;
+}
+.qrbox img{width:86px;height:86px;border-radius:10px;border:1px solid var(--line);background:#fff}
+.qrbox span{display:block;margin-top:5px;font-size:9px;color:var(--muted);letter-spacing:.2px}
+.stamphead{flex:1; min-width:0}
+.stamphead b{display:block; font-size:13px; font-weight:900; letter-spacing:-.3px}
+.stamphead p{margin:4px 0 0; font-size:11.5px; color:var(--muted); line-height:1.5}
+.grid{display:grid; grid-template-columns:repeat(5,1fr); gap:9px 8px; margin:14px 0 3px}
+.slot{
+  position:relative; aspect-ratio:1/1; border-radius:50%;
+  border:1.5px dashed #c3d8e5; background:#f8fcfe;
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  color:#a8c2d2; font-size:11px; font-weight:800;
+  transition:background .18s,border-color .18s,transform .18s;
+}
+.slot .num{opacity:.7; font-variant-numeric:tabular-nums}
+.slot.on{
+  border:1.5px solid rgba(255,255,255,.9); background:var(--coral); color:#fff6f2;
+  transform:rotate(var(--rot,-4deg));
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.28), 0 3px 8px rgba(150,50,30,.22);
+}
+.slot.on.bonus{background:#b8862a; box-shadow:inset 0 0 0 2px rgba(255,255,255,.3),0 3px 10px rgba(120,85,20,.28)}
+.slot.on svg{width:18px;height:18px}
+.slot.next{border-color:#e8b158; background:#fffdf6; box-shadow:0 0 0 4px rgba(232,177,88,.14)}
+.slot.pop{animation:pop .6s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes pop{0%{transform:scale(2.2) rotate(-18deg);opacity:0}55%{transform:scale(.94) rotate(var(--rot,-4deg));opacity:1}100%{transform:scale(1) rotate(var(--rot,-4deg))}}
+.rewards{display:flex; gap:8px; margin-top:12px}
+.rw{
+  flex:1; min-width:0; display:flex; align-items:center; gap:7px;
+  border:1px solid var(--line2); background:#f8fcfe; border-radius:11px; padding:9px;
+  font-size:11px; color:var(--muted); line-height:1.4;
+}
+.rw i{
+  flex:0 0 auto; width:18px; height:18px; border-radius:50%; border:1.4px solid #c6dbe8;
+  display:flex; align-items:center; justify-content:center; font-style:normal;
+  font-size:9px; color:#a8c2d2; font-weight:800;
+}
+.rw b{display:block; font-size:11.5px; color:var(--ink2); font-weight:800}
+.rw.done{background:#eef8f2; border-color:#d6ecdd}
+.rw.done i{background:var(--green); border-color:var(--green); color:#fff}
+.rw.done b{color:#1f7154}
+.stampBtn{
+  width:100%; margin-top:13px; border-radius:13px; padding:14px;
+  background:linear-gradient(160deg,#135f8c,#0a3a5b); color:#d9f0ff;
+  font-size:14.5px; font-weight:800; letter-spacing:-.3px;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  box-shadow:0 8px 18px rgba(10,58,91,.26); transition:transform .12s;
+}
+.stampBtn:active{transform:scale(.985)}
+.stampBtn svg{width:17px;height:17px}
+.stampBtn.gold{background:linear-gradient(160deg,#f0c075,#d99f43); color:#3c2609; box-shadow:0 8px 18px rgba(217,159,67,.3)}
+.minirow{display:flex; align-items:center; justify-content:space-between; margin-top:10px}
+.minirow .tiny{max-width:70%}
+.linkbtn{font-size:11px; color:var(--muted); text-decoration:underline; text-underline-offset:2px}
+
+/* ── 소개 코드 ── */
+.codebox{
+  margin-top:12px; display:flex; align-items:center; gap:9px;
+  border:1.5px dashed #b9d5e6; border-radius:13px; padding:12px 13px; background:#f7fcff;
+}
+.codebox .cd{flex:1; min-width:0}
+.codebox .cd span{display:block; font-size:9.5px; letter-spacing:.8px; color:var(--muted); font-weight:800}
+.codebox .cd b{display:block; font-size:19px; letter-spacing:1.2px; color:#0d4a6e; margin-top:2px; font-variant-numeric:tabular-nums}
+.copybtn{
+  flex:0 0 auto; height:38px; padding:0 14px; border-radius:10px; font-size:12.5px; font-weight:800;
+  background:#0e2c44; color:#dff1fb;
+}
+.steps{margin:13px 0 0; padding:0; list-style:none; counter-reset:s}
+.steps li{
+  counter-increment:s; position:relative; padding-left:29px; margin-bottom:9px;
+  font-size:12.5px; color:var(--ink2); line-height:1.55;
+}
+.steps li:last-child{margin-bottom:0}
+.steps li::before{
+  content:counter(s); position:absolute; left:0; top:1px; width:19px; height:19px; border-radius:50%;
+  background:#e7f3fa; color:#1a6fa3; font-size:10.5px; font-weight:900;
+  display:flex; align-items:center; justify-content:center;
+}
+.steps b{color:var(--ink); font-weight:800}
+
+/* ── 리뷰 ── */
+.reviewcard{
+  margin:12px 16px 0; border-radius:18px; padding:16px 15px;
+  background:linear-gradient(150deg,#0d3a58,#08202f); color:#eaf6ff;
+  box-shadow:0 10px 26px rgba(8,32,47,.3); position:relative; overflow:hidden;
+}
+.reviewcard::after{
+  content:""; position:absolute; right:-40px; top:-40px; width:140px; height:140px;
+  background:radial-gradient(circle, rgba(232,177,88,.22), transparent 68%);
+}
+.reviewcard h3{font-size:15.5px; font-weight:900; letter-spacing:-.4px; margin:0; display:flex; align-items:center; gap:7px}
+.reviewcard h3 .star{color:#ffcf7a}
+.reviewcard p{margin:8px 0 0; font-size:12.5px; color:#bcd8ea; line-height:1.6}
+.reviewcard .rbtn{
+  margin-top:13px; display:flex; align-items:center; justify-content:center; gap:7px;
+  height:46px; border-radius:12px; background:#03c75a; color:#fff;
+  font-size:14.5px; font-weight:900; letter-spacing:-.3px;
+}
+.reviewcard .rbtn svg{width:16px;height:16px}
+
+/* ── 메뉴 ── */
+.menu{margin-top:12px; border-top:1px solid var(--line2)}
+.mrow{display:flex; align-items:center; gap:8px; padding:10px 0; border-bottom:1px solid var(--line2); font-size:13.5px}
+.mrow b{font-weight:800; min-width:76px; color:var(--ink)}
+.mrow .sz{flex:1; display:flex; gap:6px; justify-content:flex-end; font-variant-numeric:tabular-nums}
+.mrow .sz span{font-size:12px; color:var(--ink2); background:#f4fafd; border:1px solid var(--line2); border-radius:7px; padding:3px 7px; min-width:44px; text-align:right}
+.mrow .sz span i{font-style:normal; color:var(--muted); font-size:9.5px; margin-right:2px}
+
+/* ── 오시는 길 ── */
+.mapcard{margin-top:12px; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#eaf5fb}
+.mapcard svg{width:100%; height:auto; display:block}
+.addr{
+  margin-top:12px; display:flex; align-items:flex-start; gap:9px;
+  font-size:13px; color:var(--ink); line-height:1.55; font-weight:700;
+}
+.addr svg{width:16px;height:16px;flex:0 0 auto;margin-top:2px;color:#1a6fa3}
+.addr small{display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:3px}
+.route{margin:13px 0 0; padding:0; list-style:none}
+.route li{position:relative; padding:0 0 12px 22px; font-size:12.5px; color:var(--ink2); line-height:1.58}
+.route li:last-child{padding-bottom:0}
+.route li::before{
+  content:""; position:absolute; left:3px; top:6px; width:7px; height:7px; border-radius:50%;
+  background:#1a6fa3; box-shadow:0 0 0 3px rgba(26,111,163,.12);
+}
+.route li::after{content:""; position:absolute; left:6px; top:16px; bottom:2px; width:1px; background:#d6e7f1}
+.route li:last-child::after{display:none}
+.route b{color:var(--ink); font-weight:800}
+.mapbtns{display:flex; gap:8px; margin-top:14px}
+.mapbtns a{
+  flex:1; height:44px; border-radius:12px; display:flex; align-items:center; justify-content:center; gap:6px;
+  font-size:13px; font-weight:800; border:1px solid var(--line); background:#fff; color:#17435f;
+}
+.mapbtns a.naver{background:#03c75a; color:#fff; border-color:#03c75a}
+.mapbtns a.kakao{background:#fee500; color:#3b1e1e; border-color:#fee500}
+.mapbtns svg{width:15px;height:15px}
+
+/* ── 갤러리 ── */
+.gal{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:12px}
+.gal figure{margin:0; position:relative; border-radius:12px; overflow:hidden; background:#dceef7}
+.gal img{width:100%; height:118px; object-fit:cover}
+.gal figcaption{
+  position:absolute; left:0; bottom:0; right:0; padding:16px 8px 6px;
+  font-size:10px; color:#fff; font-weight:700; letter-spacing:.2px;
+  background:linear-gradient(180deg,transparent,rgba(6,21,35,.78));
+}
+.gal .wide{grid-column:1 / -1}
+.gal .wide img{height:160px}
+
+/* ── 예약 시트 ── */
+.sheetwrap{position:fixed; inset:0; z-index:120; display:none}
+.sheetwrap.show{display:block}
+.sheetwrap .dim{position:absolute; inset:0; background:rgba(4,14,22,.62); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
+.sheet{
+  position:absolute; left:0; right:0; bottom:0; max-width:480px; margin:0 auto;
+  background:#fff; border-radius:20px 20px 0 0; padding:18px 17px calc(18px + env(safe-area-inset-bottom));
+  transform:translateY(100%); transition:transform .26s cubic-bezier(.2,.9,.2,1);
+  box-shadow:0 -12px 40px rgba(0,0,0,.3);
+}
+.sheetwrap.show .sheet{transform:translateY(0)}
+.sheet .handle{width:40px;height:4px;border-radius:2px;background:#dbe8f0;margin:0 auto 14px}
+.sheet h4{margin:0 0 3px; font-size:16.5px; font-weight:900; letter-spacing:-.5px}
+.sheet .sub2{margin:0 0 13px; font-size:11.5px; color:var(--muted)}
+.chips{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:5px}
+.chip{
+  padding:9px 12px; border-radius:10px; border:1px solid var(--line); background:#f8fcfe;
+  font-size:12.5px; font-weight:700; color:var(--ink2);
+}
+.chip.on{background:#0e2c44; color:#e8f5ff; border-color:#0e2c44}
+.fieldlab{font-size:11px; font-weight:800; letter-spacing:.3px; color:var(--muted); margin:12px 0 6px; display:block}
+.sheet .go{
+  width:100%; margin-top:16px; height:50px; border-radius:13px;
+  background:linear-gradient(160deg,#ffcf8a,#e8a94f); color:#3a2408;
+  font-size:15px; font-weight:900; letter-spacing:-.3px;
+}
+.sheet .done{
+  margin-top:14px; padding:13px; border-radius:12px; background:#f0f8f4; border:1px solid #cfe8da;
+  font-size:12.5px; color:#1f7154; line-height:1.6; display:none;
+}
+.sheet .done.show{display:block}
+.sheet .done b{display:block; font-size:13px; margin-bottom:3px}
+
+/* ── 하단 ── */
+.foot{
+  margin:24px 16px 0; padding:20px 16px 26px; border-radius:18px 18px 0 0;
+  background:#081d2d; color:#a9c6d8; text-align:center;
+}
+.foot .owner{
+  font-size:12.5px; font-weight:800; color:#e7f4fc; line-height:1.6; letter-spacing:-.2px;
+}
+.foot .owner em{font-style:normal; color:#ffd79a}
+.foot .fu{margin-top:9px; font-size:10.5px; color:#6f93a9; line-height:1.6}
+.foot .sian{
+  display:inline-flex; align-items:center; gap:6px; margin-top:13px;
+  font-size:10px; font-weight:800; letter-spacing:1.4px; color:#ffdca8;
+  border:1px solid rgba(232,177,88,.4); border-radius:999px; padding:5px 10px;
+}
+.toast{
+  position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); z-index:200;
+  background:rgba(8,29,45,.95); color:#eaf6ff; font-size:12.5px; font-weight:700;
+  padding:11px 16px; border-radius:12px; opacity:0; pointer-events:none;
+  transition:opacity .2s, transform .2s; border:1px solid rgba(255,255,255,.12);
+}
+.toast.show{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="wm" aria-hidden="true">스토리온 시안</div>
+
+  <header class="appbar">
+    <div class="mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 6-4.5 9 0s6 4.5 9 0"/><path d="M3 17c3-4.5 6-4.5 9 0s6 4.5 9 0"/><circle cx="17.5" cy="7.5" r="1.2"/></svg>
+    </div>
+    <div class="nm">
+      <b>세진막썰이회</b>
+      <span>진주 초전동 · 회 손질 · 포장</span>
+    </div>
+    <span class="badge-sian">스토리온 시안</span>
+    <a class="callbtn" href="tel:0557581207" aria-label="전화 걸기">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+    </a>
+  </header>
+
+  <section class="hero">
+    <video id="hero" src="sejin-hero.mp4" poster="sejin-poster.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
+    <div class="veil"></div>
+    <button class="playhint" id="playhint" aria-label="영상 재생">
+      <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+    <div class="heroInner">
+      <div class="loc"><i></i>진주 초전동 · 초북로 27</div>
+      <h1>회 드시러<br>바다까지<br><em>멀리 가지 마세요</em></h1>
+      <p class="sub">손질해서 바로 드리는 집.<br>포장해 가도 그대로, 집에서 바다 한 상 차립니다.</p>
+      <div class="heroBtns">
+        <a class="btn-primary" href="tel:0557581207">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>
+          전화로 예약
+        </a>
+        <button class="btn-ghost" id="openBook">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2.5"/><path d="M8 2.5v3M16 2.5v3M3 9.5h18"/></svg>
+          포장 예약
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="statusbar">
+    <div class="sb"><b><span class="dot" id="openDot"></span><span id="openText">영업 중</span></b><span id="hoursText">11:00 – 22:00</span></div>
+    <div class="sb"><b>055-758-1207</b><span>전화 주문</span></div>
+    <div class="sb"><b>초북로 27</b><span>초전동 1층</span></div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow"><i></i>단골 적립</div>
+    <h2>테이블 QR 한 장으로<br>단골도, 소개도, 리뷰도</h2>
+    <p class="lead">매장 테이블에 QR 한 장. 찍으면 이 화면이 손님 폰에 열리고, 도장이 하나씩 쌓입니다.</p>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4z"/><path d="M14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z"/></svg></span>방문 도장 10칸</h3>
+    <div class="stampwrap">
+      <div class="qrbox">
+        <img src="sejin-qr.png" alt="매장 테이블 QR" width="86" height="86">
+        <span>테이블 QR 예시</span>
+      </div>
+      <div class="stamphead">
+        <b>한 번 올 때마다 도장 1개</b>
+        <p>5번째엔 서비스 한 접시,<br>10번째엔 모듬회 할인까지.</p>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="rewards">
+      <div class="rw" id="rw5"><i>5</i><span><b>서비스 한 접시</b>해산물 또는 음료</span></div>
+      <div class="rw" id="rw10"><i>10</i><span><b>모듬회 할인</b>10번째 방문</span></div>
+    </div>
+    <button class="stampBtn" id="stampBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 20h16"/></svg>
+      도장 찍어 보기
+    </button>
+    <div class="minirow">
+      <span class="tiny">손님 폰에 저장되는 화면입니다.</span>
+      <button class="linkbtn" id="resetBtn">처음부터</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.4 3.3-5.4 6.5-5.4s5.9 2 6.5 5.4"/><path d="M17 8.5h5M19.5 6v5"/></svg></span>지인 소개하면 둘 다 이득</h3>
+    <p>내 코드를 알려주고, 지인이 첫 주문 때 코드를 말하면 두 분 모두 도장 1개씩 쌓입니다.</p>
+    <div class="codebox">
+      <div class="cd"><span>내 소개 코드</span><b id="refCode">SEJIN-27</b></div>
+      <button class="copybtn" id="copyBtn">복사</button>
+    </div>
+    <ol class="steps">
+      <li>지인에게 <b>내 코드</b>를 보내주세요.</li>
+      <li>지인이 <b>첫 주문</b>할 때 코드를 말합니다.</li>
+      <li>확인 후 <b>두 분 모두 도장 1개</b>가 쌓입니다.</li>
+    </ol>
+    <div class="note-line">소개는 한 달에 5명까지 적립됩니다. 매장에서 확인 후 도장을 올려드립니다.</div>
+  </div>
+
+  <div class="reviewcard">
+    <h3><span class="star">★</span>네이버 리뷰 한 줄이면 도장 1개</h3>
+    <p>다녀가신 날, 사진 한 장과 한 줄만 남겨주세요. 확인 후 도장을 하나 더 올려드립니다.</p>
+    <a class="rbtn" href="https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EC%A7%84%EC%A3%BC%EC%8B%9C%20%EC%B4%88%EB%B6%81%EB%A1%9C%2027" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      네이버 지도에서 리뷰 쓰기
+    </a>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow"><i></i>오늘의 회</div>
+    <h2>그날 들어온 회만<br>그 자리에서 손질합니다</h2>
+  </div>
+
+  <div class="card">
+    <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c3-4.5 6-4.5 9 0s6 4.5 9 0"/><path d="M3 17c3-4.5 6-4.5 9 0s6 4.5 9 0"/></svg></span>회 접시 (소 · 중 · 대)</h3>
+    <div class="menu">
+      <div class="mrow"><b>실속 광어회</b><div class="sz"><span>38</span><span>58</span><span>78</span></div></div>
+      <div class="mrow"><b>우럭</b><div class="sz"><span>38</span><span>58</span><span>78</span></div></div>
+      <div class="mrow"><b>숭어</b><div class="sz"><span>38</span><span>58</span><span>78</span></div></div>
+      <div class="mrow"><b>참돔</b><div class="sz"><span>43</span><span>63</span><span>83</span></div></div>
+      <div class="mrow"><b>줄돔</b><div class="sz"><span>45</span><span>65</span><span>85</span></div></div>
+      <div class="mrow"><b>강담돔</b><div class="sz"><span>45</span><span>65</span><span>85</span></div></div>
+    </div>
+    <p class="tiny" style="margin-top:10px">매장 게시판 기준, 천 원 단위입니다. 그날 들어온 회에 따라 달라질 수 있어요.</p>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow"><i></i>오시는 길</div>
+    <h2>아파트 숲 사이, 초북로 한 골목</h2>
+  </div>
+
+  <div class="card">
+    <div class="addr">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      <div>경상남도 진주시 초북로 27, 1층
+        <small>초전동 · 파란 어닝과 수조가 있는 매장</small>
+      </div>
+    </div>
+
+    <div class="mapcard">
+      <svg viewBox="0 0 360 190" role="img" aria-label="세진막썰이회 약도">
+        <rect width="360" height="190" fill="#eaf5fb"/>
+        <g fill="#dcedf6">
+          <rect x="12" y="16" width="70" height="46" rx="5"/>
+          <rect x="12" y="72" width="70" height="44" rx="5"/>
+          <rect x="12" y="126" width="70" height="48" rx="5"/>
+          <rect x="272" y="16" width="76" height="46" rx="5"/>
+          <rect x="272" y="72" width="76" height="44" rx="5"/>
+          <rect x="272" y="126" width="76" height="48" rx="5"/>
+          <rect x="104" y="16" width="60" height="40" rx="5"/>
+          <rect x="196" y="134" width="60" height="40" rx="5"/>
+        </g>
+        <text x="47" y="43" font-size="8.5" fill="#7ba3b9" text-anchor="middle">아파트</text>
+        <text x="134" y="40" font-size="8.5" fill="#7ba3b9" text-anchor="middle">초전초</text>
+        <text x="310" y="43" font-size="8.5" fill="#7ba3b9" text-anchor="middle">아파트</text>
+        <text x="226" y="158" font-size="8.5" fill="#7ba3b9" text-anchor="middle">초전아름공원</text>
+        <rect x="0" y="82" width="360" height="26" fill="#cfe4f0"/>
+        <line x1="0" y1="95" x2="360" y2="95" stroke="#fff" stroke-width="2" stroke-dasharray="10 12"/>
+        <text x="30" y="78" font-size="10" fill="#4d7f99" font-weight="700">초 북 로</text>
+        <g>
+          <circle cx="120" cy="95" r="5" fill="#fff" stroke="#1a6fa3" stroke-width="2"/>
+          <text x="120" y="116" font-size="8" fill="#4d7f99" text-anchor="middle">초전푸르지오</text>
+        </g>
+        <g>
+          <circle cx="300" cy="95" r="5" fill="#fff" stroke="#1a6fa3" stroke-width="2"/>
+          <text x="300" y="116" font-size="8" fill="#4d7f99" text-anchor="middle">초북사거리</text>
+        </g>
+        <g>
+          <path d="M214 95 L226 74 L238 95 Z" fill="#d9503a"/>
+          <circle cx="226" cy="76" r="11" fill="#d9503a" opacity=".14"/>
+          <text x="226" y="66" font-size="11" fill="#b53c28" font-weight="800" text-anchor="middle">세진막썰이회</text>
+          <text x="226" y="46" font-size="8" fill="#8a6a5e" text-anchor="middle">초북로 27 · 1층</text>
+        </g>
+        <path d="M226 95 L226 108" stroke="#d9503a" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <circle cx="226" cy="95" r="3.5" fill="#d9503a"/>
+      </svg>
+    </div>
+
+    <ul class="route">
+      <li><b>동네 풍경</b> — 초장택지지구 한가운데, 아파트 단지 사이 큰길 초북로에서 골목으로 한 걸음. 초전초·장재초와 초전아름공원·장재공원이 가까워 저녁 산책길에 들르기 좋습니다.</li>
+      <li><b>버스</b> — 초전푸르지오·초북사거리 정류장에서 도보 약 10분(600m). 10·30·150·250·260·270·550번대 등 진주 시내 노선이 지납니다.</li>
+      <li><b>차</b> — 대신로에서 초북로로 진입. 진주고속버스터미널 약 14분(5.9km), 진주역 약 20분(8.0km).</li>
+      <li><b>매장 앞</b> — 수조가 있어 골목이 좁습니다. 큰길에 잠시 세우고 걸어 들어오시면 됩니다.</li>
+    </ul>
+
+    <div class="mapbtns">
+      <a class="naver" href="https://map.naver.com/p/search/%EA%B2%BD%EB%82%A8%20%EC%A7%84%EC%A3%BC%EC%8B%9C%20%EC%B4%88%EB%B6%81%EB%A1%9C%2027" target="_blank" rel="noopener">네이버 지도</a>
+      <a class="kakao" href="https://map.kakao.com/?q=%EC%84%B8%EC%A7%84%EB%A7%89%EC%8D%B0%EC%9D%B4%ED%9A%8C" target="_blank" rel="noopener">카카오맵</a>
+      <a href="tel:0557581207">전화</a>
+    </div>
+  </div>
+
+  <div class="sec">
+    <div class="eyebrow"><i></i>매장 풍경</div>
+  </div>
+  <div class="card" style="padding:14px 14px 15px">
+    <div class="gal">
+      <figure class="wide"><img src="sejin-shop.jpg" alt="세진막썰이회 매장 앞" loading="lazy"><figcaption>초북로 27, 파란 어닝이 보이는 매장</figcaption></figure>
+      <figure><img src="sejin-dish1.jpg" alt="오늘의 회" loading="lazy"><figcaption>그날 들어온 회</figcaption></figure>
+      <figure><img src="sejin-dish2.jpg" alt="모듬회" loading="lazy"><figcaption>모듬회 한 접시</figcaption></figure>
+      <figure><img src="sejin-pack.jpg" alt="포장 봉투" loading="lazy"><figcaption>포장해 가도 그대로</figcaption></figure>
+      <figure><img src="sejin-door.jpg" alt="매장 입구" loading="lazy"><figcaption>문 열고 들어오세요</figcaption></figure>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="owner">사장님 전용 시안입니다. <em>태블릿·월 약정 없이 그대로 매장 QR로 쓰실 수 있어요.</em></div>
+    <div class="fu">세진막썰이회 · 경상남도 진주시 초북로 27, 1층 · 055-758-1207<br>영업시간은 사정에 따라 변동, 월요일 휴무</div>
+    <div class="sian">스토리온 시안</div>
+  </footer>
+</div>
+
+<div class="sheetwrap" id="sheet">
+  <div class="dim" id="dim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="포장 예약">
+    <div class="handle"></div>
+    <h4>포장 예약</h4>
+    <p class="sub2">손질 시간이 있어 30분 뒤부터 픽업이 가능합니다.</p>
+    <span class="fieldlab">픽업 시간</span>
+    <div class="chips" id="timeChips">
+      <button class="chip on" data-t="30분 뒤">30분 뒤</button>
+      <button class="chip" data-t="1시간 뒤">1시간 뒤</button>
+      <button class="chip" data-t="2시간 뒤">2시간 뒤</button>
+      <button class="chip" data-t="전화로 정할게요">전화로</button>
+    </div>
+    <span class="fieldlab">메뉴</span>
+    <div class="chips" id="menuChips">
+      <button class="chip on" data-m="실속 광어회 중">실속 광어회</button>
+      <button class="chip" data-m="우럭 중">우럭</button>
+      <button class="chip" data-m="숭어 중">숭어</button>
+      <button class="chip" data-m="참돔 중">참돔</button>
+      <button class="chip" data-m="모듬회">모듬회</button>
+    </div>
+    <button class="go" id="goBtn">이대로 예약 요청</button>
+    <div class="done" id="doneBox">
+      <b>예약 요청 화면입니다 (시안)</b>
+      실제 매장에서는 이 내용이 사장님 폰으로 바로 전송됩니다. 지금은 시안이라 전화 055-758-1207로 확인해 주세요.
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var KEY='sejin_stamps_v1';
+  var TOTAL=10;
+
+  /* ── 오늘 영업 상태 ── */
+  function status(){
+    var d=new Date();
+    var day=d.getDay(); // 0 sun ... 1 mon
+    var h=d.getHours(), m=d.getMinutes();
+    var open=document.getElementById('openText');
+    var dot=document.getElementById('openDot');
+    var hours=document.getElementById('hoursText');
+    if(day===1){ open.textContent='오늘 휴무'; dot.className='dot off'; hours.textContent='월요일 정기 휴무'; return; }
+    var now=h*60+m, s=11*60, e=22*60;
+    if(now>=s && now<e){ open.textContent='영업 중'; dot.className='dot'; hours.textContent='오늘 22:00까지'; }
+    else { open.textContent='영업 준비'; dot.className='dot off'; hours.textContent='11:00 – 22:00'; }
+  }
+  status();
+
+  /* ── 영상 자동재생 실패 시 재생 버튼 ── */
+  var v=document.getElementById('hero'), ph=document.getElementById('playhint');
+  function checkPlay(){
+    var p=v.play();
+    if(p && p.catch){ p.catch(function(){ ph.classList.add('show'); }); }
+    setTimeout(function(){ if(v.paused) ph.classList.add('show'); },900);
+  }
+  checkPlay();
+  ph.addEventListener('click',function(){ v.play(); ph.classList.remove('show'); });
+  v.addEventListener('playing',function(){ ph.classList.remove('show'); });
+
+  /* ── 도장판 ── */
+  var count=parseInt(localStorage.getItem(KEY)||'0',10);
+  if(isNaN(count)||count<0) count=0;
+  if(count>TOTAL) count=TOTAL;
+  var grid=document.getElementById('grid');
+  var stampSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>';
+  function draw(){
+    grid.innerHTML='';
+    for(var i=1;i<=TOTAL;i++){
+      var el=document.createElement('div');
+      el.className='slot';
+      el.style.setProperty('--rot',((i*7)%13-6)+'deg');
+      if(i<=count){ el.classList.add('on'); if(i===5||i===10) el.classList.add('bonus'); el.innerHTML=stampSvg; }
+      else { if(i===count+1) el.classList.add('next'); el.innerHTML='<span class="num">'+i+'</span>'; }
+      grid.appendChild(el);
+    }
+    document.getElementById('rw5').classList.toggle('done',count>=5);
+    document.getElementById('rw10').classList.toggle('done',count>=10);
+    var btn=document.getElementById('stampBtn');
+    btn.classList.toggle('gold',count>=TOTAL);
+    btn.style.opacity=(count>=TOTAL)?'.75':'1';
+  }
+  draw();
+  document.getElementById('stampBtn').addEventListener('click',function(){
+    if(count>=TOTAL){ toast('도장 10개를 다 모았습니다. 매장에서 모듬회 할인 받으세요.'); return; }
+    count++; localStorage.setItem(KEY,String(count));
+    draw();
+    var el=grid.children[count-1];
+    if(el){ el.classList.add('pop'); }
+    if(count===5) toast('5개 모았습니다. 다음 방문 때 서비스 한 접시!');
+    else if(count===10) toast('10개 완성! 모듬회 할인 준비됐습니다.');
+    else toast('도장 '+count+'개 / '+TOTAL+'개');
+  });
+  document.getElementById('resetBtn').addEventListener('click',function(){
+    count=0; localStorage.setItem(KEY,'0'); draw(); toast('도장판을 새로 시작합니다.');
+  });
+
+  /* ── 소개 코드 복사 ── */
+  document.getElementById('copyBtn').addEventListener('click',function(){
+    var code=document.getElementById('refCode').textContent.trim();
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(code).then(function(){toast('소개 코드를 복사했습니다.');},function(){toast('코드: '+code);});
+    } else { toast('코드: '+code); }
+  });
+
+  /* ── 예약 시트 ── */
+  var sheet=document.getElementById('sheet');
+  function openSheet(){ sheet.classList.add('show'); document.body.style.overflow='hidden'; }
+  function closeSheet(){ sheet.classList.remove('show'); document.body.style.overflow=''; }
+  document.getElementById('openBook').addEventListener('click',openSheet);
+  document.getElementById('dim').addEventListener('click',closeSheet);
+  function chips(id){
+    var box=document.getElementById(id);
+    box.addEventListener('click',function(e){
+      var b=e.target.closest('.chip'); if(!b) return;
+      Array.prototype.forEach.call(box.querySelectorAll('.chip'),function(c){c.classList.remove('on');});
+      b.classList.add('on');
+      document.getElementById('doneBox').classList.remove('show');
+    });
+  }
+  chips('timeChips'); chips('menuChips');
+  document.getElementById('goBtn').addEventListener('click',function(){
+    var t=document.querySelector('#timeChips .chip.on').getAttribute('data-t');
+    var mn=document.querySelector('#menuChips .chip.on').getAttribute('data-m');
+    document.getElementById('doneBox').innerHTML='<b>예약 요청 화면입니다 (시안)</b>'+mn+' · 픽업 '+t+'<br>실제 매장에서는 이 내용이 사장님 폰으로 바로 전송됩니다. 지금은 시안이라 전화 055-758-1207로 확인해 주세요.';
+    document.getElementById('doneBox').classList.add('show');
+  });
+
+  /* ── 토스트 ── */
+  var tEl=document.getElementById('toast'), tTimer=null;
+  function toast(msg){
+    tEl.textContent=msg; tEl.classList.add('show');
+    clearTimeout(tTimer); tTimer=setTimeout(function(){tEl.classList.remove('show');},2200);
+  }
+})();
+</script>
+</body>
+</html>
