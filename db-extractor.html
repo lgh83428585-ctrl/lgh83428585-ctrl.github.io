@@ -778,7 +778,7 @@ function renderDB(){
     const passed = r.dt ? diffD(r.dt, todayISO()) : null;
     return `<tr data-id="${r.id}">
       <td class="nm">${esc(r.name)}${r.ch&&r.ch!=='전화'?`<div class="gap">${esc(r.ch)}</div>`:''}</td>
-      <td class="dt">${r.dt?esc(r.dt):'<span class="gap">미확인</span>'}${isNew?'<span class="nd">NEW</span>':(passed!=null&&passed>=0?`<span class="gap"> D+${passed}</span>`:'')}</td>
+      <td class="dt" title="어 탭하면 날짜 입력" style="cursor:pointer">${r.dt?esc(r.dt):'<span class="gap">미확인 +</span>'}${isNew?'<span class="nd">NEW</span>':(passed!=null&&passed>=0?`<span class="gap"> D+${passed}</span>`:'')}</td>
       <td class="ct">${r.tel?`<a class="tel" href="${telHref(r.tel)}">${esc(r.tel)}</a>`:'<span class="gap">-</span>'}
         ${r.addr?`<div class="gap">${esc(r.addr).slice(0,26)}</div>`:''}</td>
       <td class="gp">${esc(r.gap)}</td>
@@ -796,7 +796,19 @@ function renderDB(){
 }
 
 $('db').addEventListener('click', e=>{
-  const b = e.target.closest('button[data-act]'); if(!b) return;
+  const b = e.target.closest('button[data-act]');
+  const cell = e.target.closest('td.dt');
+  if(!b && cell){
+    const tr = cell.closest('tr'); const row = S.rows.find(r=>r.id===tr.dataset.id);
+    if(!row) return;
+    const v = prompt('등록·인허가일 (YYYY-MM-DD · 모르면 비우고 확인)', row.dt||'');
+    if(v===null) return;
+    const m = v.trim().match(/^(\d{4})[-.\/]?(\d{2})[-.\/]?(\d{2})$/);
+    row.dt = m ? `${m[1]}-${m[2]}-${m[3]}` : '';
+    save(); renderDB(); toast(row.dt ? '등록일 '+row.dt+' 저장' : '등록일 비움');
+    return;
+  }
+  if(!b) return;
   const id = b.dataset.id;
   if(b.dataset.act==='del'){ S.rows = S.rows.filter(r=>r.id!==id); S.queue = S.queue.filter(q=>q.id!==id); save(); renderDB(); renderDmOptions(); renderQueue(); }
   if(b.dataset.act==='dm'){ $('dmTo').value = id; genDm(); $('dmBox').scrollIntoView({behavior:'smooth',block:'center'}); }
