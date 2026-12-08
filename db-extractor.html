@@ -77,6 +77,20 @@ td .tel{color:var(--gold);text-decoration:none}
 .sc{font-weight:800;font-size:13px}
 .sc.a{color:var(--green)} .sc.b{color:var(--gold)} .sc.c{color:var(--red)}
 .empty{padding:18px;text-align:center;color:var(--mut);font-size:13px}
+@media (max-width:620px){
+  .tblwrap{border:0;overflow:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:grid;grid-template-columns:1fr auto;gap:2px 8px;padding:11px 2px;border-bottom:1px solid rgba(169,182,198,.16)}
+  tbody td{display:block;border:0;padding:0}
+  td.nm{grid-column:1;font-size:15.5px}
+  td:nth-child(2){grid-column:1}
+  td:nth-child(3){grid-column:1/-1;font-size:11.5px;color:#8C99AA}
+  td:nth-child(4){grid-column:2;grid-row:1;text-align:right;align-self:center}
+  td:nth-child(5){grid-column:1/-1;margin-top:6px;display:flex;gap:6px}
+  td:nth-child(5) .btn{flex:1}
+}
 .dmout{background:#0A1622;border:1px dashed rgba(212,175,55,.4);border-radius:12px;padding:12px;
   font-size:14px;white-space:pre-wrap;line-height:1.65;min-height:120px}
 .queue{margin-top:8px}
