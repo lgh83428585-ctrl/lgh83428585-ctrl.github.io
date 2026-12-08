@@ -286,7 +286,7 @@ footer b{color:var(--sub); letter-spacing:.24em; font-size:10.5px}
     <h3 id="gateT">이 영상 <em>보셨나요?</em></h3>
     <p class="gate-sub">이 퀄리티를 <b>5만 원 체험</b>으로 만듭니다.<br>30초만 확인하시고 상담으로 이어 주세요.</p>
     <ul class="glist" id="glist"></ul>
-    <div class="gbar"><span id="gprog">0 / 2 확인</span><div class="pb"><i id="gpb"></i></div></div>
+    <div class="gbar"><span id="gprog">아직 확인 전</span><div class="pb"><i id="gpb"></i></div></div>
     <button class="ggo" id="ggo" type="button" disabled>영상을 먼저 봐 주세요</button>
     <p class="gtarget" id="gtarget">연결할 곳: 스레드 DM</p>
     <p class="gnote">아직 안 보셨다면 위에서 바로 재생하시면 됩니다.</p>
@@ -303,7 +303,7 @@ footer b{color:var(--sub); letter-spacing:.24em; font-size:10.5px}
 (function(){
   var WORK = [
     {no:'①', t:'더포레스트웨딩', s:'낮에서 밤으로 · 30초', src:'so4-forest.mp4',  poster:'so4-forest-poster.jpg'},
-    {no:'②', t:'이선호 · 미친 사무라이', s:'임팩트형 · 59초', src:'so4-samurai.mp4', poster:'so4-samurai-poster.jpg'}
+    {no:'②', t:'이선호 · 미친 사무라이', s:'추가로 보기 · 임팩트형 59초', src:'so4-samurai.mp4', poster:'so4-samurai-poster.jpg'}
   ];
   var LINKS = {
     threads:{url:'https://www.threads.com/@storyon_kr', label:'스레드 DM'},
@@ -387,11 +387,11 @@ footer b{color:var(--sub); letter-spacing:.24em; font-size:10.5px}
   });
 
   function refresh(){
-    var n = Object.keys(seen).length;
-    document.getElementById('gprog').textContent = n + ' / 2 확인';
-    document.getElementById('gpb').style.width = (n/2*100) + '%';
-    ggo.disabled = n < 2;
-    ggo.textContent = n < 2 ? '영상을 먼저 봐 주세요 · ' + (2-n) + '편 남음' : '네, 봤습니다 · 상담 연결하기';
+    var ok = !!seen[0];
+    document.getElementById('gprog').textContent = ok ? '대표작 확인 완료' : '아직 확인 전';
+    document.getElementById('gpb').style.width = ok ? '100%' : '0%';
+    ggo.disabled = !ok;
+    ggo.textContent = ok ? '네, 봤습니다 · 상담 연결하기' : '영상을 먼저 봐 주세요';
   }
   refresh();
 
