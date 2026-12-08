@@ -58,15 +58,17 @@ svg{display:block}
 .wmmask{display:none}
 .wm{
   position:fixed; top:78px; right:calc(50% - 240px + 7px); z-index:90;
-  writing-mode:vertical-rl; text-orientation:upright; white-space:nowrap;
-  font-size:11px; font-weight:800; letter-spacing:1.6px;
-  color:#ffe3b6; background:rgba(4,20,32,.72);
+  display:flex; flex-direction:column; align-items:center; gap:1px;
+  font-size:11px; font-weight:800; line-height:1.18;
+  color:#ffe3b6; background:rgba(4,20,32,.74);
   border:1px solid rgba(232,177,88,.7); border-radius:7px;
-  padding:9px 4px; pointer-events:none;
+  padding:8px 5px; pointer-events:none;
   text-shadow:0 1px 3px rgba(0,0,0,.7);
   -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px);
   box-shadow:0 6px 18px rgba(0,0,0,.3);
 }
+.wm span{display:block}
+.wm .sp{height:5px}
 @media (max-width:480px){ .wm{right:7px} }
 
 /* ── 상단 바 ── */
@@ -453,7 +455,7 @@ svg{display:block}
 <body>
 <div class="app">
 
-  <div class="wm" aria-hidden="true">스토리온 시안</div>
+  <div class="wm" aria-hidden="true"><span>스</span><span>토</span><span>리</span><span>온</span><span class="sp"></span><span>시</span><span>안</span></div>
 
   <header class="appbar">
     <div class="mark">
