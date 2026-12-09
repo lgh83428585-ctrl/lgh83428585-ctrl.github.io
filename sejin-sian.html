@@ -315,8 +315,9 @@ svg{display:block}
   width:56px; height:56px; border-radius:50%;
   background:radial-gradient(circle at 34% 28%,#fff8e8,#f0cf90 58%,#c08f2c);
   box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 0 0 3px #fffdfa;
-  display:flex; align-items:center; justify-content:center; flex-direction:column;
-  color:#5a3a08; font-size:9px; font-weight:800; line-height:1.2;
+  display:flex; align-items:center; justify-content:center;
+  color:#5a3a08; font-size:13.5px; font-weight:800; letter-spacing:-.6px;
+  white-space:nowrap; text-shadow:0 1px 0 rgba(255,255,255,.7);
 }
 .hub b{font-size:13px; letter-spacing:-.4px}
 .luckBtn{
@@ -622,7 +623,7 @@ svg{display:block}
     <div class="wheelStage">
       <svg class="wheelDisk" id="wheelDisk" viewBox="0 0 300 300" role="img" aria-label="행운의 룰렛 판"></svg>
       <span class="pointer" aria-hidden="true"></span>
-      <div class="hub" aria-hidden="true"><b>행운</b>한 번</div>
+      <div class="hub" aria-hidden="true">행운</div>
     </div>
     <p class="luckLegend">소주·음료 1병 · 매운탕·알밥 · 3,000원 할인 · 특별 안주 · 1,000원 즉시 할인 · 도장 1개</p>
     <button class="luckBtn" id="spinBtn">
@@ -1035,7 +1036,7 @@ svg{display:block}
     { n:'1,000원',   l:'1,000원 즉시 할인',    c:'#c2452f', t:'#fff4f0', w:25 },
     { n:'도장 1개',  l:'도장 1개 추가',        c:'#b07a28', t:'#fff8ec', w:18 }
   ];
-  var WSEG=360/PRIZES.length, wheelRot=0, spinBusy=false;
+  var WSEG=360/PRIZES.length, wheelRot=-30, spinBusy=false;
   var WKEY='sejin_wheel_v1', wheel=null;
   try{ wheel=JSON.parse(localStorage.getItem(WKEY)||'null'); }catch(e){ wheel=null; }
   function saveWheel(){ try{ localStorage.setItem(WKEY, JSON.stringify(wheel)); }catch(e){} }
