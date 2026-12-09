@@ -297,6 +297,68 @@ svg{display:block}
 .minirow .tiny{max-width:70%}
 .linkbtn{font-size:11px; color:var(--muted); text-decoration:underline; text-underline-offset:2px}
 
+/* ── 행운의 룰렛 ── */
+.wheelStage{position:relative; width:100%; max-width:286px; margin:16px auto 2px}
+.wheelDisk{
+  width:100%; height:auto; display:block; border-radius:50%; transform:rotate(0deg);
+  transition:transform 4.8s cubic-bezier(.13,.76,.05,1); will-change:transform;
+  box-shadow:0 0 0 6px rgba(255,255,255,.92), 0 0 0 8px rgba(232,177,88,.5), 0 16px 30px rgba(0,0,0,.45);
+}
+.pointer{
+  position:absolute; left:50%; top:-11px; transform:translateX(-50%); z-index:4;
+  width:26px; height:30px; background:linear-gradient(180deg,#ffd79a,#e0a343);
+  clip-path:polygon(50% 100%,0 0,100% 0);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.45));
+}
+.hub{
+  position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:3;
+  width:56px; height:56px; border-radius:50%;
+  background:radial-gradient(circle at 34% 28%,#fff8e8,#f0cf90 58%,#c08f2c);
+  box-shadow:0 4px 14px rgba(0,0,0,.45), inset 0 0 0 3px #fffdfa;
+  display:flex; align-items:center; justify-content:center; flex-direction:column;
+  color:#5a3a08; font-size:9px; font-weight:800; line-height:1.2;
+}
+.hub b{font-size:13px; letter-spacing:-.4px}
+.luckBtn{
+  width:100%; margin-top:15px; border-radius:14px; padding:15px;
+  background:linear-gradient(160deg,#ffd79a,#e0a343); color:#3a2408;
+  font-size:14.5px; font-weight:900; letter-spacing:-.3px;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  box-shadow:0 12px 26px rgba(224,163,67,.3), inset 0 1px 0 rgba(255,255,255,.45);
+  transition:transform .12s;
+}
+.luckBtn:active{transform:scale(.985)}
+.luckBtn svg{width:17px; height:17px}
+.luckBtn.done{
+  background:rgba(255,255,255,.07); color:#8fb0c4; box-shadow:none;
+  border:1px solid var(--line); font-size:13.5px; cursor:default;
+}
+.luckAgain{
+  width:100%; margin-top:8px; border-radius:12px; padding:12px;
+  border:1px dashed rgba(232,177,88,.45); background:rgba(232,177,88,.08);
+  color:#ffd79a; font-size:12.5px; font-weight:800;
+}
+.luckAgain[hidden]{display:none}
+.luckLegend{margin:11px 0 0; font-size:10.5px; color:var(--muted); text-align:center; line-height:1.6; letter-spacing:-.1px}
+.sheet .luckTag{
+  display:inline-block; font-size:10px; font-weight:800; letter-spacing:.6px; color:#3a2408;
+  background:linear-gradient(160deg,#ffd79a,#e0a343); border-radius:999px; padding:5px 11px;
+}
+.sheet .luckPrize{margin:9px 0 0; font-size:21px; font-weight:900; letter-spacing:-.8px; color:#0f2231; line-height:1.3}
+.sheet .luckSub2{margin:4px 0 0; font-size:12px; color:#7d94a4}
+.luckCode{margin:14px 0 0; border-top:2px dashed #d5e4ee; padding-top:13px; text-align:center}
+.luckCode span{display:block; font-size:10.5px; font-weight:800; letter-spacing:.6px; color:#7d94a4}
+.luckCode b{
+  display:block; margin-top:4px; font-size:19px; letter-spacing:2px; color:#0c3a56;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.luckUse{
+  width:100%; margin-top:14px; height:48px; border-radius:13px;
+  background:linear-gradient(160deg,#0c3a56,#06283c); color:#eaf6ff; font-size:14.5px; font-weight:900;
+}
+.luckUse:disabled{background:#e8eef3; color:#9db0bd}
+.luckClose{width:100%; margin-top:8px; height:44px; border-radius:13px; background:#eef3f7; color:#5b7285; font-size:13.5px; font-weight:800}
+
 /* ── 소개 코드 ── */
 .codebox{
   margin-top:13px; display:flex; align-items:center; gap:10px;
@@ -548,6 +610,29 @@ svg{display:block}
     </div>
   </div>
 
+  <div class="sec">
+    <div class="eyebrow"><i></i>행운의 룰렛</div>
+    <h2>도장 찍고<br>룰렛까지 한 번</h2>
+    <p class="lead">단골이면 하루 한 번, 판을 돌립니다. 여섯 가지 중 하나는 반드시 걸립니다.</p>
+  </div>
+
+  <div class="card" id="wheelCard">
+    <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M8.6 8.6l1.9 1.9M13.5 13.5l1.9 1.9M15.4 8.6l-1.9 1.9M10.5 13.5l-1.9 1.9"/></svg></span>🎰 행운의 룰렛</h3>
+    <p>회 한 접시 시키고 도장 찍고, 판 한 번 더. 꽝 없이 여섯 가지 중 하나.</p>
+    <div class="wheelStage">
+      <svg class="wheelDisk" id="wheelDisk" viewBox="0 0 300 300" role="img" aria-label="행운의 룰렛 판"></svg>
+      <span class="pointer" aria-hidden="true"></span>
+      <div class="hub" aria-hidden="true"><b>행운</b>한 번</div>
+    </div>
+    <p class="luckLegend">소주·음료 1병 · 매운탕·알밥 · 3,000원 할인 · 특별 안주 · 1,000원 즉시 할인 · 도장 1개</p>
+    <button class="luckBtn" id="spinBtn">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M8.6 8.6l1.9 1.9M13.5 13.5l1.9 1.9M15.4 8.6l-1.9 1.9M10.5 13.5l-1.9 1.9"/></svg>
+      <span id="spinBtnText">단골 등록하고 룰렛 돌리기</span>
+    </button>
+    <button class="luckAgain" id="luckAgain" hidden>오늘 당첨 쿠폰 다시 보기</button>
+    <div class="minirow"><span class="tiny" id="wheelNote">룰렛은 하루 한 번 참여할 수 있어요. 당첨 쿠폰은 카운터에서 확인합니다.</span></div>
+  </div>
+
   <div class="card">
     <h3><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M2.5 20c.6-3.4 3.3-5.4 6.5-5.4s5.9 2 6.5 5.4"/><path d="M17 8.5h5M19.5 6v5"/></svg></span>지인 소개하면 둘 다 이득</h3>
     <p>내 코드를 알려주고, 지인이 첫 주문 때 코드를 말하면 두 분 모두 도장 1개씩 쌓입니다.</p>
@@ -708,6 +793,23 @@ svg{display:block}
       <b>예약 요청 화면입니다 (시안)</b>
       실제 매장에서는 이 내용이 사장님 폰으로 바로 전송됩니다. 지금은 시안이라 전화 055-758-1207로 확인해 주세요.
     </div>
+  </div>
+</div>
+
+<div class="sheetwrap" id="luckSheet">
+  <div class="dim" id="luckDim"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="행운의 룰렛 결과">
+    <div class="handle"></div>
+    <span class="luckTag">행운의 룰렛 · 당첨</span>
+    <h4 class="luckPrize" id="luckPrize">아메리카노 1잔</h4>
+    <p class="luckSub2" id="luckSub">룰렛 당첨 · 카운터에서 확인</p>
+    <div class="luckCode">
+      <span>쿠폰 번호</span>
+      <b id="luckCodeVal">SJ-0000-0000</b>
+    </div>
+    <button class="luckUse" id="luckUse">사용하기 (직원 확인)</button>
+    <button class="luckClose" id="luckClose">닫기</button>
+    <div class="note-line" id="luckNote">룰렛은 하루 한 번 참여할 수 있어요. 쿠폰 번호는 계산대에서 확인합니다.</div>
   </div>
 </div>
 
@@ -917,10 +1019,177 @@ svg{display:block}
     if(count===5) toast('5개 모았습니다. 다음 방문 때 서비스 한 접시!');
     else if(count===10) toast('10개 완성! 모듬회 할인 준비됐습니다.');
     else toast('도장 '+count+'개 / '+TOTAL+'개');
+    renderWheel();
   });
   document.getElementById('resetBtn').addEventListener('click',function(){
     count=0; localStorage.setItem(KEY,'0'); draw(); toast('도장판을 새로 시작합니다.');
+    wheel=null; saveWheel(); renderWheel();
   });
+
+  /* ── 행운의 룰렛 ── */
+  var PRIZES=[
+    { n:'소주·음료', l:'소주·음료 1병 서비스', c:'#d9563c', t:'#fff6f1', w:15 },
+    { n:'매운탕',    l:'매운탕·알밥 무료',     c:'#2ba7c9', t:'#04222e', w:14 },
+    { n:'3,000원',   l:'3,000원 할인',         c:'#e0a343', t:'#40280a', w:16 },
+    { n:'특별 안주', l:'특별 안주 서비스',     c:'#1f6f8f', t:'#f2fbff', w:12 },
+    { n:'1,000원',   l:'1,000원 즉시 할인',    c:'#c2452f', t:'#fff4f0', w:25 },
+    { n:'도장 1개',  l:'도장 1개 추가',        c:'#b07a28', t:'#fff8ec', w:18 }
+  ];
+  var WSEG=360/PRIZES.length, wheelRot=0, spinBusy=false;
+  var WKEY='sejin_wheel_v1', wheel=null;
+  try{ wheel=JSON.parse(localStorage.getItem(WKEY)||'null'); }catch(e){ wheel=null; }
+  function saveWheel(){ try{ localStorage.setItem(WKEY, JSON.stringify(wheel)); }catch(e){} }
+  function todayKey(){
+    var d=new Date();
+    return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+  }
+
+  function buildWheel(){
+    var svg=document.getElementById('wheelDisk');
+    if(!svg) return;
+    var NS='http://www.w3.org/2000/svg', cx=150, cy=150, r=148;
+    while(svg.firstChild) svg.removeChild(svg.firstChild);
+    var ring=document.createElementNS(NS,'circle');
+    ring.setAttribute('cx',cx); ring.setAttribute('cy',cy); ring.setAttribute('r',r);
+    ring.setAttribute('fill','#fdf8ef'); svg.appendChild(ring);
+    PRIZES.forEach(function(p,i){
+      var a0=(i*WSEG-90)*Math.PI/180, a1=((i+1)*WSEG-90)*Math.PI/180;
+      var x0=cx+r*Math.cos(a0), y0=cy+r*Math.sin(a0);
+      var x1=cx+r*Math.cos(a1), y1=cy+r*Math.sin(a1);
+      var path=document.createElementNS(NS,'path');
+      path.setAttribute('d','M'+cx+' '+cy+' L'+x0.toFixed(2)+' '+y0.toFixed(2)+
+        ' A'+r+' '+r+' 0 0 1 '+x1.toFixed(2)+' '+y1.toFixed(2)+' Z');
+      path.setAttribute('fill',p.c); svg.appendChild(path);
+
+      var g=document.createElementNS(NS,'g');
+      g.setAttribute('transform','rotate('+(i*WSEG+WSEG/2)+' '+cx+' '+cy+')');
+      var t1=document.createElementNS(NS,'text');
+      t1.setAttribute('x',cx); t1.setAttribute('y',cy-r*0.62+5);
+      t1.setAttribute('text-anchor','middle');
+      t1.setAttribute('fill',p.t||'#fff'); t1.setAttribute('font-size','13'); t1.setAttribute('font-weight','800');
+      t1.textContent=p.n;
+      g.appendChild(t1); svg.appendChild(g);
+
+      var line=document.createElementNS(NS,'line');
+      line.setAttribute('x1',cx); line.setAttribute('y1',cy);
+      line.setAttribute('x2',x0.toFixed(2)); line.setAttribute('y2',y0.toFixed(2));
+      line.setAttribute('stroke','rgba(255,253,250,.5)'); line.setAttribute('stroke-width','1.6');
+      svg.appendChild(line);
+    });
+    svg.style.transform='rotate('+wheelRot+'deg)';
+  }
+
+  function pickPrize(){
+    var tot=0,i;
+    for(i=0;i<PRIZES.length;i++) tot+=PRIZES[i].w;
+    var rnd=Math.random()*tot;
+    for(i=0;i<PRIZES.length;i++){ rnd-=PRIZES[i].w; if(rnd<0) return i; }
+    return PRIZES.length-1;
+  }
+
+  function makeLuckCode(){
+    var a=String(Math.floor(1000+Math.random()*9000));
+    var b=String(Math.floor(1000+Math.random()*9000));
+    return 'SJ-'+a+'-'+b;
+  }
+
+  function spinWheel(force){
+    if(spinBusy) return;
+    var t=todayKey();
+    if(!force && wheel && wheel.day===t){ toast('오늘 룰렛은 이미 돌렸어요. 내일 다시 도전해 보세요.'); return; }
+    if(force){ wheel=null; saveWheel(); }
+    spinBusy=true;
+
+    /* 단골 등록 — 오늘 도장이 없으면도장을 함께 찍는다 */
+    if(count<TOTAL){ count++; localStorage.setItem(KEY,String(count)); draw(); }
+
+    var idx=pickPrize();
+    var need=(360-(idx*WSEG+WSEG/2))%360;
+    var turns=4+Math.floor(Math.random()*2);
+    var target=Math.floor(wheelRot/360)*360+turns*360+need;
+    while(target<=wheelRot+360*3) target+=360;
+    wheelRot=target;
+    var disk=document.getElementById('wheelDisk');
+    disk.style.transform='rotate('+wheelRot+'deg)';
+    var btn=document.getElementById('spinBtn');
+    if(btn){
+      btn.disabled=true; btn.classList.add('done');
+      var bt=document.getElementById('spinBtnText');
+      if(bt) bt.textContent='룰렛이 도는 중…';
+    }
+
+    var ended=false;
+    function finish(){
+      if(ended) return;
+      ended=true;
+      wheel={day:t, idx:idx, code:makeLuckCode(), used:false, stamp:false};
+      if(PRIZES[idx].n==='도장 1개' && count<TOTAL){
+        count++; localStorage.setItem(KEY,String(count)); draw(); wheel.stamp=true;
+      }
+      saveWheel(); spinBusy=false; renderWheel(); openLuck();
+    }
+    disk.addEventListener('transitionend', function h(){
+      disk.removeEventListener('transitionend',h);
+      setTimeout(finish,240);
+    });
+    setTimeout(function(){ if(!ended) finish(); },5400);
+  }
+
+  function renderWheel(){
+    var t=todayKey();
+    var played=!!(wheel && wheel.day===t);
+    var canReg=count<TOTAL;
+    var btn=document.getElementById('spinBtn'), txt=document.getElementById('spinBtnText');
+    var note=document.getElementById('wheelNote'), again=document.getElementById('luckAgain');
+    if(!btn||!txt) return;
+    btn.disabled=false; btn.classList.remove('done');
+    if(played){
+      btn.disabled=true; btn.classList.add('done');
+      txt.textContent='오늘 참여 완료 · 내일 또';
+      if(note) note.textContent='오늘 룰렛은 돌렸어요. 내일 다시 한 번 돌릴 수 있어요.';
+      if(again){
+        again.hidden=false;
+        again.textContent=wheel.used?'오늘 당첨 쿠폰 보기 (사용 완료)':'오늘 당첨 쿠폰 다시 보기';
+      }
+    }else{
+      txt.textContent=canReg?'단골 등록하고 룰렛 돌리기':'행운의 룰렛 돌리기';
+      if(note) note.textContent=canReg
+        ? '단골 등록(도장 1개)과 함께 룰렛이 열립니다. 하루 한 번 참여할 수 있어요.'
+        : '도장은 이미 찍었어요. 하루 한 번, 꽝 없이 돌아갑니다.';
+      if(again) again.hidden=true;
+    }
+  }
+
+  var luckSheet=document.getElementById('luckSheet');
+  function openLuck(){
+    if(!wheel) return;
+    var p=PRIZES[wheel.idx];
+    document.getElementById('luckPrize').textContent=p.l;
+    document.getElementById('luckSub').textContent=wheel.stamp
+      ? '룰렛 당첨 · 도장 1개가 함께 적립됐어요'
+      : (wheel.used?'사용 완료된 쿠폰이에요':'룰렛 당첨 · 카운터에서 확인');
+    document.getElementById('luckCodeVal').textContent=wheel.code;
+    var use=document.getElementById('luckUse');
+    use.disabled=!!wheel.used;
+    use.textContent=wheel.used?'사용 완료':'사용하기 (직원 확인)';
+    luckSheet.classList.add('show');
+    document.body.style.overflow='hidden';
+  }
+  function closeLuck(){ luckSheet.classList.remove('show'); document.body.style.overflow=''; }
+  document.getElementById('luckDim').addEventListener('click',closeLuck);
+  document.getElementById('luckClose').addEventListener('click',closeLuck);
+  document.getElementById('luckUse').addEventListener('click',function(){
+    if(!wheel||wheel.used) return;
+    wheel.used=true; saveWheel();
+    this.disabled=true; this.textContent='사용 완료';
+    document.getElementById('luckSub').textContent='사용 처리됐어요. 다음에 또 도전해 보세요.';
+    renderWheel();
+    toast('룰렛 쿠폰을 사용 처리했습니다.');
+  });
+  document.getElementById('spinBtn').addEventListener('click',function(){ spinWheel(false); });
+  document.getElementById('luckAgain').addEventListener('click',function(){ openLuck(); });
+  buildWheel();
+  renderWheel();
 
   /* ── 소개 코드 복사 ── */
   document.getElementById('copyBtn').addEventListener('click',function(){
