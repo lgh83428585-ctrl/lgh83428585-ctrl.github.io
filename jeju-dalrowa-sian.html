@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>제주 달로와 · 15초 시안</title>
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="제주 달로와 · 15초 시안">
+<meta property="og:description" content="빈 날짜는 먼저 알리고, 단골은 객실 QR로 다시 옵니다.">
+<meta property="og:image" content="jeju-dalrowa-poster.jpg">
+<style>
+  :root{ --ink:#1b2325; --sub:#5c6a6d; --gold:#c9a227; --bg:#fbf8f2; --card:#ffffff; }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  body{margin:0; background:var(--bg); color:var(--ink);
+       font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+       line-height:1.6; word-break:keep-all}
+  .wrap{max-width:520px; margin:0 auto; padding:0 18px 40px}
+  header{padding:22px 0 10px; text-align:center}
+  .eyebrow{font-size:12px; letter-spacing:.18em; color:var(--gold); font-weight:700}
+  h1{font-size:21px; margin:8px 0 4px; letter-spacing:-.02em}
+  .sub{font-size:13.5px; color:var(--sub); margin:0}
+  .player{margin:16px 0 18px; border-radius:18px; overflow:hidden; background:#000;
+          box-shadow:0 10px 28px rgba(0,0,0,.16)}
+  video{display:block; width:100%; aspect-ratio:9/16; object-fit:cover; background:#000}
+  .hint{font-size:11.5px; color:var(--sub); text-align:center; margin:8px 0 0}
+  .sec{margin:26px 0 0}
+  .sec h2{font-size:15px; margin:0 0 10px; letter-spacing:-.01em}
+  .item{background:var(--card); border:1px solid #eee6d8; border-radius:14px; padding:14px 15px; margin-bottom:10px}
+  .item b{display:block; font-size:14px; margin-bottom:3px}
+  .item span{font-size:13px; color:var(--sub)}
+  .num{display:inline-block; width:20px; height:20px; line-height:20px; text-align:center;
+       border-radius:50%; background:var(--gold); color:#fff; font-size:11.5px; font-weight:700; margin-right:7px}
+  .note{background:#fffaf0; border:1px dashed #e6d3a3; border-radius:14px; padding:13px 15px; font-size:12.5px; color:#6b5a2c}
+  footer{margin-top:26px; text-align:center; font-size:11.5px; color:#9aa4a6}
+  .brand{font-weight:800; letter-spacing:.22em; color:#2b3335}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">제주 달로와</div>
+    <h1>15초 시안 한 편 먼저 보세요</h1>
+    <p class="sub">사장님 숙소 사진 그대로, 순서와 문구만 잡았습니다.</p>
+  </header>
+
+  <div class="player">
+    <video id="v" src="jeju-dalrowa-sian.mp4" poster="jeju-dalrowa-poster.jpg"
+           muted playsinline loop autoplay preload="metadata"></video>
+  </div>
+  <p class="hint">소리 켜고 보시면 분위기가 조금 더 살아납니다</p>
+
+  <section class="sec">
+    <h2>제가 본 세 가지 (무료 진단)</h2>
+    <div class="item"><b><span class="num">1</span>첫 화면에서 멈추게 하는 15초</b>
+      <span>지금은 사진이 예뻐도 스크롤이 먼저 지나갑니다. 첫 1초에 “빈 날짜” 한마디를 던지고, 자쿠지·불멍·침대 순서로 이어지게 짰습니다.</span></div>
+    <div class="item"><b><span class="num">2</span>객실 QR 하나로 체크인·맛집·재방문</b>
+      <span>방마다 QR 한 장이면 체크인 안내, 주변 맛집, 지인 추천 쿠폰까지 붙습니다. 손님은 앱을 깔 필요가 없습니다.</span></div>
+    <div class="item"><b><span class="num">3</span>빈 날짜는 먼저, 단골은 다시</b>
+      <span>취소분·특가가 나올 때 알림으로 한 번 돌리고, 지난 손님은 같은 QR로 다시 예약하게 만드는 구조입니다.</span></div>
+  </section>
+
+  <section class="sec">
+    <h2>쓰시는 방법</h2>
+    <div class="item"><b>그대로 쓰셔도 됩니다</b><span>사진만 바꿔서 이번 주에 올리실 수 있게 만들었습니다.</span></div>
+    <div class="item"><b>손볼 곳 2~3곳만 알려주세요</b><span>문구·순서·길이는 말씀 주신 대로 다시 잡아 드립니다. 수정은 한 번은 그냥 해 드립니다.</span></div>
+  </section>
+
+  <div class="note">지금 보시는 영상에는 <b>‘스토리온 시안’</b> 표시가 들어가 있습니다. 정식으로 쓰실 때는 표시를 빼고 원본 파일로 드립니다.</div>
+
+  <footer>
+    <div class="brand">스토리온</div>
+    <div>제주 달로와 시안 · 2026. 12.</div>
+  </footer>
+</div>
+<script>
+  var v = document.getElementById('v');
+  v.addEventListener('click', function(){ if(v.paused){ v.play(); } else { v.pause(); } });
+</script>
+</body>
+</html>
