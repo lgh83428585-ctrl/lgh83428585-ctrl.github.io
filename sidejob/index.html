@@ -104,6 +104,19 @@ html[data-theme="light"] .chip[aria-pressed="true"]{color:#FFFDF6}
 .chip[aria-pressed="true"] .n{color:inherit; opacity:.75}
 .shown{margin-left:auto; color:var(--muted); font-size:15px; font-weight:700}
 
+/* ---------- reports (아이템과 별도 진단 보고서) ---------- */
+.reports{margin:18px 0 4px; background:linear-gradient(180deg,rgba(176,120,47,.10),rgba(176,120,47,.03));
+  border:1px solid color-mix(in srgb, var(--gold2) 45%, var(--line)); border-radius:20px; padding:20px 22px}
+.reports .rh{display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+.reports .rk{font-size:12.5px; font-weight:900; letter-spacing:.14em; color:var(--gold)}
+.reports .rd{font-size:13px; color:var(--muted)}
+.reports h2{margin:8px 0 6px; font-size:clamp(19px,2.4vw,23px); line-height:1.35; letter-spacing:-.02em; font-weight:800}
+.reports p{margin:0; font-size:15.5px; line-height:1.65; color:var(--ink2)}
+.reports .ract{display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+.reports .ract a{font-size:14px; font-weight:800; padding:9px 16px; border-radius:999px;
+  background:var(--green); color:#FFFDF6; border:1px solid transparent}
+.reports .ract a.ghost{background:transparent; color:var(--text); border-color:var(--line)}
+
 /* ---------- cards ---------- */
 .list{margin-top:16px}
 .card{
@@ -256,6 +269,8 @@ html[data-theme="light"] .who-money{color:#2F5C9E}
       <span class="stamp">최근 업데이트 <b>2026-12-13</b></span>
     </div>
   </header>
+
+<div class="reports"><div class="rh"><span class="rk">별도 보고서</span><span class="rd">2026-12-13 · 8장</span></div><h2>크몽·숨고 판매 부진 원인 진단 — 12/14(월) 즉시 실행안</h2><p>크몽 노출 71회 → 클릭 1회 → 성사 0, 숨고 견적 20방 → 답장 0. 원인 6가지(첫 리뷰 0·1.4% 클릭·수수료 / 리뷰 0·5~7명 경쟁·5분 골든타임)와 12/14 바로 실행할 크몽 3 + 숨고 3.</p><div class="ract"><a href="https://lgh83428585-ctrl.github.io/report/sales-diagnosis-2026-12-14/">보고서 보기 ↗</a><a class="ghost" href="https://lgh83428585-ctrl.github.io/report/sales-diagnosis-2026-12-14/report.pdf" download>PDF 내려받기</a></div></div>
 
   <div class="toolbar">
     <div class="search-row">
