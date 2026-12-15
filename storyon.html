@@ -248,6 +248,27 @@
   .tier .badge{position:absolute; top:10px; right:10px; padding:2px 7px; border-radius:999px;
                background:var(--gold); color:#171d10; font-size:9.5px; font-weight:800; letter-spacing:.02em;}
 
+  /* 신규 전용 방 (2026.12.16) */
+  .rooms{margin-top:16px; padding:16px; border-radius:18px; border:1px solid rgba(212,175,55,.45);
+         background:linear-gradient(180deg, rgba(212,175,55,.14), rgba(19,36,55,.9) 62%);
+         box-shadow:0 14px 40px rgba(0,0,0,.3);}
+  .rooms-k{margin:0 0 6px; font-size:10.5px; letter-spacing:.16em; color:var(--gold); font-weight:800;}
+  .rooms h2{margin:0; font-size:18.5px; line-height:1.35; letter-spacing:-.02em; color:#fff;}
+  .rooms h2 em{font-style:normal; color:var(--gold-l);}
+  .rooms-p{margin:7px 0 0; font-size:13.2px; color:#DCE4EE; line-height:1.62;}
+  .roomgrid{display:grid; gap:9px; margin-top:12px;}
+  @media(min-width:640px){ .roomgrid{grid-template-columns:1fr 1fr; gap:10px;} }
+  .room{display:flex; flex-direction:column; padding:14px 14px 13px; border-radius:14px;
+        border:1px solid rgba(255,255,255,.12); background:rgba(6,14,22,.5);
+        text-decoration:none; color:var(--ink); -webkit-tap-highlight-color:transparent;}
+  .room:active{background:rgba(212,175,55,.14); border-color:rgba(212,175,55,.5);}
+  .room .rk{font-size:10px; font-weight:800; letter-spacing:.14em; color:var(--gold);}
+  .room b{margin-top:5px; font-size:16px; line-height:1.34; letter-spacing:-.03em; color:#fff;}
+  .room p{margin:6px 0 0; font-size:12.8px; line-height:1.55; color:#C9D4E1;}
+  .room .rp{margin-top:10px; font-size:13.2px; font-weight:800; color:var(--gold-l);}
+  .room .go{margin-top:8px; font-size:12px; font-weight:800; color:var(--gold-l);
+            border-top:1px solid rgba(255,255,255,.1); padding-top:8px;}
+
 </style>
 </head>
 <body>
@@ -295,7 +316,32 @@
       <a href="#s9"><b>9</b>빈틈 가게</a>
       <a href="#s10"><b>10</b>DB 35곳</a>
       <a href="#s11"><b>11</b>영상 모음</a>
+      <a href="storyon-ads.html"><b>+</b>광고 소재</a>
+      <a href="storyon-model.html"><b>+</b>전속 모델</a>
     </nav>
+  </section>
+
+  <!-- 신규 전용 방 2개 (2026.12.16) -->
+  <section class="rooms" id="rooms">
+    <p class="rooms-k">NEW ROOM · 2026.12.16</p>
+    <h2>브랜드 쪽 일은 <em>두 방</em>으로 나눠 두었습니다</h2>
+    <p class="rooms-p">광고 소재가 필요한 브랜드와, 룩북·릴스가 필요한 브랜드는 준비물이 다릅니다. 해당하는 방으로 들어가시면 됩니다.</p>
+    <div class="roomgrid">
+      <a class="room" href="storyon-ads.html">
+        <span class="rk">BRAND ADS</span>
+        <b>브랜드 광고용<br>숏폼 소재 방</b>
+        <p>한 상품에 훅 다른 시안부터. 반응이 온 훅으로 편수를 늘립니다.</p>
+        <span class="rp">5편 49만 원 ~</span>
+        <span class="go">방 들어가기 &rarr;</span>
+      </a>
+      <a class="room" href="storyon-model.html">
+        <span class="rk">EXCLUSIVE MODEL</span>
+        <b>브랜드 전속 모델<br>룩북 방</b>
+        <p>신상 사진만으로 매달 같은 얼굴의 룩북과 릴스를 만듭니다.</p>
+        <span class="rp">모델컷 10장 + 릴스 2편 29만 원</span>
+        <span class="go">방 들어가기 &rarr;</span>
+      </a>
+    </div>
   </section>
 
   <!-- 0 · 핵심 컨셉 -->
