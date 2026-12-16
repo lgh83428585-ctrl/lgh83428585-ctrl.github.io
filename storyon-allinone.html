@@ -214,8 +214,8 @@
     </div>
     <div class="stage">
       <div class="phone">
-        <video id="vid" src="assets/cf-sample.mp4?v=3" poster="assets/cf-sample-poster.jpg?v=5"
-               muted loop playsinline preload="metadata" aria-label="집수리 올인원 CF 샘플 영상 48초"></video>
+        <video id="vid" src="assets/cf-sample.mp4?v=4" poster="assets/cf-sample-poster.jpg?v=5"
+               muted loop playsinline preload="auto" aria-label="집수리 올인원 CF 샘플 영상 48초"></video>
         <button type="button" class="playbig" id="playBig" aria-label="영상 바로 보기, 소리 켜짐">
           <span class="pb1">&#9654; 영상 바로 보기</span><span class="pb2">(소리 ON)</span>
         </button>
@@ -294,7 +294,7 @@
 
   /* ── 1. 영상 : 클릭 전까지 '천장에서 물이 떨어졌습니다' 포스터 고정, 누르면 0초부터 소리 ON ── */
   var V = {
-    cf:  {src:'assets/cf-sample.mp4?v=3',    poster:'assets/cf-sample-poster.jpg?v=5'},
+    cf:  {src:'assets/cf-sample.mp4?v=4',    poster:'assets/cf-sample-poster.jpg?v=5'},
     emo: {src:'assets/cf-emotional.mp4', poster:'assets/cf-emotional-poster.jpg'}
   };
   var key = 'cf';
@@ -321,10 +321,21 @@
     showPlayBig(false);
     vid.muted = false;
     try { vid.currentTime = 0; } catch(e){}
+    /* 브라우저가 '소리 있는 재생'을 막으면 음소거로라도 무조건 재생 (🔇 소리 켜기 버튼 표시) */
+    var mutedFallback = function(){
+      if (!vid.paused) return;
+      soundOn = false;
+      vid.muted = true;
+      setSndUI();
+      try {
+        var p2 = vid.play();
+        if (p2 && p2.catch) p2.catch(function(){ showPlayBig(true); });
+      } catch(e2){ showPlayBig(true); }
+    };
     try {
       var p = vid.play();
-      if (p && p.catch) p.catch(function(){});
-    } catch(e){}
+      if (p && p.catch) p.catch(mutedFallback);
+    } catch(e){ mutedFallback(); }
   }
   function load(k){
     key = k;
