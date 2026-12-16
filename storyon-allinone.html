@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스토리온 · 스마트 올인원 | 30초 CF 쇼츠 + 1초 바로예약</title>
-<meta name="description" content="30초 CF 쇼츠 + 견적 혜택 룰렛 + 차량·명함 QR + 1초 바로예약. 아래 30초 영상부터 눌러보세요.">
+<title>스토리온 · 스마트 올인원 | 48초 CF + 1초 바로예약</title>
+<meta name="description" content="48초 CF 영상 + 견적 혜택 룰렛 + 차량·명함 QR + 1초 바로예약. 아래 48초 영상부터 눌러보세요.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="스토리온 · 스마트 올인원 | 30초 CF 쇼츠 + 1초 바로예약">
-<meta property="og:description" content="아래 30초 영상부터 눌러보세요. 30초 CF 쇼츠 + 1초 바로예약.">
+<meta property="og:title" content="스토리온 · 스마트 올인원 | 48초 CF + 1초 바로예약">
+<meta property="og:description" content="아래 48초 영상부터 눌러보세요. 48초 CF + 1초 바로예약.">
 <meta name="theme-color" content="#0D1B2A">
 <style>
   :root{
@@ -189,21 +189,21 @@
   <!-- 첫 화면 -->
   <section class="hero">
     <h1>남들 건 '구경용',<br>이건 <span class="hl">'주문용'</span>입니다.</h1>
-    <p class="sub">아래 30초 영상부터 눌러보세요.</p>
+    <p class="sub">아래 48초 영상부터 눌러보세요.</p>
   </section>
 
   <!-- 1 · 영상 -->
   <section class="card" id="watch">
     <div class="tabs" role="tablist" aria-label="샘플 영상 고르기">
-      <button type="button" class="tab on" role="tab" aria-selected="true" data-key="cf">① 집수리 30초 CF</button>
+      <button type="button" class="tab on" role="tab" aria-selected="true" data-key="cf">① 집수리 CF (48초)</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-key="emo">② 감성 15초</button>
     </div>
     <div class="stage">
       <div class="phone">
-        <video id="vid" src="assets/cf-sample.mp4" poster="assets/cf-sample-poster.jpg?v=4"
-               muted loop playsinline preload="metadata" aria-label="30초 CF 쇼츠 샘플 영상"></video>
-        <button type="button" class="playbig" id="playBig" aria-label="30초 영상 바로 보기, 소리 켜짐">
-          <span class="pb1">&#9654; 30초 영상 바로 보기</span><span class="pb2">(소리 ON)</span>
+        <video id="vid" src="assets/cf-sample.mp4?v=2" poster="assets/cf-sample-poster.jpg?v=5"
+               muted loop playsinline preload="metadata" aria-label="집수리 올인원 CF 샘플 영상 48초"></video>
+        <button type="button" class="playbig" id="playBig" aria-label="영상 바로 보기, 소리 켜짐">
+          <span class="pb1">&#9654; 영상 바로 보기</span><span class="pb2">(소리 ON)</span>
         </button>
         <button type="button" class="snd" id="snd" aria-pressed="false">&#128266; 소리 켜기</button>
       </div>
@@ -272,7 +272,7 @@
 
   /* ── 1. 영상 : 클릭 전까지 '천장에서 물이 떨어졌습니다' 포스터 고정, 누르면 0초부터 소리 ON ── */
   var V = {
-    cf:  {src:'assets/cf-sample.mp4',    poster:'assets/cf-sample-poster.jpg?v=4'},
+    cf:  {src:'assets/cf-sample.mp4?v=2',    poster:'assets/cf-sample-poster.jpg?v=5'},
     emo: {src:'assets/cf-emotional.mp4', poster:'assets/cf-emotional-poster.jpg'}
   };
   var key = 'cf';
