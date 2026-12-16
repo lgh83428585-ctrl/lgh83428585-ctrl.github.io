@@ -66,10 +66,20 @@
          animation:pop .55s cubic-bezier(.2,.9,.3,1.15) both;}
   @keyframes pop{from{transform:scale(.9); opacity:0;} to{transform:scale(1); opacity:1;}}
   .phone video{display:block; width:100%; height:100%; object-fit:cover; background:#000;}
-  .snd{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:5;
+  .playbig{position:absolute; left:50%; bottom:18px; transform:translateX(-50%); z-index:6;
+       display:flex; flex-direction:column; align-items:center; gap:1px; width:calc(100% - 22px);
+       padding:13px 8px 12px; border:0; border-radius:15px; cursor:pointer; line-height:1.25;
+       background:linear-gradient(180deg, #F2E3B3, #D4AF37); color:#171d10;
+       box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 0 0 rgba(242,227,179,.85);
+       animation:sndp 1.5s ease-in-out infinite;}
+  .playbig .pb1{font-size:15px; font-weight:900; letter-spacing:-.04em; white-space:nowrap;}
+  .playbig .pb2{font-size:11.5px; font-weight:800; letter-spacing:.02em;}
+  .playbig.hide{display:none;}
+  .snd{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:5; display:none;
        padding:12px 19px; border:0; border-radius:999px; background:var(--gold); color:#171d10;
        font-size:15px; font-weight:900; letter-spacing:-.01em; white-space:nowrap; cursor:pointer;
        animation:sndp 1.5s ease-in-out infinite;}
+  .snd.show{display:block;}
   @keyframes sndp{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 0 0 rgba(242,227,179,.85);}
                   50%{box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 0 12px rgba(242,227,179,0);}}
   .snd.on{background:rgba(13,27,42,.84); color:var(--gold-l); border:1px solid rgba(212,175,55,.65);
@@ -190,8 +200,11 @@
     </div>
     <div class="stage">
       <div class="phone">
-        <video id="vid" src="assets/cf-sample.mp4" poster="assets/cf-sample-poster.jpg"
-               autoplay muted loop playsinline preload="auto" aria-label="30초 CF 쇼츠 샘플 영상"></video>
+        <video id="vid" src="assets/cf-sample.mp4" poster="assets/cf-sample-poster.jpg?v=4"
+               muted loop playsinline preload="metadata" aria-label="30초 CF 쇼츠 샘플 영상"></video>
+        <button type="button" class="playbig" id="playBig" aria-label="30초 영상 바로 보기, 소리 켜짐">
+          <span class="pb1">&#9654; 30초 영상 바로 보기</span><span class="pb2">(소리 ON)</span>
+        </button>
         <button type="button" class="snd" id="snd" aria-pressed="false">&#128266; 소리 켜기</button>
       </div>
     </div>
@@ -257,24 +270,35 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
 
-  /* ── 1. 영상 : 음소거 자동재생 + 소리 켜기 ── */
+  /* ── 1. 영상 : 클릭 전까지 '천장에서 물이 떨어졌습니다' 포스터 고정, 누르면 0초부터 소리 ON ── */
   var V = {
-    cf:  {src:'assets/cf-sample.mp4',    poster:'assets/cf-sample-poster.jpg'},
+    cf:  {src:'assets/cf-sample.mp4',    poster:'assets/cf-sample-poster.jpg?v=4'},
     emo: {src:'assets/cf-emotional.mp4', poster:'assets/cf-emotional-poster.jpg'}
   };
   var key = 'cf';
   var vid = $('vid');
   var snd = $('snd');
+  var playBig = $('playBig');
   var tabs = document.querySelectorAll('.tab');
-  var soundOn = false;
+  var soundOn = true;
+  var started = false;
 
   function setSndUI(){
-    snd.textContent = soundOn ? '\uD83D\uDD0A 소리 끄기' : '\uD83D\uDD0A 소리 켜기';
+    snd.textContent = soundOn ? '\uD83D\uDD0A 소리 끄기' : '\uD83D\uDD07 소리 켜기';
     snd.classList.toggle('on', soundOn);
     snd.setAttribute('aria-pressed', soundOn ? 'true' : 'false');
   }
-  function startVideo(){
-    vid.muted = !soundOn;
+  function showPlayBig(on){
+    playBig.classList.toggle('hide', !on);
+    snd.classList.toggle('show', !on);
+  }
+  function playFromStart(){
+    started = true;
+    soundOn = true;
+    setSndUI();
+    showPlayBig(false);
+    vid.muted = false;
+    try { vid.currentTime = 0; } catch(e){}
     try {
       var p = vid.play();
       if (p && p.catch) p.catch(function(){});
@@ -290,29 +314,39 @@
     vid.setAttribute('poster', V[k].poster);
     vid.setAttribute('src', V[k].src);
     vid.load();
-    startVideo();
+    playFromStart();
   }
+  playBig.addEventListener('click', function(e){
+    e.stopPropagation();
+    playFromStart();
+  });
+  vid.addEventListener('click', function(){
+    if (!started || vid.paused){ playFromStart(); return; }
+    vid.pause();
+  });
+  vid.addEventListener('pause', function(){
+    if (started && vid.paused) showPlayBig(true);
+  });
+  vid.addEventListener('play', function(){ showPlayBig(false); });
   snd.addEventListener('click', function(e){
     e.stopPropagation();
     soundOn = !soundOn;
     vid.muted = !soundOn;
-    if (soundOn && vid.paused) startVideo();
+    if (soundOn && vid.paused) playFromStart();
     setSndUI();
   });
   for (var i = 0; i < tabs.length; i++){
     tabs[i].addEventListener('click', function(){
       var k = this.getAttribute('data-key');
-      if (k === key){ startVideo(); return; }
+      if (k === key){
+        if (!started || vid.paused) playFromStart();
+        return;
+      }
       load(k);
     });
   }
   setSndUI();
-  startVideo();
-  /* 자동재생이 막힌 브라우저(절전모드 등)에서는 첫 터치에 재생 시작 */
-  document.addEventListener('touchstart', function once(){
-    document.removeEventListener('touchstart', once);
-    if (vid.paused) startVideo();
-  }, {passive:true});
+  showPlayBig(true);
 
   /* ── 2. 견적 혜택 룰렛 ── */
   var segs = [
