@@ -65,8 +65,11 @@
   .stage{display:flex; justify-content:center; padding:4px 0 12px;}
   .phone{position:relative; width:min(78vw,300px); aspect-ratio:9/16; border-radius:20px; overflow:hidden;
          background:#000; border:1px solid rgba(212,175,55,.5); box-shadow:0 14px 36px rgba(0,0,0,.55), 0 0 26px rgba(212,175,55,.16);
-         animation:pop .55s cubic-bezier(.2,.9,.3,1.15) both;}
+         opacity:1; pointer-events:auto; transition:opacity .2s;
+         animation:pop .55s cubic-bezier(.2,.9,.3,1.15) backwards;}
   @keyframes pop{from{transform:scale(.9); opacity:0;} to{transform:scale(1); opacity:1;}}
+  /* 스크롤로 영상이 뷰포트 25% 미만으로 내려가면 영상 창을 화면에서 지운 듯 숨김(높이는 유지해 스크롤 튐 방지) */
+  .phone.hidden-scroll{opacity:0; pointer-events:none; transition:opacity .2s;}
   .phone video{display:block; width:100%; height:100%; object-fit:cover; background:#000;}
   .playbig{position:absolute; left:50%; bottom:18px; transform:translateX(-50%); z-index:6;
        display:flex; flex-direction:column; align-items:center; gap:1px; width:calc(100% - 22px);
@@ -397,13 +400,23 @@
     updateSndBtn();
     showPlayBig(true);
   }
+  var phoneEl = document.querySelector('.phone');
+  function setPhoneHidden(hidden){
+    phoneEl.classList.toggle('hidden-scroll', hidden);
+  }
   if ('IntersectionObserver' in window){
     var vidObs = new IntersectionObserver(function(entries){
       var en = entries[entries.length - 1];
-      if (!en.isIntersecting || en.intersectionRatio < 0.25){
+      var ratio = en.isIntersecting ? en.intersectionRatio : 0;
+      if (ratio < 0.25){
+        /* 25% 미만으로 내려가면 : 재생 중이면 포스터로 리셋 + 영상 창 숨김 */
+        setPhoneHidden(true);
         if (started || !vid.paused) resetToPoster();
+      } else if (ratio >= 0.40){
+        /* 다시 올려 40% 이상 들어오면 : 영상 창을 깔끔히 다시 표시 (포스터 대기 상태) */
+        setPhoneHidden(false);
       }
-    }, { threshold: [0, 0.25, 0.5, 0.75, 1] });
+    }, { threshold: [0, 0.25, 0.4, 0.5, 0.75, 1] });
     vidObs.observe(vid);
   }
 
