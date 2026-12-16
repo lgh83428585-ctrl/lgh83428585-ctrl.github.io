@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>스토리온 · 스마트 올인원 | 30초 CF 쇼츠 + 1초 바로예약</title>
-<meta name="description" content="30초 CF 쇼츠 + 1초 바로예약 · 매출을 바로 올리는 올인원. 백 번 설명보다 한 번 눌러보세요. 오픈 특가 세팅 390,000원 (정상 490,000원) · 월 관리 150,000원.">
+<meta name="description" content="30초 CF 쇼츠 + 견적 혜택 룰렛 + 차량·명함 QR + 1초 바로예약. 아래 30초 영상부터 눌러보세요.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="스토리온 · 스마트 올인원 | 30초 CF 쇼츠 + 1초 바로예약">
-<meta property="og:description" content="백 번 설명보다 한 번 눌러보세요. 30초 CF 쇼츠 + 1초 바로예약. 오픈 특가 세팅 390,000원 · 월 관리 150,000원.">
+<meta property="og:description" content="아래 30초 영상부터 눌러보세요. 30초 CF 쇼츠 + 1초 바로예약.">
 <meta name="theme-color" content="#0D1B2A">
 <style>
   :root{
@@ -20,167 +20,151 @@
   body{margin:0; background:var(--navy); color:var(--ink);
     font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
     font-size:15px; line-height:1.55; word-break:keep-all; -webkit-font-smoothing:antialiased;
-    background-image:radial-gradient(900px 500px at 50% -180px, rgba(212,175,55,.16), transparent 70%),
-                     radial-gradient(700px 400px at 100% 0%, rgba(212,175,55,.06), transparent 70%);
-    background-repeat:no-repeat; padding-bottom:84px;}
-  .wrap{max-width:560px; margin:0 auto; padding:0 14px 30px;}
+    background-image:radial-gradient(900px 520px at 50% -200px, rgba(212,175,55,.16), transparent 70%),
+                     radial-gradient(700px 400px at 100% 0%, rgba(212,175,55,.05), transparent 70%);
+    background-repeat:no-repeat; padding-bottom:92px;}
+  .wrap{max-width:560px; margin:0 auto; padding:0 16px 34px;}
   a{color:inherit;}
   button{font-family:inherit;}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 
+  /* ── 상단 ── */
   .top{display:flex; align-items:center; justify-content:space-between; gap:10px;
-       padding:12px 0 8px; position:sticky; top:0; z-index:20;
-       background:var(--navy); box-shadow:0 1px 0 rgba(212,175,55,.14);}
+       padding:14px 0 10px; position:sticky; top:0; z-index:20;
+       background:var(--navy); box-shadow:0 1px 0 rgba(212,175,55,.12);}
   .brand{display:flex; align-items:baseline; gap:8px;}
   .brand b{font-family:Georgia,"Times New Roman",serif; font-size:16px; letter-spacing:.26em; color:var(--gold-l); font-weight:700;}
   .brand span{font-size:11px; color:var(--mut); letter-spacing:.06em;}
   @media(max-width:520px){ .brand span{display:none;} }
   .back{font-size:11.5px; color:var(--gold-l); text-decoration:none; border:1px solid var(--line);
-        border-radius:999px; padding:5px 10px; white-space:nowrap;}
+        border-radius:999px; padding:5px 11px; white-space:nowrap;}
 
   /* ── 첫 화면 ── */
-  .hero{padding:6px 2px 0;}
-  .hero h1{margin:0; font-size:25px; line-height:1.27; letter-spacing:-.035em; color:#fff; font-weight:800;}
+  .hero{padding:26px 2px 4px;}
+  .hero h1{margin:0; font-size:27px; line-height:1.3; letter-spacing:-.035em; color:#fff; font-weight:800;}
   .hero h1 .hl{color:var(--gold-l);}
-  .hero h1 .pl{color:var(--gold); font-weight:900;}
-  .hero .sub{margin:7px 0 0; font-size:14px; color:#DCE4EE; letter-spacing:-.01em;}
-  .hero .sub b{color:#fff;}
-  @media(min-width:560px){ .hero h1{font-size:29px;} }
+  .hero .sub{margin:14px 0 0; font-size:14.5px; color:#DCE4EE; letter-spacing:-.01em;}
+  @media(min-width:560px){ .hero h1{font-size:31px;} }
 
-  .card{margin-top:10px; border:1px solid var(--line); border-radius:18px; padding:11px; scroll-margin-top:54px;
-        background:linear-gradient(180deg, rgba(24,44,66,.92), rgba(19,36,55,.92));}
+  /* ── 카드 : 여백 시원하게 ── */
+  .card{margin-top:26px; border:1px solid var(--line); border-radius:20px; padding:18px 15px;
+        scroll-margin-top:62px;
+        background:linear-gradient(180deg, rgba(24,44,66,.9), rgba(19,36,55,.9));}
   .card.flash{animation:flash .9s ease;}
   @keyframes flash{0%{box-shadow:0 0 0 0 rgba(212,175,55,.7);} 100%{box-shadow:0 0 0 16px rgba(212,175,55,0);}}
 
   /* ── 1 · 영상 ── */
-  .tabs{display:grid; grid-template-columns:1fr 1fr; gap:5px; padding:4px;
+  .tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:5px;
         border-radius:999px; background:rgba(6,14,22,.55); border:1px solid rgba(255,255,255,.08);}
-  .tab{border:0; background:transparent; color:var(--mut); font-size:12.8px; font-weight:800;
-       letter-spacing:-.02em; padding:9px 4px; border-radius:999px; cursor:pointer; white-space:nowrap;
+  .tab{border:0; background:transparent; color:var(--mut); font-size:13px; font-weight:800;
+       letter-spacing:-.02em; padding:10px 4px; border-radius:999px; cursor:pointer; white-space:nowrap;
        transition:background .15s, color .15s;}
   .tab.on{background:var(--gold); color:#171d10; box-shadow:0 4px 14px rgba(212,175,55,.28);}
-  .stage{display:flex; justify-content:center; padding:8px 0 7px;}
-  .phone{position:relative; width:min(60vw,222px); aspect-ratio:9/16; border-radius:20px; overflow:hidden;
+  .stage{display:flex; justify-content:center; padding:18px 0 16px;}
+  .phone{position:relative; width:min(62vw,228px); aspect-ratio:9/16; border-radius:20px; overflow:hidden;
          background:#000; border:1px solid rgba(212,175,55,.5); box-shadow:0 14px 36px rgba(0,0,0,.55), 0 0 26px rgba(212,175,55,.16);
          animation:pop .55s cubic-bezier(.2,.9,.3,1.15) both;}
   @keyframes pop{from{transform:scale(.9); opacity:0;} to{transform:scale(1); opacity:1;}}
   .phone video{display:block; width:100%; height:100%; object-fit:cover; background:#000;}
-  .snd{position:absolute; left:50%; bottom:14px; transform:translateX(-50%); z-index:5;
-       padding:11px 17px; border:0; border-radius:999px; background:var(--gold); color:#171d10;
-       font-size:14.5px; font-weight:900; letter-spacing:-.01em; white-space:nowrap; cursor:pointer;
+  .snd{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:5;
+       padding:12px 19px; border:0; border-radius:999px; background:var(--gold); color:#171d10;
+       font-size:15px; font-weight:900; letter-spacing:-.01em; white-space:nowrap; cursor:pointer;
        animation:sndp 1.5s ease-in-out infinite;}
   @keyframes sndp{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 0 0 rgba(242,227,179,.85);}
                   50%{box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 0 12px rgba(242,227,179,0);}}
   .snd.on{background:rgba(13,27,42,.84); color:var(--gold-l); border:1px solid rgba(212,175,55,.65);
-          font-size:12.3px; padding:8px 12px; animation:none; box-shadow:0 2px 8px rgba(0,0,0,.5);}
-  @media(min-width:560px){ .phone{width:266px;} }
+          font-size:12.5px; padding:8px 13px; animation:none; box-shadow:0 2px 8px rgba(0,0,0,.5);}
+  @media(min-width:560px){ .phone{width:272px;} }
 
   .cta-btn{display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
-           padding:13px 12px; border:0; border-radius:14px; cursor:pointer;
-           background:var(--gold); color:#171d10; font-size:15.5px; font-weight:900; letter-spacing:-.02em;
+           padding:15px 12px; border:0; border-radius:15px; cursor:pointer;
+           background:var(--gold); color:#171d10; font-size:16px; font-weight:900; letter-spacing:-.02em;
            box-shadow:0 8px 22px rgba(212,175,55,.28);}
   .cta-btn:active{transform:translateY(1px);}
 
   /* ── 2 · 룰렛 ── */
-  .chead h2{margin:0; font-size:17.5px; letter-spacing:-.025em; color:#fff; line-height:1.3; font-weight:900;}
-  .hint{margin:4px 0 0; font-size:12.6px; color:var(--mut);}
-  .hint.blink{color:var(--gold-l); font-weight:800; animation:blink 1.15s ease-in-out infinite;}
-  @keyframes blink{0%,100%{opacity:1;} 50%{opacity:.42;}}
+  .chead{margin:0; font-size:16.5px; letter-spacing:-.02em; color:#fff; line-height:1.3; font-weight:900; text-align:center;}
 
-  .wheelwrap{position:relative; width:200px; height:200px; margin:12px auto 2px; border-radius:50%;}
+  .wheelwrap{position:relative; width:204px; height:204px; margin:26px auto 6px; border-radius:50%;}
   .wheelwrap::before{content:""; position:absolute; inset:-5px; border-radius:50%; pointer-events:none;
          border:2px solid rgba(212,175,55,.55); animation:neon 1.5s ease-in-out infinite;}
   @keyframes neon{0%,100%{box-shadow:0 0 10px rgba(212,175,55,.35), inset 0 0 12px rgba(212,175,55,.18);
                            border-color:rgba(212,175,55,.45);}
                   50%{box-shadow:0 0 26px rgba(242,227,179,.85), inset 0 0 22px rgba(212,175,55,.42);
                            border-color:#F2E3B3;}}
-  .wheelwrap canvas{position:relative; display:block; width:200px; height:200px; border-radius:50%;
+  .wheelwrap canvas{position:relative; display:block; width:204px; height:204px; border-radius:50%;
          transform-origin:50% 50%;}
   .wheelwrap.idle canvas{animation:idleSpin 24s linear infinite;}
   @keyframes idleSpin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
-  .pointer{position:absolute; left:50%; top:-14px; transform:translateX(-50%); z-index:4;
-           font-size:21px; line-height:1; color:#F2E3B3; text-shadow:0 0 10px rgba(242,227,179,.95), 0 2px 4px rgba(0,0,0,.7);
+  .pointer{position:absolute; left:50%; top:-15px; transform:translateX(-50%); z-index:4;
+           font-size:22px; line-height:1; color:#F2E3B3; text-shadow:0 0 10px rgba(242,227,179,.95), 0 2px 4px rgba(0,0,0,.7);
            animation:bob .85s ease-in-out infinite;}
   @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(5px);}}
   .spinbtn{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;
-           width:66px; height:66px; border-radius:50%; border:3px solid var(--navy);
-           background:var(--gold); color:#171d10; font-size:14.5px; font-weight:900; letter-spacing:-.03em;
+           width:70px; height:70px; border-radius:50%; border:3px solid var(--navy);
+           background:var(--gold); color:#171d10; font-size:15px; font-weight:900; letter-spacing:-.03em;
            cursor:pointer; animation:btnp 1.5s ease-in-out infinite;}
   @keyframes btnp{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 0 0 rgba(242,227,179,.8);}
                   50%{box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 0 11px rgba(242,227,179,0);}}
   .spinbtn:disabled{cursor:default; animation:none; opacity:.9;}
 
-  .rres{margin:8px 0 0; padding:8px 11px; border-radius:12px; text-align:center; font-size:12.8px;
-        font-weight:700; color:var(--mut); background:rgba(6,14,22,.42);
-        border:1px dashed rgba(212,175,55,.35); line-height:1.45;}
-  .rres b{color:var(--gold-l); font-size:15.5px;}
-  .rres span{display:block; margin-top:2px; font-size:11.5px; font-weight:600; color:#DCE4EE;}
-  .rres.win{border-style:solid; border-color:var(--gold); background:rgba(212,175,55,.15); color:#fff;
-            cursor:pointer; animation:popin .4s cubic-bezier(.2,.9,.3,1.3);}
+  .rres{margin:18px 0 0; padding:12px 12px; border-radius:14px; text-align:center; font-size:13.5px;
+        font-weight:800; color:#fff; background:rgba(212,175,55,.15);
+        border:1px solid var(--gold); line-height:1.5; cursor:pointer; display:none;
+        animation:popin .4s cubic-bezier(.2,.9,.3,1.3);}
+  .rres b{color:var(--gold-l); font-size:16px;}
+  .rres span{display:block; margin-top:3px; font-size:11.8px; font-weight:600; color:#DCE4EE;}
+  .rres.on{display:block;}
   @keyframes popin{from{transform:scale(.9); opacity:.4;} to{transform:scale(1); opacity:1;}}
 
   /* ── 3 · QR ── */
-  .qr{display:flex; align-items:center; gap:11px; padding:10px 11px;}
-  .qrbox{flex:0 0 auto; width:98px; height:98px; padding:6px; background:#fff; border-radius:12px;
-         box-shadow:0 6px 16px rgba(0,0,0,.3);}
+  .qrbox{width:138px; height:138px; margin:0 auto; padding:9px; background:#fff; border-radius:15px;
+         box-shadow:0 8px 22px rgba(0,0,0,.32);}
   .qrbox svg{display:block; width:100%; height:100%;}
-  .qrtxt{min-width:0;}
-  .qrtxt h2{margin:0; font-size:15.5px; color:#fff; letter-spacing:-.02em; line-height:1.3;}
-  .qrtxt p{margin:5px 0 0; font-size:12.4px; color:#DCE4EE; line-height:1.45;}
-  .qrtxt p b{color:var(--gold-l);}
-  .qrtxt small{display:block; margin-top:5px; font-size:9.6px; color:var(--mut); word-break:break-all; line-height:1.35;}
+  .qrline{margin:18px 0 0; font-size:16px; font-weight:800; color:#fff; text-align:center; letter-spacing:-.02em;}
 
-  /* ── 4 · 가격 ── */
-  .ph{margin:0 0 6px; font-size:15px; color:var(--gold-l); letter-spacing:-.01em; font-weight:800;}
-  .price{width:100%; border-collapse:separate; border-spacing:0; border:1px solid rgba(255,255,255,.1);
-         border-radius:13px; overflow:hidden; background:rgba(6,14,22,.4);}
-  .price td{padding:9px 11px; vertical-align:middle; border-bottom:1px solid rgba(255,255,255,.08);}
-  .price tr:last-child td{border-bottom:0;}
-  .price td:last-child{text-align:right; white-space:nowrap;}
-  .price .nm{display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:14.2px; font-weight:800;
-             color:#fff; letter-spacing:-.02em; line-height:1.3;}
-  .price .bd{font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:999px; background:var(--gold); color:#171d10;}
-  .price .opt{font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:999px;
-              border:1px solid rgba(255,255,255,.25); color:var(--mut);}
-  .price .ds{margin-top:3px; font-size:11.8px; color:var(--mut); line-height:1.45; white-space:normal;}
-  .price .kr{font-size:19px; font-weight:800; color:var(--gold-l); letter-spacing:-.03em; line-height:1.2;}
-  .price .was{margin-top:2px; font-size:11px; color:var(--mut);}
-  .price .was s{opacity:.8;}
-  .price .mo{font-size:12px; color:var(--mut); font-weight:700; margin-right:1px;}
-
-  /* ── 신청 ── */
-  .cta h2{margin:0; font-size:16px; color:#fff; letter-spacing:-.02em; display:flex; align-items:center; gap:7px;}
+  /* ── 4 · 바로예약 ── */
+  .cta h2{margin:0; font-size:17px; color:#fff; letter-spacing:-.02em; display:flex; align-items:center; gap:7px;}
   .cta h2 span{font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--gold); color:#171d10;}
-  .bchip{display:block; width:100%; margin:7px 0 0; padding:8px 10px; border-radius:11px; text-align:left;
-         border:1px dashed rgba(212,175,55,.4); background:rgba(6,14,22,.4); color:var(--mut);
-         font-size:12.3px; font-weight:700; cursor:pointer;}
-  .bchip.on{border-style:solid; border-color:var(--gold); background:rgba(212,175,55,.15); color:#fff;}
+  .bchip{display:none; width:100%; margin:12px 0 0; padding:9px 11px; border-radius:12px; text-align:left;
+         border:1px solid var(--gold); background:rgba(212,175,55,.15); color:#fff;
+         font-size:12.5px; font-weight:700; cursor:pointer;}
+  .bchip.on{display:block;}
   .bchip b{color:var(--gold-l);}
-  .cta form{display:grid; gap:7px; margin-top:8px;}
+  .cta form{display:grid; gap:10px; margin-top:18px;}
   .cta input{width:100%; font-family:inherit; font-size:16px; color:#fff; background:rgba(6,14,22,.55);
-             border:1px solid rgba(255,255,255,.16); border-radius:12px; padding:11px 12px; outline:none;
+             border:1px solid rgba(255,255,255,.16); border-radius:13px; padding:14px 14px; outline:none;
              -webkit-appearance:none; appearance:none;}
   .cta input::placeholder{color:#7F8FA3;}
   .cta input:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,.18);}
-  .msg{margin:0 2px; min-height:14px; font-size:12.2px; color:var(--mut);}
+  .msg{margin:0 2px; min-height:14px; font-size:12.5px; color:var(--mut);}
   .msg.ok{color:var(--gold-l);}
   .msg.err{color:#F0A79F;}
-  .btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:12px 12px;
-       border-radius:13px; border:1px solid var(--line); background:rgba(212,175,55,.08);
-       color:var(--gold-l); font-size:15px; font-weight:800; letter-spacing:-.01em;
+  .btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:15px 12px;
+       border-radius:14px; border:1px solid var(--line); background:rgba(212,175,55,.08);
+       color:var(--gold-l); font-size:15.5px; font-weight:800; letter-spacing:-.01em;
        text-decoration:none; cursor:pointer;}
   .btn.gold{background:var(--gold); border-color:var(--gold); color:#171d10; box-shadow:0 6px 18px rgba(212,175,55,.24);}
-  .btn small{font-size:11.5px; font-weight:700; opacity:.85;}
 
-  footer{margin-top:14px; padding-top:10px; border-top:1px solid var(--line); color:var(--mut);
-         font-size:11.5px; line-height:1.75;}
+  /* ── 5 · 로또 ── */
+  .balls{display:flex; flex-wrap:wrap; justify-content:center; gap:9px; min-height:48px; margin:24px 0 24px;}
+  .ball{width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        font-size:18px; font-weight:900; letter-spacing:-.03em;
+        box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.18), inset 0 3px 6px rgba(255,255,255,.35);
+        animation:popball .5s cubic-bezier(.2,.9,.3,1.4) both;}
+  @keyframes popball{from{transform:scale(.2) translateY(14px); opacity:0;} to{transform:scale(1) translateY(0); opacity:1;}}
+  .ball.ghost{background:rgba(255,255,255,.05); color:#5E6E80; font-size:15px; animation:none;
+              box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);}
+
+  footer{margin-top:30px; padding-top:14px; border-top:1px solid var(--line); color:var(--mut);
+         font-size:11.5px; line-height:1.8; text-align:center;}
   footer b{color:var(--gold-l); letter-spacing:.2em; font-family:Georgia,serif;}
   footer a{color:var(--gold-l); text-decoration:none;}
 
-  .bar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:8px;
-       padding:8px 12px calc(8px + env(safe-area-inset-bottom)); background:rgba(13,27,42,.96);
+  .bar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:9px;
+       padding:9px 14px calc(9px + env(safe-area-inset-bottom)); background:rgba(13,27,42,.96);
        border-top:1px solid rgba(212,175,55,.25); backdrop-filter:blur(8px);}
-  .bar .btn{flex:1 1 0; padding:12px 8px; font-size:14px;}
+  .bar .btn{flex:1 1 0; padding:13px 8px; font-size:14px;}
   @media(min-width:720px){ .bar{display:none;} body{padding-bottom:0;} }
 </style>
 </head>
@@ -189,13 +173,13 @@
 
   <div class="top">
     <div class="brand"><b>STORYON</b><span>스마트 올인원</span></div>
-    <a class="back" href="storyon.html">&larr; 스토리온 메인</a>
+    <a class="back" href="storyon.html">스토리온 메인</a>
   </div>
 
   <!-- 첫 화면 -->
   <section class="hero">
-    <h1>홈피·블로그 이미 있으신가요?<br>남들 건 '구경용', 이건 <span class="hl">'주문용'</span>입니다.</h1>
-    <p class="sub">손님 10명 중 8명은 전화번호 찾다가 그냥 나갑니다. <b>30초 CF + 룰렛 + 1초 바로예약</b>으로 당장 일감 꽂히게 만듭니다.</p>
+    <h1>남들 건 '구경용',<br>이건 <span class="hl">'주문용'</span>입니다.</h1>
+    <p class="sub">아래 30초 영상부터 눌러보세요.</p>
   </section>
 
   <!-- 1 · 영상 -->
@@ -211,88 +195,62 @@
         <button type="button" class="snd" id="snd" aria-pressed="false">&#128266; 소리 켜기</button>
       </div>
     </div>
-    <button type="button" class="cta-btn" id="goRoulette">&#127920; 룰렛 돌리고 혜택 받기</button>
+    <button type="button" class="cta-btn" id="goRoulette">&#127920; 룰렛 돌려보기</button>
   </section>
 
   <!-- 2 · 견적 혜택 룰렛 -->
   <section class="card roulette" id="roul">
-    <div class="chead">
-      <h2>&#127920; 견적 혜택 룰렛</h2>
-      <p class="hint blink" id="roulHint">지금 돌리면 혜택 바로 적용!</p>
-    </div>
+    <h2 class="chead">&#127920; 룰렛 돌려보기</h2>
     <div class="wheelwrap idle" id="wheelwrap">
       <div class="pointer" aria-hidden="true">&#9660;</div>
       <canvas id="wheel" aria-hidden="true"></canvas>
       <button type="button" class="spinbtn" id="spinBtn" aria-label="룰렛 돌리기">돌리기</button>
     </div>
-    <div class="rres" id="rres" role="status" aria-live="polite">가운데 <b>돌리기</b> 버튼을 눌러 보세요</div>
+    <div class="rres" id="rres" role="status" aria-live="polite"></div>
   </section>
 
   <!-- 3 · QR -->
-  <section class="card qr" id="qr">
+  <section class="card" id="qr">
     <div class="qrbox">
       <svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이 페이지로 연결되는 QR 코드" shape-rendering="crispEdges">
         <rect width="37" height="37" fill="#fff"/>
         <path d="M2 2h7v1h-7zM12 2h5v1h-5zM18 2h2v1h-2zM21 2h2v1h-2zM24 2h3v1h-3zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h7v1h-7zM20 3h1v1h-1zM22 3h3v1h-3zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h3v1h-3zM15 4h1v1h-1zM17 4h1v1h-1zM20 4h2v1h-2zM23 4h1v1h-1zM25 4h2v1h-2zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h2v1h-2zM17 6h1v1h-1zM21 6h3v1h-3zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h3v1h-3zM23 7h2v1h-2zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h2v1h-2zM20 9h4v1h-4zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM13 10h1v1h-1zM15 10h3v1h-3zM19 10h1v1h-1zM21 10h1v1h-1zM28 10h5v1h-5zM4 11h3v1h-3zM11 11h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM24 11h3v1h-3zM28 11h2v1h-2zM31 11h2v1h-2zM34 11h1v1h-1zM2 12h1v1h-1zM7 12h2v1h-2zM10 12h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM22 12h3v1h-3zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM7 13h1v1h-1zM13 13h2v1h-2zM16 13h3v1h-3zM20 13h1v1h-1zM22 13h2v1h-2zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h4v1h-4zM2 14h2v1h-2zM6 14h4v1h-4zM11 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h4v1h-4zM30 14h2v1h-2zM34 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM12 15h3v1h-3zM16 15h3v1h-3zM20 15h2v1h-2zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h2v1h-2zM31 15h1v1h-1zM33 15h2v1h-2zM5 16h1v1h-1zM8 16h3v1h-3zM14 16h1v1h-1zM19 16h2v1h-2zM22 16h1v1h-1zM27 16h2v1h-2zM30 16h2v1h-2zM33 16h1v1h-1zM3 17h3v1h-3zM7 17h1v1h-1zM10 17h2v1h-2zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM27 17h2v1h-2zM30 17h1v1h-1zM32 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM7 18h3v1h-3zM11 18h3v1h-3zM15 18h2v1h-2zM18 18h2v1h-2zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h2v1h-2zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h3v1h-3zM15 19h2v1h-2zM18 19h4v1h-4zM24 19h3v1h-3zM28 19h2v1h-2zM31 19h2v1h-2zM34 19h1v1h-1zM2 20h1v1h-1zM8 20h3v1h-3zM13 20h6v1h-6zM22 20h2v1h-2zM26 20h1v1h-1zM28 20h3v1h-3zM32 20h2v1h-2zM6 21h1v1h-1zM9 21h5v1h-5zM15 21h3v1h-3zM22 21h3v1h-3zM26 21h2v1h-2zM29 21h4v1h-4zM34 21h1v1h-1zM2 22h7v1h-7zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h2v1h-2zM24 22h4v1h-4zM29 22h3v1h-3zM33 22h2v1h-2zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h3v1h-3zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h4v1h-4zM25 23h2v1h-2zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h2v1h-2zM7 24h2v1h-2zM10 24h4v1h-4zM16 24h3v1h-3zM23 24h1v1h-1zM26 24h4v1h-4zM31 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM11 25h3v1h-3zM16 25h2v1h-2zM20 25h4v1h-4zM25 25h1v1h-1zM31 25h2v1h-2zM2 26h1v1h-1zM5 26h5v1h-5zM11 26h1v1h-1zM16 26h2v1h-2zM19 26h4v1h-4zM25 26h7v1h-7zM34 26h1v1h-1zM10 27h2v1h-2zM18 27h4v1h-4zM24 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM12 28h1v1h-1zM16 28h3v1h-3zM24 28h3v1h-3zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h2v1h-2zM30 29h3v1h-3zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h4v1h-4zM15 30h3v1h-3zM20 30h2v1h-2zM24 30h1v1h-1zM26 30h6v1h-6zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h2v1h-2zM17 31h7v1h-7zM25 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM32 31h3v1h-3zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h5v1h-5zM28 32h2v1h-2zM31 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h2v1h-2zM18 33h1v1h-1zM20 33h5v1h-5zM27 33h2v1h-2zM30 33h3v1h-3zM2 34h7v1h-7zM10 34h2v1h-2zM13 34h2v1h-2zM19 34h1v1h-1zM21 34h2v1h-2zM25 34h5v1h-5zM31 34h1v1h-1zM33 34h1v1h-1z" fill="#0D1B2A"/>
       </svg>
     </div>
-    <div class="qrtxt">
-      <h2>사장님 차량·명함용 QR</h2>
-      <p>차량·명함에 찍으면 바로 <b>쇼츠+예약</b>이 열립니다.</p>
-      <small>lgh83428585-ctrl.github.io/storyon-allinone.html</small>
-    </div>
+    <p class="qrline">차량·명함 QR 한 번에</p>
   </section>
 
-  <!-- 4 · 가격 -->
-  <section class="card" id="price">
-    <h2 class="ph">가격 — 딱 2줄</h2>
-    <table class="price">
-      <tbody>
-        <tr>
-          <td>
-            <div class="nm">오픈 특가 세팅 <span class="bd">OPEN</span></div>
-            <div class="ds">정상 49만 · 쇼츠 + 바로예약</div>
-          </td>
-          <td>
-            <div class="kr">390,000원</div>
-            <div class="was"><s>490,000원</s></div>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            <div class="nm">월 관리 <span class="opt">선택</span></div>
-            <div class="ds">사진·후기·가격 수시 교체</div>
-          </td>
-          <td><span class="mo">월</span><span class="kr">150,000원</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <!-- 4 · 1초 바로예약 신청 -->
+  <!-- 4 · 1초 바로예약 -->
   <section class="card cta" id="book">
     <h2>&#9889; 1초 바로예약 <span>딱 2칸</span></h2>
-    <button type="button" class="bchip" id="bchip">룰렛 혜택: 아직 없음 — 눌러서 룰렛 돌리기</button>
+    <button type="button" class="bchip" id="bchip"></button>
     <form id="bookForm" novalidate>
       <label class="sr" for="biz">상호</label>
       <input type="text" id="biz" name="biz" placeholder="상호  예) 스토리온 인테리어" autocomplete="organization">
       <label class="sr" for="tel">연락처</label>
       <input type="tel" id="tel" name="tel" placeholder="연락처  예) 010-0000-0000" autocomplete="tel" inputmode="tel">
       <p class="msg" id="msg" role="status" aria-live="polite"></p>
-      <button type="submit" class="btn gold">문자로 바로 신청</button>
-      <a class="btn" href="tel:01083428585">전화 연결 <small>010-8342-8585</small></a>
+      <button type="submit" class="btn gold">제작·견적 문의하기</button>
+      <a class="btn" href="tel:01083428585">전화 연결 010-8342-8585</a>
     </form>
   </section>
 
+  <!-- 5 · 무료 로또 -->
+  <section class="card" id="lotto">
+    <h2 class="chead">&#127922; 무료 로또 번호 뽑기</h2>
+    <div class="balls" id="balls" role="status" aria-live="polite"></div>
+    <button type="button" class="cta-btn" id="lottoBtn">번호 뽑기</button>
+  </section>
+
   <footer>
-    <b>STORYON</b> · 스토리온 스마트 올인원 · <a href="tel:01083428585">010-8342-8585</a><br>
-    <span style="opacity:.7">스토리온 제안 시안 · <a href="storyon.html">스토리온 메인</a></span>
+    <b>STORYON</b><br>
+    <a href="tel:01083428585">010-8342-8585</a> · <a href="storyon.html">스토리온 메인</a>
   </footer>
 </div>
 
 <div class="bar">
-  <a class="btn gold" id="barSms" href="#book">문자로 바로 신청</a>
-  <a class="btn" href="tel:01083428585">전화 연결 · 010-8342-8585</a>
+  <a class="btn gold" id="barSms" href="#book">제작·견적 문의</a>
+  <a class="btn" href="tel:01083428585">전화 010-8342-8585</a>
 </div>
 
 <script>
@@ -358,16 +316,16 @@
 
   /* ── 2. 견적 혜택 룰렛 ── */
   var segs = [
-    {t:'출장비 무료',   l1:'출장비', l2:'무료',   bg:'#D4AF37', fg:'#171d10'},
-    {t:'실리콘 서비스', l1:'실리콘', l2:'서비스', bg:'#132437', fg:'#F2E3B3'},
-    {t:'3만 원 할인',   l1:'3만 원', l2:'할인',   bg:'#F2E3B3', fg:'#132437'},
-    {t:'출장비 무료',   l1:'출장비', l2:'무료',   bg:'#D4AF37', fg:'#171d10'},
-    {t:'실리콘 서비스', l1:'실리콘', l2:'서비스', bg:'#132437', fg:'#F2E3B3'},
-    {t:'3만 원 할인',   l1:'3만 원', l2:'할인',   bg:'#F2E3B3', fg:'#132437'}
+    {t:'출장비 무료',   l1:'출장비',   l2:'무료',     bg:'#D4AF37', fg:'#171d10'},
+    {t:'쇼츠 1편 추가', l1:'쇼츠',     l2:'1편 추가', bg:'#132437', fg:'#F2E3B3'},
+    {t:'QR 시안 2종',   l1:'QR',       l2:'시안 2종', bg:'#F2E3B3', fg:'#132437'},
+    {t:'사진 보정 무료', l1:'사진',     l2:'보정 무료', bg:'#D4AF37', fg:'#171d10'},
+    {t:'24시간 세팅',   l1:'24시간',   l2:'세팅',     bg:'#132437', fg:'#F2E3B3'},
+    {t:'리뷰 배너 무료', l1:'리뷰 배너', l2:'무료',     bg:'#F2E3B3', fg:'#132437'}
   ];
   var cvs = $('wheel');
   var ctx = cvs.getContext('2d');
-  var WS = 200;
+  var WS = 204;
   var dpr = Math.min(window.devicePixelRatio || 1, 3);
   cvs.width = WS * dpr; cvs.height = WS * dpr;
   cvs.style.width = WS + 'px'; cvs.style.height = WS + 'px';
@@ -384,10 +342,10 @@
       ctx.translate(r, r);
       ctx.rotate(a0 + step / 2);
       ctx.fillStyle = segs[i].fg;
-      ctx.font = '800 12.5px -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif';
+      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif';
       ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
-      ctx.fillText(segs[i].l1, r - 17, -7.5);
-      ctx.fillText(segs[i].l2, r - 17, 7.5);
+      ctx.fillText(segs[i].l1, r - 18, -8);
+      ctx.fillText(segs[i].l2, r - 18, 8);
       ctx.restore();
     }
     ctx.beginPath(); ctx.arc(r, r, r - 2, 0, Math.PI * 2);
@@ -397,7 +355,6 @@
   var wheelwrap = $('wheelwrap');
   var spinBtn = $('spinBtn');
   var rres = $('rres');
-  var roulHint = $('roulHint');
   var bchip = $('bchip');
   var spinning = false, prize = null;
 
@@ -415,9 +372,6 @@
     spinning = true;
     spinBtn.disabled = true;
     rres.className = 'rres';
-    rres.textContent = '두구두구… 혜택이 나오는 중!';
-    roulHint.classList.remove('blink');
-    roulHint.textContent = '룰렛이 도는 중…';
     wheelwrap.classList.add('spinning');
 
     var cur = curAngle();
@@ -441,15 +395,14 @@
     spinBtn.disabled = false;
     spinBtn.textContent = '한 번 더';
     prize = seg.t;
-    rres.className = 'rres win';
-    rres.innerHTML = '\uD83C\uDF89 <b>' + seg.t + '</b> 당첨!<span>아래 1초 바로예약에 자동으로 붙었습니다 · 눌러서 확인</span>';
-    roulHint.textContent = '또 돌려도 돼요 — 마음에 드는 혜택이 나올 때까지!';
-    bchip.innerHTML = '\uD83C\uDF89 룰렛 혜택 자동 적용: <b>' + seg.t + '</b> — 눌러서 다시 돌리기';
-    bchip.classList.add('on');
+    rres.className = 'rres on';
+    rres.innerHTML = '\uD83C\uDF89 <b>' + seg.t + '</b> 당첨<span>눌러서 바로예약에 적용</span>';
+    bchip.className = 'bchip on';
+    bchip.innerHTML = '\uD83C\uDF89 혜택 적용: <b>' + seg.t + '</b>';
   }
   spinBtn.addEventListener('click', spin);
 
-  /* ── 3. 이동 버튼 ── */
+  /* ── 3. 이동 ── */
   var roulSec = $('roul');
   var bookSec = $('book');
   var biz = $('biz');
@@ -462,7 +415,6 @@
     if (focusEl) setTimeout(function(){ try { focusEl.focus({preventScroll:true}); } catch(e){} }, 520);
   }
   $('goRoulette').addEventListener('click', function(){ goTo(roulSec, spinBtn); });
-  bchip.addEventListener('click', function(){ goTo(roulSec, spinBtn); });
   rres.addEventListener('click', function(){ if (prize) goTo(bookSec, biz); });
 
   /* ── 4. 1초 바로예약 문자 신청 ── */
@@ -475,17 +427,58 @@
       (biz.value.trim() ? tel : biz).focus();
       return;
     }
-    var t = '[스토리온 스마트 올인원 신청]';
+    var t = '[스토리온 스마트 올인원 문의]';
     t += '\n- 상호: ' + biz.value.trim();
     t += '\n- 연락처: ' + tel.value.trim();
     if (prize) t += '\n- 룰렛 혜택: ' + prize;
-    msg.textContent = '문자 앱에 신청 내용이 채워집니다. 전송만 눌러 주세요.';
+    msg.textContent = '문자 앱에 내용이 채워집니다. 전송만 눌러 주세요.';
     msg.className = 'msg ok';
     window.location.href = 'sms:01083428585?body=' + encodeURIComponent(t);
   });
   $('barSms').addEventListener('click', function(){
     setTimeout(function(){ try { biz.focus({preventScroll:true}); } catch(e){} }, 500);
   });
+
+  /* ── 5. 무료 로또 번호 뽑기 ── */
+  var balls = $('balls');
+  var lottoBtn = $('lottoBtn');
+  var BALL = [[10,'#FBC400','#3A2B00'],[20,'#69C8F2','#07293A'],[30,'#FF7272','#FFFFFF'],
+              [40,'#AAAAAA','#2A2A2A'],[45,'#B0D840','#1D2A00']];
+  function ballColor(n){
+    for (var i = 0; i < BALL.length; i++) if (n <= BALL[i][0]) return BALL[i];
+    return BALL[BALL.length - 1];
+  }
+  function drawLotto(){
+    var pool = [], pick = [], i, j;
+    for (i = 1; i <= 45; i++) pool.push(i);
+    for (i = 0; i < 6; i++){
+      j = Math.floor(Math.random() * pool.length);
+      pick.push(pool.splice(j, 1)[0]);
+    }
+    pick.sort(function(a, b){ return a - b; });
+    balls.innerHTML = '';
+    for (i = 0; i < pick.length; i++){
+      var n = pick[i], c = ballColor(n);
+      var d = document.createElement('div');
+      d.className = 'ball';
+      d.textContent = (n < 10 ? '0' : '') + n;
+      d.style.background = c[1];
+      d.style.color = c[2];
+      d.style.animationDelay = (i * 70) + 'ms';
+      balls.appendChild(d);
+    }
+    lottoBtn.textContent = '다시 뽑기';
+  }
+  lottoBtn.addEventListener('click', drawLotto);
+  (function ghostBalls(){
+    var i;
+    for (i = 0; i < 6; i++){
+      var d = document.createElement('div');
+      d.className = 'ball ghost';
+      d.textContent = '?';
+      balls.appendChild(d);
+    }
+  })();
 })();
 </script>
 </body>
