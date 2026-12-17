@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스토리온 · 스마트 올인원 | 48초 CF + 1초 바로예약</title>
-<meta name="description" content="48초 CF 영상 + 견적 혜택 룰렛 + 차량·명함 QR + 1초 바로예약. 48초 영상부터 눌러보세요.">
+<title>스토리온 · 스마트 올인원 | 48초 CF + 놓친 전화 자동 접수</title>
+<meta name="description" content="48초 CF 영상 + 놓친 전화 자동 문자 + 바로 예약 접수. 영상으로 손님 시선을 잡고 놓친 전화까지 매출로 잇는 구조.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="스토리온 · 스마트 올인원 | 48초 CF + 1초 바로예약">
-<meta property="og:description" content="48초 영상부터 눌러보세요. 48초 CF + 1초 바로예약.">
+<meta property="og:title" content="스토리온 · 스마트 올인원 | 48초 CF + 놓친 전화 자동 접수">
+<meta property="og:description" content="영상으로 시선을 잡고, 놓친 전화는 자동 문자로 접수. 상호·연락처 두 칸이면 바로 시작합니다.">
 <meta name="theme-color" content="#0D1B2A">
 <style>
   :root{
@@ -70,6 +70,35 @@
     box-shadow:none; font-weight:800;}
   @media(max-width:359px){ .callbtn{font-size:17px;} .smsbtn{font-size:15px;} }
   @media(min-width:560px){ .hero h1{font-size:31px;} }
+
+  /* ── 결론 · 연결 카피 ── */
+  .bridge{padding:22px 17px 20px; border:1px solid rgba(212,175,55,.45); scroll-margin-top:62px;
+          background:linear-gradient(180deg, rgba(212,175,55,.13), rgba(19,36,55,.94));}
+  .bk{margin:0 0 9px; font-size:10.5px; font-weight:900; letter-spacing:.22em; color:var(--gold);}
+  .bh{margin:0; font-size:21px; line-height:1.36; letter-spacing:-.035em; color:#fff; font-weight:900;}
+  .bh em{font-style:normal; color:var(--gold-l);}
+  .brows{margin:16px 0 0; display:grid; gap:8px;}
+  .brow{display:grid; grid-template-columns:34px 1fr; align-items:center; gap:10px;
+        padding:10px 12px; border-radius:13px; background:rgba(6,14,22,.5); border:1px solid rgba(255,255,255,.08);}
+  .brow i{font-style:normal; font-size:18px; font-weight:900; color:var(--gold); letter-spacing:-.02em;}
+  .brow b{display:block; font-size:14.5px; color:#fff; letter-spacing:-.02em;}
+  .brow span{display:block; margin-top:2px; font-size:12px; color:var(--mut);}
+  .bsum{margin:16px 0 0; padding-top:14px; border-top:1px solid rgba(212,175,55,.32);
+        font-size:16.5px; font-weight:900; letter-spacing:-.03em; color:#fff; line-height:1.45;}
+  .bsum em{font-style:normal; color:var(--gold-l);}
+  .bsub{margin:8px 0 0; font-size:13px; line-height:1.6; color:#DCE4EE; letter-spacing:-.01em;}
+
+  /* ── 부재중 전화 30초 솔루션 ── */
+  .tag{display:inline-block; margin:0 0 10px; padding:4px 10px; border-radius:999px;
+       background:rgba(212,175,55,.18); border:1px solid var(--line); color:var(--gold-l);
+       font-size:11px; font-weight:900; letter-spacing:.04em;}
+  .missed h2{margin:0; font-size:19px; line-height:1.36; letter-spacing:-.03em; color:#fff; font-weight:900;}
+  .missub{margin:9px 0 0; font-size:13.5px; line-height:1.6; color:#DCE4EE; letter-spacing:-.01em;}
+  .tcenter{text-align:center;}
+  .mchips{display:grid; gap:7px; margin-top:14px;}
+  .mchip{padding:9px 11px; border-radius:11px; text-align:center;
+         border:1px solid var(--line); background:rgba(212,175,55,.08);
+         color:var(--gold-l); font-size:12.5px; font-weight:800; letter-spacing:-.02em;}
 
   /* ── 카드 : 여백 시원하게 ── */
   .card{margin-top:26px; border:1px solid var(--line); border-radius:20px; padding:18px 15px;
@@ -231,7 +260,7 @@
   <section class="card watch" id="watch">
     <div class="stage">
       <div class="phone">
-        <video id="vid" src="assets/cf-sample.mp4?v=8" poster="assets/cf-sample-poster.jpg?v=7"
+        <video id="vid" src="assets/cf-sample.mp4?v=21" poster="assets/cf-sample-poster.jpg?v=21"
                autoplay muted playsinline preload="auto" aria-label="집수리 올인원 CF 샘플 영상 48초"></video>
         <button type="button" class="playbig" id="playBig" aria-label="영상 바로 보기, 소리 켜짐">
           <span class="pb1">&#9654; 영상 바로 보기</span><span class="pb2">(소리 ON)</span>
@@ -251,34 +280,54 @@
       <a class="callbtn" href="tel:01083428585" aria-label="전화 문의 010-8342-8585"><span class="em" aria-hidden="true">&#128222;</span>전화 문의 010-8342-8585</a>
       <a class="smsbtn" href="sms:01083428585?body=%EC%8A%A4%ED%86%A0%EB%A6%AC%EC%98%A8%20%EC%8A%A4%EB%A7%88%ED%8A%B8%20%EC%98%AC%EC%9D%B8%EC%9B%90%20%EB%B3%B4%EA%B3%A0%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." aria-label="문자로 바로 물어보기"><span class="em" aria-hidden="true">&#128172;</span>문자로 바로 물어보기</a>
     </div>
-    <button type="button" class="cta-btn roulbtn" id="goRoulette">&#127920; 룰렛 돌려보기</button>
+    <button type="button" class="cta-btn roulbtn" id="goRoulette">&#127920; 혜택 뽑고 단골 매출 연결하기</button>
   </section>
 
-  <!-- 2 · 견적 혜택 룰렛 -->
-  <section class="card roulette" id="roul">
-    <h2 class="chead">&#127920; 룰렛 돌려보기</h2>
-    <div class="wheelwrap idle" id="wheelwrap">
-      <div class="pointer" aria-hidden="true">&#9660;</div>
-      <canvas id="wheel" aria-hidden="true"></canvas>
-      <button type="button" class="spinbtn" id="spinBtn" aria-label="룰렛 돌리기">돌리기</button>
+  <!-- 결론 · 1번 영상을 본 사장님 눈이 확 트이는 연결 카피 -->
+  <section class="card bridge" id="conclusion">
+    <p class="bk">결론</p>
+    <h2 class="bh">영상으로 손님 시선을 잡고,<br>놓친 전화까지 <em>매출로</em> 잇습니다.</h2>
+    <div class="brows">
+      <div class="brow"><i>01</i><div><b>48초 영상</b><span>손님이 3초 안에 멈춥니다</span></div></div>
+      <div class="brow"><i>02</i><div><b>놓친 전화 자동 접수</b><span>부재중 3통도 손님으로 남습니다</span></div></div>
+      <div class="brow"><i>03</i><div><b>상호·연락처 두 칸</b><span>문의가 그대로 예약이 됩니다</span></div></div>
     </div>
-    <div class="rres" id="rres" role="status" aria-live="polite"></div>
+    <p class="bsum">결국 <em>사장님 가게로 돈이 들어오는 구조</em>입니다.</p>
+    <p class="bsub">영상 제작부터 놓친 전화 접수, 예약까지 한 번에 묶어 드리는 곳은 스토리온뿐입니다.</p>
   </section>
 
-  <!-- 3 · QR -->
-  <section class="card" id="qr">
-    <div class="qrbox">
-      <svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이 페이지로 연결되는 QR 코드" shape-rendering="crispEdges">
-        <rect width="37" height="37" fill="#fff"/>
-        <path d="M2 2h7v1h-7zM12 2h5v1h-5zM18 2h2v1h-2zM21 2h2v1h-2zM24 2h3v1h-3zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h7v1h-7zM20 3h1v1h-1zM22 3h3v1h-3zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h3v1h-3zM15 4h1v1h-1zM17 4h1v1h-1zM20 4h2v1h-2zM23 4h1v1h-1zM25 4h2v1h-2zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h2v1h-2zM17 6h1v1h-1zM21 6h3v1h-3zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h3v1h-3zM23 7h2v1h-2zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h2v1h-2zM20 9h4v1h-4zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM13 10h1v1h-1zM15 10h3v1h-3zM19 10h1v1h-1zM21 10h1v1h-1zM28 10h5v1h-5zM4 11h3v1h-3zM11 11h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM24 11h3v1h-3zM28 11h2v1h-2zM31 11h2v1h-2zM34 11h1v1h-1zM2 12h1v1h-1zM7 12h2v1h-2zM10 12h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM22 12h3v1h-3zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM7 13h1v1h-1zM13 13h2v1h-2zM16 13h3v1h-3zM20 13h1v1h-1zM22 13h2v1h-2zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h4v1h-4zM2 14h2v1h-2zM6 14h4v1h-4zM11 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h4v1h-4zM30 14h2v1h-2zM34 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM12 15h3v1h-3zM16 15h3v1h-3zM20 15h2v1h-2zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h2v1h-2zM31 15h1v1h-1zM33 15h2v1h-2zM5 16h1v1h-1zM8 16h3v1h-3zM14 16h1v1h-1zM19 16h2v1h-2zM22 16h1v1h-1zM27 16h2v1h-2zM30 16h2v1h-2zM33 16h1v1h-1zM3 17h3v1h-3zM7 17h1v1h-1zM10 17h2v1h-2zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM27 17h2v1h-2zM30 17h1v1h-1zM32 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM7 18h3v1h-3zM11 18h3v1h-3zM15 18h2v1h-2zM18 18h2v1h-2zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h2v1h-2zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h3v1h-3zM15 19h2v1h-2zM18 19h4v1h-4zM24 19h3v1h-3zM28 19h2v1h-2zM31 19h2v1h-2zM34 19h1v1h-1zM2 20h1v1h-1zM8 20h3v1h-3zM13 20h6v1h-6zM22 20h2v1h-2zM26 20h1v1h-1zM28 20h3v1h-3zM32 20h2v1h-2zM6 21h1v1h-1zM9 21h5v1h-5zM15 21h3v1h-3zM22 21h3v1h-3zM26 21h2v1h-2zM29 21h4v1h-4zM34 21h1v1h-1zM2 22h7v1h-7zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h2v1h-2zM24 22h4v1h-4zM29 22h3v1h-3zM33 22h2v1h-2zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h3v1h-3zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h4v1h-4zM25 23h2v1h-2zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h2v1h-2zM7 24h2v1h-2zM10 24h4v1h-4zM16 24h3v1h-3zM23 24h1v1h-1zM26 24h4v1h-4zM31 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM11 25h3v1h-3zM16 25h2v1h-2zM20 25h4v1h-4zM25 25h1v1h-1zM31 25h2v1h-2zM2 26h1v1h-1zM5 26h5v1h-5zM11 26h1v1h-1zM16 26h2v1h-2zM19 26h4v1h-4zM25 26h7v1h-7zM34 26h1v1h-1zM10 27h2v1h-2zM18 27h4v1h-4zM24 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM12 28h1v1h-1zM16 28h3v1h-3zM24 28h3v1h-3zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h2v1h-2zM30 29h3v1h-3zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h4v1h-4zM15 30h3v1h-3zM20 30h2v1h-2zM24 30h1v1h-1zM26 30h6v1h-6zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h2v1h-2zM17 31h7v1h-7zM25 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM32 31h3v1h-3zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h5v1h-5zM28 32h2v1h-2zM31 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h2v1h-2zM18 33h1v1h-1zM20 33h5v1h-5zM27 33h2v1h-2zM30 33h3v1h-3zM2 34h7v1h-7zM10 34h2v1h-2zM13 34h2v1h-2zM19 34h1v1h-1zM21 34h2v1h-2zM25 34h5v1h-5zM31 34h1v1h-1zM33 34h1v1h-1z" fill="#0D1B2A"/>
-      </svg>
+  <!-- 2 · 부재중 전화 솔루션 30초 -->
+  <section class="card missed" id="missed">
+    <p class="tag">부재중 전화 솔루션 · 30초</p>
+    <h2>현장에서 놓친 전화,<br>손님은 그냥 떠나지 않습니다</h2>
+    <p class="missub">현장에서 일하느라 놓친 부재중 전화, 손님은 바로 떠나지 않게 자동 문자로 잡아드립니다.</p>
+    <div class="stage">
+      <div class="phone" id="phone2">
+        <video id="vid2" src="assets/cf-missed-30s.mp4?v=21" poster="assets/cf-missed-poster.jpg?v=21"
+               playsinline preload="metadata" muted aria-label="부재중 전화 3통을 자동 문자로 잡는 30초 영상"></video>
+        <button type="button" class="playbig" id="playBig2" aria-label="부재중 전화 30초 영상 재생, 소리 켜짐">
+          <span class="pb1">&#9654; 30초 영상 보기</span><span class="pb2">(소리 ON · 처음부터)</span>
+        </button>
+      </div>
     </div>
-    <p class="qrline">차량·명함 QR 한 번에</p>
+    <div class="mchips">
+      <span class="mchip">부재중 3통 → 자동 문자 3통</span>
+      <span class="mchip">문자 속 링크 → 바로 예약 접수</span>
+      <span class="mchip">단골 손님 재방문까지 연결</span>
+    </div>
   </section>
 
-  <!-- 4 · 1초 바로예약 -->
+  <!-- 결론 2 · 오늘 할 일 -->
+  <section class="card bridge" id="today">
+    <p class="bk">오늘 할 일</p>
+    <h2 class="bh">상호와 연락처, <em>두 칸</em>이면<br>바로 시작합니다.</h2>
+    <p class="bsub">영상 제작부터 놓친 전화 자동 접수, 예약 접수까지 한 번에 맡기시면 됩니다. 첫 문의가 들어오는지까지 함께 확인합니다.</p>
+  </section>
+
+  <!-- 3 · 1초 바로예약 -->
   <section class="card cta" id="book">
-    <h2>&#9889; 1초 바로예약 <span>딱 2칸</span></h2>
+    <h2>&#9889; 바로 예약 접수 <span>딱 2칸</span></h2>
+    <p class="missub">상호와 연락처만 남겨 주세요. 나머지 세팅은 저희가 합니다.</p>
     <button type="button" class="bchip" id="bchip"></button>
     <form id="bookForm" novalidate>
       <label class="sr" for="biz">상호</label>
@@ -291,14 +340,37 @@
     </form>
   </section>
 
-  <!-- 5 · 무료 로또 -->
+  <!-- 4 · 견적 혜택 룰렛 -->
+  <section class="card roulette" id="roul">
+    <h2 class="chead">&#127920; 단골 손님 붙잡는 혜택 뽑기</h2>
+    <p class="missub tcenter">오늘 뽑은 혜택은 바로 예약 접수에 그대로 적용됩니다.</p>
+    <div class="wheelwrap idle" id="wheelwrap">
+      <div class="pointer" aria-hidden="true">&#9660;</div>
+      <canvas id="wheel" aria-hidden="true"></canvas>
+      <button type="button" class="spinbtn" id="spinBtn" aria-label="룰렛 돌리기">돌리기</button>
+    </div>
+    <div class="rres" id="rres" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 5 · QR -->
+  <section class="card" id="qr">
+    <div class="qrbox">
+      <svg viewBox="0 0 37 37" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="이 페이지로 연결되는 QR 코드" shape-rendering="crispEdges">
+        <rect width="37" height="37" fill="#fff"/>
+        <path d="M2 2h7v1h-7zM12 2h5v1h-5zM18 2h2v1h-2zM21 2h2v1h-2zM24 2h3v1h-3zM28 2h7v1h-7zM2 3h1v1h-1zM8 3h1v1h-1zM11 3h7v1h-7zM20 3h1v1h-1zM22 3h3v1h-3zM28 3h1v1h-1zM34 3h1v1h-1zM2 4h1v1h-1zM4 4h3v1h-3zM8 4h1v1h-1zM10 4h3v1h-3zM15 4h1v1h-1zM17 4h1v1h-1zM20 4h2v1h-2zM23 4h1v1h-1zM25 4h2v1h-2zM28 4h1v1h-1zM30 4h3v1h-3zM34 4h1v1h-1zM2 5h1v1h-1zM4 5h3v1h-3zM8 5h1v1h-1zM10 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM18 5h2v1h-2zM24 5h1v1h-1zM26 5h1v1h-1zM28 5h1v1h-1zM30 5h3v1h-3zM34 5h1v1h-1zM2 6h1v1h-1zM4 6h3v1h-3zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h2v1h-2zM17 6h1v1h-1zM21 6h3v1h-3zM25 6h1v1h-1zM28 6h1v1h-1zM30 6h3v1h-3zM34 6h1v1h-1zM2 7h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM16 7h3v1h-3zM23 7h2v1h-2zM28 7h1v1h-1zM34 7h1v1h-1zM2 8h7v1h-7zM10 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM18 8h1v1h-1zM20 8h1v1h-1zM22 8h1v1h-1zM24 8h1v1h-1zM26 8h1v1h-1zM28 8h7v1h-7zM10 9h1v1h-1zM13 9h1v1h-1zM16 9h2v1h-2zM20 9h4v1h-4zM26 9h1v1h-1zM2 10h1v1h-1zM4 10h5v1h-5zM13 10h1v1h-1zM15 10h3v1h-3zM19 10h1v1h-1zM21 10h1v1h-1zM28 10h5v1h-5zM4 11h3v1h-3zM11 11h2v1h-2zM18 11h1v1h-1zM21 11h2v1h-2zM24 11h3v1h-3zM28 11h2v1h-2zM31 11h2v1h-2zM34 11h1v1h-1zM2 12h1v1h-1zM7 12h2v1h-2zM10 12h2v1h-2zM14 12h1v1h-1zM17 12h1v1h-1zM22 12h3v1h-3zM26 12h1v1h-1zM30 12h1v1h-1zM32 12h2v1h-2zM7 13h1v1h-1zM13 13h2v1h-2zM16 13h3v1h-3zM20 13h1v1h-1zM22 13h2v1h-2zM26 13h1v1h-1zM28 13h1v1h-1zM30 13h4v1h-4zM2 14h2v1h-2zM6 14h4v1h-4zM11 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h4v1h-4zM30 14h2v1h-2zM34 14h1v1h-1zM2 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM12 15h3v1h-3zM16 15h3v1h-3zM20 15h2v1h-2zM23 15h1v1h-1zM25 15h1v1h-1zM27 15h2v1h-2zM31 15h1v1h-1zM33 15h2v1h-2zM5 16h1v1h-1zM8 16h3v1h-3zM14 16h1v1h-1zM19 16h2v1h-2zM22 16h1v1h-1zM27 16h2v1h-2zM30 16h2v1h-2zM33 16h1v1h-1zM3 17h3v1h-3zM7 17h1v1h-1zM10 17h2v1h-2zM14 17h1v1h-1zM16 17h1v1h-1zM18 17h1v1h-1zM20 17h1v1h-1zM22 17h2v1h-2zM27 17h2v1h-2zM30 17h1v1h-1zM32 17h1v1h-1zM3 18h1v1h-1zM5 18h1v1h-1zM7 18h3v1h-3zM11 18h3v1h-3zM15 18h2v1h-2zM18 18h2v1h-2zM25 18h1v1h-1zM27 18h1v1h-1zM29 18h2v1h-2zM34 18h1v1h-1zM2 19h2v1h-2zM6 19h1v1h-1zM9 19h1v1h-1zM11 19h3v1h-3zM15 19h2v1h-2zM18 19h4v1h-4zM24 19h3v1h-3zM28 19h2v1h-2zM31 19h2v1h-2zM34 19h1v1h-1zM2 20h1v1h-1zM8 20h3v1h-3zM13 20h6v1h-6zM22 20h2v1h-2zM26 20h1v1h-1zM28 20h3v1h-3zM32 20h2v1h-2zM6 21h1v1h-1zM9 21h5v1h-5zM15 21h3v1h-3zM22 21h3v1h-3zM26 21h2v1h-2zM29 21h4v1h-4zM34 21h1v1h-1zM2 22h7v1h-7zM12 22h1v1h-1zM14 22h1v1h-1zM18 22h2v1h-2zM24 22h4v1h-4zM29 22h3v1h-3zM33 22h2v1h-2zM2 23h1v1h-1zM5 23h1v1h-1zM7 23h1v1h-1zM9 23h3v1h-3zM14 23h1v1h-1zM17 23h1v1h-1zM19 23h4v1h-4zM25 23h2v1h-2zM28 23h1v1h-1zM31 23h1v1h-1zM34 23h1v1h-1zM2 24h1v1h-1zM4 24h2v1h-2zM7 24h2v1h-2zM10 24h4v1h-4zM16 24h3v1h-3zM23 24h1v1h-1zM26 24h4v1h-4zM31 24h1v1h-1zM33 24h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM11 25h3v1h-3zM16 25h2v1h-2zM20 25h4v1h-4zM25 25h1v1h-1zM31 25h2v1h-2zM2 26h1v1h-1zM5 26h5v1h-5zM11 26h1v1h-1zM16 26h2v1h-2zM19 26h4v1h-4zM25 26h7v1h-7zM34 26h1v1h-1zM10 27h2v1h-2zM18 27h4v1h-4zM24 27h1v1h-1zM26 27h1v1h-1zM30 27h1v1h-1zM32 27h1v1h-1zM34 27h1v1h-1zM2 28h7v1h-7zM12 28h1v1h-1zM16 28h3v1h-3zM24 28h3v1h-3zM28 28h1v1h-1zM30 28h1v1h-1zM32 28h1v1h-1zM2 29h1v1h-1zM8 29h1v1h-1zM10 29h1v1h-1zM12 29h1v1h-1zM18 29h1v1h-1zM20 29h1v1h-1zM23 29h1v1h-1zM25 29h2v1h-2zM30 29h3v1h-3zM34 29h1v1h-1zM2 30h1v1h-1zM4 30h3v1h-3zM8 30h1v1h-1zM10 30h4v1h-4zM15 30h3v1h-3zM20 30h2v1h-2zM24 30h1v1h-1zM26 30h6v1h-6zM2 31h1v1h-1zM4 31h3v1h-3zM8 31h1v1h-1zM10 31h1v1h-1zM12 31h2v1h-2zM17 31h7v1h-7zM25 31h1v1h-1zM27 31h1v1h-1zM30 31h1v1h-1zM32 31h3v1h-3zM2 32h1v1h-1zM4 32h3v1h-3zM8 32h1v1h-1zM10 32h1v1h-1zM16 32h1v1h-1zM19 32h1v1h-1zM22 32h5v1h-5zM28 32h2v1h-2zM31 32h1v1h-1zM2 33h1v1h-1zM8 33h1v1h-1zM11 33h1v1h-1zM13 33h2v1h-2zM18 33h1v1h-1zM20 33h5v1h-5zM27 33h2v1h-2zM30 33h3v1h-3zM2 34h7v1h-7zM10 34h2v1h-2zM13 34h2v1h-2zM19 34h1v1h-1zM21 34h2v1h-2zM25 34h5v1h-5zM31 34h1v1h-1zM33 34h1v1h-1z" fill="#0D1B2A"/>
+      </svg>
+    </div>
+    <p class="qrline">차량·명함 QR 한 번에</p>
+  </section>
+
+  <!-- 6 · 행운 번호 -->
   <section class="card" id="lotto">
-    <h2 class="chead">&#127922; 무료 로또 번호 뽑기</h2>
+    <h2 class="chead">&#127922; 행운 번호 뽑기</h2>
     <div class="balls" id="balls" role="status" aria-live="polite"></div>
     <button type="button" class="cta-btn" id="lottoBtn">번호 뽑기</button>
   </section>
 
-  <!-- 6 · 지인 공유 · 소개비 10만 원 -->
+  <!-- 7 · 지인 공유 · 소개비 10만 원 -->
   <section class="card share" id="share">
     <p class="shareline">주변 사장님께 공유해 보세요 ·<br><b>계약 시 소개비 10만 원 지급!</b></p>
     <button type="button" class="cta-btn" id="shareBtn">&#128228; 카톡·지인에게 링크 공유하기</button>
@@ -326,8 +398,8 @@
         · 화면/소리 켜기 버튼/재생 영역을 터치하면 "무조건 currentTime = 0"으로 되돌려 소리 켜고 0초부터 재생
         · 끝까지 보면(ended) 0초로 리셋, 스크롤 내렸다 올라와도 · 탭/앱 다시 열어도 · 영상 탭을 바꿔도 항상 0초부터 */
   var V = {
-    cf:  {src:'assets/cf-sample.mp4?v=8',    poster:'assets/cf-sample-poster.jpg?v=7'},
-    emo: {src:'assets/cf-emotional.mp4?v=3', poster:'assets/cf-emotional-poster.jpg?v=2'}
+    cf:  {src:'assets/cf-sample.mp4?v=21',    poster:'assets/cf-sample-poster.jpg?v=21'},
+    emo: {src:'assets/cf-emotional.mp4?v=21', poster:'assets/cf-emotional-poster.jpg?v=21'}
   };
   var key = 'cf';
   var vid = $('vid');
@@ -466,14 +538,62 @@
   try { vid.muted = true; } catch(e){}
   autoPlayFromZero();
 
+  /* ── 1-2. 부재중 전화 30초 영상 : 탭하면 0초부터, 두 영상은 동시에 재생되지 않음 ── */
+  var vid2 = $('vid2');
+  var playBig2 = $('playBig2');
+  var phone2 = $('phone2');
+  function pauseMain(){ playSeq++; try { vid.pause(); } catch(e){} }
+  function resetSecond(){
+    try { vid2.pause(); } catch(e){}
+    try { vid2.currentTime = 0; } catch(e){}
+    playBig2.classList.remove('hide');
+  }
+  function playSecond(){
+    pauseMain();
+    try { vid2.pause(); } catch(e){}
+    try { vid2.currentTime = 0; } catch(e){}
+    try { vid2.muted = false; } catch(e){}
+    playBig2.classList.add('hide');
+    var p = null;
+    try { p = vid2.play(); } catch(e){ playBig2.classList.remove('hide'); return; }
+    if (p && p.catch) p.catch(function(){
+      /* 브라우저가 소리 재생을 막으면 음소거로라도 0초부터 */
+      try { vid2.muted = true; } catch(e){}
+      try {
+        var p2 = vid2.play();
+        if (p2 && p2.catch) p2.catch(function(){ playBig2.classList.remove('hide'); });
+      } catch(e2){ playBig2.classList.remove('hide'); }
+    });
+  }
+  if (vid2){
+    playBig2.addEventListener('click', function(e){ e.stopPropagation(); playSecond(); });
+    phone2.addEventListener('click', function(e){
+      if (e.target === playBig2 || playBig2.contains(e.target)) return;
+      playSecond();
+    });
+    /* 하나가 재생되면 다른 하나는 즉시 멈춤 — 소리 겹침 방지 */
+    vid.addEventListener('play', function(){ if (!vid2.paused) resetSecond(); });
+    vid2.addEventListener('play', function(){ if (!vid.paused) pauseMain(); });
+    vid2.addEventListener('ended', resetSecond);
+    /* 화면 밖으로 내려가면 멈추고 0초로 */
+    if ('IntersectionObserver' in window){
+      var obs2 = new IntersectionObserver(function(entries){
+        var en = entries[entries.length - 1];
+        var ratio = en.isIntersecting ? en.intersectionRatio : 0;
+        if (ratio < 0.2 && !vid2.paused) resetSecond();
+      }, { threshold: [0, 0.2, 0.5, 1] });
+      obs2.observe(phone2);
+    }
+  }
+
   /* ── 2. 견적 혜택 룰렛 ── */
   var segs = [
-    {t:'출장비 무료',   l1:'출장비',   l2:'무료',     bg:'#D4AF37', fg:'#171d10'},
+    {t:'출장비 지원',   l1:'출장비',   l2:'지원',     bg:'#D4AF37', fg:'#171d10'},
     {t:'쇼츠 1편 추가', l1:'쇼츠',     l2:'1편 추가', bg:'#132437', fg:'#F2E3B3'},
     {t:'QR 시안 2종',   l1:'QR',       l2:'시안 2종', bg:'#F2E3B3', fg:'#132437'},
-    {t:'사진 보정 무료', l1:'사진',     l2:'보정 무료', bg:'#D4AF37', fg:'#171d10'},
-    {t:'24시간 세팅',   l1:'24시간',   l2:'세팅',     bg:'#132437', fg:'#F2E3B3'},
-    {t:'리뷰 배너 무료', l1:'리뷰 배너', l2:'무료',     bg:'#F2E3B3', fg:'#132437'}
+    {t:'사진 보정 1컷', l1:'사진',     l2:'보정 1컷', bg:'#D4AF37', fg:'#171d10'},
+    {t:'빠른 세팅',     l1:'빠른',     l2:'세팅',     bg:'#132437', fg:'#F2E3B3'},
+    {t:'리뷰 배너 제작', l1:'리뷰 배너', l2:'제작',     bg:'#F2E3B3', fg:'#132437'}
   ];
   var cvs = $('wheel');
   var ctx = cvs.getContext('2d');
@@ -548,7 +668,7 @@
     spinBtn.textContent = '한 번 더';
     prize = seg.t;
     rres.className = 'rres on';
-    rres.innerHTML = '\uD83C\uDF89 <b>' + seg.t + '</b> 당첨<span>눌러서 바로예약에 적용</span>';
+    rres.innerHTML = '\uD83C\uDF89 <b>' + seg.t + '</b> 당첨<span>눌러서 바로 예약 접수에 적용</span>';
     bchip.className = 'bchip on';
     bchip.innerHTML = '\uD83C\uDF89 혜택 적용: <b>' + seg.t + '</b>';
   }
@@ -591,7 +711,7 @@
     setTimeout(function(){ try { biz.focus({preventScroll:true}); } catch(e){} }, 500);
   });
 
-  /* ── 5. 무료 로또 번호 뽑기 ── */
+  /* ── 5. 행운 번호 뽑기 ── */
   var balls = $('balls');
   var lottoBtn = $('lottoBtn');
   var BALL = [[10,'#FBC400','#3A2B00'],[20,'#69C8F2','#07293A'],[30,'#FF7272','#FFFFFF'],
@@ -656,7 +776,7 @@
   shareBtn.addEventListener('click', function(){
     var data = {
       title: '남들 건 구경용, 이건 주문용입니다',
-      text: '30초 CF 보고 무료 로또도 뽑아보세요!',
+      text: '48초 CF 보고 행운 번호도 뽑아보세요!',
       url: location.href
     };
     if (navigator.share){
