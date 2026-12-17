@@ -337,6 +337,8 @@
   var phoneEl = document.querySelector('.phone');
   var soundOn = false;   /* 터치 전에는 항상 음소거 자동재생 */
   var inView = true;
+  var playSeq = 0;       /* 늦게 도착한 이전 play() 거부가 버튼 상태를 되돌리지 않게 하는 토큰 */
+  var wasOut = false;
 
   function showSnd(on){ snd.classList.toggle('show', on); }
   function showPlayBig(on){ playBig.classList.toggle('hide', !on); }
@@ -344,6 +346,7 @@
   /* 0초로 되돌려 '음소거 자동재생' (열림·스크롤 복귀·ended·탭 전환) */
   function autoPlayFromZero(){
     if (!inView) return;
+    var my = ++playSeq;
     soundOn = false;
     try { vid.pause(); } catch(e){}
     try { vid.muted = true; } catch(e){}
@@ -353,14 +356,16 @@
     try {
       var p = vid.play();
       if (p && p.catch) p.catch(function(){
+        if (my !== playSeq) return;   /* 그사이 새 재생 명령이 왔으면 무시 */
         /* 자동재생까지 막힌 브라우저: ▶ 버튼 노출 */
         showSnd(false); showPlayBig(true);
       });
-    } catch(e){ showSnd(false); showPlayBig(true); }
+    } catch(e){ if (my === playSeq){ showSnd(false); showPlayBig(true); } }
   }
 
   /* 사용자가 터치: 무조건 0초로 되돌려 소리 켜고 처음부터 재생 */
   function replayFromZeroWithSound(){
+    var my = ++playSeq;
     inView = true;
     soundOn = true;
     try { vid.pause(); } catch(e){}
@@ -369,6 +374,7 @@
     showSnd(false);
     showPlayBig(false);
     var fallback = function(){
+      if (my !== playSeq) return;   /* 이미 새 재생 명령이 들어왔으면 무시 */
       /* 브라우저가 소리 재생을 막으면 음소거로라도 0초부터 재생 + 소리 켜기 버튼 */
       soundOn = false;
       try { vid.muted = true; } catch(e){}
@@ -427,6 +433,7 @@
         40% 이상 다시 올라오면 0초부터 음소거 자동재생으로 새로 시작 ── */
   function setPhoneHidden(hidden){ phoneEl.classList.toggle('hidden-scroll', hidden); }
   function stopAndReset(){
+    playSeq++;
     inView = false;
     soundOn = false;
     try { vid.pause(); } catch(e){}
@@ -440,12 +447,11 @@
       var en = entries[entries.length - 1];
       var ratio = en.isIntersecting ? en.intersectionRatio : 0;
       if (ratio < 0.25){
+        if (!wasOut){ wasOut = true; stopAndReset(); }
         setPhoneHidden(true);
-        stopAndReset();
       } else if (ratio >= 0.40){
         setPhoneHidden(false);
-        inView = true;
-        autoPlayFromZero();   /* 다시 올라오면 무조건 0초부터 */
+        if (wasOut){ wasOut = false; inView = true; autoPlayFromZero(); }   /* 다시 올라오면 무조건 0초부터 */
       }
     }, { threshold: [0, 0.25, 0.4, 0.5, 0.75, 1] });
     vidObs.observe(phoneEl);
@@ -453,7 +459,7 @@
 
   /* 탭/앱을 다시 열면 무조건 0초부터 다시 자동재생 */
   document.addEventListener('visibilitychange', function(){
-    if (!document.hidden){ inView = true; autoPlayFromZero(); }
+    if (!document.hidden && !wasOut){ inView = true; autoPlayFromZero(); }
   });
 
   /* 페이지 열림 즉시 0초부터 자동재생 */
