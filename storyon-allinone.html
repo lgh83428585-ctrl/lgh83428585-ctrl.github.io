@@ -28,10 +28,31 @@
   button{font-family:inherit;}
   .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
 
-  /* ── 상단 ── */
-  .top{display:flex; align-items:center; justify-content:space-between; gap:10px;
-       padding:8px 0 7px; position:sticky; top:0; z-index:20;
-       background:var(--navy); box-shadow:0 1px 0 rgba(212,175,55,.12);}
+  /* ── 상단 바 (첫 화면에서는 숨김 · 스크롤 내린 뒤에만) ── */
+  .topbar{position:fixed; top:0; left:0; right:0; z-index:30;
+       display:flex; align-items:center; justify-content:space-between; gap:10px;
+       padding:9px 16px; background:rgba(13,27,42,.95);
+       -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+       border-bottom:1px solid rgba(212,175,55,.18);
+       transform:translateY(-110%); transition:transform .25s ease;}
+  body.past-hero .topbar{transform:translateY(0);}
+
+  /* ── 첫 화면 : 100dvh 풀스크린 쇼츠 ── */
+  .hero-vid{position:relative; width:100%; height:100vh; height:100dvh;
+       background:#000; overflow:hidden;}
+  .hero-vid video{position:absolute; inset:0; width:100%; height:100%;
+       object-fit:contain; background:#000; display:block;}
+  .hero-fade{position:absolute; left:0; right:0; bottom:0; height:190px; pointer-events:none;
+       background:linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.62) 100%);}
+  .hero-btns{position:absolute; left:0; right:0; bottom:calc(16px + env(safe-area-inset-bottom));
+       z-index:6; display:flex; gap:8px; justify-content:center; padding:0 14px;}
+  .hero-btn{flex:1 1 0; max-width:186px; display:flex; align-items:center; justify-content:center; gap:6px;
+       padding:12px 10px; border-radius:999px; cursor:pointer; white-space:nowrap;
+       border:1px solid rgba(242,227,179,.6); background:rgba(13,27,42,.72);
+       -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+       color:var(--gold-l); font-size:13px; font-weight:900; letter-spacing:-.02em;}
+  .hero-btn.on{background:linear-gradient(180deg,#F7ECC8,#D4AF37); border-color:#D4AF37; color:#171d10;}
+  .hero-btn:active{transform:translateY(1px);}
   .brand{display:flex; align-items:baseline; gap:8px;}
   .brand b{font-family:Georgia,"Times New Roman",serif; font-size:16px; letter-spacing:.26em; color:var(--gold-l); font-weight:700;}
   .brand span{font-size:11px; color:var(--mut); letter-spacing:.06em;}
@@ -39,13 +60,13 @@
   .back{font-size:11.5px; color:var(--gold-l); text-decoration:none; border:1px solid var(--line);
         border-radius:999px; padding:5px 11px; white-space:nowrap;}
 
-  /* ── 첫 화면 : 최상단 쇼츠 우선 ── */
-  .card.watch{margin-top:8px; padding:8px 12px 16px;}
-  .hero{margin-top:12px; padding:0 2px;}
+  /* ── 영상 바로 아래 안내 · 연락 ── */
+  .watchintro{padding:16px 2px 0;}
+  .hero{margin-top:14px; padding:0 2px;}
   .hero h1{margin:0; font-size:27px; line-height:1.3; letter-spacing:-.035em; color:#fff; font-weight:800;}
   .hero h1 .hl{color:var(--gold-l);}
   .hero .sub{margin:8px 0 0; font-size:14.5px; color:#DCE4EE; letter-spacing:-.01em;}
-  .watch .cta-btn{margin-top:16px;}
+  .watchintro .cta-btn{margin-top:16px;}
 
   /* ── 영상 바로 아래 · 즉시 연락 버튼 (전화·문자) ── */
   .contact{display:grid; gap:9px; margin-top:16px;}
@@ -65,7 +86,7 @@
     font-size:16.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap;}
   .smsbtn .em{font-size:18px; line-height:1;}
   .smsbtn:active{transform:translateY(1px);}
-  .watch .roulbtn{margin-top:12px; padding:12px 10px; font-size:14px;
+  .watchintro .roulbtn{margin-top:12px; padding:12px 10px; font-size:14px;
     background:transparent; border:1px solid var(--line); color:var(--mut);
     box-shadow:none; font-weight:800;}
   @media(max-width:359px){ .callbtn{font-size:17px;} .smsbtn{font-size:15px;} }
@@ -243,31 +264,35 @@
 
   .bar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:9px;
        padding:9px 14px calc(9px + env(safe-area-inset-bottom)); background:rgba(13,27,42,.96);
-       border-top:1px solid rgba(212,175,55,.25); backdrop-filter:blur(8px);}
+       border-top:1px solid rgba(212,175,55,.25); backdrop-filter:blur(8px);
+       transform:translateY(130%); transition:transform .25s ease;}
+  body.past-hero .bar{transform:translateY(0);}
   .bar .btn{flex:1 1 0; padding:13px 8px; font-size:14px;}
   @media(min-width:720px){ .bar{display:none;} body{padding-bottom:0;} }
 </style>
 </head>
 <body>
+<!-- 첫 화면 : 100dvh 풀스크린 쇼츠 (링크 열면 바로 재생) -->
+<section class="hero-vid" id="hero">
+  <video id="vid" src="assets/cf-sample.mp4?v=21" poster="assets/cf-sample-poster.jpg?v=21"
+         autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture
+         aria-label="집수리 올인원 CF 샘플 영상 48초"></video>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="hero-btns">
+    <button type="button" class="hero-btn" id="snd" aria-label="소리 켜고 처음부터 보기">&#128266; 소리 켜기</button>
+    <button type="button" class="hero-btn" id="scrollDown" aria-label="아래 내용 보기">&#9660; 아래로 내려보기</button>
+  </div>
+</section>
+
+<div class="topbar">
+  <div class="brand"><b>STORYON</b><span>스마트 올인원</span></div>
+  <a class="back" href="storyon.html">스토리온 메인</a>
+</div>
+
 <div class="wrap">
 
-  <div class="top">
-    <div class="brand"><b>STORYON</b><span>스마트 올인원</span></div>
-    <a class="back" href="storyon.html">스토리온 메인</a>
-  </div>
-
-  <!-- 1 · 영상 (최상단 · 쇼츠 먼저) -->
-  <section class="card watch" id="watch">
-    <div class="stage">
-      <div class="phone">
-        <video id="vid" src="assets/cf-sample.mp4?v=21" poster="assets/cf-sample-poster.jpg?v=21"
-               autoplay muted playsinline preload="auto" aria-label="집수리 올인원 CF 샘플 영상 48초"></video>
-        <button type="button" class="playbig" id="playBig" aria-label="영상 바로 보기, 소리 켜짐">
-          <span class="pb1">&#9654; 영상 바로 보기</span><span class="pb2">(소리 ON)</span>
-        </button>
-        <button type="button" class="snd" id="snd" aria-label="소리 켜고 처음부터 보기">&#128266; 소리 켜기 · 처음부터</button>
-      </div>
-    </div>
+  <!-- 1 · 영상 바로 아래 : 다른 샘플 · 제목 · 연락 -->
+  <section class="watchintro" id="watch">
     <div class="tabs" role="tablist" aria-label="샘플 영상 고르기">
       <button type="button" class="tab on" role="tab" aria-selected="true" data-key="cf">① 집수리 CF (48초)</button>
       <button type="button" class="tab" role="tab" aria-selected="false" data-key="emo">② 감성 15초</button>
@@ -393,10 +418,9 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
 
-  /* ── 1. 영상 : 페이지 열자마자 0초부터 자동재생(autoplay muted playsinline) ──
-        · 고객이 터치하기 전까지는 무조건 0초에서 시작 (음소거 자동재생)
-        · 화면/소리 켜기 버튼/재생 영역을 터치하면 "무조건 currentTime = 0"으로 되돌려 소리 켜고 0초부터 재생
-        · 끝까지 보면(ended) 0초로 리셋, 스크롤 내렸다 올라와도 · 탭/앱 다시 열어도 · 영상 탭을 바꿔도 항상 0초부터 */
+  /* ── 1. 첫 화면 쇼츠 : HTML autoplay(무음)로 즉시 재생 ──
+        · 초기 로드 때 pause() / currentTime=0 을 강제로 부르지 않는다 (멈춤·재생 버튼 방지)
+        · 이미 play()가 돌고 있으면 그대로 두고, 멈춰 있을 때만 vid.play() 1회 시도 */
   var V = {
     cf:  {src:'assets/cf-sample.mp4?v=21',    poster:'assets/cf-sample-poster.jpg?v=21'},
     emo: {src:'assets/cf-emotional.mp4?v=21', poster:'assets/cf-emotional-poster.jpg?v=21'}
@@ -404,65 +428,65 @@
   var key = 'cf';
   var vid = $('vid');
   var snd = $('snd');
-  var playBig = $('playBig');
+  var heroEl = $('hero');
   var tabs = document.querySelectorAll('.tab');
-  var phoneEl = document.querySelector('.phone');
-  var soundOn = false;   /* 터치 전에는 항상 음소거 자동재생 */
-  var inView = true;
-  var playSeq = 0;       /* 늦게 도착한 이전 play() 거부가 버튼 상태를 되돌리지 않게 하는 토큰 */
-  var wasOut = false;
+  var soundOn = false;
+  var playSeq = 0;
 
-  function showSnd(on){ snd.classList.toggle('show', on); }
-  function showPlayBig(on){ playBig.classList.toggle('hide', !on); }
+  function paintSnd(){
+    if (soundOn){
+      snd.innerHTML = '&#128263; 소리 끄기';
+      snd.classList.add('on');
+      snd.setAttribute('aria-label', '소리 끄기');
+    } else {
+      snd.innerHTML = '&#128266; 소리 켜기';
+      snd.classList.remove('on');
+      snd.setAttribute('aria-label', '소리 켜고 처음부터 보기');
+    }
+  }
 
-  /* 0초로 되돌려 '음소거 자동재생' (열림·스크롤 복귀·ended·탭 전환) */
-  function autoPlayFromZero(){
-    if (!inView) return;
-    var my = ++playSeq;
-    soundOn = false;
-    try { vid.pause(); } catch(e){}
-    try { vid.muted = true; } catch(e){}
+  /* 재생 중이면 건드리지 않고, 멈춰 있을 때만 1회 재생 시도 */
+  function ensurePlay(){
+    if (!vid || !vid.paused) return;
+    try {
+      var p = vid.play();
+      if (p && p.catch) p.catch(function(){});
+    } catch(e){}
+  }
+
+  /* 소리 켜기 : muted=false + 0초부터 다시 재생 */
+  function soundOnNow(){
+    soundOn = true;
+    try { vid.muted = false; } catch(e){}
     try { vid.currentTime = 0; } catch(e){}
-    showPlayBig(false);
-    showSnd(true);
     try {
       var p = vid.play();
       if (p && p.catch) p.catch(function(){
-        if (my !== playSeq) return;   /* 그사이 새 재생 명령이 왔으면 무시 */
-        /* 자동재생까지 막힌 브라우저: ▶ 버튼 노출 */
-        showSnd(false); showPlayBig(true);
+        /* 인앱 브라우저가 소리를 막으면 무음 재생으로 유지 */
+        soundOn = false;
+        try { vid.muted = true; } catch(e2){}
+        paintSnd();
+        ensurePlay();
       });
-    } catch(e){ if (my === playSeq){ showSnd(false); showPlayBig(true); } }
+    } catch(e){ soundOn = false; try { vid.muted = true; } catch(e2){} }
+    paintSnd();
   }
-
-  /* 사용자가 터치: 무조건 0초로 되돌려 소리 켜고 처음부터 재생 */
-  function replayFromZeroWithSound(){
-    var my = ++playSeq;
-    inView = true;
-    soundOn = true;
-    try { vid.pause(); } catch(e){}
-    try { vid.currentTime = 0; } catch(e){}
-    try { vid.muted = false; } catch(e){}
-    showSnd(false);
-    showPlayBig(false);
-    var fallback = function(){
-      if (my !== playSeq) return;   /* 이미 새 재생 명령이 들어왔으면 무시 */
-      /* 브라우저가 소리 재생을 막으면 음소거로라도 0초부터 재생 + 소리 켜기 버튼 */
+  function toggleSound(){
+    if (soundOn){
       soundOn = false;
       try { vid.muted = true; } catch(e){}
-      try { vid.currentTime = 0; } catch(e){}
-      showSnd(true);
-      try {
-        var p2 = vid.play();
-        if (p2 && p2.catch) p2.catch(function(){ showSnd(false); showPlayBig(true); });
-      } catch(e2){ showSnd(false); showPlayBig(true); }
-    };
-    try {
-      var p = vid.play();
-      if (p && p.catch) p.catch(fallback);
-    } catch(e){ fallback(); }
+      paintSnd();
+    } else soundOnNow();
   }
+  snd.addEventListener('click', function(e){ e.stopPropagation(); toggleSound(); });
+  /* 영상 화면을 터치해도 소리 켜고 처음부터 */
+  vid.addEventListener('click', function(){ if (!soundOn) soundOnNow(); });
+  vid.addEventListener('ended', function(){
+    try { vid.currentTime = 0; } catch(e){}
+    try { var p = vid.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+  });
 
+  /* 다른 샘플 영상으로 바꾸면 첫 화면으로 올라가 바로 재생 */
   function load(k){
     key = k;
     for (var i = 0; i < tabs.length; i++){
@@ -472,71 +496,55 @@
     }
     vid.setAttribute('poster', V[k].poster);
     vid.setAttribute('src', V[k].src);
-    vid.load();
-    autoPlayFromZero();
+    try { vid.muted = !soundOn; } catch(e){}
+    try { vid.load(); } catch(e){}
+    ensurePlay();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch(e){ window.scrollTo(0, 0); }
   }
-
-  playBig.addEventListener('click', function(e){ e.stopPropagation(); replayFromZeroWithSound(); });
-  snd.addEventListener('click', function(e){ e.stopPropagation(); replayFromZeroWithSound(); });
-  /* 영상 화면(폰 프레임) 아무 곳이나 터치해도 0초부터 소리 켜고 재생 */
-  phoneEl.addEventListener('click', function(e){
-    if (e.target === playBig || playBig.contains(e.target)) return;
-    if (e.target === snd || snd.contains(e.target)) return;
-    replayFromZeroWithSound();
-  });
-  vid.addEventListener('ended', function(){
-    /* 끝까지 보면 0초로 리셋 — 보던 소리 상태 그대로 0초부터 다시 (터치 전엔 음소거 자동재생) */
-    try { vid.currentTime = 0; } catch(e){}
-    if (soundOn){
-      try { var pe = vid.play(); if (pe && pe.catch) pe.catch(function(){}); } catch(e2){}
-    } else {
-      autoPlayFromZero();
-    }
-  });
   for (var ti = 0; ti < tabs.length; ti++){
     tabs[ti].addEventListener('click', function(){
       var k = this.getAttribute('data-key');
-      if (k === key){ autoPlayFromZero(); return; }   /* 같은 탭을 다시 눌러도 0초부터 */
+      if (k === key){ try { vid.currentTime = 0; } catch(e){} ensurePlay(); return; }
       load(k);
     });
   }
 
-  /* ── 스크롤: 영상이 화면에서 25% 미만으로 내려가면 정지·0초 리셋해 숨기고,
-        40% 이상 다시 올라오면 0초부터 음소거 자동재생으로 새로 시작 ── */
-  function setPhoneHidden(hidden){ phoneEl.classList.toggle('hidden-scroll', hidden); }
-  function stopAndReset(){
-    playSeq++;
-    inView = false;
-    soundOn = false;
-    try { vid.pause(); } catch(e){}
-    try { vid.muted = true; } catch(e){}
-    try { vid.currentTime = 0; } catch(e){}
-    showSnd(false);
-    showPlayBig(false);
-  }
-  if ('IntersectionObserver' in window){
-    var vidObs = new IntersectionObserver(function(entries){
-      var en = entries[entries.length - 1];
-      var ratio = en.isIntersecting ? en.intersectionRatio : 0;
-      if (ratio < 0.25){
-        if (!wasOut){ wasOut = true; stopAndReset(); }
-        setPhoneHidden(true);
-      } else if (ratio >= 0.40){
-        setPhoneHidden(false);
-        if (wasOut){ wasOut = false; inView = true; autoPlayFromZero(); }   /* 다시 올라오면 무조건 0초부터 */
-      }
-    }, { threshold: [0, 0.25, 0.4, 0.5, 0.75, 1] });
-    vidObs.observe(phoneEl);
-  }
-
-  /* 탭/앱을 다시 열면 무조건 0초부터 다시 자동재생 */
-  document.addEventListener('visibilitychange', function(){
-    if (!document.hidden && !wasOut){ inView = true; autoPlayFromZero(); }
+  /* ▼ 아래로 내려보기 : 결론·30초·바로예약으로 부드럽게 */
+  $('scrollDown').addEventListener('click', function(){
+    var t = $('conclusion');
+    try { t.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch(e){ location.hash = '#conclusion'; }
   });
 
-  /* 페이지 열림 즉시 0초부터 자동재생 */
-  try { vid.muted = true; } catch(e){}
-  autoPlayFromZero();
+  /* 첫 화면을 벗어나면 상단·하단 바 표시, 영상은 잠시 멈춤 / 돌아오면 이어서 재생 */
+  function heroRatioPass(r){
+    var past = r < 0.5;
+    document.body.classList.toggle('past-hero', past);
+    if (r < 0.15){ try { vid.pause(); } catch(e){} }
+    else if (r >= 0.35){ ensurePlay(); }
+  }
+  if ('IntersectionObserver' in window){
+    var heroObs = new IntersectionObserver(function(entries){
+      var en = entries[entries.length - 1];
+      heroRatioPass(en.isIntersecting ? en.intersectionRatio : 0);
+    }, { threshold: [0, 0.15, 0.35, 0.5, 0.75, 1] });
+    heroObs.observe(heroEl);
+  } else {
+    window.addEventListener('scroll', function(){
+      var past = (window.scrollY || 0) > window.innerHeight * 0.5;
+      document.body.classList.toggle('past-hero', past);
+      if (past){ try { vid.pause(); } catch(e){} } else { ensurePlay(); }
+    }, { passive: true });
+  }
+
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !document.body.classList.contains('past-hero')) ensurePlay();
+  });
+
+  /* 페이지 열림 즉시 재생 (이미 돌고 있으면 유지) */
+  paintSnd();
+  ensurePlay();
+  vid.addEventListener('canplay', ensurePlay);
+  vid.addEventListener('loadeddata', ensurePlay);
 
   /* ── 1-2. 부재중 전화 30초 영상 : 탭하면 0초부터, 두 영상은 동시에 재생되지 않음 ── */
   var vid2 = $('vid2');
