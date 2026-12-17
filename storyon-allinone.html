@@ -231,7 +231,7 @@
   <section class="card watch" id="watch">
     <div class="stage">
       <div class="phone">
-        <video id="vid" src="assets/cf-sample.mp4?v=5" poster="assets/cf-sample-poster.jpg?v=6"
+        <video id="vid" src="assets/cf-sample.mp4?v=6" poster="assets/cf-sample-poster.jpg?v=7"
                muted loop playsinline preload="auto" aria-label="집수리 올인원 CF 샘플 영상 48초"></video>
         <button type="button" class="playbig" id="playBig" aria-label="영상 바로 보기, 소리 켜짐">
           <span class="pb1">&#9654; 영상 바로 보기</span><span class="pb2">(소리 ON)</span>
@@ -321,9 +321,9 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
 
-  /* ── 1. 영상 : 클릭 전까지 '천장에서 물이 떨어졌습니다' 포스터 고정, 누르면 0초부터 소리 ON ── */
+  /* ── 1. 영상 : 클릭 전까지 '천장이 울었다' 포스터 고정, 누르면 0초부터 소리 ON ── */
   var V = {
-    cf:  {src:'assets/cf-sample.mp4?v=5',    poster:'assets/cf-sample-poster.jpg?v=6'},
+    cf:  {src:'assets/cf-sample.mp4?v=6',    poster:'assets/cf-sample-poster.jpg?v=7'},
     emo: {src:'assets/cf-emotional.mp4', poster:'assets/cf-emotional-poster.jpg'}
   };
   var key = 'cf';
