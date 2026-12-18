@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스토리온 원팀 작업 게시판</title>
+<meta name="description" content="인절미 × 피클 × 대표님이 함께 쓰는 스토리온 원팀 작업 게시판 — 기획안·소스·완성본 진행 현황">
+<meta name="theme-color" content="#0D1B2A">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스토리온 원팀 작업 게시판">
+<meta property="og:description" content="인절미 × 피클 × 대표님 원팀 협업 진행 현황">
+<style>
+  :root{
+    --navy:#0D1B2A; --navy2:#132437; --navy3:#182C42;
+    --gold:#D4AF37; --gold-l:#F2E3B3;
+    --ink:#F4F1E8; --mut:#A9B6C6; --line:rgba(212,175,55,.22);
+    --card:#12202F;
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0; background:var(--navy); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:16px; line-height:1.6; word-break:keep-all; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 460px at 50% -160px, rgba(212,175,55,.18), transparent 70%),
+                     radial-gradient(700px 380px at 100% 0%, rgba(212,175,55,.06), transparent 70%);
+    background-repeat:no-repeat;
+  }
+  a{color:var(--gold-l);}
+  .wrap{max-width:760px; margin:0 auto; padding:0 16px 48px;}
+
+  /* 상단 바 */
+  .top{
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    padding:12px 0 10px; position:sticky; top:0; z-index:20;
+    background:rgba(13,27,42,.94); backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .brand{display:flex; align-items:center; gap:9px; font-weight:800; letter-spacing:-.2px;}
+  .brand .mark{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:30px; height:30px; border-radius:8px;
+    background:linear-gradient(135deg,#F2E3B3,#D4AF37); color:#0D1B2A;
+    font-size:17px; font-weight:900;
+  }
+  .brand small{display:block; font-size:11px; color:var(--mut); font-weight:600; letter-spacing:.4px;}
+  .brand b{font-size:16px;}
+  .top-link{
+    flex:0 0 auto; font-size:12.5px; font-weight:700; text-decoration:none;
+    color:var(--gold-l); border:1px solid var(--line); border-radius:999px;
+    padding:7px 11px; white-space:nowrap;
+  }
+
+  /* 헤더 */
+  .hero{padding:26px 2px 14px;}
+  .hero .eyebrow{font-size:12px; font-weight:800; letter-spacing:2px; color:var(--gold); margin:0 0 6px;}
+  .hero h1{margin:0; font-size:27px; line-height:1.25; letter-spacing:-.6px;}
+  .hero h1 span{color:var(--gold-l);}
+  .hero .sub{margin:8px 0 0; color:var(--mut); font-size:14px;}
+  .hero .meta{display:flex; flex-wrap:wrap; gap:8px 14px; margin-top:14px; font-size:12.5px; color:var(--mut);}
+  .hero .meta a{font-weight:700; text-decoration:none; border-bottom:1px dashed rgba(212,175,55,.45); padding-bottom:1px;}
+
+  /* 요약 줄 */
+  .summary{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:14px 0 18px;
+  }
+  .summary div{
+    background:var(--navy2); border:1px solid var(--line); border-radius:12px;
+    padding:10px 8px; text-align:center;
+  }
+  .summary b{display:block; font-size:20px; color:var(--gold-l); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .summary span{font-size:11.5px; color:var(--mut);}
+
+  /* 프로젝트 카드 */
+  .cards{display:flex; flex-direction:column; gap:16px;}
+  .card{
+    background:linear-gradient(180deg, var(--navy2), var(--card));
+    border:1px solid var(--line); border-radius:18px; padding:16px 16px 14px;
+    box-shadow:0 10px 26px rgba(0,0,0,.28);
+  }
+  .card-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px;}
+  .date{font-size:12.5px; color:var(--mut); font-weight:700; font-variant-numeric:tabular-nums;}
+  .badge{
+    display:inline-flex; align-items:center; gap:5px;
+    font-size:12px; font-weight:800; padding:5px 10px; border-radius:999px;
+    border:1px solid transparent; white-space:nowrap;
+  }
+  .badge::before{content:""; width:7px; height:7px; border-radius:50%; background:currentColor;}
+  .st-plan{color:#9EB6D4; background:rgba(158,182,212,.12); border-color:rgba(158,182,212,.35);}
+  .st-work{color:#F5C56B; background:rgba(245,197,107,.12); border-color:rgba(245,197,107,.4);}
+  .st-check{color:#6FD8E8; background:rgba(111,216,232,.12); border-color:rgba(111,216,232,.42);}
+  .st-ok{color:#7CE0A3; background:rgba(124,224,163,.12); border-color:rgba(124,224,163,.42);}
+
+  .card h2{margin:0 0 6px; font-size:20px; line-height:1.32; letter-spacing:-.4px;}
+  .owner{display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12.5px; color:var(--gold-l); font-weight:700; margin:0 0 8px;}
+  .owner .lab{color:var(--mut); font-weight:600;}
+  .desc{margin:0 0 12px; font-size:13.5px; color:#D7DEE7;}
+
+  .todo-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
+  .todo{
+    border-radius:12px; padding:10px 11px 9px; border:1px solid;
+  }
+  .todo.inj{background:rgba(212,175,55,.07); border-color:rgba(212,175,55,.28);}
+  .todo.pic{background:rgba(111,216,232,.06); border-color:rgba(111,216,232,.26);}
+  .todo h3{margin:0 0 7px; font-size:12.5px; font-weight:800; letter-spacing:.3px; display:flex; align-items:center; gap:5px;}
+  .todo.inj h3{color:var(--gold-l);}
+  .todo.pic h3{color:#9EE7F2;}
+  .todo ul{margin:0; padding:0; list-style:none;}
+  .todo li{position:relative; padding-left:11px; font-size:12.8px; line-height:1.45; margin:0 0 5px; color:#E9E5DA;}
+  .todo li:last-child{margin-bottom:1px;}
+  .todo li::before{content:""; position:absolute; left:0; top:7px; width:4px; height:4px; border-radius:50%; background:currentColor; opacity:.65;}
+
+  .check-block{margin-top:12px;}
+  .check-block h3{margin:0 0 6px; font-size:12.5px; font-weight:800; color:var(--mut); letter-spacing:.3px;}
+  .chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .chip{
+    font-size:12px; font-weight:700; color:#E9E5DA;
+    background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.14);
+    border-radius:8px; padding:5px 8px; line-height:1.3;
+  }
+  .chip::before{content:"✓ "; color:#7CE0A3; font-weight:900;}
+
+  .next{
+    margin-top:12px; display:flex; align-items:flex-start; gap:8px;
+    background:linear-gradient(90deg, rgba(212,175,55,.16), rgba(212,175,55,.05));
+    border:1px solid rgba(212,175,55,.45); border-radius:12px; padding:10px 12px;
+  }
+  .next .k{flex:0 0 auto; font-size:11px; font-weight:900; letter-spacing:.5px; color:#0D1B2A; background:var(--gold); border-radius:6px; padding:2px 6px; margin-top:1px;}
+  .next .v{font-size:13.5px; font-weight:800; color:var(--gold-l); line-height:1.45;}
+
+  .card-links{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .card-links a{
+    flex:1 1 auto; text-align:center; text-decoration:none; font-size:12.5px; font-weight:800;
+    color:var(--gold-l); border:1px solid var(--line); border-radius:10px; padding:9px 10px;
+    background:rgba(212,175,55,.05);
+  }
+
+  /* 상태 안내 */
+  .legend{margin-top:22px; display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:11.5px; color:var(--mut);}
+  .legend .badge{font-size:11px; padding:3px 8px;}
+
+  .foot{margin-top:22px; border-top:1px solid var(--line); padding-top:14px; font-size:12px; color:var(--mut); line-height:1.6;}
+  .foot b{color:#E9E5DA;}
+  .foot a{font-weight:700; text-decoration:none; border-bottom:1px dashed rgba(212,175,55,.45);}
+
+  .state-msg{
+    background:var(--navy2); border:1px dashed var(--line); border-radius:14px;
+    padding:22px 16px; text-align:center; color:var(--mut); font-size:14px;
+  }
+  .state-msg button{
+    margin-top:10px; font:inherit; font-weight:800; font-size:13px; color:#0D1B2A;
+    background:var(--gold); border:0; border-radius:10px; padding:9px 16px;
+  }
+  @media (max-width:380px){
+    .todo-grid{grid-template-columns:1fr;}
+    .hero h1{font-size:24px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <div class="brand">
+      <span class="mark">ㅅ</span>
+      <span><b>스토리온</b><small>원팀 작업 게시판</small></span>
+    </div>
+    <a class="top-link" href="https://github.com/lgh83428585-ctrl/lgh83428585-ctrl.github.io/tree/main/team" target="_blank" rel="noopener">저장소 열기</a>
+  </div>
+
+  <header class="hero">
+    <p class="eyebrow">STORYON ONE TEAM</p>
+    <h1>인절미 × 피클 × 대표님<br><span>원팀 작업 게시판</span></h1>
+    <p class="sub">기획안 등록 → 승인 → 소스 → 편집 → 검수까지 한눈에 보는 현황판입니다.</p>
+    <div class="meta">
+      <span>최종 갱신 <b id="updated" style="color:var(--gold-l)">—</b></span>
+      <a href="https://github.com/lgh83428585-ctrl/lgh83428585-ctrl.github.io/blob/main/team/README.md" target="_blank" rel="noopener">협업 규칙 보기</a>
+    </div>
+  </header>
+
+  <section class="summary" aria-label="한눈에 요약">
+    <div><b id="cnt-all">–</b><span>전체 프로젝트</span></div>
+    <div><b id="cnt-check">–</b><span>검수 대기</span></div>
+    <div><b id="cnt-ok">–</b><span>승인 완료</span></div>
+  </section>
+
+  <main id="cards" class="cards" aria-live="polite">
+    <div class="state-msg">현황판을 불러오는 중입니다…</div>
+  </main>
+
+  <div class="legend">
+    <span>상태</span>
+    <span class="badge st-plan">기획중</span>
+    <span class="badge st-work">제작중</span>
+    <span class="badge st-check">1차 완성·검수중</span>
+    <span class="badge st-ok">승인완료</span>
+  </div>
+
+  <footer class="foot">
+    <p><b>공개 게시판 안내</b> — 고객 전화번호·실명·내부 가격표·비밀번호 등 대외비는 올리지 않습니다.</p>
+    <p>폴더: <a href="https://github.com/lgh83428585-ctrl/lgh83428585-ctrl.github.io/tree/main/team/01_plans" target="_blank" rel="noopener">01_plans</a> · <a href="https://github.com/lgh83428585-ctrl/lgh83428585-ctrl.github.io/tree/main/team/02_sources" target="_blank" rel="noopener">02_sources</a> · <a href="https://github.com/lgh83428585-ctrl/lgh83428585-ctrl.github.io/tree/main/team/03_finals" target="_blank" rel="noopener">03_finals</a></p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var REPO = 'https://github.com/lgh83428585-ctrl/lgh83428585-ctrl.github.io/blob/main/team/';
+  var cardsEl = document.getElementById('cards');
+
+  function esc(s){
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+  function statusClass(st){
+    if(st === '승인완료') return 'st-ok';
+    if(st === '기획중') return 'st-plan';
+    if(st === '제작중') return 'st-work';
+    return 'st-check';
+  }
+  function list(arr){
+    if(!arr || !arr.length) return '<li>예정 없음</li>';
+    return arr.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
+  }
+  function chipList(arr){
+    if(!arr || !arr.length) return '<span class="chip">없음</span>';
+    return arr.map(function(x){ return '<span class="chip">' + esc(x) + '</span>'; }).join('');
+  }
+  function card(p){
+    var links = '';
+    if(p.plan) links += '<a href="' + REPO + esc(p.plan) + '" target="_blank" rel="noopener">기획안 보기 →</a>';
+    if(p.final) links += '<a href="' + REPO + esc(p.final) + '" target="_blank" rel="noopener">검수표 보기 →</a>';
+    var next = p.next ? '<div class="next"><span class="k">다음 대기</span><span class="v">' + esc(p.next) + '</span></div>' : '';
+    return '' +
+      '<article class="card">' +
+        '<div class="card-head">' +
+          '<span class="date">' + esc(p.date || '') + '</span>' +
+          '<span class="badge ' + statusClass(p.status) + '">' + esc(p.status || '') + '</span>' +
+        '</div>' +
+        '<h2>' + esc(p.title || '') + '</h2>' +
+        (p.owner ? '<p class="owner"><span class="lab">담당</span> ' + esc(p.owner) + '</p>' : '') +
+        (p.summary ? '<p class="desc">' + esc(p.summary) + '</p>' : '') +
+        '<div class="todo-grid">' +
+          '<div class="todo inj"><h3>인절미 할 일</h3><ul>' + list(p.injeolmi) + '</ul></div>' +
+          '<div class="todo pic"><h3>피클 할 일</h3><ul>' + list(p.pickle) + '</ul></div>' +
+        '</div>' +
+        '<div class="check-block"><h3>검수 포인트</h3><div class="chips">' + chipList(p.checkpoints) + '</div></div>' +
+        next +
+        (links ? '<div class="card-links">' + links + '</div>' : '') +
+      '</article>';
+  }
+  function render(board){
+    var projects = (board && board.projects) || [];
+    document.getElementById('updated').textContent = (board && board.updated) || '—';
+    document.getElementById('cnt-all').textContent = projects.length;
+    document.getElementById('cnt-check').textContent = projects.filter(function(p){ return (p.status || '').indexOf('검수') !== -1; }).length;
+    document.getElementById('cnt-ok').textContent = projects.filter(function(p){ return p.status === '승인완료'; }).length;
+    if(!projects.length){
+      cardsEl.innerHTML = '<div class="state-msg">아직 등록된 프로젝트가 없습니다.</div>';
+      return;
+    }
+    cardsEl.innerHTML = projects.map(card).join('');
+  }
+  function load(){
+    cardsEl.innerHTML = '<div class="state-msg">현황판을 불러오는 중입니다…</div>';
+    fetch('./board.json?ts=' + Date.now(), {cache:'no-store'})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(render)
+      .catch(function(){
+        cardsEl.innerHTML = '<div class="state-msg">현황판을 불러오지 못했습니다. 연결을 확인한 뒤 다시 시도해 주세요.<br><button type="button" id="retry-btn">다시 불러오기</button></div>';
+        var b = document.getElementById('retry-btn');
+        if(b) b.addEventListener('click', load);
+      });
+  }
+  load();
+})();
+</script>
+</body>
+</html>
