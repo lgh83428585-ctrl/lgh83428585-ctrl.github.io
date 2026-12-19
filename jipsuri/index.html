@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스토리온 · 집수리 플랫폼 | 누수는 3년, 수리는 3시간</title>
+<meta name="description" content="누수는 3년, 수리는 3시간. 18초 영상으로 문제를 확인하고, 48초 완전체와 부재중 전화 자동응대까지 내려서 바로 보세요. 전화·문자·2칸 바로예약.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스토리온 · 집수리 플랫폼 | 누수는 3년, 수리는 3시간">
+<meta property="og:description" content="18초로 시선을 잡고, 아래에서 해결·부재중 자동응대까지 바로 확인하세요.">
+<meta property="og:image" content="https://lgh83428585-ctrl.github.io/jipsuri/assets/poster-18s.jpg">
+<meta name="theme-color" content="#0D1B2A">
+<style>
+  :root{
+    --navy:#0D1B2A; --navy2:#132437; --navy3:#182C42;
+    --gold:#D4AF37; --gold-l:#F2E3B3;
+    --ink:#F4F1E8; --mut:#A9B6C6; --line:rgba(212,175,55,.22);
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--navy); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:15px; line-height:1.55; word-break:keep-all; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 520px at 50% -200px, rgba(212,175,55,.14), transparent 70%),
+                     radial-gradient(700px 400px at 100% 0%, rgba(212,175,55,.05), transparent 70%);
+    background-repeat:no-repeat; padding-bottom:0;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  /* ── 상단 바 (첫 화면에서는 숨김 · 스크롤 내린 뒤에만) ── */
+  .topbar{position:fixed; top:0; left:0; right:0; z-index:30;
+       display:flex; align-items:center; justify-content:space-between; gap:10px;
+       padding:9px 14px; background:rgba(13,27,42,.95);
+       -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+       border-bottom:1px solid rgba(212,175,55,.18);
+       transform:translateY(-110%); transition:transform .25s ease;}
+  body.past-hero .topbar{transform:translateY(0);}
+  .brand{display:flex; align-items:baseline; gap:8px; min-width:0;}
+  .brand b{font-family:Georgia,"Times New Roman",serif; font-size:16px; letter-spacing:.24em; color:var(--gold-l); font-weight:700;}
+  .brand span{font-size:11.5px; color:var(--mut); letter-spacing:.04em; white-space:nowrap;}
+  .tcall{font-size:12px; font-weight:900; color:var(--gold-l); text-decoration:none; border:1px solid var(--line);
+         border-radius:999px; padding:6px 11px; white-space:nowrap; letter-spacing:-.01em;}
+  @media(max-width:400px){ .brand span{display:none;} }
+
+  /* ── 첫 화면 : 100dvh 풀스크린 18초 쇼츠 + 바로 연락 ── */
+  .hero{position:relative; width:100%; height:100vh; height:100dvh; min-height:520px;
+        display:flex; flex-direction:column; background:#000; overflow:hidden;}
+  .hero-stage{position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center;
+        background:#000;}
+  .hero-stage video{display:block; width:auto; height:100%; max-width:100%; max-height:100%;
+        object-fit:contain; background:#000; cursor:pointer;}
+  .hero-top{position:absolute; left:0; right:0; top:0; z-index:5; display:flex; align-items:flex-start; justify-content:space-between;
+        gap:8px; padding:calc(10px + env(safe-area-inset-top)) 12px 24px; pointer-events:none;
+        background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 100%);}
+  .hero-top > *{pointer-events:auto;}
+  .sndbtn{display:inline-flex; align-items:center; gap:6px; padding:10px 15px; border-radius:999px; cursor:pointer;
+        border:1.5px solid var(--gold); background:rgba(13,27,42,.78); color:var(--gold-l);
+        font-size:13.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap;
+        -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+        box-shadow:0 6px 18px rgba(0,0,0,.45);}
+  .sndbtn.on{background:linear-gradient(180deg,#F7ECC8,#D4AF37); border-color:var(--gold); color:#171d10;}
+  .sndbtn:active{transform:translateY(1px);}
+  .vtag{padding:7px 11px; border-radius:999px; background:rgba(13,27,42,.72); border:1px solid rgba(212,175,55,.35);
+        color:#F4F1E8; font-size:11.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;}
+  .hero-cta{flex:0 0 auto; z-index:6; display:grid; gap:8px;
+        padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+        background:linear-gradient(180deg, rgba(13,27,42,0) 0%, rgba(13,27,42,.96) 26%, var(--navy) 100%);}
+  .hero-cta .inner{display:grid; gap:8px; width:100%; max-width:560px; margin:0 auto;}
+  .callbtn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    padding:16px 10px; border-radius:16px; text-decoration:none; text-align:center;
+    background:linear-gradient(180deg,#F7ECC8,#D4AF37); color:#171d10;
+    font-size:18px; font-weight:900; letter-spacing:-.045em; white-space:nowrap;
+    box-shadow:0 12px 28px rgba(212,175,55,.32), 0 0 0 0 rgba(242,227,179,.85);
+    animation:callp 1.7s ease-in-out infinite;}
+  .callbtn .em{font-size:20px; line-height:1;}
+  .callbtn:active{transform:translateY(1px);}
+  @keyframes callp{0%,100%{box-shadow:0 12px 28px rgba(212,175,55,.32), 0 0 0 0 rgba(242,227,179,.85);}
+                   50%{box-shadow:0 12px 28px rgba(212,175,55,.32), 0 0 0 13px rgba(242,227,179,0);}}
+  .smsbtn{display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
+    padding:14px 10px; border-radius:15px; text-decoration:none; text-align:center;
+    border:1.5px solid var(--gold); background:rgba(212,175,55,.13); color:var(--gold-l);
+    font-size:15.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap;}
+  .smsbtn .em{font-size:17px; line-height:1;}
+  .smsbtn:active{transform:translateY(1px);}
+  @media(max-width:359px){ .callbtn{font-size:16px;} .smsbtn{font-size:14px;} }
+  @media(min-width:640px){
+    .hero-cta .inner{grid-template-columns:1fr 1fr; max-width:640px;}
+  }
+
+  /* ── 본문 ── */
+  .wrap{max-width:560px; margin:0 auto; padding:0 16px 34px;}
+
+  /* ── 2~3줄 설명 ── */
+  .intro{padding:26px 2px 2px;}
+  .kick{display:inline-block; margin:0 0 10px; padding:4px 10px; border-radius:999px;
+       background:rgba(212,175,55,.18); border:1px solid var(--line); color:var(--gold-l);
+       font-size:11px; font-weight:900; letter-spacing:.06em;}
+  .intro h1{margin:0; font-size:27px; line-height:1.28; letter-spacing:-.04em; color:#fff; font-weight:900;}
+  .intro h1 .hl{color:var(--gold-l);}
+  .intro p{margin:10px 0 0; font-size:14.5px; line-height:1.62; color:#DCE4EE; letter-spacing:-.01em;}
+  .chips{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:14px;}
+  .chip{padding:9px 4px; border-radius:11px; text-align:center; border:1px solid var(--line);
+        background:rgba(212,175,55,.08); color:var(--gold-l); font-size:12px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;}
+
+  /* ── 카드 ── */
+  .card{margin-top:22px; border:1px solid var(--line); border-radius:20px; padding:18px 15px;
+        scroll-margin-top:62px;
+        background:linear-gradient(180deg, rgba(24,44,66,.9), rgba(19,36,55,.9));}
+  .tag{display:inline-block; margin:0 0 10px; padding:4px 10px; border-radius:999px;
+       background:rgba(212,175,55,.18); border:1px solid var(--line); color:var(--gold-l);
+       font-size:11px; font-weight:900; letter-spacing:.04em;}
+  .card h2{margin:0; font-size:19.5px; line-height:1.36; letter-spacing:-.035em; color:#fff; font-weight:900;}
+  .card h2 em{font-style:normal; color:var(--gold-l);}
+  .sub{margin:8px 0 0; font-size:13.5px; line-height:1.6; color:#DCE4EE; letter-spacing:-.01em;}
+  .stage{display:flex; justify-content:center; padding:14px 0 4px;}
+  .phone{position:relative; width:min(72vw,270px); aspect-ratio:9/16; border-radius:20px; overflow:hidden;
+         background:#000; border:1px solid rgba(212,175,55,.5);
+         box-shadow:0 14px 36px rgba(0,0,0,.55), 0 0 26px rgba(212,175,55,.14);}
+  .phone video{display:block; width:100%; height:100%; object-fit:cover; background:#000;}
+  .playbig{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:6;
+       display:flex; flex-direction:column; align-items:center; gap:1px; width:calc(100% - 20px);
+       padding:12px 8px 11px; border:0; border-radius:15px; cursor:pointer; line-height:1.25;
+       background:linear-gradient(180deg, #F2E3B3, #D4AF37); color:#171d10;
+       box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 0 0 rgba(242,227,179,.85);
+       animation:sndp 1.5s ease-in-out infinite;}
+  .playbig .pb1{font-size:15px; font-weight:900; letter-spacing:-.04em; white-space:nowrap;}
+  .playbig .pb2{font-size:11.5px; font-weight:800; letter-spacing:.02em;}
+  .playbig.hide{display:none;}
+  @keyframes sndp{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 0 0 rgba(242,227,179,.85);}
+                  50%{box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 0 12px rgba(242,227,179,0);}}
+  .mchips{display:grid; gap:7px; margin-top:14px;}
+  .mchip{padding:9px 11px; border-radius:11px; text-align:center;
+         border:1px solid var(--line); background:rgba(212,175,55,.08);
+         color:var(--gold-l); font-size:12.5px; font-weight:800; letter-spacing:-.02em;}
+
+  /* ── 맨 아래 : 바로 예약 2칸 ── */
+  .cta{border:1px solid rgba(212,175,55,.45);
+       background:linear-gradient(180deg, rgba(212,175,55,.13), rgba(19,36,55,.94));}
+  .cta h2{display:flex; align-items:center; gap:7px; font-size:18px;}
+  .cta h2 span{font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--gold); color:#171d10;}
+  .cta form{display:grid; gap:10px; margin-top:16px;}
+  .fl{display:grid; gap:5px;}
+  .fl span{font-size:12px; font-weight:900; color:var(--gold-l); letter-spacing:.02em;}
+  .fl input{width:100%; font-family:inherit; font-size:16px; color:#fff; background:rgba(6,14,22,.55);
+             border:1px solid rgba(255,255,255,.16); border-radius:13px; padding:14px 14px; outline:none;
+             -webkit-appearance:none; appearance:none;}
+  .fl input::placeholder{color:#7F8FA3;}
+  .fl input:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,.18);}
+  .msg{margin:0 2px; min-height:16px; font-size:12.5px; line-height:1.5; color:var(--mut);}
+  .msg.ok{color:var(--gold-l); font-weight:800;}
+  .msg.err{color:#F0A79F; font-weight:800;}
+  .btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:15px 12px;
+       border-radius:14px; border:1px solid var(--line); background:rgba(212,175,55,.08);
+       color:var(--gold-l); font-size:15.5px; font-weight:800; letter-spacing:-.01em;
+       text-decoration:none; cursor:pointer;}
+  .btn.gold{background:var(--gold); border-color:var(--gold); color:#171d10; box-shadow:0 6px 18px rgba(212,175,55,.24);}
+  .btn:active{transform:translateY(1px);}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); color:var(--mut);
+         font-size:11.5px; line-height:1.9; text-align:center;}
+  footer b{color:var(--gold-l); letter-spacing:.2em; font-family:Georgia,serif;}
+  footer a{color:var(--gold-l); text-decoration:none;}
+
+  /* ── 하단 고정 바 (첫 화면 벗어나면 · 모바일만) ── */
+  .bar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:9px;
+       padding:9px 14px calc(9px + env(safe-area-inset-bottom)); background:rgba(13,27,42,.96);
+       border-top:1px solid rgba(212,175,55,.25); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+       transform:translateY(130%); transition:transform .25s ease;}
+  body.past-hero .bar{transform:translateY(0);}
+  .bar .btn{flex:1 1 0; padding:13px 8px; font-size:14.5px; white-space:nowrap;}
+  body{padding-bottom:84px;}
+  @media(min-width:720px){ .bar{display:none;} body{padding-bottom:0;} }
+</style>
+</head>
+<body>
+
+<!-- 첫 화면 : 100dvh 풀스크린 18초 쇼츠 (링크 열면 바로 재생) -->
+<section class="hero" id="hero">
+  <div class="hero-stage">
+    <video id="vid1" src="videos/jipsuri-18s.mp4?v=1" poster="assets/poster-18s.jpg?v=1"
+           autoplay muted playsinline webkit-playsinline preload="auto" disablepictureinpicture
+           aria-label="누수는 3년, 수리는 3시간 18초 영상"></video>
+    <div class="hero-top">
+      <button type="button" class="sndbtn" id="snd" aria-label="소리 켜고 처음부터 보기">&#128266; 소리 켜기</button>
+      <span class="vtag">누수는 3년, 수리는 3시간 · 18초</span>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <div class="inner">
+      <a class="callbtn" href="tel:01083428585" aria-label="전화 문의 010-8342-8585"><span class="em" aria-hidden="true">&#128222;</span>전화 문의 010-8342-8585</a>
+      <a class="smsbtn" href="sms:01083428585?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%A7%91%EC%88%98%EB%A6%AC%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." aria-label="문자로 바로 물어보기"><span class="em" aria-hidden="true">&#128172;</span>문자로 바로 물어보기</a>
+    </div>
+  </div>
+</section>
+
+<div class="topbar">
+  <div class="brand"><b>STORYON</b><span>집수리 플랫폼</span></div>
+  <a class="tcall" href="tel:01083428585">&#128222; 010-8342-8585</a>
+</div>
+
+<div class="wrap">
+
+  <!-- 2~3줄 설명 -->
+  <section class="intro" id="intro">
+    <p class="kick">집수리 · 누수 · 방수</p>
+    <h1>누수는 3년,<br>수리는 <span class="hl">3시간.</span></h1>
+    <p>한눈에 문제 터뜨리고, 아래에서 해결·부재중 자동응대까지 바로 확인하세요.</p>
+    <div class="chips">
+      <span class="chip">누수 탐지</span>
+      <span class="chip">방수 · 복구</span>
+      <span class="chip">부재중 자동 문자</span>
+    </div>
+  </section>
+
+  <!-- 2번 : 48초 완전체 -->
+  <section class="card" id="v2">
+    <p class="tag">집수리 완전체 · 48초</p>
+    <h2>새벽 3시 물소리부터<br><em>마감까지</em> 한 편에</h2>
+    <p class="sub">문제부터 해결·복구까지 48초로 이어서 보여 드립니다.</p>
+    <div class="stage">
+      <div class="phone" id="phone2">
+        <video id="vid2" src="videos/jipsuri-48s.mp4?v=1" poster="assets/poster-48s.jpg?v=1"
+               playsinline preload="metadata" muted aria-label="집수리 완전체 48초 영상"></video>
+        <button type="button" class="playbig" id="playBig2" aria-label="집수리 48초 영상 재생, 소리 켜짐">
+          <span class="pb1">&#9654; 48초 영상 보기</span><span class="pb2">(소리 ON · 처음부터)</span>
+        </button>
+      </div>
+    </div>
+    <div class="mchips">
+      <span class="mchip">새벽 3시 누수 → 3시간 해결</span>
+      <span class="mchip">사진 한 장으로 접수</span>
+      <span class="mchip">끝까지 깔끔한 마감</span>
+    </div>
+  </section>
+
+  <!-- 3번 : 부재중 전화 3통 30초 -->
+  <section class="card" id="v3">
+    <p class="tag">부재중 전화 자동응대 · 30초</p>
+    <h2>현장에서 놓친 전화 3통,<br><em>문자로</em> 잡습니다</h2>
+    <p class="sub">작업 중 못 받은 전화는 자동 문자로 이어져 바로 예약으로 넘어갑니다.</p>
+    <div class="stage">
+      <div class="phone" id="phone3">
+        <video id="vid3" src="videos/jipsuri-missed-30s.mp4?v=1" poster="assets/poster-30s.jpg?v=1"
+               playsinline preload="metadata" muted aria-label="부재중 전화 3통 자동 문자 30초 영상"></video>
+        <button type="button" class="playbig" id="playBig3" aria-label="부재중 전화 30초 영상 재생, 소리 켜짐">
+          <span class="pb1">&#9654; 30초 영상 보기</span><span class="pb2">(소리 ON · 처음부터)</span>
+        </button>
+      </div>
+    </div>
+    <div class="mchips">
+      <span class="mchip">부재중 3통 → 자동 문자 3통</span>
+      <span class="mchip">문자 속 링크 → 바로 예약</span>
+    </div>
+  </section>
+
+  <!-- 맨 아래 행동 : 2칸 바로예약 -->
+  <section class="card cta" id="book">
+    <h2>&#9889; 바로 예약 접수 <span>딱 2칸</span></h2>
+    <p class="sub">증상과 동네, 연락처만 남겨 주세요. 확인 후 바로 연락드립니다.</p>
+    <form id="bookForm" novalidate>
+      <label class="fl" for="sym"><span>① 증상 · 동네</span>
+        <input type="text" id="sym" name="sym" placeholder="예) 수지구, 천장 누수" autocomplete="off" enterkeyhint="next">
+      </label>
+      <label class="fl" for="tel"><span>② 연락처</span>
+        <input type="tel" id="tel" name="tel" placeholder="예) 010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="send">
+      </label>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn gold">&#128172; 문자로 예약 보내기</button>
+      <a class="btn" href="tel:01083428585">&#128222; 전화 연결 010-8342-8585</a>
+    </form>
+  </section>
+
+  <footer>
+    <b>STORYON</b> 스토리온 · 집수리 플랫폼<br>
+    <a href="tel:01083428585">010-8342-8585</a>
+  </footer>
+</div>
+
+<!-- 하단 고정 바 -->
+<div class="bar" id="bar">
+  <a class="btn gold" href="tel:01083428585">&#128222; 전화</a>
+  <a class="btn" href="#book">&#9889; 바로 예약</a>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ── 1. 첫 화면 18초 쇼츠 : 무음 자동재생 ── */
+  var vid1 = $('vid1');
+  var snd = $('snd');
+  var heroEl = $('hero');
+  var soundOn = false;
+
+  function drawSnd(){
+    if (soundOn){
+      snd.innerHTML = '&#128263; 소리 끄기';
+      snd.classList.add('on');
+      snd.setAttribute('aria-label', '소리 끄기');
+    } else {
+      snd.innerHTML = '&#128266; 소리 켜기';
+      snd.classList.remove('on');
+      snd.setAttribute('aria-label', '소리 켜고 처음부터 보기');
+    }
+  }
+  function ensurePlay(){
+    if (!vid1 || !vid1.paused) return;
+    try {
+      var p = vid1.play();
+      if (p && p.catch) p.catch(function(){});
+    } catch(e){}
+  }
+  function soundOnNow(){
+    soundOn = true;
+    try { vid1.muted = false; } catch(e){}
+    try { vid1.currentTime = 0; } catch(e){}
+    try {
+      var p = vid1.play();
+      if (p && p.catch) p.catch(function(){
+        soundOn = false;
+        try { vid1.muted = true; } catch(e2){}
+        drawSnd();
+        ensurePlay();
+      });
+    } catch(e){ soundOn = false; try { vid1.muted = true; } catch(e2){} }
+    drawSnd();
+  }
+  function toggleSound(){
+    if (soundOn){
+      soundOn = false;
+      try { vid1.muted = true; } catch(e){}
+      drawSnd();
+    } else soundOnNow();
+  }
+  snd.addEventListener('click', function(e){ e.stopPropagation(); toggleSound(); });
+  vid1.addEventListener('click', function(){ if (!soundOn) soundOnNow(); });
+  vid1.addEventListener('ended', function(){
+    try { vid1.currentTime = 0; } catch(e){}
+    try { var p = vid1.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
+  });
+
+  /* ── 스크롤로 첫 화면을 벗어나면 정지 + 0초 리셋, 돌아오면 처음부터 재생 ── */
+  function resetHero(){
+    try { vid1.pause(); } catch(e){}
+    try { vid1.currentTime = 0; } catch(e){}
+  }
+  if ('IntersectionObserver' in window){
+    var heroObs = new IntersectionObserver(function(entries){
+      var en = entries[entries.length - 1];
+      var r = en.isIntersecting ? en.intersectionRatio : 0;
+      document.body.classList.toggle('past-hero', r < 0.5);
+      if (r < 0.15) resetHero();
+      else if (r >= 0.35) ensurePlay();
+    }, { threshold: [0, 0.15, 0.35, 0.5, 0.75, 1] });
+    heroObs.observe(heroEl);
+  } else {
+    window.addEventListener('scroll', function(){
+      var r = Math.max(0, 1 - (window.scrollY || 0) / Math.max(1, window.innerHeight));
+      document.body.classList.toggle('past-hero', r < 0.5);
+      if (r < 0.15) resetHero(); else if (r >= 0.35) ensurePlay();
+    }, { passive: true });
+  }
+
+  /* 재방문(다른 앱 갔다가 돌아옴 · 뒤로가기 캐시) 시 0초 리셋 후 재생 */
+  document.addEventListener('visibilitychange', function(){
+    if (!document.hidden && !document.body.classList.contains('past-hero')){
+      try { vid1.currentTime = 0; } catch(e){}
+      ensurePlay();
+    }
+  });
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted){
+      try { vid1.currentTime = 0; } catch(err){}
+      ensurePlay();
+    }
+  });
+
+  drawSnd();
+  ensurePlay();
+  vid1.addEventListener('canplay', ensurePlay);
+  vid1.addEventListener('loadeddata', ensurePlay);
+
+  /* ── 2·3. 아래 쇼츠 2편 : 누르면 0초부터 소리 켜고 재생, 한 번에 한 편만 ── */
+  var secs = [];
+
+  function bindSecond(vid, btn, phone){
+    var api = {};
+    api.reset = function(){
+      try { vid.pause(); } catch(e){}
+      try { vid.currentTime = 0; } catch(e){}
+      btn.classList.remove('hide');
+    };
+    api.play = function(){
+      try { vid1.pause(); } catch(e){}
+      for (var i = 0; i < secs.length; i++){ if (secs[i].vid !== vid) secs[i].reset(); }
+      try { vid.pause(); } catch(e){}
+      try { vid.currentTime = 0; } catch(e){}
+      try { vid.muted = false; } catch(e){}
+      btn.classList.add('hide');
+      var p = null;
+      try { p = vid.play(); } catch(e){ api.reset(); return; }
+      if (p && p.catch) p.catch(function(){
+        try { vid.muted = true; } catch(e){}
+        try {
+          var p2 = vid.play();
+          if (p2 && p2.catch) p2.catch(function(){ btn.classList.remove('hide'); });
+        } catch(e2){ btn.classList.remove('hide'); }
+      });
+    };
+    btn.addEventListener('click', function(e){ e.stopPropagation(); api.play(); });
+    phone.addEventListener('click', function(e){
+      if (e.target === btn || btn.contains(e.target)) return;
+      if (vid.paused) api.play();
+      else api.reset();
+    });
+    vid.addEventListener('ended', api.reset);
+    if ('IntersectionObserver' in window){
+      var obs = new IntersectionObserver(function(entries){
+        var en = entries[entries.length - 1];
+        var r = en.isIntersecting ? en.intersectionRatio : 0;
+        if (r < 0.2 && !vid.paused) api.reset();
+      }, { threshold: [0, 0.2, 0.5, 1] });
+      obs.observe(phone);
+    }
+    secs.push({ vid: vid, reset: api.reset });
+  }
+
+  var vid2 = $('vid2'), vid3 = $('vid3');
+  if (vid2) bindSecond(vid2, $('playBig2'), $('phone2'));
+  if (vid3) bindSecond(vid3, $('playBig3'), $('phone3'));
+
+  /* 첫 화면 영상이 다시 재생되면 아래 쇼츠는 정지 */
+  vid1.addEventListener('play', function(){
+    for (var i = 0; i < secs.length; i++){ if (!secs[i].vid.paused) secs[i].reset(); }
+  });
+
+  /* ── 4. 2칸 바로예약 : 제출 시 문자 앱으로 내용 전달 ── */
+  var form = $('bookForm');
+  var sym = $('sym');
+  var tel = $('tel');
+  var msg = $('msg');
+
+  tel.addEventListener('input', function(){
+    var d = tel.value.replace(/[^0-9]/g, '').slice(0, 11);
+    if (d.length < 4) tel.value = d;
+    else if (d.length < 8) tel.value = d.slice(0, 3) + '-' + d.slice(3);
+    else if (d.length < 11) tel.value = d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    else tel.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var a = sym.value.trim();
+    var b = tel.value.trim();
+    var digits = b.replace(/[^0-9]/g, '');
+    if (a.length < 2){
+      msg.className = 'msg err';
+      msg.textContent = '증상과 동네를 한 줄 적어 주세요. 예) 수지구, 천장 누수';
+      sym.focus();
+      return;
+    }
+    if (digits.length < 9){
+      msg.className = 'msg err';
+      msg.textContent = '연락처를 정확히 적어 주세요. 예) 010-0000-0000';
+      tel.focus();
+      return;
+    }
+    var body = '[집수리 바로예약]\n증상·동네: ' + a + '\n연락처: ' + b + '\n문의드립니다.';
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua);
+    var href = 'sms:01083428585' + (ios ? '&body=' : '?body=') + encodeURIComponent(body);
+    msg.className = 'msg ok';
+    msg.textContent = '문자 앱이 열립니다. 보내기만 눌러 주세요. 안 열리면 010-8342-8585로 전화 주세요.';
+    try { window.location.href = href; } catch(err){}
+  });
+})();
+</script>
+</body>
+</html>
