@@ -50,6 +50,23 @@
         background:#000;}
   .hero-stage video{display:block; width:auto; height:100%; max-width:100%; max-height:100%;
         object-fit:contain; background:#000; cursor:pointer;}
+  /* ── 첫 화면 터치 안내 오버레이 (열면 0초 대기 · 터치하면 0초부터 소리+영상) ── */
+  .hero-tap{position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center;
+        width:100%; height:100%; margin:0; padding:18px; border:0; border-radius:0;
+        background:linear-gradient(180deg, rgba(0,0,0,.16) 0%, rgba(0,0,0,.42) 100%);
+        cursor:pointer; -webkit-tap-highlight-color:transparent; -webkit-appearance:none; appearance:none;}
+  .hero-tap.hide{display:none;}
+  .hero-tap .tapbadge{display:flex; flex-direction:column; align-items:center;
+        padding:15px 20px 14px; border-radius:18px; background:rgba(13,27,42,.9);
+        border:1.5px solid var(--gold); color:#fff; text-align:center;
+        box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 0 rgba(242,227,179,.8);
+        animation:tappulse 1.7s ease-in-out infinite;}
+  .hero-tap .tb1{display:block; font-size:16.5px; font-weight:900; letter-spacing:-.03em; color:var(--gold-l); white-space:nowrap;}
+  .hero-tap .tb2{display:block; margin-top:3px; font-size:13px; font-weight:800; letter-spacing:-.02em; color:#F4F1E8; white-space:nowrap;}
+  .hero-tap:active .tapbadge{transform:scale(.97);}
+  @keyframes tappulse{0%,100%{box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 0 rgba(242,227,179,.8);}
+                      50%{box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 14px rgba(242,227,179,0);}}
+  @media(max-width:340px){ .hero-tap .tb1{font-size:15px;} .hero-tap .tb2{font-size:12px;} }
   .hero-top{position:absolute; left:0; right:0; top:0; z-index:5; display:flex; align-items:flex-start; justify-content:flex-end;
         gap:8px; padding:calc(10px + env(safe-area-inset-top)) 12px 24px; pointer-events:none;
         background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 100%);}
@@ -237,12 +254,15 @@
 </head>
 <body>
 
-<!-- 첫 화면 : 100dvh 풀스크린 48초 완전체 (링크 열면 바로 재생) -->
+<!-- 첫 화면 : 100dvh 풀스크린 48초 완전체 (열면 0초 대기 · 터치하면 0초부터 소리+영상) -->
 <section class="hero" id="hero">
-  <div class="hero-stage">
+  <div class="hero-stage" id="heroStage">
     <video id="vid1" src="videos/jipsuri-48s.mp4?v=2" poster="assets/poster-48s.jpg?v=2"
-           autoplay playsinline webkit-playsinline preload="auto" disablepictureinpicture
+           playsinline webkit-playsinline preload="auto" disablepictureinpicture
            aria-label="집수리 완전체 48초 영상"></video>
+    <button type="button" class="hero-tap" id="heroTap" aria-label="화면을 터치하면 0초부터 소리가 나옵니다. 터치해서 영상 재생">
+      <span class="tapbadge"><span class="tb1">&#9654; 화면을 터치하면</span> <span class="tb2">0초부터 소리가 나옵니다</span></span>
+    </button>
     <div class="hero-top">
       <span class="vtag">집수리 완전체 · 48초</span>
     </div>
@@ -361,160 +381,96 @@
 (function(){
   var $ = function(id){ return document.getElementById(id); };
 
-  /* ── 1. 첫 화면 48초 완전체 : 소리 켜진 상태로 즉시 재생 시도 ──
-        정책상 막히면 무음으로 시작하고, 첫 터치·클릭 순간 자동으로 소리를 켠다. */
+  /* ── 1. 첫 화면 48초 완전체 : 무음 자동재생 없음 ──
+        열면 0초 첫 프레임(포스터)에서 멈춰 대기하고,
+        첫 화면(영상·안내 오버레이)을 터치하면 0초부터 소리+영상이 동시에 시작된다. */
   var vid1 = $('vid1');
   var heroEl = $('hero');
-  var heroOut = false;   /* 첫 화면을 벗어나 정지·0초 리셋된 상태 */
-  var soundUnlocked = false;   /* 사용자 제스처로 유음 재생이 허용된 상태 */
-  var soundConfirmed = false;  /* 실제로 소리 켜진 재생이 확인된 상태 */
-  var unlockBound = false;
+  var heroTap = $('heroTap');
+  var heroOut = false;    /* 첫 화면을 벗어나 0초 대기로 리셋된 상태 */
+  var heroArmed = true;   /* 터치를 기다리는 0초 대기 상태 (아직 시작 전) */
 
-  /* 소리만 맞춘다 (재생 시작은 하지 않음) */
-  function fixSoundOnly(){
-    if (!vid1) return;
+  function showTap(){ if (heroTap) heroTap.classList.remove('hide'); }
+  function hideTap(){ if (heroTap) heroTap.classList.add('hide'); }
+
+  /* 0초 대기 상태로 되돌린다 (재생 안 함 · 안내 오버레이 표시) */
+  function heroIdle(){
+    heroArmed = true;
+    try { vid1.pause(); } catch(e){}
+    try { vid1.currentTime = 0; } catch(e){}
+    showTap();
+  }
+
+  /* 소리 켠 재생이 유지되도록 muted/volume을 고정 */
+  function keepSound(){
+    if (heroArmed || heroOut) return;
     try { if (vid1.muted) vid1.muted = false; } catch(e){}
     try { if (vid1.volume < 1) vid1.volume = 1; } catch(e){}
   }
 
-  /* 지금 상태에 맞춰 소리·재생을 맞춘다. (제스처 이벤트 안에서 호출해야 브라우저가 소리를 허락) */
-  function applySound(){
-    fixSoundOnly();
-    if (!heroOut && vid1.paused){
-      try {
-        var p = vid1.play();
-        if (p && p.catch) p.catch(function(){
-          /* 소리 켠 재생이 거부되면 소리를 끄지 않고 다음 제스처에서 다시 시도한다 */
-          if (!vid1.paused || heroOut) return;
-          if (soundUnlocked) soundConfirmed = false;
-          else playMutedFallback();
-        });
-      } catch(e){ if (!soundUnlocked) playMutedFallback(); }
-    }
-  }
-
-  /* 제스처 감시는 첫 한 번으로 끝내지 않고 계속 건다.
-     - touchstart가 스크롤로 먹히는 인앱 브라우저, touchend/pointerup에서만 제스처가 인정되는 경우까지 모두 잡는다.
-     - 소리 켜진 재생이 실제로 확인되기 전까지는 어떤 제스처든 다시 시도한다.
-     - 한 번 풀린 뒤에는 브라우저·가드 코드가 muted를 되돌려도 즉시 복구한다. */
-  function bindUnlock(){
-    if (unlockBound) return;
-    unlockBound = true;
-    var gestures = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'keydown', 'keyup'];
-    function onGesture(){
-      if (!soundUnlocked){ soundUnlocked = true; applySound(); return; }
-      if (!soundConfirmed){ applySound(); return; }
-      fixSoundOnly();
-    }
-    for (var i = 0; i < gestures.length; i++){
-      document.addEventListener(gestures[i], onGesture, { capture: true, passive: true });
-    }
-    /* 스크롤·휠·터치이동 : 제스처 인정은 아니지만, 이미 풀린 소리는 유지 */
-    function onScrollLike(){ if (soundUnlocked) fixSoundOnly(); }
-    document.addEventListener('touchmove', onScrollLike, { capture: true, passive: true });
-    document.addEventListener('wheel', onScrollLike, { capture: true, passive: true });
-    window.addEventListener('scroll', onScrollLike, { passive: true });
-
-    function checkConfirmed(){
-      if (soundUnlocked && !vid1.muted && vid1.volume > 0 && !vid1.paused) soundConfirmed = true;
-    }
-    /* 가드 : 소리가 풀린 뒤 muted가 다시 true로 돌아가면 즉시 되돌린다 */
-    function keepSound(){
-      if (!soundUnlocked) return;
-      fixSoundOnly();
-      checkConfirmed();
-    }
-    vid1.addEventListener('volumechange', keepSound);
-    vid1.addEventListener('playing', checkConfirmed);
-    vid1.addEventListener('pause', function(){ if (soundUnlocked && vid1.muted) fixSoundOnly(); });
-    vid1.addEventListener('canplay', keepSound);
-    vid1.addEventListener('loadeddata', keepSound);
-    vid1.addEventListener('timeupdate', checkConfirmed);
-  }
-
-  function playMutedFallback(){
-    /* 이미 사용자가 소리를 켠 뒤에는 다시 음소거로 돌리지 않는다 */
-    if (!soundUnlocked){ try { vid1.muted = true; } catch(e){} }
-    bindUnlock();
-    try {
-      var p2 = vid1.play();
-      if (p2 && p2.catch) p2.catch(function(){});
-    } catch(e){}
-  }
-
-  function startHeroSound(){
-    if (!vid1 || heroOut) return;
-    bindUnlock();
-    fixSoundOnly();
+  /* 터치 순간: 0초 · 소리 켜고 · 즉시 재생 (오버레이는 바로 사라짐) */
+  function heroStart(){
+    if (heroOut || !heroArmed) return;
+    heroArmed = false;
+    hideTap();
+    try { vid1.pause(); } catch(e){}
+    try { vid1.currentTime = 0; } catch(e){}
+    try { vid1.muted = false; } catch(e){}
+    try { vid1.volume = 1; } catch(e){}
     var p;
-    try { p = vid1.play(); } catch(e){ playMutedFallback(); return; }
+    try { p = vid1.play(); } catch(e){ heroIdle(); return; }
     if (p && p.catch) p.catch(function(){
-      if (!vid1.paused) return;
-      /* 제스처가 먼저 들어온 경우이면 소리 켠 재생을 한 번 더 시도 */
-      if (soundUnlocked) applySound();
-      else playMutedFallback();
+      /* 소리 켠 재생이 거부되면 무음으로 흘리지 않고 안내를 다시 띄워 다음 터치를 받는다 */
+      heroIdle();
     });
   }
 
-  function ensurePlay(){
-    if (heroOut || !vid1 || !vid1.paused) return;
-    if (soundUnlocked) fixSoundOnly();
-    try {
-      var p = vid1.play();
-      if (p && p.catch) p.catch(function(){
-        if (heroOut || !vid1.paused) return;
-        /* 소리를 풀어 둔 뒤에는 음소거로 되돌리지 않는다 — 다음 제스처에서 다시 소리 켠 재생 시도 */
-        if (soundUnlocked){ soundConfirmed = false; return; }
-        playMutedFallback();
-      });
-    } catch(e){}
-  }
-
-  bindUnlock();
-  startHeroSound();
-  vid1.addEventListener('ended', function(){
-    try { vid1.currentTime = 0; } catch(e){}
-    if (heroOut) return;
-    ensurePlay();
+  if (heroTap) heroTap.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    heroStart();
+  });
+  vid1.addEventListener('click', function(){
+    if (heroArmed) heroStart();
   });
 
-  /* ── 스크롤로 첫 화면을 벗어나면 정지 + 0초 리셋, 돌아오면 처음부터 재생 ── */
-  function resetHero(){
-    try { vid1.pause(); } catch(e){}
-    try { vid1.currentTime = 0; } catch(e){}
-  }
+  /* 브라우저나 다른 코드가 소리를 꺼도 즉시 되돌린다 */
+  ['volumechange', 'playing', 'canplay', 'loadeddata', 'timeupdate'].forEach(function(ev){
+    vid1.addEventListener(ev, keepSound);
+  });
+
+  /* 영상이 끝나면 0초 대기로 돌려 안내 오버레이를 다시 띄운다 */
+  vid1.addEventListener('ended', function(){ heroIdle(); });
+
+  /* ── 스크롤로 첫 화면을 벗어나면 정지 + 0초 리셋 + 오버레이 복구 ── */
   function heroCheck(){
     var sy = window.scrollY || window.pageYOffset || 0;
     var hh = heroEl.offsetHeight || window.innerHeight || 1;
     var r = Math.max(0, Math.min(1, 1 - sy / hh));
     document.body.classList.toggle('past-hero', r < 0.5);
     if (r < 0.15){
-      if (!heroOut){ heroOut = true; resetHero(); }
+      if (!heroOut){ heroOut = true; heroIdle(); }
     } else if (r >= 0.35){
-      heroOut = false;
-      ensurePlay();
+      heroOut = false;   /* 다시 맨 위로 오면 0초 대기 상태 그대로 — 터치하면 0초부터 유음 시작 */
     }
   }
   window.addEventListener('scroll', heroCheck, { passive: true });
   heroCheck();
 
-  /* 재방문(다른 앱 갔다가 돌아옴 · 뒤로가기 캐시) 시 0초 리셋 후 재생 */
+  /* 재방문(다른 앱 갔다가 돌아옴 · 뒤로가기 캐시) 시 0초 대기로 리셋 */
   document.addEventListener('visibilitychange', function(){
-    if (!document.hidden && !heroOut && (window.scrollY || 0) < heroEl.offsetHeight * 0.5){
-      try { vid1.currentTime = 0; } catch(e){}
-      ensurePlay();
-    }
+    if (document.hidden) return;
+    if ((window.scrollY || 0) < heroEl.offsetHeight * 0.5) heroIdle();
   });
   window.addEventListener('pageshow', function(e){
-    if (e.persisted){
-      try { vid1.currentTime = 0; } catch(err){}
-      ensurePlay();
-    }
+    if (e.persisted) heroIdle();
   });
 
-  ensurePlay();
-  vid1.addEventListener('canplay', ensurePlay);
-  vid1.addEventListener('loadeddata', ensurePlay);
+  /* 로드 직후에는 절대 재생하지 않는다 — 0초 첫 프레임(포스터)에서 대기 */
+  try { vid1.pause(); vid1.currentTime = 0; } catch(e){}
+  vid1.addEventListener('loadedmetadata', function(){
+    if (heroArmed){ try { vid1.pause(); vid1.currentTime = 0; } catch(e){} }
+  });
 
   /* ── 2. 아래 쇼츠 1편 : 누르면 0초부터 소리 켜고 재생 ── */
   var secs = [];
@@ -527,7 +483,7 @@
       btn.classList.remove('hide');
     };
     api.play = function(){
-      try { vid1.pause(); } catch(e){}
+      if (!heroArmed || !vid1.paused) heroIdle();
       for (var i = 0; i < secs.length; i++){ if (secs[i].vid !== vid) secs[i].reset(); }
       try { vid.pause(); } catch(e){}
       try { vid.currentTime = 0; } catch(e){}
