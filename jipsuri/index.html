@@ -367,35 +367,75 @@
   var heroEl = $('hero');
   var heroOut = false;   /* 첫 화면을 벗어나 정지·0초 리셋된 상태 */
   var soundUnlocked = false;   /* 사용자 제스처로 유음 재생이 허용된 상태 */
-  var unmuteArmed = false;
+  var soundConfirmed = false;  /* 실제로 소리 켜진 재생이 확인된 상태 */
+  var unlockBound = false;
 
-  function armUnmute(){
-    if (unmuteArmed) return;
-    unmuteArmed = true;
-    var evs = ['pointerdown', 'touchstart', 'mousedown', 'click', 'keydown'];
-    function onFirstGesture(){
-      soundUnlocked = true;
-      unmuteArmed = false;
-      for (var i = 0; i < evs.length; i++){
-        document.removeEventListener(evs[i], onFirstGesture, true);
-      }
-      try { vid1.muted = false; } catch(e){}
-      if (!heroOut && vid1.paused){
-        try {
-          var p = vid1.play();
-          if (p && p.catch) p.catch(function(){});
-        } catch(e){}
-      }
-    }
-    for (var i = 0; i < evs.length; i++){
-      document.addEventListener(evs[i], onFirstGesture, { capture: true, passive: true });
+  /* 소리만 맞춘다 (재생 시작은 하지 않음) */
+  function fixSoundOnly(){
+    if (!vid1) return;
+    try { if (vid1.muted) vid1.muted = false; } catch(e){}
+    try { if (vid1.volume < 1) vid1.volume = 1; } catch(e){}
+  }
+
+  /* 지금 상태에 맞춰 소리·재생을 맞춘다. (제스처 이벤트 안에서 호출해야 브라우저가 소리를 허락) */
+  function applySound(){
+    fixSoundOnly();
+    if (!heroOut && vid1.paused){
+      try {
+        var p = vid1.play();
+        if (p && p.catch) p.catch(function(){
+          /* 소리 켠 재생이 거부되면 소리를 끄지 않고 다음 제스처에서 다시 시도한다 */
+          if (!vid1.paused || heroOut) return;
+          if (soundUnlocked) soundConfirmed = false;
+          else playMutedFallback();
+        });
+      } catch(e){ if (!soundUnlocked) playMutedFallback(); }
     }
   }
 
+  /* 제스처 감시는 첫 한 번으로 끝내지 않고 계속 건다.
+     - touchstart가 스크롤로 먹히는 인앱 브라우저, touchend/pointerup에서만 제스처가 인정되는 경우까지 모두 잡는다.
+     - 소리 켜진 재생이 실제로 확인되기 전까지는 어떤 제스처든 다시 시도한다.
+     - 한 번 풀린 뒤에는 브라우저·가드 코드가 muted를 되돌려도 즉시 복구한다. */
+  function bindUnlock(){
+    if (unlockBound) return;
+    unlockBound = true;
+    var gestures = ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click', 'keydown', 'keyup'];
+    function onGesture(){
+      if (!soundUnlocked){ soundUnlocked = true; applySound(); return; }
+      if (!soundConfirmed){ applySound(); return; }
+      fixSoundOnly();
+    }
+    for (var i = 0; i < gestures.length; i++){
+      document.addEventListener(gestures[i], onGesture, { capture: true, passive: true });
+    }
+    /* 스크롤·휠·터치이동 : 제스처 인정은 아니지만, 이미 풀린 소리는 유지 */
+    function onScrollLike(){ if (soundUnlocked) fixSoundOnly(); }
+    document.addEventListener('touchmove', onScrollLike, { capture: true, passive: true });
+    document.addEventListener('wheel', onScrollLike, { capture: true, passive: true });
+    window.addEventListener('scroll', onScrollLike, { passive: true });
+
+    function checkConfirmed(){
+      if (soundUnlocked && !vid1.muted && vid1.volume > 0 && !vid1.paused) soundConfirmed = true;
+    }
+    /* 가드 : 소리가 풀린 뒤 muted가 다시 true로 돌아가면 즉시 되돌린다 */
+    function keepSound(){
+      if (!soundUnlocked) return;
+      fixSoundOnly();
+      checkConfirmed();
+    }
+    vid1.addEventListener('volumechange', keepSound);
+    vid1.addEventListener('playing', checkConfirmed);
+    vid1.addEventListener('pause', function(){ if (soundUnlocked && vid1.muted) fixSoundOnly(); });
+    vid1.addEventListener('canplay', keepSound);
+    vid1.addEventListener('loadeddata', keepSound);
+    vid1.addEventListener('timeupdate', checkConfirmed);
+  }
+
   function playMutedFallback(){
-    try { vid1.muted = true; } catch(e){}
-    soundUnlocked = false;
-    armUnmute();
+    /* 이미 사용자가 소리를 켠 뒤에는 다시 음소거로 돌리지 않는다 */
+    if (!soundUnlocked){ try { vid1.muted = true; } catch(e){} }
+    bindUnlock();
     try {
       var p2 = vid1.play();
       if (p2 && p2.catch) p2.catch(function(){});
@@ -404,28 +444,33 @@
 
   function startHeroSound(){
     if (!vid1 || heroOut) return;
-    try { vid1.muted = false; } catch(e){}
+    bindUnlock();
+    fixSoundOnly();
     var p;
     try { p = vid1.play(); } catch(e){ playMutedFallback(); return; }
     if (p && p.catch) p.catch(function(){
-      if (!vid1.muted || !soundUnlocked) playMutedFallback();
+      if (!vid1.paused) return;
+      /* 제스처가 먼저 들어온 경우이면 소리 켠 재생을 한 번 더 시도 */
+      if (soundUnlocked) applySound();
+      else playMutedFallback();
     });
   }
 
   function ensurePlay(){
     if (heroOut || !vid1 || !vid1.paused) return;
-    if (soundUnlocked){
-      try { vid1.muted = false; } catch(e){}
-    }
+    if (soundUnlocked) fixSoundOnly();
     try {
       var p = vid1.play();
       if (p && p.catch) p.catch(function(){
         if (heroOut || !vid1.paused) return;
+        /* 소리를 풀어 둔 뒤에는 음소거로 되돌리지 않는다 — 다음 제스처에서 다시 소리 켠 재생 시도 */
+        if (soundUnlocked){ soundConfirmed = false; return; }
         playMutedFallback();
       });
     } catch(e){}
   }
 
+  bindUnlock();
   startHeroSound();
   vid1.addEventListener('ended', function(){
     try { vid1.currentTime = 0; } catch(e){}
@@ -467,7 +512,6 @@
     }
   });
 
-  drawSnd();
   ensurePlay();
   vid1.addEventListener('canplay', ensurePlay);
   vid1.addEventListener('loadeddata', ensurePlay);
