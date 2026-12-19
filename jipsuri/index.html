@@ -397,7 +397,7 @@
   function heroIdle(){
     heroArmed = true;
     try { vid1.pause(); } catch(e){}
-    try { vid1.currentTime = 0; } catch(e){}
+    try { if (vid1.currentTime !== 0) vid1.currentTime = 0; } catch(e){}
     showTap();
   }
 
@@ -466,10 +466,11 @@
     if (e.persisted) heroIdle();
   });
 
-  /* 로드 직후에는 절대 재생하지 않는다 — 0초 첫 프레임(포스터)에서 대기 */
-  try { vid1.pause(); vid1.currentTime = 0; } catch(e){}
+  /* 로드 직후에는 절대 재생하지 않는다 — 0초 첫 프레임(포스터)에서 대기.
+     이미 0초면 currentTime을 건드리지 않는다(시크하면 포스터 대신 검은 0프레임이 보임) */
+  try { vid1.pause(); if (vid1.currentTime !== 0) vid1.currentTime = 0; } catch(e){}
   vid1.addEventListener('loadedmetadata', function(){
-    if (heroArmed){ try { vid1.pause(); vid1.currentTime = 0; } catch(e){} }
+    if (heroArmed){ try { vid1.pause(); if (vid1.currentTime !== 0) vid1.currentTime = 0; } catch(e){} }
   });
 
   /* ── 2. 아래 쇼츠 1편 : 누르면 0초부터 소리 켜고 재생 ── */
