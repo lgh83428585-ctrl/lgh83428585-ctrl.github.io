@@ -395,6 +395,7 @@
   var snd = $('snd');
   var heroEl = $('hero');
   var soundOn = false;
+  var heroOut = false;   /* 첫 화면을 벗어나 정지·0초 리셋된 상태 */
 
   function drawSnd(){
     if (soundOn){
@@ -408,6 +409,7 @@
     }
   }
   function ensurePlay(){
+    if (heroOut) return;
     if (!vid1 || !vid1.paused) return;
     try {
       var p = vid1.play();
@@ -440,6 +442,7 @@
   vid1.addEventListener('click', function(){ if (!soundOn) soundOnNow(); });
   vid1.addEventListener('ended', function(){
     try { vid1.currentTime = 0; } catch(e){}
+    if (heroOut) return;
     try { var p = vid1.play(); if (p && p.catch) p.catch(function(){}); } catch(e){}
   });
 
@@ -448,26 +451,24 @@
     try { vid1.pause(); } catch(e){}
     try { vid1.currentTime = 0; } catch(e){}
   }
-  if ('IntersectionObserver' in window){
-    var heroObs = new IntersectionObserver(function(entries){
-      var en = entries[entries.length - 1];
-      var r = en.isIntersecting ? en.intersectionRatio : 0;
-      document.body.classList.toggle('past-hero', r < 0.5);
-      if (r < 0.15) resetHero();
-      else if (r >= 0.35) ensurePlay();
-    }, { threshold: [0, 0.15, 0.35, 0.5, 0.75, 1] });
-    heroObs.observe(heroEl);
-  } else {
-    window.addEventListener('scroll', function(){
-      var r = Math.max(0, 1 - (window.scrollY || 0) / Math.max(1, window.innerHeight));
-      document.body.classList.toggle('past-hero', r < 0.5);
-      if (r < 0.15) resetHero(); else if (r >= 0.35) ensurePlay();
-    }, { passive: true });
+  function heroCheck(){
+    var sy = window.scrollY || window.pageYOffset || 0;
+    var hh = heroEl.offsetHeight || window.innerHeight || 1;
+    var r = Math.max(0, Math.min(1, 1 - sy / hh));
+    document.body.classList.toggle('past-hero', r < 0.5);
+    if (r < 0.15){
+      if (!heroOut){ heroOut = true; resetHero(); }
+    } else if (r >= 0.35){
+      heroOut = false;
+      ensurePlay();
+    }
   }
+  window.addEventListener('scroll', heroCheck, { passive: true });
+  heroCheck();
 
   /* 재방문(다른 앱 갔다가 돌아옴 · 뒤로가기 캐시) 시 0초 리셋 후 재생 */
   document.addEventListener('visibilitychange', function(){
-    if (!document.hidden && !document.body.classList.contains('past-hero')){
+    if (!document.hidden && !heroOut && (window.scrollY || 0) < heroEl.offsetHeight * 0.5){
       try { vid1.currentTime = 0; } catch(e){}
       ensurePlay();
     }
