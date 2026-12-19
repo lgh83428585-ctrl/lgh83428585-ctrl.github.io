@@ -134,6 +134,75 @@
          border:1px solid var(--line); background:rgba(212,175,55,.08);
          color:var(--gold-l); font-size:12.5px; font-weight:800; letter-spacing:-.02em;}
 
+  /* ── 핵심 4가지 (부재중 30초 영상과 자연스럽게 이어지는 안내) ── */
+  .bridge{border:1px solid rgba(212,175,55,.45);
+          background:linear-gradient(180deg, rgba(212,175,55,.13), rgba(19,36,55,.94));}
+  .bk{margin:0 0 9px; font-size:10.5px; font-weight:900; letter-spacing:.22em; color:var(--gold);}
+  .brows{margin:14px 0 0; display:grid; gap:8px;}
+  .brow{display:grid; grid-template-columns:34px 1fr; align-items:center; gap:10px;
+        padding:11px 12px; border-radius:13px; background:rgba(6,14,22,.5); border:1px solid rgba(255,255,255,.08);}
+  .brow i{font-style:normal; font-size:17px; font-weight:900; color:var(--gold); letter-spacing:-.02em;}
+  .brow b{display:block; font-size:15.5px; color:#fff; letter-spacing:-.025em;}
+  .brow span{display:block; margin-top:2px; font-size:12px; color:var(--mut); letter-spacing:-.01em;}
+
+  .chead{margin:0; font-size:17.5px; letter-spacing:-.03em; color:#fff; line-height:1.3; font-weight:900; text-align:center;}
+  .tcenter{text-align:center;}
+  .cta-btn{display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
+           padding:15px 12px; border:0; border-radius:15px; cursor:pointer;
+           background:var(--gold); color:#171d10; font-size:16px; font-weight:900; letter-spacing:-.02em;
+           box-shadow:0 8px 22px rgba(212,175,55,.28);}
+  .cta-btn:active{transform:translateY(1px);}
+  .card.flash{animation:flash .9s ease;}
+  @keyframes flash{0%{box-shadow:0 0 0 0 rgba(212,175,55,.7);} 100%{box-shadow:0 0 0 16px rgba(212,175,55,0);}}
+
+  /* ── 단골 이벤트 룰렛 ── */
+  .wheelwrap{position:relative; width:200px; height:200px; margin:22px auto 4px; border-radius:50%;}
+  .wheelwrap::before{content:""; position:absolute; inset:-5px; border-radius:50%; pointer-events:none;
+         border:2px solid rgba(212,175,55,.55); animation:neon 1.5s ease-in-out infinite;}
+  @keyframes neon{0%,100%{box-shadow:0 0 10px rgba(212,175,55,.35), inset 0 0 12px rgba(212,175,55,.18);
+                           border-color:rgba(212,175,55,.45);}
+                  50%{box-shadow:0 0 26px rgba(242,227,179,.85), inset 0 0 22px rgba(212,175,55,.42);
+                           border-color:#F2E3B3;}}
+  .wheelwrap canvas{position:relative; display:block; width:200px; height:200px; border-radius:50%;
+         transform-origin:50% 50%;}
+  .wheelwrap.idle canvas{animation:idleSpin 24s linear infinite;}
+  @keyframes idleSpin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  .pointer{position:absolute; left:50%; top:-15px; transform:translateX(-50%); z-index:4;
+           font-size:22px; line-height:1; color:#F2E3B3; text-shadow:0 0 10px rgba(242,227,179,.95), 0 2px 4px rgba(0,0,0,.7);
+           animation:bob .85s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(5px);}}
+  .spinbtn{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;
+           width:70px; height:70px; border-radius:50%; border:3px solid var(--navy);
+           background:var(--gold); color:#171d10; font-size:15px; font-weight:900; letter-spacing:-.03em;
+           cursor:pointer; animation:btnp 1.5s ease-in-out infinite;}
+  @keyframes btnp{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 0 0 rgba(242,227,179,.8);}
+                  50%{box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 0 11px rgba(242,227,179,0);}}
+  .spinbtn:disabled{cursor:default; animation:none; opacity:.9;}
+  .rres{margin:24px 0 0; padding:12px 12px; border-radius:14px; text-align:center; font-size:13.5px;
+        font-weight:800; color:#fff; background:rgba(212,175,55,.15);
+        border:1px solid var(--gold); line-height:1.5; cursor:pointer; display:none;
+        animation:popin .4s cubic-bezier(.2,.9,.3,1.3);}
+  .rres b{color:var(--gold-l); font-size:16px;}
+  .rres span{display:block; margin-top:3px; font-size:11.8px; font-weight:600; color:#DCE4EE;}
+  .rres.on{display:block;}
+  @keyframes popin{from{transform:scale(.9); opacity:.4;} to{transform:scale(1); opacity:1;}}
+  .bchip{display:none; width:100%; margin:12px 0 0; padding:10px 11px; border-radius:12px; text-align:left;
+         border:1px solid var(--gold); background:rgba(212,175,55,.15); color:#fff;
+         font-size:12.5px; font-weight:800; cursor:pointer;}
+  .bchip.on{display:block;}
+  .bchip b{color:var(--gold-l);}
+
+  /* ── 주간 행운 로또 ── */
+  .balls{display:flex; flex-wrap:wrap; justify-content:center; gap:9px; min-height:48px; margin:20px 0 20px;}
+  .ball{width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        font-size:18px; font-weight:900; letter-spacing:-.03em;
+        box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.18), inset 0 3px 6px rgba(255,255,255,.35);
+        animation:popball .5s cubic-bezier(.2,.9,.3,1.4) both;}
+  @keyframes popball{from{transform:scale(.2) translateY(14px); opacity:0;} to{transform:scale(1) translateY(0); opacity:1;}}
+  .ball.ghost{background:rgba(255,255,255,.05); color:#5E6E80; font-size:15px; animation:none;
+              box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);}
+  .lotto-note{margin:12px 0 0; font-size:11.5px; color:var(--mut); text-align:center;}
+
   /* ── 맨 아래 : 바로 예약 2칸 ── */
   .cta{border:1px solid rgba(212,175,55,.45);
        background:linear-gradient(180deg, rgba(212,175,55,.13), rgba(19,36,55,.94));}
@@ -254,10 +323,44 @@
     </div>
   </section>
 
+  <!-- 핵심 4가지 : 부재중 30초 영상 바로 아래에서 이어지는 안내 -->
+  <section class="card bridge" id="four">
+    <p class="bk">핵심 4가지</p>
+    <h2>영상에서 끝나지 않고,<br><em>네 가지</em>가 이어집니다</h2>
+    <div class="brows">
+      <div class="brow"><i>01</i><div><b>날아간 전화도 받아드립니다</b><span>부재중 전화 3통 → 자동 문자로 접수</span></div></div>
+      <div class="brow"><i>02</i><div><b>단골 이벤트 룰렛</b><span>오늘의 혜택을 뽑아 바로 예약에 적용</span></div></div>
+      <div class="brow"><i>03</i><div><b>주간 행운 로또</b><span>이번 주 행운 번호 6개 뽑기</span></div></div>
+      <div class="brow"><i>04</i><div><b>터치 한 번 바로예약</b><span>증상·동네와 연락처, 두 칸이면 끝</span></div></div>
+    </div>
+  </section>
+
+  <!-- 단골 이벤트 룰렛 -->
+  <section class="card roulette" id="roul">
+    <h2 class="chead">&#127920; 단골 이벤트 룰렛</h2>
+    <p class="sub tcenter">돌리기 한 번, 오늘 뽑은 혜택은 맨 아래 바로 예약 접수에 그대로 적용됩니다.</p>
+    <div class="wheelwrap idle" id="wheelwrap">
+      <div class="pointer" aria-hidden="true">&#9660;</div>
+      <canvas id="wheel" aria-hidden="true"></canvas>
+      <button type="button" class="spinbtn" id="spinBtn" aria-label="룰렛 돌리기">돌리기</button>
+    </div>
+    <div class="rres" id="rres" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 주간 행운 로또 -->
+  <section class="card" id="lotto">
+    <h2 class="chead">&#127922; 주간 행운 로또</h2>
+    <p class="sub tcenter">이번 주 행운 번호 6개를 뽑아 보세요.</p>
+    <div class="balls" id="balls" role="status" aria-live="polite"></div>
+    <button type="button" class="cta-btn" id="lottoBtn">번호 뽑기</button>
+    <p class="lotto-note">이벤트용 번호 뽑기이며 실제 복권과는 무관합니다.</p>
+  </section>
+
   <!-- 맨 아래 행동 : 2칸 바로예약 -->
   <section class="card cta" id="book">
     <h2>&#9889; 바로 예약 접수 <span>딱 2칸</span></h2>
     <p class="sub">증상과 동네, 연락처만 남겨 주세요. 확인 후 바로 연락드립니다.</p>
+    <button type="button" class="bchip" id="bchip"></button>
     <form id="bookForm" novalidate>
       <label class="fl" for="sym"><span>① 증상 · 동네</span>
         <input type="text" id="sym" name="sym" placeholder="예) 수지구, 천장 누수" autocomplete="off" enterkeyhint="next">
@@ -440,6 +543,9 @@
   var sym = $('sym');
   var tel = $('tel');
   var msg = $('msg');
+  var bchip = $('bchip');
+  var prize = null;          /* 룰렛 당첨 혜택 */
+  var lottoPick = [];        /* 뽑은 행운 번호 */
 
   tel.addEventListener('input', function(){
     var d = tel.value.replace(/[^0-9]/g, '').slice(0, 11);
@@ -466,7 +572,10 @@
       tel.focus();
       return;
     }
-    var body = '[집수리 바로예약]\n증상·동네: ' + a + '\n연락처: ' + b + '\n문의드립니다.';
+    var body = '[집수리 바로예약]\n증상·동네: ' + a + '\n연락처: ' + b;
+    if (prize) body += '\n룰렛 혜택: ' + prize;
+    if (lottoPick.length) body += '\n행운 번호: ' + lottoPick.join(' ');
+    body += '\n문의드립니다.';
     var ua = navigator.userAgent || '';
     var ios = /iPhone|iPad|iPod/i.test(ua);
     var href = 'sms:01083428585' + (ios ? '&body=' : '?body=') + encodeURIComponent(body);
@@ -474,6 +583,142 @@
     msg.textContent = '문자 앱이 열립니다. 보내기만 눌러 주세요. 안 열리면 010-8342-8585로 전화 주세요.';
     try { window.location.href = href; } catch(err){}
   });
+
+  /* ── 5. 단골 이벤트 룰렛 ── */
+  var segs = [
+    {t:'출장비 지원',   l1:'출장비',   l2:'지원',     bg:'#D4AF37', fg:'#171d10'},
+    {t:'사진 1컷 확인', l1:'사진',     l2:'1컷 확인', bg:'#132437', fg:'#F2E3B3'},
+    {t:'방수 상담',     l1:'방수',     l2:'상담',     bg:'#F2E3B3', fg:'#132437'},
+    {t:'우선 방문',     l1:'우선',     l2:'방문',     bg:'#D4AF37', fg:'#171d10'},
+    {t:'빠른 방문',     l1:'빠른',     l2:'방문',     bg:'#132437', fg:'#F2E3B3'},
+    {t:'사후 관리 팁',  l1:'사후',     l2:'관리 팁',  bg:'#F2E3B3', fg:'#132437'}
+  ];
+  var cvs = $('wheel');
+  var ctx = cvs.getContext('2d');
+  var WS = 200;
+  var dpr = Math.min(window.devicePixelRatio || 1, 3);
+  cvs.width = WS * dpr; cvs.height = WS * dpr;
+  cvs.style.width = WS + 'px'; cvs.style.height = WS + 'px';
+  ctx.scale(dpr, dpr);
+  (function drawWheel(){
+    var r = WS / 2, step = Math.PI * 2 / segs.length;
+    ctx.clearRect(0, 0, WS, WS);
+    for (var i = 0; i < segs.length; i++){
+      var a0 = -Math.PI / 2 + i * step;
+      ctx.beginPath(); ctx.moveTo(r, r); ctx.arc(r, r, r - 3, a0, a0 + step); ctx.closePath();
+      ctx.fillStyle = segs[i].bg; ctx.fill();
+      ctx.strokeStyle = 'rgba(13,27,42,.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.save();
+      ctx.translate(r, r);
+      ctx.rotate(a0 + step / 2);
+      ctx.fillStyle = segs[i].fg;
+      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(segs[i].l1, r - 18, -8);
+      ctx.fillText(segs[i].l2, r - 18, 8);
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(r, r, r - 2, 0, Math.PI * 2);
+    ctx.strokeStyle = '#F2E3B3'; ctx.lineWidth = 2; ctx.stroke();
+  })();
+
+  var wheelwrap = $('wheelwrap');
+  var spinBtn = $('spinBtn');
+  var rres = $('rres');
+  var spinning = false;
+
+  function curAngle(){
+    var st = window.getComputedStyle(cvs).transform;
+    if (!st || st === 'none') return 0;
+    var m = st.match(/matrix\(([^)]+)\)/);
+    if (!m) return 0;
+    var v = m[1].split(',');
+    return (Math.atan2(parseFloat(v[1]), parseFloat(v[0])) * 180 / Math.PI + 360) % 360;
+  }
+  function spin(){
+    if (spinning) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    rres.className = 'rres';
+    wheelwrap.classList.add('spinning');
+
+    var cur = curAngle();
+    cvs.style.animation = 'none';
+    cvs.style.transition = 'none';
+    cvs.style.transform = 'rotate(' + cur + 'deg)';
+    void cvs.offsetWidth;
+
+    var idx = Math.floor(Math.random() * segs.length);
+    var centerAngle = idx * (360 / segs.length) + (360 / segs.length) / 2;
+    var targetMod = (360 - (centerAngle % 360)) % 360;
+    var delta = (targetMod - cur + 360) % 360;
+    var rot = cur + 360 * 6 + delta;
+    cvs.style.transition = 'transform 4.6s cubic-bezier(.12,.72,.08,1)';
+    cvs.style.transform = 'rotate(' + rot + 'deg)';
+    setTimeout(function(){ land(segs[idx]); }, 4820);
+  }
+  function land(seg){
+    spinning = false;
+    spinBtn.disabled = false;
+    spinBtn.textContent = '한 번 더';
+    prize = seg.t;
+    rres.className = 'rres on';
+    rres.innerHTML = '\uD83C\uDF89 <b>' + seg.t + '</b> 당첨<span>눌러서 맨 아래 바로 예약 접수에 적용</span>';
+    bchip.className = 'bchip on';
+    bchip.innerHTML = '\uD83C\uDF89 혜택 적용: <b>' + seg.t + '</b>';
+  }
+  spinBtn.addEventListener('click', spin);
+
+  var bookSec = $('book');
+  function goTo(el, focusEl){
+    try { el.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){ el.scrollIntoView(); }
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    if (focusEl) setTimeout(function(){ try { focusEl.focus({preventScroll:true}); } catch(e){} }, 520);
+  }
+  rres.addEventListener('click', function(){ if (prize) goTo(bookSec, sym); });
+  if (bchip) bchip.addEventListener('click', function(){ goTo(bookSec, sym); });
+
+  /* ── 6. 주간 행운 로또 ── */
+  var balls = $('balls');
+  var lottoBtn = $('lottoBtn');
+  var BALL = [[10,'#FBC400','#3A2B00'],[20,'#69C8F2','#07293A'],[30,'#FF7272','#FFFFFF'],
+              [40,'#AAAAAA','#2A2A2A'],[45,'#B0D840','#1D2A00']];
+  function ballColor(n){
+    for (var i = 0; i < BALL.length; i++) if (n <= BALL[i][0]) return BALL[i];
+    return BALL[BALL.length - 1];
+  }
+  function drawLotto(){
+    var pool = [], pick = [], i, j;
+    for (i = 1; i <= 45; i++) pool.push(i);
+    for (i = 0; i < 6; i++){
+      j = Math.floor(Math.random() * pool.length);
+      pick.push(pool.splice(j, 1)[0]);
+    }
+    pick.sort(function(a, b){ return a - b; });
+    lottoPick = pick;
+    balls.innerHTML = '';
+    for (i = 0; i < pick.length; i++){
+      var n = pick[i], c = ballColor(n);
+      var d = document.createElement('div');
+      d.className = 'ball';
+      d.textContent = (n < 10 ? '0' : '') + n;
+      d.style.background = c[1];
+      d.style.color = c[2];
+      d.style.animationDelay = (i * 70) + 'ms';
+      balls.appendChild(d);
+    }
+    lottoBtn.textContent = '다시 뽑기';
+  }
+  lottoBtn.addEventListener('click', drawLotto);
+  (function ghostBalls(){
+    var i;
+    for (i = 0; i < 6; i++){
+      var d = document.createElement('div');
+      d.className = 'ball ghost';
+      d.textContent = '?';
+      balls.appendChild(d);
+    }
+  })();
 })();
 </script>
 </body>
