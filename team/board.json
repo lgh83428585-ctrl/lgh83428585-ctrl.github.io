@@ -9,6 +9,26 @@
   ],
   "projects": [
     {
+      "id": "2026-12-20-best3-eval",
+      "date": "2026-12-20",
+      "title": "[인절미 평가] 온아 베스트3 냉정 평가",
+      "status": "제작중",
+      "owner": "인절미·온아·대표님",
+      "summary": "셋 다 70% 자신 없음, 내일 PPT 판정",
+      "plan": "01_plans/2026-12-20-best3-eval.md",
+      "final": "",
+      "injeolmi": [
+        "평가"
+      ],
+      "pickle": [
+        "베스트3"
+      ],
+      "checkpoints": [
+        "70% 규칙"
+      ],
+      "next": "내일 06:00 PPT"
+    },
+    {
       "id": "2026-12-20-ona-rebuild-injeolmi-best3",
       "date": "2026-12-20",
       "title": "[온아 사업 재구성] 인절미 베스트 3 — 현금화 구조 전면 개편 (2026-12-20)",
