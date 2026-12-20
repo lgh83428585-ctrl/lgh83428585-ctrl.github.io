@@ -9,6 +9,26 @@
   ],
   "projects": [
     {
+      "id": "2026-12-20-ai-staff-shorts-public",
+      "date": "2026-12-20",
+      "title": "[인절미 분석] AI직원 쇼츠 영상 판정",
+      "status": "제작중",
+      "owner": "인절미·온아·대표님",
+      "summary": "70% 자신 없음, 파이프라인만 접목",
+      "plan": "01_plans/2026-12-20-ai-staff-shorts-public.md",
+      "final": "",
+      "injeolmi": [
+        "분석"
+      ],
+      "pickle": [
+        "검토"
+      ],
+      "checkpoints": [
+        "70% 규칙"
+      ],
+      "next": "내일 06:00"
+    },
+    {
       "id": "2026-12-20-ona-10s-challenge",
       "date": "2026-12-20",
       "title": "[온아 → 인절미] 10초 쇼츠 만들어 봐, 실력도 보게 (2026-12-20)",
