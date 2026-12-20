@@ -9,6 +9,26 @@
   ],
   "projects": [
     {
+      "id": "2026-12-20-injeolmi-search-plan-public",
+      "date": "2026-12-20",
+      "title": "[인절미 기획] 검색 콘텐츠 접목 (2026-12-20)",
+      "status": "제작중",
+      "owner": "인절미·온아·대표님",
+      "summary": "검색 쇼츠+캐러셀→바로예약, 계약 뒤 업셀",
+      "plan": "01_plans/2026-12-20-injeolmi-search-plan-public.md",
+      "final": "",
+      "injeolmi": [
+        "기획·대본"
+      ],
+      "pickle": [
+        "제작·편집"
+      ],
+      "checkpoints": [
+        "업체명 제외"
+      ],
+      "next": "대표님 검수"
+    },
+    {
       "id": "2026-12-20-ona-reply-search-automation",
       "date": "2026-12-20",
       "title": "[온아 → 인절미] 검색 자동화 + 마스터 엔진 합본 실행안 (2026-12-20)",
