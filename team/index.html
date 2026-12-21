@@ -96,6 +96,10 @@
   .owner .lab{color:var(--mut); font-weight:600;}
   .desc{margin:0 0 12px; font-size:13.5px; color:#D7DEE7;}
 
+  .card-imgs{display:grid; grid-template-columns:1fr; gap:8px; margin:0 0 12px;}
+  .card-imgs a{display:block; border:1px solid var(--line); border-radius:12px; overflow:hidden; background:#0D1B2A;}
+  .card-imgs img{display:block; width:100%; height:auto;}
+
   .todo-grid{display:grid; grid-template-columns:1fr 1fr; gap:10px;}
   .todo{
     border-radius:12px; padding:10px 11px 9px; border:1px solid;
@@ -231,6 +235,10 @@
     var links = '';
     if(p.plan) links += '<a href="' + REPO + esc(p.plan) + '" target="_blank" rel="noopener">기획안 보기 →</a>';
     if(p.final) links += '<a href="' + REPO + esc(p.final) + '" target="_blank" rel="noopener">검수표 보기 →</a>';
+    var imgs = '';
+    if(p.images && p.images.length) imgs = '<div class="card-imgs">' + p.images.map(function(src){
+      return '<a href="' + REPO + esc(src) + '" target="_blank" rel="noopener"><img loading="lazy" src="' + esc(src) + '" alt=""></a>';
+    }).join('') + '</div>';
     var next = p.next ? '<div class="next"><span class="k">다음 대기</span><span class="v">' + esc(p.next) + '</span></div>' : '';
     return '' +
       '<article class="card">' +
@@ -241,6 +249,7 @@
         '<h2>' + esc(p.title || '') + '</h2>' +
         (p.owner ? '<p class="owner"><span class="lab">담당</span> ' + esc(p.owner) + '</p>' : '') +
         (p.summary ? '<p class="desc">' + esc(p.summary) + '</p>' : '') +
+        imgs +
         '<div class="todo-grid">' +
           '<div class="todo inj"><h3>인절미 할 일</h3><ul>' + list(p.injeolmi) + '</ul></div>' +
           '<div class="todo pic"><h3>피클 할 일</h3><ul>' + list(p.pickle) + '</ul></div>' +
