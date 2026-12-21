@@ -10,6 +10,14 @@
   "projects": [
     {
       "date": "2026-12-22",
+      "id": "2026-12-22-injeolmi-new-item-ab-public",
+      "plan": "01_plans/2026-12-22-injeolmi-new-item-ab-public.md",
+      "status": "새 아이템 · 발송 전 검수",
+      "summary": "새 아이템: 견적전환 A/B 시안 패키지. 자동차 썬팅·PPF·유리막 고가 시공점 대상, A 대표 시안/B 이름·사진 교체 답장률 테스트. 입구 98,000원→월 관리 390,000원부터. 수익률 70% 자신 없음, 테스트만.",
+      "title": "[인절미] 새 아이템 — 견적전환 A/B 시안 패키지 (2026-12-22)"
+    },
+    {
+      "date": "2026-12-22",
       "id": "2026-12-22-injeolmi-ab-test10-public",
       "plan": "01_plans/2026-12-22-injeolmi-ab-test10-public.md",
       "status": "대상 10곳 준비 · 발송 전 검수",
