@@ -9,6 +9,30 @@
   ],
   "projects": [
     {
+      "checkpoints": [
+        "수익률 70% 자신 없음 — 65점, 테스트만",
+        "자막·화면 확인, 연속 시청 안 함, 소리 미확인",
+        "정책자금 대행·성공보수 금지"
+      ],
+      "date": "2026-12-22",
+      "final": "",
+      "id": "2026-12-22-injeolmi-hidden-money-public",
+      "injeolmi": [
+        "후보 10곳 뽑기",
+        "진단 리포트 양식 준비"
+      ],
+      "next": "온아 회신 → 대표님 결정 → 후보 10곳 테스트",
+      "owner": "인절미(기획·대본) · 온아(편집·교차검수) · 최종 결정 대표님",
+      "pickle": [
+        "온아 혹독 비교 회신",
+        "진단 리포트 검수"
+      ],
+      "plan": "01_plans/2026-12-22-injeolmi-hidden-money-public.md",
+      "status": "분석완료",
+      "summary": "기존 업종 제외. 숨은 돈 + AI 면접 진단 리포트. 접목 65점, 수익률 70% 자신 없음.",
+      "title": "[인절미] 숨은 돈 + 2027 마케팅 분석 — 새 루트 진단 리포트 (2026-12-22)"
+    },
+    {
       "date": "2026-12-22",
       "id": "2026-12-22-injeolmi-english-growth-public",
       "plan": "01_plans/2026-12-22-injeolmi-english-growth-public.md",
