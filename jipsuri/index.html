@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스토리온 · 집수리 플랫폼 | 새벽 3시 천장 누수부터 마감까지 48초</title>
+<meta name="description" content="새벽 3시 천장 누수부터 사진 한 장 접수, 하루 만에 마감까지 48초 완전체 영상으로 확인하세요. 부재중 전화 자동응대와 2칸 바로예약.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="스토리온 · 집수리 플랫폼 | 새벽 3시 천장 누수부터 마감까지 48초">
+<meta property="og:description" content="새벽 3시 천장 누수부터 마감까지 48초 한 편으로 확인하고, 아래에서 부재중 자동응대·바로예약까지.">
+<meta property="og:image" content="https://lgh83428585-ctrl.github.io/jipsuri/assets/poster-48s.jpg">
+<meta name="theme-color" content="#0D1B2A">
+<style>
+  :root{
+    --navy:#0D1B2A; --navy2:#132437; --navy3:#182C42;
+    --gold:#D4AF37; --gold-l:#F2E3B3;
+    --ink:#F4F1E8; --mut:#A9B6C6; --line:rgba(212,175,55,.22);
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  html{scroll-behavior:smooth;}
+  body{margin:0; background:var(--navy); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    font-size:15px; line-height:1.55; word-break:keep-all; -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(900px 520px at 50% -200px, rgba(212,175,55,.14), transparent 70%),
+                     radial-gradient(700px 400px at 100% 0%, rgba(212,175,55,.05), transparent 70%);
+    background-repeat:no-repeat; padding-bottom:0;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap;}
+
+  /* ── 상단 바 (첫 화면에서는 숨김 · 스크롤 내린 뒤에만) ── */
+  .topbar{position:fixed; top:0; left:0; right:0; z-index:30;
+       display:flex; align-items:center; justify-content:space-between; gap:10px;
+       padding:9px 14px; background:rgba(13,27,42,.95);
+       -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+       border-bottom:1px solid rgba(212,175,55,.18);
+       transform:translateY(-110%); transition:transform .25s ease;}
+  body.past-hero .topbar{transform:translateY(0);}
+  .brand{display:flex; align-items:baseline; gap:8px; min-width:0;}
+  .brand b{font-family:Georgia,"Times New Roman",serif; font-size:16px; letter-spacing:.24em; color:var(--gold-l); font-weight:700;}
+  .brand span{font-size:11.5px; color:var(--mut); letter-spacing:.04em; white-space:nowrap;}
+  .tcall{font-size:12px; font-weight:900; color:var(--gold-l); text-decoration:none; border:1px solid var(--line);
+         border-radius:999px; padding:6px 11px; white-space:nowrap; letter-spacing:-.01em;}
+  @media(max-width:400px){ .brand span{display:none;} }
+
+  /* ── 첫 화면 : 100dvh 풀스크린 48초 완전체 + 바로 연락 ── */
+  .hero{position:relative; width:100%; height:100vh; height:100dvh; min-height:520px;
+        display:flex; flex-direction:column; background:#000; overflow:hidden;}
+  .hero-stage{position:relative; flex:1 1 auto; min-height:0; display:flex; align-items:center; justify-content:center;
+        background:#000;}
+  .hero-stage video{display:block; width:auto; height:100%; max-width:100%; max-height:100%;
+        object-fit:contain; background:#000; cursor:pointer;}
+  /* ── 첫 화면 터치 안내 오버레이 (열면 0초 대기 · 터치하면 0초부터 소리+영상) ── */
+  .hero-tap{position:absolute; inset:0; z-index:4; display:flex; align-items:center; justify-content:center;
+        width:100%; height:100%; margin:0; padding:18px; border:0; border-radius:0;
+        background:linear-gradient(180deg, rgba(0,0,0,.16) 0%, rgba(0,0,0,.42) 100%);
+        cursor:pointer; -webkit-tap-highlight-color:transparent; -webkit-appearance:none; appearance:none;}
+  .hero-tap.hide{display:none;}
+  .hero-tap .tapbadge{display:flex; flex-direction:column; align-items:center;
+        padding:15px 20px 14px; border-radius:18px; background:rgba(13,27,42,.9);
+        border:1.5px solid var(--gold); color:#fff; text-align:center;
+        box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 0 rgba(242,227,179,.8);
+        animation:tappulse 1.7s ease-in-out infinite;}
+  .hero-tap .tb1{display:block; font-size:16.5px; font-weight:900; letter-spacing:-.03em; color:var(--gold-l); white-space:nowrap;}
+  .hero-tap .tb2{display:block; margin-top:3px; font-size:13px; font-weight:800; letter-spacing:-.02em; color:#F4F1E8; white-space:nowrap;}
+  .hero-tap:active .tapbadge{transform:scale(.97);}
+  @keyframes tappulse{0%,100%{box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 0 rgba(242,227,179,.8);}
+                      50%{box-shadow:0 12px 30px rgba(0,0,0,.55), 0 0 0 14px rgba(242,227,179,0);}}
+  @media(max-width:340px){ .hero-tap .tb1{font-size:15px;} .hero-tap .tb2{font-size:12px;} }
+  .hero-top{position:absolute; left:0; right:0; top:0; z-index:5; display:flex; align-items:flex-start; justify-content:flex-end;
+        gap:8px; padding:calc(10px + env(safe-area-inset-top)) 12px 24px; pointer-events:none;
+        background:linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,0) 100%);}
+  .hero-top > *{pointer-events:auto;}
+  .vtag{padding:7px 11px; border-radius:999px; background:rgba(13,27,42,.72); border:1px solid rgba(212,175,55,.35);
+        color:#F4F1E8; font-size:11.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap;}
+  .hero-cta{flex:0 0 auto; z-index:6; display:grid; gap:8px;
+        padding:10px 14px calc(12px + env(safe-area-inset-bottom));
+        background:linear-gradient(180deg, rgba(13,27,42,0) 0%, rgba(13,27,42,.96) 26%, var(--navy) 100%);}
+  .hero-cta .inner{display:grid; gap:8px; width:100%; max-width:560px; margin:0 auto;}
+  .callbtn{display:flex; align-items:center; justify-content:center; gap:8px; width:100%;
+    padding:16px 10px; border-radius:16px; text-decoration:none; text-align:center;
+    background:linear-gradient(180deg,#F7ECC8,#D4AF37); color:#171d10;
+    font-size:18px; font-weight:900; letter-spacing:-.045em; white-space:nowrap;
+    box-shadow:0 12px 28px rgba(212,175,55,.32), 0 0 0 0 rgba(242,227,179,.85);
+    animation:callp 1.7s ease-in-out infinite;}
+  .callbtn .em{font-size:20px; line-height:1;}
+  .callbtn:active{transform:translateY(1px);}
+  @keyframes callp{0%,100%{box-shadow:0 12px 28px rgba(212,175,55,.32), 0 0 0 0 rgba(242,227,179,.85);}
+                   50%{box-shadow:0 12px 28px rgba(212,175,55,.32), 0 0 0 13px rgba(242,227,179,0);}}
+  .smsbtn{display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
+    padding:14px 10px; border-radius:15px; text-decoration:none; text-align:center;
+    border:1.5px solid var(--gold); background:rgba(212,175,55,.13); color:var(--gold-l);
+    font-size:15.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap;}
+  .smsbtn .em{font-size:17px; line-height:1;}
+  .smsbtn:active{transform:translateY(1px);}
+  /* ── 첫 화면 '👇 아래로 내려 보세요' 안내 버튼 (누르면 아래 내용으로 부드럽게 스크롤) ── */
+  .downbtn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%;
+    padding:10px 10px; border-radius:999px; text-decoration:none; text-align:center;
+    border:1px solid rgba(212,175,55,.55); background:rgba(6,14,22,.62); color:var(--gold-l);
+    font-size:14px; font-weight:900; letter-spacing:-.03em; white-space:nowrap;
+    animation:downp 1.8s ease-in-out infinite;}
+  .downbtn .em{display:inline-block; font-size:16px; line-height:1; animation:bobdown 1s ease-in-out infinite;}
+  .downbtn:active{transform:translateY(1px);}
+  .downbtn.pulse{animation:downpulse .55s ease 2;}
+  @keyframes bobdown{0%,100%{transform:translateY(0);} 50%{transform:translateY(4px);}}
+  @keyframes downp{0%,100%{box-shadow:0 0 0 0 rgba(242,227,179,.5);} 50%{box-shadow:0 0 0 9px rgba(242,227,179,0);}}
+  @keyframes downpulse{0%{background:rgba(212,175,55,.6); color:#171d10;} 100%{background:rgba(6,14,22,.62); color:var(--gold-l);}}
+  @media(max-width:359px){ .callbtn{font-size:16px;} .smsbtn{font-size:14px;} .downbtn{font-size:13px;} }
+  @media(min-width:640px){
+    .hero-cta .inner{grid-template-columns:1fr 1fr; max-width:640px;}
+    .downbtn{grid-column:1 / -1;}
+  }
+
+  /* ── 본문 ── */
+  .wrap{max-width:560px; margin:0 auto; padding:0 16px 34px;}
+
+  /* ── 2~3줄 설명 ── */
+  .intro{padding:26px 2px 2px; scroll-margin-top:60px;}
+  .kick{display:inline-block; margin:0 0 10px; padding:4px 10px; border-radius:999px;
+       background:rgba(212,175,55,.18); border:1px solid var(--line); color:var(--gold-l);
+       font-size:11px; font-weight:900; letter-spacing:.06em;}
+  .intro h1{margin:0; font-size:27px; line-height:1.28; letter-spacing:-.04em; color:#fff; font-weight:900;}
+  .intro h1 .hl{color:var(--gold-l);}
+  .intro p{margin:10px 0 0; font-size:14.5px; line-height:1.62; color:#DCE4EE; letter-spacing:-.01em;}
+  .chips{display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-top:14px;}
+  .chip{padding:9px 4px; border-radius:11px; text-align:center; border:1px solid var(--line);
+        background:rgba(212,175,55,.08); color:var(--gold-l); font-size:12px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;}
+
+  /* ── 카드 ── */
+  .card{margin-top:22px; border:1px solid var(--line); border-radius:20px; padding:18px 15px;
+        scroll-margin-top:62px;
+        background:linear-gradient(180deg, rgba(24,44,66,.9), rgba(19,36,55,.9));}
+  .tag{display:inline-block; margin:0 0 10px; padding:4px 10px; border-radius:999px;
+       background:rgba(212,175,55,.18); border:1px solid var(--line); color:var(--gold-l);
+       font-size:11px; font-weight:900; letter-spacing:.04em;}
+  .card h2{margin:0; font-size:19.5px; line-height:1.36; letter-spacing:-.035em; color:#fff; font-weight:900;}
+  .card h2 em{font-style:normal; color:var(--gold-l);}
+  .sub{margin:8px 0 0; font-size:13.5px; line-height:1.6; color:#DCE4EE; letter-spacing:-.01em;}
+  .stage{display:flex; justify-content:center; padding:14px 0 4px;}
+  .phone{position:relative; width:min(72vw,270px); aspect-ratio:9/16; border-radius:20px; overflow:hidden;
+         background:#000; border:1px solid rgba(212,175,55,.5);
+         box-shadow:0 14px 36px rgba(0,0,0,.55), 0 0 26px rgba(212,175,55,.14);}
+  .phone video{display:block; width:100%; height:100%; object-fit:cover; background:#000;}
+  .playbig{position:absolute; left:50%; bottom:16px; transform:translateX(-50%); z-index:6;
+       display:flex; flex-direction:column; align-items:center; gap:1px; width:calc(100% - 20px);
+       padding:12px 8px 11px; border:0; border-radius:15px; cursor:pointer; line-height:1.25;
+       background:linear-gradient(180deg, #F2E3B3, #D4AF37); color:#171d10;
+       box-shadow:0 8px 22px rgba(0,0,0,.6), 0 0 0 0 rgba(242,227,179,.85);
+       animation:sndp 1.5s ease-in-out infinite;}
+  .playbig .pb1{font-size:15px; font-weight:900; letter-spacing:-.04em; white-space:nowrap;}
+  .playbig .pb2{font-size:11.5px; font-weight:800; letter-spacing:.02em;}
+  .playbig.hide{display:none;}
+  @keyframes sndp{0%,100%{box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 0 0 rgba(242,227,179,.85);}
+                  50%{box-shadow:0 6px 18px rgba(0,0,0,.55), 0 0 0 12px rgba(242,227,179,0);}}
+  .mchips{display:grid; gap:7px; margin-top:14px;}
+  .mchip{padding:9px 11px; border-radius:11px; text-align:center;
+         border:1px solid var(--line); background:rgba(212,175,55,.08);
+         color:var(--gold-l); font-size:12.5px; font-weight:800; letter-spacing:-.02em;}
+
+  /* ── 핵심 4가지 (부재중 30초 영상과 자연스럽게 이어지는 안내) ── */
+  .bridge{border:1px solid rgba(212,175,55,.45);
+          background:linear-gradient(180deg, rgba(212,175,55,.13), rgba(19,36,55,.94));}
+  .bk{margin:0 0 9px; font-size:10.5px; font-weight:900; letter-spacing:.22em; color:var(--gold);}
+  .brows{margin:14px 0 0; display:grid; gap:8px;}
+  .brow{display:grid; grid-template-columns:34px 1fr; align-items:center; gap:10px;
+        padding:11px 12px; border-radius:13px; background:rgba(6,14,22,.5); border:1px solid rgba(255,255,255,.08);}
+  .brow i{font-style:normal; font-size:17px; font-weight:900; color:var(--gold); letter-spacing:-.02em;}
+  .brow b{display:block; font-size:15.5px; color:#fff; letter-spacing:-.025em;}
+  .brow span{display:block; margin-top:2px; font-size:12px; color:var(--mut); letter-spacing:-.01em;}
+
+  .chead{margin:0; font-size:17.5px; letter-spacing:-.03em; color:#fff; line-height:1.3; font-weight:900; text-align:center;}
+  .tcenter{text-align:center;}
+  .cta-btn{display:flex; align-items:center; justify-content:center; gap:7px; width:100%;
+           padding:15px 12px; border:0; border-radius:15px; cursor:pointer;
+           background:var(--gold); color:#171d10; font-size:16px; font-weight:900; letter-spacing:-.02em;
+           box-shadow:0 8px 22px rgba(212,175,55,.28);}
+  .cta-btn:active{transform:translateY(1px);}
+  .card.flash{animation:flash .9s ease;}
+  @keyframes flash{0%{box-shadow:0 0 0 0 rgba(212,175,55,.7);} 100%{box-shadow:0 0 0 16px rgba(212,175,55,0);}}
+
+  /* ── 단골 이벤트 룰렛 ── */
+  .wheelwrap{position:relative; width:200px; height:200px; margin:22px auto 4px; border-radius:50%;}
+  .wheelwrap::before{content:""; position:absolute; inset:-5px; border-radius:50%; pointer-events:none;
+         border:2px solid rgba(212,175,55,.55); animation:neon 1.5s ease-in-out infinite;}
+  @keyframes neon{0%,100%{box-shadow:0 0 10px rgba(212,175,55,.35), inset 0 0 12px rgba(212,175,55,.18);
+                           border-color:rgba(212,175,55,.45);}
+                  50%{box-shadow:0 0 26px rgba(242,227,179,.85), inset 0 0 22px rgba(212,175,55,.42);
+                           border-color:#F2E3B3;}}
+  .wheelwrap canvas{position:relative; display:block; width:200px; height:200px; border-radius:50%;
+         transform-origin:50% 50%;}
+  .wheelwrap.idle canvas{animation:idleSpin 24s linear infinite;}
+  @keyframes idleSpin{from{transform:rotate(0deg);} to{transform:rotate(360deg);}}
+  .pointer{position:absolute; left:50%; top:-15px; transform:translateX(-50%); z-index:4;
+           font-size:22px; line-height:1; color:#F2E3B3; text-shadow:0 0 10px rgba(242,227,179,.95), 0 2px 4px rgba(0,0,0,.7);
+           animation:bob .85s ease-in-out infinite;}
+  @keyframes bob{0%,100%{transform:translateX(-50%) translateY(0);} 50%{transform:translateX(-50%) translateY(5px);}}
+  .spinbtn{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5;
+           width:70px; height:70px; border-radius:50%; border:3px solid var(--navy);
+           background:var(--gold); color:#171d10; font-size:15px; font-weight:900; letter-spacing:-.03em;
+           cursor:pointer; animation:btnp 1.5s ease-in-out infinite;}
+  @keyframes btnp{0%,100%{box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 0 0 rgba(242,227,179,.8);}
+                  50%{box-shadow:0 4px 14px rgba(0,0,0,.45), 0 0 0 11px rgba(242,227,179,0);}}
+  .spinbtn:disabled{cursor:default; animation:none; opacity:.9;}
+  .rres{margin:24px 0 0; padding:12px 12px; border-radius:14px; text-align:center; font-size:13.5px;
+        font-weight:800; color:#fff; background:rgba(212,175,55,.15);
+        border:1px solid var(--gold); line-height:1.5; cursor:pointer; display:none;
+        animation:popin .4s cubic-bezier(.2,.9,.3,1.3);}
+  .rres b{color:var(--gold-l); font-size:16px;}
+  .rres span{display:block; margin-top:3px; font-size:11.8px; font-weight:600; color:#DCE4EE;}
+  .rres.on{display:block;}
+  @keyframes popin{from{transform:scale(.9); opacity:.4;} to{transform:scale(1); opacity:1;}}
+  .bchip{display:none; width:100%; margin:12px 0 0; padding:10px 11px; border-radius:12px; text-align:left;
+         border:1px solid var(--gold); background:rgba(212,175,55,.15); color:#fff;
+         font-size:12.5px; font-weight:800; cursor:pointer;}
+  .bchip.on{display:block;}
+  .bchip b{color:var(--gold-l);}
+
+  /* ── 주간 행운 로또 ── */
+  .balls{display:flex; flex-wrap:wrap; justify-content:center; gap:9px; min-height:48px; margin:20px 0 20px;}
+  .ball{width:44px; height:44px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+        font-size:18px; font-weight:900; letter-spacing:-.03em;
+        box-shadow:0 6px 14px rgba(0,0,0,.35), inset 0 -3px 6px rgba(0,0,0,.18), inset 0 3px 6px rgba(255,255,255,.35);
+        animation:popball .5s cubic-bezier(.2,.9,.3,1.4) both;}
+  @keyframes popball{from{transform:scale(.2) translateY(14px); opacity:0;} to{transform:scale(1) translateY(0); opacity:1;}}
+  .ball.ghost{background:rgba(255,255,255,.05); color:#5E6E80; font-size:15px; animation:none;
+              box-shadow:inset 0 0 0 1px rgba(255,255,255,.13);}
+  .lotto-note{margin:12px 0 0; font-size:11.5px; color:var(--mut); text-align:center;}
+
+  /* ── 맨 아래 : 바로 예약 2칸 ── */
+  .cta{border:1px solid rgba(212,175,55,.45);
+       background:linear-gradient(180deg, rgba(212,175,55,.13), rgba(19,36,55,.94));}
+  .cta h2{display:flex; align-items:center; gap:7px; font-size:18px;}
+  .cta h2 span{font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; background:var(--gold); color:#171d10;}
+  .cta form{display:grid; gap:10px; margin-top:16px;}
+  .fl{display:grid; gap:5px;}
+  .fl span{font-size:12px; font-weight:900; color:var(--gold-l); letter-spacing:.02em;}
+  .fl input{width:100%; font-family:inherit; font-size:16px; color:#fff; background:rgba(6,14,22,.55);
+             border:1px solid rgba(255,255,255,.16); border-radius:13px; padding:14px 14px; outline:none;
+             -webkit-appearance:none; appearance:none;}
+  .fl input::placeholder{color:#7F8FA3;}
+  .fl input:focus{border-color:var(--gold); box-shadow:0 0 0 3px rgba(212,175,55,.18);}
+  .msg{margin:0 2px; min-height:16px; font-size:12.5px; line-height:1.5; color:var(--mut);}
+  .msg.ok{color:var(--gold-l); font-weight:800;}
+  .msg.err{color:#F0A79F; font-weight:800;}
+  .btn{display:flex; align-items:center; justify-content:center; gap:6px; width:100%; padding:15px 12px;
+       border-radius:14px; border:1px solid var(--line); background:rgba(212,175,55,.08);
+       color:var(--gold-l); font-size:15.5px; font-weight:800; letter-spacing:-.01em;
+       text-decoration:none; cursor:pointer;}
+  .btn.gold{background:var(--gold); border-color:var(--gold); color:#171d10; box-shadow:0 6px 18px rgba(212,175,55,.24);}
+  .btn:active{transform:translateY(1px);}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line); color:var(--mut);
+         font-size:11.5px; line-height:1.9; text-align:center;}
+  footer b{color:var(--gold-l); letter-spacing:.2em; font-family:Georgia,serif;}
+  footer a{color:var(--gold-l); text-decoration:none;}
+
+  /* ── 하단 고정 바 (첫 화면 벗어나면 · 모바일만) ── */
+  .bar{position:fixed; left:0; right:0; bottom:0; z-index:40; display:flex; gap:9px;
+       padding:9px 14px calc(9px + env(safe-area-inset-bottom)); background:rgba(13,27,42,.96);
+       border-top:1px solid rgba(212,175,55,.25); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+       transform:translateY(130%); transition:transform .25s ease;}
+  body.past-hero .bar{transform:translateY(0);}
+  .bar .btn{flex:1 1 0; padding:13px 8px; font-size:14.5px; white-space:nowrap;}
+  body{padding-bottom:84px;}
+  @media(min-width:720px){ .bar{display:none;} body{padding-bottom:0;} }
+</style>
+</head>
+<body>
+
+<!-- 첫 화면 : 100dvh 풀스크린 48초 완전체 (열면 0초 대기 · 터치하면 0초부터 소리+영상) -->
+<section class="hero" id="hero">
+  <div class="hero-stage" id="heroStage">
+    <video id="vid1" src="videos/jipsuri-48s.mp4?v=2" poster="assets/poster-48s.jpg?v=2"
+           playsinline webkit-playsinline preload="auto" disablepictureinpicture
+           aria-label="집수리 완전체 48초 영상"></video>
+    <button type="button" class="hero-tap" id="heroTap" aria-label="화면을 터치하면 0초부터 소리가 나옵니다. 터치해서 영상 재생">
+      <span class="tapbadge"><span class="tb1">&#9654; 화면을 터치하면</span> <span class="tb2">0초부터 소리가 나옵니다</span></span>
+    </button>
+    <div class="hero-top">
+      <span class="vtag">집수리 완전체 · 48초</span>
+    </div>
+  </div>
+  <div class="hero-cta">
+    <div class="inner">
+      <a class="callbtn" href="tel:01083428585" aria-label="전화 문의 010-8342-8585"><span class="em" aria-hidden="true">&#128222;</span>전화 문의 010-8342-8585</a>
+      <a class="smsbtn" href="sms:01083428585?body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94%2C%20%EC%A7%91%EC%88%98%EB%A6%AC%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4." aria-label="문자로 바로 물어보기"><span class="em" aria-hidden="true">&#128172;</span>문자로 바로 물어보기</a>
+      <a class="downbtn" id="downBtn" href="#intro" aria-label="아래로 내려 보세요. 아래 내용으로 이동"><span class="em" aria-hidden="true">&#128071;</span>아래로 내려 보세요</a>
+    </div>
+  </div>
+</section>
+
+<div class="topbar">
+  <div class="brand"><b>STORYON</b><span>집수리 플랫폼</span></div>
+  <a class="tcall" href="tel:01083428585">&#128222; 010-8342-8585</a>
+</div>
+
+<div class="wrap">
+
+  <!-- 2~3줄 설명 -->
+  <section class="intro" id="intro">
+    <p class="kick">집수리 · 누수 · 방수</p>
+    <h1>새벽 3시 천장 누수,<br><span class="hl">하루 만에</span> 끝.</h1>
+    <p>사진 한 장이면 접수 끝. 아래에서 해결·부재중 자동응대까지 바로 확인하세요.</p>
+    <div class="chips">
+      <span class="chip">누수 탐지</span>
+      <span class="chip">방수 · 복구</span>
+      <span class="chip">부재중 자동 문자</span>
+    </div>
+  </section>
+
+  <!-- 부재중 전화 3통 30초 -->
+  <section class="card" id="v3">
+    <p class="tag">부재중 전화 자동응대 · 30초</p>
+    <h2>현장에서 놓친 전화 3통,<br><em>문자로</em> 잡습니다</h2>
+    <p class="sub">작업 중 못 받은 전화는 자동 문자로 이어져 바로 예약으로 넘어갑니다.</p>
+    <div class="stage">
+      <div class="phone" id="phone3">
+        <video id="vid3" src="videos/jipsuri-missed-30s.mp4?v=1" poster="assets/poster-30s.jpg?v=1"
+               playsinline preload="metadata" muted aria-label="부재중 전화 3통 자동 문자 30초 영상"></video>
+        <button type="button" class="playbig" id="playBig3" aria-label="부재중 전화 30초 영상 재생, 소리 켜짐">
+          <span class="pb1">&#9654; 30초 영상 보기</span><span class="pb2">(소리 ON · 처음부터)</span>
+        </button>
+      </div>
+    </div>
+    <div class="mchips">
+      <span class="mchip">부재중 3통 → 자동 문자 3통</span>
+      <span class="mchip">문자 속 링크 → 바로 예약</span>
+    </div>
+  </section>
+
+  <!-- 핵심 4가지 : 부재중 30초 영상 바로 아래에서 이어지는 안내 -->
+  <section class="card bridge" id="four">
+    <p class="bk">핵심 4가지</p>
+    <h2>영상에서 끝나지 않고,<br><em>네 가지</em>가 이어집니다</h2>
+    <div class="brows">
+      <div class="brow"><i>01</i><div><b>날아간 전화도 받아드립니다</b><span>부재중 전화 3통 → 자동 문자로 접수</span></div></div>
+      <div class="brow"><i>02</i><div><b>단골 이벤트 룰렛</b><span>오늘의 혜택을 뽑아 바로 예약에 적용</span></div></div>
+      <div class="brow"><i>03</i><div><b>주간 행운 로또</b><span>이번 주 행운 번호 6개 뽑기</span></div></div>
+      <div class="brow"><i>04</i><div><b>터치 한 번 바로예약</b><span>증상·동네와 연락처, 두 칸이면 끝</span></div></div>
+    </div>
+  </section>
+
+  <!-- 단골 이벤트 룰렛 -->
+  <section class="card roulette" id="roul">
+    <h2 class="chead">&#127920; 단골 이벤트 룰렛</h2>
+    <p class="sub tcenter">돌리기 한 번, 오늘 뽑은 혜택은 맨 아래 바로 예약 접수에 그대로 적용됩니다.</p>
+    <div class="wheelwrap idle" id="wheelwrap">
+      <div class="pointer" aria-hidden="true">&#9660;</div>
+      <canvas id="wheel" aria-hidden="true"></canvas>
+      <button type="button" class="spinbtn" id="spinBtn" aria-label="룰렛 돌리기">돌리기</button>
+    </div>
+    <div class="rres" id="rres" role="status" aria-live="polite"></div>
+  </section>
+
+  <!-- 주간 행운 로또 -->
+  <section class="card" id="lotto">
+    <h2 class="chead">&#127922; 주간 행운 로또</h2>
+    <p class="sub tcenter">이번 주 행운 번호 6개를 뽑아 보세요.</p>
+    <div class="balls" id="balls" role="status" aria-live="polite"></div>
+    <button type="button" class="cta-btn" id="lottoBtn">번호 뽑기</button>
+    <p class="lotto-note">이벤트용 번호 뽑기이며 실제 복권과는 무관합니다.</p>
+  </section>
+
+  <!-- 맨 아래 행동 : 2칸 바로예약 -->
+  <section class="card cta" id="book">
+    <h2>&#9889; 바로 예약 접수 <span>딱 2칸</span></h2>
+    <p class="sub">증상과 동네, 연락처만 남겨 주세요. 확인 후 바로 연락드립니다.</p>
+    <button type="button" class="bchip" id="bchip"></button>
+    <form id="bookForm" novalidate>
+      <label class="fl" for="sym"><span>① 증상 · 동네</span>
+        <input type="text" id="sym" name="sym" placeholder="예) 수지구, 천장 누수" autocomplete="off" enterkeyhint="next">
+      </label>
+      <label class="fl" for="tel"><span>② 연락처</span>
+        <input type="tel" id="tel" name="tel" placeholder="예) 010-0000-0000" autocomplete="tel" inputmode="tel" enterkeyhint="send">
+      </label>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <button type="submit" class="btn gold">&#128172; 문자로 예약 보내기</button>
+      <a class="btn" href="tel:01083428585">&#128222; 전화 연결 010-8342-8585</a>
+    </form>
+  </section>
+
+  <footer>
+    <b>STORYON</b> 스토리온 · 집수리 플랫폼<br>
+    <a href="tel:01083428585">010-8342-8585</a>
+  </footer>
+</div>
+
+<!-- 하단 고정 바 -->
+<div class="bar" id="bar">
+  <a class="btn gold" href="tel:01083428585">&#128222; 전화</a>
+  <a class="btn" href="#book">&#9889; 바로 예약</a>
+</div>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+
+  /* ── 1. 첫 화면 48초 완전체 : 무음 자동재생 없음 ──
+        열면 0초 첫 프레임(포스터)에서 멈춰 대기하고,
+        첫 화면(영상·안내 오버레이)을 터치하면 0초부터 소리+영상이 동시에 시작된다. */
+  var vid1 = $('vid1');
+  var heroEl = $('hero');
+  var heroTap = $('heroTap');
+  var heroOut = false;    /* 첫 화면을 벗어나 0초 대기로 리셋된 상태 */
+  var heroArmed = true;   /* 터치를 기다리는 0초 대기 상태 (아직 시작 전) */
+
+  function showTap(){ if (heroTap) heroTap.classList.remove('hide'); }
+  function hideTap(){ if (heroTap) heroTap.classList.add('hide'); }
+
+  /* 0초 대기 상태로 되돌린다 (재생 안 함 · 안내 오버레이 표시) */
+  function heroIdle(){
+    heroArmed = true;
+    try { vid1.pause(); } catch(e){}
+    try { if (vid1.currentTime !== 0) vid1.currentTime = 0; } catch(e){}
+    showTap();
+  }
+
+  /* 소리 켠 재생이 유지되도록 muted/volume을 고정 */
+  function keepSound(){
+    if (heroArmed || heroOut) return;
+    try { if (vid1.muted) vid1.muted = false; } catch(e){}
+    try { if (vid1.volume < 1) vid1.volume = 1; } catch(e){}
+  }
+
+  /* 터치 순간: 0초 · 소리 켜고 · 즉시 재생 (오버레이는 바로 사라짐) */
+  function heroStart(){
+    if (heroOut || !heroArmed) return;
+    heroArmed = false;
+    hideTap();
+    try { vid1.pause(); } catch(e){}
+    try { vid1.currentTime = 0; } catch(e){}
+    try { vid1.muted = false; } catch(e){}
+    try { vid1.volume = 1; } catch(e){}
+    var p;
+    try { p = vid1.play(); } catch(e){ heroIdle(); return; }
+    if (p && p.catch) p.catch(function(){
+      /* 소리 켠 재생이 거부되면 무음으로 흘리지 않고 안내를 다시 띄워 다음 터치를 받는다 */
+      heroIdle();
+    });
+  }
+
+  if (heroTap) heroTap.addEventListener('click', function(e){
+    e.preventDefault();
+    e.stopPropagation();
+    heroStart();
+  });
+  vid1.addEventListener('click', function(){
+    if (heroArmed) heroStart();
+  });
+
+  /* 브라우저나 다른 코드가 소리를 꺼도 즉시 되돌린다 */
+  ['volumechange', 'playing', 'canplay', 'loadeddata', 'timeupdate'].forEach(function(ev){
+    vid1.addEventListener(ev, keepSound);
+  });
+
+  /* 영상이 끝나면 0초 대기로 돌려 안내 오버레이를 다시 띄운다 */
+  vid1.addEventListener('ended', function(){ heroIdle(); });
+
+  /* ── '👇 아래로 내려 보세요' : 누르면 아래 내용(#intro)으로 부드럽게 스크롤 ──
+        영상이 끝난 순간에는 버튼을 두 번 깜빡여 시선을 아래로 안내한다. */
+  var downBtn = $('downBtn');
+  if (downBtn){
+    vid1.addEventListener('ended', function(){
+      downBtn.classList.remove('pulse');
+      void downBtn.offsetWidth;
+      downBtn.classList.add('pulse');
+    });
+    downBtn.addEventListener('animationend', function(e){
+      if (e.target === downBtn) downBtn.classList.remove('pulse');
+    });
+    downBtn.addEventListener('click', function(e){
+      e.preventDefault();
+      var target = $('intro') || $('four');
+      if (!target) return;
+      try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      catch(err){ target.scrollIntoView(); }
+    });
+  }
+
+  /* ── 스크롤로 첫 화면을 벗어나면 정지 + 0초 리셋 + 오버레이 복구 ── */
+  function heroCheck(){
+    var sy = window.scrollY || window.pageYOffset || 0;
+    var hh = heroEl.offsetHeight || window.innerHeight || 1;
+    var r = Math.max(0, Math.min(1, 1 - sy / hh));
+    document.body.classList.toggle('past-hero', r < 0.5);
+    if (r < 0.15){
+      if (!heroOut){ heroOut = true; heroIdle(); }
+    } else if (r >= 0.35){
+      heroOut = false;   /* 다시 맨 위로 오면 0초 대기 상태 그대로 — 터치하면 0초부터 유음 시작 */
+    }
+  }
+  window.addEventListener('scroll', heroCheck, { passive: true });
+  heroCheck();
+
+  /* 재방문(다른 앱 갔다가 돌아옴 · 뒤로가기 캐시) 시 0초 대기로 리셋 */
+  document.addEventListener('visibilitychange', function(){
+    if (document.hidden) return;
+    if ((window.scrollY || 0) < heroEl.offsetHeight * 0.5) heroIdle();
+  });
+  window.addEventListener('pageshow', function(e){
+    if (e.persisted) heroIdle();
+  });
+
+  /* 로드 직후에는 절대 재생하지 않는다 — 0초 첫 프레임(포스터)에서 대기.
+     이미 0초면 currentTime을 건드리지 않는다(시크하면 포스터 대신 검은 0프레임이 보임) */
+  try { vid1.pause(); if (vid1.currentTime !== 0) vid1.currentTime = 0; } catch(e){}
+  vid1.addEventListener('loadedmetadata', function(){
+    if (heroArmed){ try { vid1.pause(); if (vid1.currentTime !== 0) vid1.currentTime = 0; } catch(e){} }
+  });
+
+  /* ── 2. 아래 쇼츠 1편 : 누르면 0초부터 소리 켜고 재생 ── */
+  var secs = [];
+
+  function bindSecond(vid, btn, phone){
+    var api = {};
+    api.reset = function(){
+      try { vid.pause(); } catch(e){}
+      try { vid.currentTime = 0; } catch(e){}
+      btn.classList.remove('hide');
+    };
+    api.play = function(){
+      if (!heroArmed || !vid1.paused) heroIdle();
+      for (var i = 0; i < secs.length; i++){ if (secs[i].vid !== vid) secs[i].reset(); }
+      try { vid.pause(); } catch(e){}
+      try { vid.currentTime = 0; } catch(e){}
+      try { vid.muted = false; } catch(e){}
+      btn.classList.add('hide');
+      var p = null;
+      try { p = vid.play(); } catch(e){ api.reset(); return; }
+      if (p && p.catch) p.catch(function(){
+        try { vid.muted = true; } catch(e){}
+        try {
+          var p2 = vid.play();
+          if (p2 && p2.catch) p2.catch(function(){ btn.classList.remove('hide'); });
+        } catch(e2){ btn.classList.remove('hide'); }
+      });
+    };
+    btn.addEventListener('click', function(e){ e.stopPropagation(); api.play(); });
+    phone.addEventListener('click', function(e){
+      if (e.target === btn || btn.contains(e.target)) return;
+      if (vid.paused) api.play();
+      else api.reset();
+    });
+    vid.addEventListener('ended', api.reset);
+    if ('IntersectionObserver' in window){
+      var obs = new IntersectionObserver(function(entries){
+        var en = entries[entries.length - 1];
+        var r = en.isIntersecting ? en.intersectionRatio : 0;
+        if (r < 0.2 && !vid.paused) api.reset();
+      }, { threshold: [0, 0.2, 0.5, 1] });
+      obs.observe(phone);
+    }
+    secs.push({ vid: vid, reset: api.reset });
+  }
+
+  var vid3 = $('vid3');
+  if (vid3) bindSecond(vid3, $('playBig3'), $('phone3'));
+
+  /* 첫 화면 영상이 다시 재생되면 아래 쇼츠는 정지 */
+  vid1.addEventListener('play', function(){
+    for (var i = 0; i < secs.length; i++){ if (!secs[i].vid.paused) secs[i].reset(); }
+  });
+
+  /* ── 4. 2칸 바로예약 : 제출 시 문자 앱으로 내용 전달 ── */
+  var form = $('bookForm');
+  var sym = $('sym');
+  var tel = $('tel');
+  var msg = $('msg');
+  var bchip = $('bchip');
+  var prize = null;          /* 룰렛 당첨 혜택 */
+  var lottoPick = [];        /* 뽑은 행운 번호 */
+
+  tel.addEventListener('input', function(){
+    var d = tel.value.replace(/[^0-9]/g, '').slice(0, 11);
+    if (d.length < 4) tel.value = d;
+    else if (d.length < 8) tel.value = d.slice(0, 3) + '-' + d.slice(3);
+    else if (d.length < 11) tel.value = d.slice(0, 3) + '-' + d.slice(3, 6) + '-' + d.slice(6);
+    else tel.value = d.slice(0, 3) + '-' + d.slice(3, 7) + '-' + d.slice(7);
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var a = sym.value.trim();
+    var b = tel.value.trim();
+    var digits = b.replace(/[^0-9]/g, '');
+    if (a.length < 2){
+      msg.className = 'msg err';
+      msg.textContent = '증상과 동네를 한 줄 적어 주세요. 예) 수지구, 천장 누수';
+      sym.focus();
+      return;
+    }
+    if (digits.length < 9){
+      msg.className = 'msg err';
+      msg.textContent = '연락처를 정확히 적어 주세요. 예) 010-0000-0000';
+      tel.focus();
+      return;
+    }
+    var body = '[집수리 바로예약]\n증상·동네: ' + a + '\n연락처: ' + b;
+    if (prize) body += '\n룰렛 혜택: ' + prize;
+    if (lottoPick.length) body += '\n행운 번호: ' + lottoPick.join(' ');
+    body += '\n문의드립니다.';
+    var ua = navigator.userAgent || '';
+    var ios = /iPhone|iPad|iPod/i.test(ua);
+    var href = 'sms:01083428585' + (ios ? '&body=' : '?body=') + encodeURIComponent(body);
+    msg.className = 'msg ok';
+    msg.textContent = '문자 앱이 열립니다. 보내기만 눌러 주세요. 안 열리면 010-8342-8585로 전화 주세요.';
+    try { window.location.href = href; } catch(err){}
+  });
+
+  /* ── 5. 단골 이벤트 룰렛 ── */
+  var segs = [
+    {t:'출장비 지원',   l1:'출장비',   l2:'지원',     bg:'#D4AF37', fg:'#171d10'},
+    {t:'사진 1컷 확인', l1:'사진',     l2:'1컷 확인', bg:'#132437', fg:'#F2E3B3'},
+    {t:'방수 상담',     l1:'방수',     l2:'상담',     bg:'#F2E3B3', fg:'#132437'},
+    {t:'우선 방문',     l1:'우선',     l2:'방문',     bg:'#D4AF37', fg:'#171d10'},
+    {t:'빠른 방문',     l1:'빠른',     l2:'방문',     bg:'#132437', fg:'#F2E3B3'},
+    {t:'사후 관리 팁',  l1:'사후',     l2:'관리 팁',  bg:'#F2E3B3', fg:'#132437'}
+  ];
+  var cvs = $('wheel');
+  var ctx = cvs.getContext('2d');
+  var WS = 200;
+  var dpr = Math.min(window.devicePixelRatio || 1, 3);
+  cvs.width = WS * dpr; cvs.height = WS * dpr;
+  cvs.style.width = WS + 'px'; cvs.style.height = WS + 'px';
+  ctx.scale(dpr, dpr);
+  (function drawWheel(){
+    var r = WS / 2, step = Math.PI * 2 / segs.length;
+    ctx.clearRect(0, 0, WS, WS);
+    for (var i = 0; i < segs.length; i++){
+      var a0 = -Math.PI / 2 + i * step;
+      ctx.beginPath(); ctx.moveTo(r, r); ctx.arc(r, r, r - 3, a0, a0 + step); ctx.closePath();
+      ctx.fillStyle = segs[i].bg; ctx.fill();
+      ctx.strokeStyle = 'rgba(13,27,42,.45)'; ctx.lineWidth = 1.2; ctx.stroke();
+      ctx.save();
+      ctx.translate(r, r);
+      ctx.rotate(a0 + step / 2);
+      ctx.fillStyle = segs[i].fg;
+      ctx.font = '800 13px -apple-system, BlinkMacSystemFont, "Malgun Gothic", "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+      ctx.fillText(segs[i].l1, r - 18, -8);
+      ctx.fillText(segs[i].l2, r - 18, 8);
+      ctx.restore();
+    }
+    ctx.beginPath(); ctx.arc(r, r, r - 2, 0, Math.PI * 2);
+    ctx.strokeStyle = '#F2E3B3'; ctx.lineWidth = 2; ctx.stroke();
+  })();
+
+  var wheelwrap = $('wheelwrap');
+  var spinBtn = $('spinBtn');
+  var rres = $('rres');
+  var spinning = false;
+
+  function curAngle(){
+    var st = window.getComputedStyle(cvs).transform;
+    if (!st || st === 'none') return 0;
+    var m = st.match(/matrix\(([^)]+)\)/);
+    if (!m) return 0;
+    var v = m[1].split(',');
+    return (Math.atan2(parseFloat(v[1]), parseFloat(v[0])) * 180 / Math.PI + 360) % 360;
+  }
+  function spin(){
+    if (spinning) return;
+    spinning = true;
+    spinBtn.disabled = true;
+    rres.className = 'rres';
+    wheelwrap.classList.add('spinning');
+
+    var cur = curAngle();
+    cvs.style.animation = 'none';
+    cvs.style.transition = 'none';
+    cvs.style.transform = 'rotate(' + cur + 'deg)';
+    void cvs.offsetWidth;
+
+    var idx = Math.floor(Math.random() * segs.length);
+    var centerAngle = idx * (360 / segs.length) + (360 / segs.length) / 2;
+    var targetMod = (360 - (centerAngle % 360)) % 360;
+    var delta = (targetMod - cur + 360) % 360;
+    var rot = cur + 360 * 6 + delta;
+    cvs.style.transition = 'transform 4.6s cubic-bezier(.12,.72,.08,1)';
+    cvs.style.transform = 'rotate(' + rot + 'deg)';
+    setTimeout(function(){ land(segs[idx]); }, 4820);
+  }
+  function land(seg){
+    spinning = false;
+    spinBtn.disabled = false;
+    spinBtn.textContent = '한 번 더';
+    prize = seg.t;
+    rres.className = 'rres on';
+    rres.innerHTML = '\uD83C\uDF89 <b>' + seg.t + '</b> 당첨<span>눌러서 맨 아래 바로 예약 접수에 적용</span>';
+    bchip.className = 'bchip on';
+    bchip.innerHTML = '\uD83C\uDF89 혜택 적용: <b>' + seg.t + '</b>';
+  }
+  spinBtn.addEventListener('click', spin);
+
+  var bookSec = $('book');
+  function goTo(el, focusEl){
+    try { el.scrollIntoView({behavior:'smooth', block:'start'}); } catch(e){ el.scrollIntoView(); }
+    el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash');
+    if (focusEl) setTimeout(function(){ try { focusEl.focus({preventScroll:true}); } catch(e){} }, 520);
+  }
+  rres.addEventListener('click', function(){ if (prize) goTo(bookSec, sym); });
+  if (bchip) bchip.addEventListener('click', function(){ goTo(bookSec, sym); });
+
+  /* ── 6. 주간 행운 로또 ── */
+  var balls = $('balls');
+  var lottoBtn = $('lottoBtn');
+  var BALL = [[10,'#FBC400','#3A2B00'],[20,'#69C8F2','#07293A'],[30,'#FF7272','#FFFFFF'],
+              [40,'#AAAAAA','#2A2A2A'],[45,'#B0D840','#1D2A00']];
+  function ballColor(n){
+    for (var i = 0; i < BALL.length; i++) if (n <= BALL[i][0]) return BALL[i];
+    return BALL[BALL.length - 1];
+  }
+  function drawLotto(){
+    var pool = [], pick = [], i, j;
+    for (i = 1; i <= 45; i++) pool.push(i);
+    for (i = 0; i < 6; i++){
+      j = Math.floor(Math.random() * pool.length);
+      pick.push(pool.splice(j, 1)[0]);
+    }
+    pick.sort(function(a, b){ return a - b; });
+    lottoPick = pick;
+    balls.innerHTML = '';
+    for (i = 0; i < pick.length; i++){
+      var n = pick[i], c = ballColor(n);
+      var d = document.createElement('div');
+      d.className = 'ball';
+      d.textContent = (n < 10 ? '0' : '') + n;
+      d.style.background = c[1];
+      d.style.color = c[2];
+      d.style.animationDelay = (i * 70) + 'ms';
+      balls.appendChild(d);
+    }
+    lottoBtn.textContent = '다시 뽑기';
+  }
+  lottoBtn.addEventListener('click', drawLotto);
+  (function ghostBalls(){
+    var i;
+    for (i = 0; i < 6; i++){
+      var d = document.createElement('div');
+      d.className = 'ball ghost';
+      d.textContent = '?';
+      balls.appendChild(d);
+    }
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1220">
+<title>스마트 크린 — 소개마다 +10만, 그 사람은 팀장 · 150,000 라인 무한 확장</title>
+<style>
+  :root{
+    --navy:#0b1220; --blue:#2563eb; --deep:#1e3a8a; --green:#16a34a;
+    --slate:#64748b; --line:#e2e8f0;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;overflow:hidden;margin:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    background:
+      radial-gradient(1200px 700px at 15% -10%, rgba(37,99,235,.28), transparent 60%),
+      radial-gradient(900px 600px at 100% 110%, rgba(22,163,74,.18), transparent 60%),
+      linear-gradient(160deg,#0b1220 0%, #0f172a 45%, #0a1120 100%);
+    color:var(--navy);
+    -webkit-font-smoothing:antialiased;
+  }
+  .deck{position:fixed;inset:0;display:flex;flex-direction:column;}
+  .progress{position:absolute;top:0;left:0;right:0;height:4px;background:rgba(148,163,184,.16);z-index:40;}
+  .progress i{display:block;height:100%;width:25%;background:linear-gradient(90deg,#38bdf8,#2563eb 55%,#22c55e);
+    transition:width .45s cubic-bezier(.22,.68,.24,1);border-radius:0 3px 3px 0;}
+
+  .stage{position:relative;flex:1 1 auto;min-height:0;display:flex;
+    padding:clamp(8px,1.6vmin,22px) clamp(8px,1.8vmin,26px);overflow-y:auto;overflow-x:hidden;
+    -webkit-overflow-scrolling:touch;user-select:none;-webkit-text-size-adjust:100%;}
+
+  .card{
+    width:100%;max-width:1060px;margin:auto;min-width:0;
+    background:#fff;border-radius:clamp(16px,1.7vmin,26px);
+    padding:clamp(15px,2.3vmin,38px) clamp(14px,2.5vmin,42px);
+    box-shadow:0 26px 60px rgba(2,6,23,.55), 0 0 0 1px rgba(255,255,255,.07) inset;
+    display:flex;flex-direction:column;gap:clamp(7px,1.3vmin,16px);
+    align-items:center;text-align:center;
+  }
+  .head{display:flex;align-items:center;justify-content:center;gap:clamp(8px,1.4vmin,16px);flex-wrap:wrap;width:100%;}
+  .kicker{display:inline-block;background:var(--green);color:#fff;font-weight:900;
+    font-size:clamp(11.5px,.7vmin + 8px,17px);letter-spacing:.4px;
+    padding:clamp(4px,.5vmin,7px) clamp(11px,1.2vmin,18px);border-radius:999px;}
+  h1{margin:0;font-size:clamp(20px,2.3vmin + 11px,40px);font-weight:900;letter-spacing:-.9px;
+    line-height:1.16;color:#0b1220;word-break:keep-all;}
+  .sub{margin:0;font-size:clamp(13px,.9vmin + 8px,21px);color:var(--slate);font-weight:800;
+    line-height:1.45;word-break:keep-all;max-width:900px;}
+  .sub b{color:var(--green);font-weight:900;}
+  .sub b.b2{color:var(--blue);}
+
+  .mesh-wrap{width:100%;max-width:clamp(320px,calc(190vh - 800px),930px);min-width:0;margin:0 auto;}
+  .mesh-box{position:relative;width:100%;aspect-ratio:990 / 600;max-height:calc(100vh - 480px);
+    overflow:hidden;margin:0 auto;}
+  .mesh-box .mesh-svg{width:100%;height:100%;transition:transform .7s cubic-bezier(.22,.68,.24,1);}
+  @media (max-width:899px){
+    .mesh-box{aspect-ratio:565 / 470;}
+  }
+  .card > *{max-width:100%;}
+  .mesh-svg{display:block;width:100%;max-width:100%;height:auto;}
+  .mesh-svg.mob{display:none;max-width:470px;}
+  @media (max-width:899px){
+    .mesh-svg.desk{display:none;}
+    .mesh-svg.mob{display:block;}
+  }
+  .mesh-svg text{font-family:inherit;}
+  .mesh-svg .vln{stroke:#93c5fd;stroke-width:3;stroke-linecap:round;}
+  .mesh-svg .hln{stroke:#34d399;stroke-width:2.6;stroke-linecap:round;opacity:.9;}
+  .mesh-svg .hln-top{stroke:#f59e0b;stroke-width:4.2;stroke-linecap:round;}
+  .mesh-svg .intro-arc{stroke:#60a5fa;stroke-width:2.4;opacity:.95;}
+  .mesh-svg .intro-t{fill:#1d4ed8;font-weight:900;}
+  .mesh-svg .intro-t .plus{fill:#059669;}
+  .mesh-svg .chip-bg{fill:#fffbeb;stroke:#f59e0b;stroke-width:1.6;}
+  .mesh-svg .chip-t{fill:#b45309;font-weight:900;}
+  .mesh-svg .htag{fill:#15803d;font-weight:900;}
+  .mesh-svg .htag2{fill:#2563eb;font-weight:900;}
+  .mesh-svg .lg-t{fill:#475569;font-weight:800;}
+  .mesh-svg .lg-t .lg-h{fill:#0f172a;font-weight:900;}
+  .mesh-svg .lg-t .lg-g{fill:#059669;font-weight:900;}
+  .mesh-svg .mny{fill:#15803d;font-weight:900;letter-spacing:-.5px;}
+  .mesh-svg .mny .u{fill:#65a30d;}
+  .mesh-svg .down{fill:#16a34a;font-weight:900;}
+  .mesh-svg .me-t{fill:#fff;font-weight:900;}
+  .mesh-svg .me-s{fill:#bfdbfe;font-weight:800;}
+  .mesh-svg .crown{fill:#166534;}
+  .mesh-svg .pill-bg{fill:#fffbeb;stroke:#f59e0b;stroke-width:2;}
+  .mesh-svg .pill-t{fill:#b45309;font-weight:900;}
+  .mesh-svg .inf-line{stroke:#f59e0b;stroke-width:3;stroke-dasharray:8 7;stroke-linecap:round;}
+  .mesh-svg .inf-head{stroke:#f59e0b;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+  .mesh-svg .inf{fill:#b45309;font-weight:900;}
+  .mesh-svg .inf-s{fill:#a16207;font-weight:800;}
+
+  /* 단계별 등장 (SVG 안에서는 위치 이동 없이 페이드만 — 원점 어긋남 방지) */
+  [data-b]{opacity:0;transform:none;transition:opacity .34s ease;}
+  [data-b].on{opacity:1;}
+
+  .boost{display:flex;align-items:center;justify-content:center;gap:clamp(5px,.8vmin,10px);flex-wrap:wrap;}
+  .boost .bx{display:inline-flex;align-items:baseline;gap:5px;background:#ecfdf5;border:1.6px solid #6ee7b7;
+    border-radius:999px;padding:clamp(4px,.55vmin,7px) clamp(9px,1.1vmin,15px);
+    font-size:clamp(11px,.55vmin + 7px,16px);font-weight:900;color:#166534;line-height:1.15;white-space:nowrap;}
+  .boost .bx b{color:#065f46;font-size:1.12em;}
+  .boost .bx.mid{background:#eff6ff;border-color:#93c5fd;color:#1e40af;}
+  .boost .bx.mid b{color:#1d4ed8;}
+  .note{margin:0;font-size:clamp(11.5px,.6vmin + 7px,17px);color:#475569;font-weight:800;
+    line-height:1.5;word-break:keep-all;max-width:900px;}
+  .note b{color:#15803d;font-weight:900;}
+  .note b.b2{color:var(--blue);}
+  .note .nw{white-space:nowrap;}
+  .hint{margin:0;font-size:clamp(10.5px,.5vmin + 6.5px,15px);color:#94a3b8;font-weight:800;
+    transition:opacity .3s ease;display:flex;align-items:center;gap:7px;justify-content:center;flex-wrap:wrap;}
+  .hint .k{background:#eef2ff;color:#3730a3;border-radius:6px;padding:1px 7px;font-weight:900;
+    font-size:.95em;border:1px solid #c7d2fe;}
+  .hint.gone{opacity:0;}
+
+  .bar{position:relative;z-index:30;flex:0 0 auto;display:flex;align-items:center;justify-content:center;
+    gap:clamp(8px,1.4vmin,16px);
+    padding:clamp(8px,1.2vmin,12px) clamp(10px,2.4vmin,26px) calc(clamp(8px,1.2vmin,12px) + env(safe-area-inset-bottom));
+    background:linear-gradient(to top,rgba(2,6,23,.96),rgba(2,6,23,.7));
+    border-top:1px solid rgba(148,163,184,.2);
+    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);}
+  .btn{flex:1 1 0;max-width:260px;height:clamp(44px,6vmin,58px);
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border-radius:14px;border:1px solid rgba(148,163,184,.35);
+    background:rgba(30,41,59,.9);color:#e2e8f0;font-family:inherit;
+    font-size:clamp(13px,1vmin + 8px,19px);font-weight:900;letter-spacing:-.3px;
+    cursor:pointer;transition:transform .12s ease,filter .2s ease,opacity .2s ease;}
+  .btn:active{transform:scale(.97);}
+  .btn.next{background:linear-gradient(135deg,#2563eb,#1d4ed8);border-color:#3b82f6;color:#fff;
+    box-shadow:0 10px 24px rgba(37,99,235,.4);}
+  .btn:disabled{opacity:.3;cursor:default;box-shadow:none;}
+  .counter{flex:0 0 auto;min-width:clamp(74px,8vmin,104px);text-align:center;color:#cbd5e1;
+    font-weight:900;font-size:clamp(13px,1vmin + 8px,19px);font-variant-numeric:tabular-nums;letter-spacing:.5px;}
+  .counter b{color:#fff;font-size:1.2em;}
+  .counter .dots{display:flex;justify-content:center;align-items:center;gap:5px;margin-top:4px;height:7px;}
+  .counter .dots i{width:6px;height:6px;border-radius:50%;background:rgba(148,163,184,.35);
+    transition:background .25s ease, transform .25s ease;}
+  .counter .dots i.on{background:#38bdf8;transform:scale(1.35);}
+
+  /* deed.page 자동 배지가 [다음 ▶] 을 가리지 않도록 숨김 */
+  a[href*="deed.page"],a[href*="abuse"],#deed-badge,.deed-badge,
+  [id*="deed-badge"],[class*="deed-badge"],a[data-deed-badge],a[data-deed-report]{display:none!important;}
+
+  @media (max-width:420px){
+    .card{gap:6px;}
+    .sub{font-size:13px;}
+    .note{font-size:11.5px;}
+  }
+  @media (max-height:470px){
+    .hint{display:none;}
+  }
+  @media (max-height:760px){
+    .hint{display:none;}
+    .card{gap:5px;padding:clamp(11px,1.6vmin,22px) clamp(12px,2vmin,24px);}
+    .boost .bx{font-size:11px;padding:3px 9px;}
+    .note{font-size:11.5px;line-height:1.4;}
+  }
+  @media (max-height:660px){
+    h1{font-size:clamp(17px,2.1vmin + 8px,26px);}
+    .sub{font-size:12.5px;}
+  }
+  @media (max-height:700px){
+    .mesh-svg.mob{max-width:330px;}
+    .mesh-wrap{max-width:min(100%,560px);}
+    .boost .bx{font-size:10.5px;padding:2px 8px;}
+    .note{font-size:11px;line-height:1.38;}
+  }
+  @media (min-width:1200px) and (min-height:820px){
+    .mesh-wrap{max-width:960px;}
+  }
+</style>
+</head>
+<body>
+<div class="deck">
+  <div class="progress"><i id="pbar" style="width:25%"></i></div>
+
+  <main class="stage" id="stage">
+    <section class="card" id="card" aria-label="내 소개 → 팀장 승급 → 가로·세로 무한 확장 격자 그림">
+      <div class="head">
+        <span class="kicker">스마트 크린 · 조직 확장 그림</span>
+      </div>
+      <h1>소개할 때마다 <span style="color:#2563eb">+10만 원</span>, 그 사람은 <span style="color:#16a34a">팀장 승급</span><br>그 팀장 줄에서 <span style="color:#16a34a">150,000</span>이 계속 나옵니다</h1>
+      <p class="sub">나(88만 원) → <b>소개 1명마다 +10만 원</b> → 소개받은 사람은 <b>← 팀장 승급</b> → 그 팀장 줄에서 <b>150,000</b>씩, 나는 그 줄마다 <b>+10만</b>(육성)이 계속</p>
+      <p class="hint" id="hint"><span>화면을 누르거나</span><span class="k">Enter</span><span>를 치면 한 단계씩 그려집니다 · 되감기는</span><span class="k">Shift+Enter</span></p>
+
+      <div class="mesh-wrap">
+        <div class="mesh-box">
+          <svg class="mesh-svg desk" viewBox="0 0 1005 600" role="img" aria-label="내가 소개할 때마다 +10만 원, 그 사람이 팀장이 되어 150,000 라인이 가로·세로로 무한히 확장되는 격자 그림" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gMe-desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0b1220"/></linearGradient></defs>
+<g class="b" data-b="1"><circle cx="848" cy="126" r="36" fill="url(#gMe-desk)" stroke="#93c5fd" stroke-width="3.2"/><text class="me-t" x="848" y="115.2" dominant-baseline="central" text-anchor="middle" font-size="24">나</text><text class="me-s" x="848" y="139" dominant-baseline="central" text-anchor="middle" font-size="11.5">88만 원</text><line class="vln" x1="848" y1="162" x2="848" y2="193"/><circle cx="848" cy="214" r="21" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="848" y="214.8" dominant-baseline="central" text-anchor="middle" font-size="19.7">👑</text><path class="intro-arc" d="M 867.8 154.8 Q 912 170 859.5 197.2" fill="none"/><text class="intro-t" x="916" y="170" dominant-baseline="central" text-anchor="start" font-size="15.5">소개<tspan class="plus" dx="2.5">+10만</tspan></text></g>
+<g class="b" data-b="2"><line class="vln" x1="848" y1="235" x2="848" y2="281"/><circle cx="848" cy="302" r="21" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="848" y="302.8" dominant-baseline="central" text-anchor="middle" font-size="19.7">👑</text><path class="intro-arc" d="M 859.5 230.8 Q 897 258 859.5 285.2" fill="none"/><text class="intro-t" x="901" y="258" dominant-baseline="central" text-anchor="start" font-size="15.5">소개<tspan class="plus" dx="2.5">+10만</tspan></text><line class="vln" x1="848" y1="323" x2="848" y2="369"/><circle cx="848" cy="390" r="21" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="848" y="390.8" dominant-baseline="central" text-anchor="middle" font-size="19.7">👑</text><path class="intro-arc" d="M 859.5 318.8 Q 897 346 859.5 373.2" fill="none"/><text class="intro-t" x="901" y="346" dominant-baseline="central" text-anchor="start" font-size="15.5">소개<tspan class="plus" dx="2.5">+10만</tspan></text><line class="vln" x1="848" y1="411" x2="848" y2="457"/><circle cx="848" cy="478" r="21" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="848" y="478.8" dominant-baseline="central" text-anchor="middle" font-size="19.7">👑</text><path class="intro-arc" d="M 859.5 406.8 Q 897 434 859.5 461.2" fill="none"/><text class="intro-t" x="901" y="434" dominant-baseline="central" text-anchor="start" font-size="15.5">소개<tspan class="plus" dx="2.5">+10만</tspan></text><line class="vln" x1="848" y1="499" x2="848" y2="523"/><text class="down" x="848" y="542.8" dominant-baseline="central" text-anchor="middle" font-size="30">↓</text><text class="lg-t" x="52" y="210" text-anchor="start" font-size="16"><tspan class="lg-h">세로 ↓</tspan>  내가 소개한 사람 — 소개마다 <tspan class="lg-g">+10만</tspan></text><text class="lg-t" x="52" y="234.8" text-anchor="start" font-size="16"><tspan class="lg-h">가로 ←</tspan>  그 사람의 팀장 줄 — 대당 <tspan class="lg-g">150,000</tspan></text></g>
+<g class="b" data-b="3"><line class="hln-top" x1="827" y1="214" x2="690" y2="214"/><rect class="pill-bg" x="711" y="200" width="106" height="28" rx="14"/><text class="pill-t" x="764" y="214" dominant-baseline="central" text-anchor="middle" font-size="14.5">← 팀장 승급</text><circle cx="664" cy="214" r="26" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="664" y="215" dominant-baseline="central" text-anchor="middle" font-size="24.4">👑</text><circle cx="664" cy="302" r="21" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><circle cx="664" cy="390" r="21" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><circle cx="664" cy="478" r="21" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><line class="vln" x1="664" y1="240" x2="664" y2="281"/><line class="vln" x1="664" y1="323" x2="664" y2="369"/><line class="vln" x1="664" y1="411" x2="664" y2="457"/><line class="vln" x1="664" y1="499" x2="664" y2="523"/><text class="down" x="664" y="542.8" dominant-baseline="central" text-anchor="middle" font-size="30">↓</text><text class="mny" x="664" y="168" dominant-baseline="central" text-anchor="middle" font-size="34">150,000<tspan class="u" font-size="17">원</tspan></text><text class="htag" x="630" y="205.8" dominant-baseline="central" text-anchor="end" font-size="15">팀장</text><text class="htag2" x="630" y="224.8" dominant-baseline="central" text-anchor="end" font-size="11.5">내 +10만</text></g>
+<g class="b" data-b="4"><circle cx="482" cy="302" r="26" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="482" y="303" dominant-baseline="central" text-anchor="middle" font-size="24.4">👑</text><circle cx="482" cy="390" r="21" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><circle cx="482" cy="478" r="21" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><line class="vln" x1="482" y1="328" x2="482" y2="369"/><line class="vln" x1="482" y1="411" x2="482" y2="457"/><line class="vln" x1="482" y1="499" x2="482" y2="523"/><text class="down" x="482" y="542.8" dominant-baseline="central" text-anchor="middle" font-size="30">↓</text><text class="mny" x="482" y="256" dominant-baseline="central" text-anchor="middle" font-size="34">150,000<tspan class="u" font-size="17">원</tspan></text><text class="htag" x="448" y="293.8" dominant-baseline="central" text-anchor="end" font-size="15">팀장</text><text class="htag2" x="448" y="312.8" dominant-baseline="central" text-anchor="end" font-size="11.5">내 +10만</text><circle cx="300" cy="390" r="26" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="300" y="391" dominant-baseline="central" text-anchor="middle" font-size="24.4">👑</text><circle cx="300" cy="478" r="21" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><line class="vln" x1="300" y1="416" x2="300" y2="457"/><line class="vln" x1="300" y1="499" x2="300" y2="523"/><text class="down" x="300" y="542.8" dominant-baseline="central" text-anchor="middle" font-size="30">↓</text><text class="mny" x="300" y="344" dominant-baseline="central" text-anchor="middle" font-size="34">150,000<tspan class="u" font-size="17">원</tspan></text><text class="htag" x="266" y="381.8" dominant-baseline="central" text-anchor="end" font-size="15">팀장</text><text class="htag2" x="266" y="400.8" dominant-baseline="central" text-anchor="end" font-size="11.5">내 +10만</text><line class="hln" x1="827" y1="302" x2="685" y2="302"/><line class="hln" x1="643" y1="302" x2="508" y2="302"/><line class="hln" x1="827" y1="390" x2="685" y2="390"/><line class="hln" x1="643" y1="390" x2="503" y2="390"/><line class="hln" x1="461" y1="390" x2="326" y2="390"/><line class="hln" x1="827" y1="478" x2="685" y2="478"/><line class="hln" x1="643" y1="478" x2="503" y2="478"/><line class="hln" x1="461" y1="478" x2="321" y2="478"/><rect class="chip-bg" x="759" y="291.5" width="58" height="21" rx="10.5"/><text class="chip-t" x="788" y="302" dominant-baseline="central" text-anchor="middle" font-size="12.5">← 팀장</text><rect class="chip-bg" x="759" y="379.5" width="58" height="21" rx="10.5"/><text class="chip-t" x="788" y="390" dominant-baseline="central" text-anchor="middle" font-size="12.5">← 팀장</text><line class="inf-line" x1="279" y1="478" x2="76" y2="478"/><path class="inf-head" d="M 76 470 L 62 478 L 76 486" fill="none"/><text class="inf" x="170.5" y="455" dominant-baseline="central" text-anchor="middle" font-size="28">← ∞</text><text class="inf-s" x="170.5" y="507.4" dominant-baseline="central" text-anchor="middle" font-size="15">가로로 무한 확장</text></g>
+</svg>
+          <svg class="mesh-svg mob" viewBox="0 0 565 470" role="img" aria-label="내가 소개할 때마다 +10만 원, 그 사람이 팀장이 되어 150,000 라인이 가로·세로로 무한히 확장되는 격자 그림" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="gMe-mob" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4ed8"/><stop offset="1" stop-color="#0b1220"/></linearGradient></defs>
+<g class="b" data-b="1"><circle cx="398" cy="100" r="28" fill="url(#gMe-mob)" stroke="#93c5fd" stroke-width="3.2"/><text class="me-t" x="398" y="101.1" dominant-baseline="central" text-anchor="middle" font-size="19">나</text><line class="vln" x1="398" y1="128" x2="398" y2="156"/><circle cx="398" cy="172" r="16" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="398" y="172.6" dominant-baseline="central" text-anchor="middle" font-size="15">👑</text><path class="intro-arc" d="M 413.4 122.4 Q 450 136 406.8 159.2" fill="none"/><text class="intro-t" x="454" y="136" dominant-baseline="central" text-anchor="start" font-size="18">소개<tspan class="plus" dx="2.9">+10만</tspan></text></g>
+<g class="b" data-b="2"><line class="vln" x1="398" y1="188" x2="398" y2="228"/><circle cx="398" cy="244" r="16" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="398" y="244.6" dominant-baseline="central" text-anchor="middle" font-size="15">👑</text><path class="intro-arc" d="M 406.8 184.8 Q 438 208 406.8 231.2" fill="none"/><text class="intro-t" x="442" y="208" dominant-baseline="central" text-anchor="start" font-size="18">소개<tspan class="plus" dx="2.9">+10만</tspan></text><line class="vln" x1="398" y1="260" x2="398" y2="300"/><circle cx="398" cy="316" r="16" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="398" y="316.6" dominant-baseline="central" text-anchor="middle" font-size="15">👑</text><path class="intro-arc" d="M 406.8 256.8 Q 438 280 406.8 303.2" fill="none"/><text class="intro-t" x="442" y="280" dominant-baseline="central" text-anchor="start" font-size="18">소개<tspan class="plus" dx="2.9">+10만</tspan></text><line class="vln" x1="398" y1="332" x2="398" y2="372"/><circle cx="398" cy="388" r="16" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="398" y="388.6" dominant-baseline="central" text-anchor="middle" font-size="15">👑</text><path class="intro-arc" d="M 406.8 328.8 Q 438 352 406.8 375.2" fill="none"/><text class="intro-t" x="442" y="352" dominant-baseline="central" text-anchor="start" font-size="18">소개<tspan class="plus" dx="2.9">+10만</tspan></text><line class="vln" x1="398" y1="404" x2="398" y2="420"/><text class="down" x="398" y="435.8" dominant-baseline="central" text-anchor="middle" font-size="24">↓</text></g>
+<g class="b" data-b="3"><line class="hln-top" x1="382" y1="172" x2="303" y2="172"/><rect class="pill-bg" x="315" y="161.5" width="60" height="21" rx="10.5"/><text class="pill-t" x="345" y="172" dominant-baseline="central" text-anchor="middle" font-size="12.5">← 팀장 승급</text><circle cx="283" cy="172" r="20" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="283" y="172.8" dominant-baseline="central" text-anchor="middle" font-size="18.8">👑</text><circle cx="283" cy="244" r="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><circle cx="283" cy="316" r="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><circle cx="283" cy="388" r="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><line class="vln" x1="283" y1="192" x2="283" y2="228"/><line class="vln" x1="283" y1="260" x2="283" y2="300"/><line class="vln" x1="283" y1="332" x2="283" y2="372"/><line class="vln" x1="283" y1="404" x2="283" y2="420"/><text class="down" x="283" y="435.8" dominant-baseline="central" text-anchor="middle" font-size="24">↓</text><text class="mny" x="283" y="133" dominant-baseline="central" text-anchor="middle" font-size="27">150,000<tspan class="u" font-size="13.5">원</tspan></text><text class="htag" x="257.4" y="163.8" dominant-baseline="central" text-anchor="end" font-size="15">팀장</text><text class="htag2" x="257.4" y="182.8" dominant-baseline="central" text-anchor="end" font-size="13">내 +10만</text></g>
+<g class="b" data-b="4"><circle cx="168" cy="244" r="20" fill="#dcfce7" stroke="#22c55e" stroke-width="3"/><text class="crown" x="168" y="244.8" dominant-baseline="central" text-anchor="middle" font-size="18.8">👑</text><circle cx="168" cy="316" r="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><circle cx="168" cy="388" r="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2.6"/><line class="vln" x1="168" y1="264" x2="168" y2="300"/><line class="vln" x1="168" y1="332" x2="168" y2="372"/><line class="vln" x1="168" y1="404" x2="168" y2="420"/><text class="down" x="168" y="435.8" dominant-baseline="central" text-anchor="middle" font-size="24">↓</text><text class="mny" x="168" y="205" dominant-baseline="central" text-anchor="middle" font-size="27">150,000<tspan class="u" font-size="13.5">원</tspan></text><text class="htag" x="142.4" y="235.8" dominant-baseline="central" text-anchor="end" font-size="15">팀장</text><text class="htag2" x="142.4" y="254.8" dominant-baseline="central" text-anchor="end" font-size="13">내 +10만</text><line class="hln" x1="382" y1="244" x2="299" y2="244"/><line class="hln" x1="267" y1="244" x2="188" y2="244"/><line class="hln" x1="382" y1="316" x2="299" y2="316"/><line class="hln" x1="267" y1="316" x2="184" y2="316"/><line class="hln" x1="382" y1="388" x2="299" y2="388"/><line class="hln" x1="267" y1="388" x2="184" y2="388"/><rect class="chip-bg" x="333" y="235.5" width="42" height="17" rx="8.5"/><text class="chip-t" x="354" y="244" dominant-baseline="central" text-anchor="middle" font-size="13">← 팀장</text><line class="inf-line" x1="152" y1="388" x2="40" y2="388"/><path class="inf-head" d="M 40 380 L 26 388 L 40 396" fill="none"/><text class="inf" x="89" y="370" dominant-baseline="central" text-anchor="middle" font-size="22">← ∞</text><text class="inf-s" x="89" y="411.1" dominant-baseline="central" text-anchor="middle" font-size="13">가로로 무한 확장</text></g>
+</svg>
+        </div>
+      </div>
+
+      <div class="boost b" data-b="4" aria-label="직소개 줄이 늘수록 150,000 라인이 배로 늘어남">
+        <span class="bx">1명 소개 = <b>1줄</b></span>
+        <span class="bx mid">10명 소개 = <b>10줄</b></span>
+        <span class="bx">팀장 <b>15만</b> + 내 <b>+10만</b></span>
+      </div>
+
+      <p class="note b" data-b="4">직소개 <b class="b2">팀장 줄</b>이 하나 늘 때마다 <b>150,000원 라인이 통째로 하나 더</b> 붙고, 그 줄마다 내 <b class="b2">육성수당 +10만</b>이 계속 올라옵니다 — 같은 판매량이면 1줄과 10줄은 <b>10배 차이</b> <span class="nw">· 가로 ∞ · 세로 ↓</span></p>
+
+    </section>
+  </main>
+
+  <nav class="bar" aria-label="단계 이동">
+    <button class="btn prev" id="btnPrev" type="button" aria-label="이전 단계">◀ 이전</button>
+    <div class="counter">
+      <span><b id="cur">1</b> / <span id="total">4</span></span>
+      <span class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </div>
+    <button class="btn next" id="btnNext" type="button" aria-label="다음 단계">다음 ▶</button>
+  </nav>
+</div>
+
+<script>
+(function(){
+  var BUILD = 4;
+  var step = 1;
+  var stage = document.getElementById('stage');
+  var card = document.getElementById('card');
+  var bar = document.getElementById('pbar');
+  var curEl = document.getElementById('cur');
+  var btnPrev = document.getElementById('btnPrev');
+  var btnNext = document.getElementById('btnNext');
+  var hint = document.getElementById('hint');
+  var dots = Array.prototype.slice.call(document.querySelectorAll('#dots i'));
+  var els = Array.prototype.slice.call(document.querySelectorAll('[data-b]'));
+  var noteEl = document.querySelector('.note');
+  var rootEl = document.documentElement;
+
+  function apply(push){
+    els.forEach(function(el){
+      var need = parseInt(el.getAttribute('data-b'), 10) || 1;
+      el.classList.toggle('on', need <= step);
+      el.setAttribute('aria-hidden', need <= step ? 'false' : 'true');
+    });
+    rootEl.setAttribute('data-step', String(step));
+    curEl.textContent = step;
+    bar.style.width = (step / BUILD * 100) + '%';
+    dots.forEach(function(d, i){ d.classList.toggle('on', i < step); });
+    btnPrev.disabled = (step === 1);
+    btnNext.disabled = (step === BUILD);
+    hint.classList.toggle('gone', step > 1);
+    if(push && history.replaceState){
+      history.replaceState(null, '', '#' + step);
+    }
+  }
+  function next(){
+    if(step >= BUILD) return;
+    step++;
+    apply(true);
+  }
+  function prev(){
+    if(step <= 1) return;
+    step--;
+    apply(true);
+  }
+
+  btnNext.addEventListener('click', function(e){ e.stopPropagation(); next(); });
+  btnPrev.addEventListener('click', function(e){ e.stopPropagation(); prev(); });
+
+  var swallow = false;
+  stage.addEventListener('click', function(e){
+    if(swallow){ swallow = false; return; }
+    if(e.target.closest('button, a')) return;
+    next();
+  });
+
+  document.addEventListener('keydown', function(e){
+    var k = e.key;
+    if(k === 'Enter'){
+      e.preventDefault();
+      if(e.shiftKey){ prev(); } else { next(); }
+    } else if(k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Spacebar'){
+      e.preventDefault(); next();
+    } else if(k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace'){
+      e.preventDefault(); prev();
+    } else if(k === 'Home'){
+      e.preventDefault(); step = 1; apply(true);
+    } else if(k === 'End'){
+      e.preventDefault(); step = BUILD; apply(true);
+    }
+  });
+
+  var tx = 0, ty = 0, tracking = false;
+  stage.addEventListener('touchstart', function(e){
+    if(e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY; tracking = true;
+  }, {passive:true});
+  stage.addEventListener('touchend', function(e){
+    if(!tracking) return;
+    tracking = false;
+    var t = e.changedTouches[0];
+    var dx = t.clientX - tx, dy = t.clientY - ty;
+    if(Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      swallow = true;
+      setTimeout(function(){ swallow = false; }, 400);
+      if(dx < 0) next(); else prev();
+    }
+  }, {passive:true});
+
+  var wheelLock = 0;
+  stage.addEventListener('wheel', function(e){
+    var now = Date.now();
+    if(now - wheelLock < 650) return;
+    if(Math.abs(e.deltaY) < 18 && Math.abs(e.deltaX) < 18) return;
+    wheelLock = now;
+    if(e.deltaY > 0 || e.deltaX > 0) next(); else prev();
+  }, {passive:true});
+
+  function fromHash(){
+    var h = parseInt((location.hash || '').replace('#',''), 10);
+    if(!isNaN(h) && h >= 1 && h <= BUILD){ step = h; apply(false); }
+  }
+  fromHash();
+  apply(false);
+  window.addEventListener('hashchange', fromHash);
+})();
+</script>
+</body>
+</html>
