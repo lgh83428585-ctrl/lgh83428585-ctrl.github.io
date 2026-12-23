@@ -117,6 +117,53 @@ html[data-theme="light"] .chip[aria-pressed="true"]{color:#FFFDF6}
   background:var(--green); color:#FFFDF6; border:1px solid transparent}
 .reports .ract a.ghost{background:transparent; color:var(--text); border-color:var(--line)}
 
+/* ---------- plan (맨 위 최종 실행 순서) ---------- */
+.plan{
+  margin:18px 0 8px; padding:17px 16px 14px; border-radius:22px;
+  background:linear-gradient(180deg,rgba(231,206,150,.12),rgba(231,206,150,.02) 42%,var(--bg2));
+  border:1px solid color-mix(in srgb, var(--gold2) 52%, var(--line));
+  box-shadow:var(--shadow);
+}
+.plan-head{margin:0 2px 11px}
+.plan-kicker{font-size:11.5px; letter-spacing:.2em; font-weight:900; color:var(--gold2)}
+.plan h2{margin:4px 0 3px; font-size:clamp(22px,4.4vw,30px); line-height:1.2; letter-spacing:-.025em; font-weight:800}
+.plan-sub{margin:0; color:var(--muted); font-size:13.5px; line-height:1.5}
+.p-list-all{list-style:none; margin:0; padding:0; display:grid; gap:7px}
+.p-row{display:flex; gap:10px; align-items:flex-start; background:var(--panel); border:1px solid var(--line); border-radius:15px; padding:11px 12px}
+.p-row.r1{border-color:var(--gold2); background:linear-gradient(180deg,rgba(231,206,150,.14),var(--panel) 70%)}
+.p-rank{flex:0 0 46px; width:46px; height:46px; border-radius:13px; display:flex; flex-direction:column; align-items:center; justify-content:center; background:var(--chip); border:1px solid var(--line); line-height:1}
+.p-rank b{font-size:25px; font-weight:900; color:var(--gold); font-variant-numeric:tabular-nums}
+.p-rank span{font-size:9px; font-weight:800; letter-spacing:.08em; color:var(--muted); margin-top:2px}
+.p-row.r1 .p-rank{background:linear-gradient(135deg,var(--gold),var(--gold2)); border-color:transparent}
+.p-row.r1 .p-rank b, .p-row.r1 .p-rank span{color:#0B1714}
+html[data-theme="light"] .p-row.r1 .p-rank b, html[data-theme="light"] .p-row.r1 .p-rank span{color:#FFFDF6}
+.p-main{flex:1; min-width:0}
+.p-tags{display:flex; flex-wrap:wrap; gap:5px; align-items:center}
+.p-when{font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; color:var(--gold); background:rgba(231,206,150,.12); border:1px solid color-mix(in srgb,var(--gold2) 45%, var(--line))}
+.p-row.r1 .p-when{background:var(--gold); color:#0B1714; border-color:transparent}
+html[data-theme="light"] .p-row.r1 .p-when{color:#FFFDF6}
+.p-bundle{font-size:11.5px; font-weight:800; padding:2px 8px; border-radius:999px; color:var(--green); border:1px solid color-mix(in srgb,var(--green) 45%, var(--line))}
+.p-refs{font-size:11.5px; font-weight:700; color:var(--muted)}
+.p-title{margin:4px 0 0; font-size:17.5px; line-height:1.28; letter-spacing:-.02em; font-weight:800}
+.p-price{margin-top:5px; font-size:15px; font-weight:800; line-height:1.4; color:var(--gold)}
+.p-small{margin-top:1px; font-size:12px; line-height:1.45; color:var(--muted)}
+.p-why{margin:5px 0 0; font-size:13px; line-height:1.45; color:var(--text)}
+.p-act{margin:5px 0 0; font-size:13px; line-height:1.45; color:var(--text)}
+.p-lbl{display:inline-block; margin-right:5px; padding:1px 6px; border-radius:6px; font-size:10.5px; font-weight:900; letter-spacing:.02em; background:var(--green); color:#FFFDF6; vertical-align:1px}
+.p-lbl.warn{background:var(--danger); color:#FFFDF6}
+.p-listwrap{margin-top:5px}
+.p-list{list-style:none; margin:4px 0 0; padding:0; display:grid; gap:3px}
+.p-list li{display:flex; gap:6px; font-size:13px; line-height:1.42}
+.p-list li b{flex:0 0 auto; color:var(--gold); font-weight:800; min-width:32px; font-variant-numeric:tabular-nums}
+.p-sum{margin-top:9px; display:grid; gap:5px}
+.p-sum-row{display:flex; gap:8px; align-items:flex-start; background:var(--panel2); border:1px solid var(--line-soft); border-radius:12px; padding:7px 9px}
+.p-sum-k{flex:0 0 auto; min-width:60px; font-size:11.5px; font-weight:900; padding:2px 6px; border-radius:7px; text-align:center; letter-spacing:.02em}
+.p-sum-row.hold .p-sum-k{color:var(--gold); background:rgba(231,206,150,.12); border:1px solid color-mix(in srgb,var(--gold2) 40%, var(--line))}
+.p-sum-row.live .p-sum-k{color:var(--green); background:rgba(90,203,165,.12); border:1px solid rgba(90,203,165,.35)}
+.p-sum-row.pass .p-sum-k{color:var(--muted); background:var(--chip); border:1px solid var(--line)}
+.p-sum-v{flex:1; min-width:0; font-size:12.5px; line-height:1.5; color:var(--text); overflow-wrap:anywhere}
+.p-sum-row.pass .p-sum-v{font-size:12px; color:var(--muted); line-height:1.55}
+
 /* ---------- cards ---------- */
 .list{margin-top:16px}
 .card{
@@ -246,6 +293,11 @@ html[data-theme="light"] .who-money{color:#2F5C9E}
   .ts-label{font-size:15px}
   .btn-ghost{margin-left:0}
   .theme-btn{top:0; width:42px; height:42px}
+  .plan{padding:14px 11px 12px; border-radius:19px; margin:14px 0 8px}
+  .p-row{padding:10px 10px; border-radius:14px}
+  .p-rank{flex-basis:42px; width:42px; height:42px; border-radius:11px}
+  .p-rank b{font-size:23px}
+  .p-title{font-size:17px}
   .chips{gap:6px}
   .chip{font-size:15px; padding:6px 12px}
   .shown{display:none}
@@ -273,6 +325,8 @@ html[data-theme="light"] .who-money{color:#2F5C9E}
       <span class="stamp">최근 업데이트 <b>2026-12-23</b></span>
     </div>
   </header>
+
+<section class="plan" id="plan" aria-label="최종 실행 순서 · 행동 계획"><div class="plan-head"><div class="plan-kicker">FINAL ACTION PLAN · 2026-12-23</div><h2>최종 실행 순서 · 행동 계획</h2><p class="plan-sub">1~49호 전수 검토 · &quot;다 잡지 말고 1등부터 10곳 발송!&quot;</p></div><ol class="p-list-all"><li class="p-row r1"><div class="p-rank" aria-hidden="true"><b>1</b><span>순위</span></div><div class="p-main"><div class="p-tags"><span class="p-when">오늘 당장 · 최빠름</span><span class="p-bundle">묶음 B</span><span class="p-refs">22 + 26 + 04 + 46호</span></div><h3 class="p-title">요양원 빈 침상 → 견학예약 통합</h3><div class="p-price">세팅 29~49만 + 월 19~39만</div><div class="p-small">옵션: 46호 어르신 인생영상</div><p class="p-why">빈 침상 1개 = 월 약 217~278만 원 손실 → 원장 지갑 계산 즉시 끝</p><p class="p-act"><span class="p-lbl">첫 행동</span>경기·수원·용인 정원 미달 요양원 10곳 추출 → 첫 마디 A/B 발송 (버드 연동 테스트 1번 병행)</p></div></li><li class="p-row"><div class="p-rank" aria-hidden="true"><b>2</b><span>순위</span></div><div class="p-main"><div class="p-tags"><span class="p-when">12시 보고 직후 · 자산 완성</span><span class="p-bundle">묶음 A</span><span class="p-refs">19 + 46 + 18③호</span></div><h3 class="p-title">장례·요양원 추모·인생기록</h3><div class="p-price">B2B 영정 복원 25,000원 / 1분 추모 영상+음악 40,000원</div><div class="p-small">유족 55,000 / 99,000원 · 자서전 29만 (POD: 부크크 5~8천 / 잉크플로우 컬러 17,350원)</div><p class="p-act"><span class="p-lbl warn">선행 조건</span>수정 1회 제한·가격표 안내문 1장 업데이트 먼저 완료 → 장례지도사 10곳 제안</p></div></li><li class="p-row"><div class="p-rank" aria-hidden="true"><b>3</b><span>순위</span></div><div class="p-main"><div class="p-tags"><span class="p-when">이번 주 · 콜드 미끼 최강</span><span class="p-bundle">묶음 C</span><span class="p-refs">49 + 20① + 07호</span></div><h3 class="p-title">수출 제조사 올인원</h3><div class="p-price">미끼: 영문·국문 회사소개서 앞 3장 리디자인 → 전체 소개서 25~40만 / 팩토리 투어 149만 / 바이어 발굴 99만·월 150만</div><p class="p-act"><span class="p-lbl">첫 행동</span>공개 회사소개서 PDF 있는 수출 제조사 10곳 선정 → 앞 3장 선제작 후 메일 발송</p></div></li><li class="p-row"><div class="p-rank" aria-hidden="true"><b>4</b><span>순위</span></div><div class="p-main"><div class="p-tags"><span class="p-when">다음 주</span><span class="p-bundle">묶음 D</span><span class="p-refs">41 + 20③호</span></div><h3 class="p-title">외국인 환자 유치 &amp; 구글 다국어 리뷰</h3><div class="p-price">5개 언어 세트 149만·월 49만 / 구글 다국어 리뷰 세팅 30만·월 39만</div><p class="p-act"><span class="p-lbl">첫 행동</span>강남·명동·홍대 구글 영문 리뷰 방치 의원·가게 10곳</p></div></li><li class="p-row"><div class="p-rank" aria-hidden="true"><b>5</b><span>순위</span></div><div class="p-main"><div class="p-tags"><span class="p-when">끼워 팔기 보조 무기</span><span class="p-bundle">묶음 E</span><span class="p-refs">16 + 13③ + 06 + 04 + 34-1호</span></div><h3 class="p-title">동네 가게·사장님 번들</h3><div class="p-listwrap"><span class="p-lbl">구성</span><ul class="p-list"><li><b>16호</b><span>단골 매출 1분 진단</span></li><li><b>13③</b><span>리뷰 QR·노쇼 방지</span></li><li><b>06호</b><span>엑셀·견적서 1클릭 웹툴 · 15~25만</span></li><li><b>34-1 변형</b><span>예약 링크 없는 가게 선제작</span></li></ul></div></div></li><li class="p-row"><div class="p-rank" aria-hidden="true"><b>6</b><span>순위</span></div><div class="p-main"><div class="p-tags"><span class="p-when">여유 시 A/B 테스트</span><span class="p-bundle">묶음 F</span><span class="p-refs">반응 오는 것만 확장</span></div><h3 class="p-title">개별 B2B / 특화 킵</h3><div class="p-listwrap"><span class="p-lbl">킵 목록</span><ul class="p-list"><li><b>44호</b><span>고가 시공점 출고 보고서 링크 · 검수 후 책정</span></li><li><b>33호</b><span>상가 공실 임대 49만</span></li><li><b>32호</b><span>B2B 인터뷰 영상</span></li><li><b>31호 업그레이드</b><span>QR 사용설명서 플랫폼 + 영상 3편 + A/S·재구매</span></li><li><b>34-2번</b><span>노페이스 매장 광고 월권</span></li><li><b>24호</b><span>가상 모델 · 입구 5컷 15만 → 월 39만</span></li><li><b>23호</b><span>학원 특강 39만 / 9.8만 특가</span></li><li><b>21③⑤호</b><span>앱·SaaS 데모 250만 · 숙소 직예약 150만 + 월 29만</span></li><li><b>13②호</b><span>부동산 실매물 30초 + 예약 카드 50만 / 월 100만</span></li></ul></div></div></li></ol><div class="p-sum"><div class="p-sum-row hold"><span class="p-sum-k">보류</span><div class="p-sum-v">48 · 35 · 34 · 04 단독</div></div><div class="p-sum-row live"><span class="p-sum-k">진행 중·대기</span><div class="p-sum-v">세무기장 수수료 합의 완료 · ㈜오림코퍼레이션 이력서 제출 완료 · 영어 쇼츠 30초 제작 중 · 12시 위험성평가 + 장례 B2B 보고</div></div><div class="p-sum-row pass"><span class="p-sum-k">패스</span><div class="p-sum-v">47·45·43·42·36·30·29·28·25·18①②·17·15·13①④·12·11·10·09·08·05·03·02·01 · 20②④⑤ · 21①②④</div></div></div></section>
 
 <div class="reports"><div class="rh"><span class="rk">별도 보고서</span><span class="rd">2026-12-22 · 16장</span></div><h2>동네 가게 밖 — 새 시장 2곳: 외국인 환자 유치 5개 언어 세트 · Korea Launch Kit (12/22 화 06:00)</h2><p>41호 국내 B2B: 2025 외국인 환자 201만(+71.9%)·87.7% 의원급·서울 87.2% — 유치기관 6,921곳(2026-07-21 명단), 5개 언어 30초 숏폼+1p 다국어 플랫폼+검수표 99~149만·월 49만(원가 5.2만, 사업성 76). 42호 해외 직결: 한국 온라인쇼핑 272조·쿠팡 2,460만 — 한국어 랜딩+45초 제품 영상+1p 시장 노트 $299/$599/$999·월 $199(Standard 실수령 71.7만, 사업성 75). 마크 큐번 vEy5ffLumOI 기반 · 실전 공부 3 · 무료교육(서울시평생학습포털) · Rask AI.</p><div class="ract"><a href="https://lgh83428585-ctrl.github.io/report/new-markets-2026-12-22/">보고서 보기 ↗</a><a class="ghost" href="https://lgh83428585-ctrl.github.io/report/new-markets-2026-12-22/report.pdf" download>PDF 내려받기</a></div></div>
 <div class="reports"><div class="rh"><span class="rk">별도 보고서</span><span class="rd">2026-12-21 · 5장</span></div><h2>월 500만+ 빠른 현금화 위촉직 4선 — 출처·정산·월 500만 계산 (12/21 월 오후 특집)</h2><p>13시 실조회 4건: ① 제니스미디어파트너스(아이보스 ab-2795-7715, 첫 달 최대 170만·D 2+C 1+B 1=500만·익월 10일) ② 무상전생 웹(잡코리아 50457761, 계약금 15%·1,500만 2건+590만 1건=538.5만·잔금 후 익월 10일) ③ 토탈리빙 제로스톤(당근알바, 건당 50~200만·5건=632.5만·익월 5·20일) ④ ㈜단지(잡코리아 50542016, 건별 35만×15건=525만·정산 주기 면접 확인). 전부 프리랜서 3.3%·4대보험 미적용·선투자 0원. 보조: 새출발청소(익일~주급, 건당 10만).</p><div class="ract"><a href="https://lgh83428585-ctrl.github.io/report/monthly500-cash-2026-12-21/">보고서 보기 ↗</a><a class="ghost" href="https://lgh83428585-ctrl.github.io/report/monthly500-cash-2026-12-21/report.pdf" download>PDF 내려받기</a></div></div>
@@ -377,6 +431,7 @@ html[data-theme="light"] .who-money{color:#2F5C9E}
   });
 
   var q = document.getElementById('q');
+  var planBox = document.getElementById('plan');
   var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
   var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
   var shown = document.getElementById('shown');
@@ -406,6 +461,8 @@ html[data-theme="light"] .who-money{color:#2F5C9E}
     cards.forEach(function(c){ if(hit.indexOf(c) < 0){ setDetail(c, false); } });
     shown.textContent = hit.length + '건';
     empty.hidden = hit.length > 0;
+    // 검색·카테고리로 거를 때는 맨 위 실행 순서표를 접어 결과 카드를 바로 보여 준다.
+    if(planBox){ planBox.hidden = !!(s || cat !== '전체'); }
   }
   q.addEventListener('input', apply);
   q.addEventListener('keydown', function(e){
