@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a3a2d">
+<title>당구장 마감 정산 | 스토리온 샘플 시안</title>
+<meta name="description" content="오늘 카드·현금·간식 매출과 지출만 넣으면 마감 정산과 월 누적이 자동 계산됩니다.">
+<style>
+  :root{
+    --felt:#0a3a2d; --cream:#f6f1e4; --gold:#f2c15a; --mint:#8df5c0; --ink:#0f231d;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Malgun Gothic','맑은 고딕',sans-serif;
+    background:radial-gradient(120% 60% at 50% -10%, #17604a 0%, #0c4133 42%, #072a21 100%) fixed;
+    color:var(--cream);
+    min-height:100vh;
+    -webkit-text-size-adjust:100%;
+    letter-spacing:-0.01em;
+  }
+  .app{max-width:430px; margin:0 auto; padding:12px 16px 16px;}
+
+  .top{display:flex; align-items:center; gap:10px; margin:2px 0 10px;}
+  .ball{
+    width:36px; height:36px; border-radius:50%; flex:0 0 36px;
+    background:radial-gradient(circle at 34% 30%, #5a5a5a 0%, #161616 45%, #000 100%);
+    box-shadow:inset 0 -2px 4px rgba(0,0,0,.6), 0 2px 6px rgba(0,0,0,.4), 0 0 0 2px rgba(246,241,228,.85);
+    display:flex; align-items:center; justify-content:center;
+  }
+  .ball span{
+    width:19px; height:19px; border-radius:50%; background:#f6f1e4; color:#111;
+    font-size:11px; font-weight:900; display:flex; align-items:center; justify-content:center; line-height:1;
+  }
+  h1{font-size:20px; font-weight:800; margin:0; letter-spacing:-0.03em; line-height:1.15;}
+  #headSub{font-size:12px; margin:2px 0 0; color:rgba(246,241,228,.68); font-weight:600;}
+
+  .results{display:flex; flex-direction:column; gap:8px;}
+  .row2{display:grid; grid-template-columns:1fr 1fr; gap:8px;}
+  .box{
+    background:rgba(246,241,228,.065); border:1px solid rgba(246,241,228,.14);
+    border-radius:16px; padding:10px 12px 11px; min-width:0;
+  }
+  .lb{font-size:12px; font-weight:700; color:rgba(246,241,228,.7); display:flex; align-items:center; gap:6px; white-space:nowrap;}
+  .val{
+    font-size:25px; font-weight:800; line-height:1.15; margin-top:3px;
+    font-variant-numeric:tabular-nums; white-space:nowrap; letter-spacing:-0.03em;
+  }
+  .val.sm{font-size:20px;}
+  .u{font-size:12px; font-weight:700; opacity:.75; margin-left:1px;}
+  .box.net{background:linear-gradient(140deg,#1b7b5b 0%, #105540 100%); border-color:rgba(141,245,192,.45);}
+  .box.net .lb{color:rgba(234,255,244,.85);}
+  .box.net .val{color:#b9ffd9;}
+
+  .box.month{background:linear-gradient(140deg, rgba(242,193,90,.17), rgba(242,193,90,.07)); border-color:rgba(242,193,90,.42); padding-bottom:12px;}
+  .box.month .lb{color:rgba(255,224,155,.92);}
+  .pill{
+    margin-left:auto; font-size:10.5px; font-weight:800; background:rgba(246,241,228,.14);
+    border:1px solid rgba(246,241,228,.18); color:rgba(246,241,228,.9); padding:2px 7px; border-radius:999px; line-height:1.2;
+  }
+  .inner{margin-top:6px; gap:10px;}
+  .sl{font-size:11px; font-weight:700; color:rgba(246,241,228,.62);}
+  .mv{
+    font-size:22px; font-weight:800; line-height:1.18; font-variant-numeric:tabular-nums;
+    white-space:nowrap; letter-spacing:-0.03em; margin-top:1px;
+  }
+  .mv.sm{font-size:18px;}
+  .mv.gold{color:var(--gold);}
+  .neg{color:#ff9a86 !important;}
+
+  .form{
+    background:#f7f3e8; color:var(--ink); border-radius:20px; padding:12px 13px 13px;
+    margin-top:10px; box-shadow:0 10px 24px rgba(0,0,0,.28); color-scheme:light;
+  }
+  .field{display:flex; align-items:center; gap:8px; margin-bottom:7px;}
+  .fl{flex:0 0 74px; font-size:14px; font-weight:800; color:#22362f; white-space:nowrap;}
+  .fl small{font-size:10px; font-weight:700; color:#8b8473; margin-left:2px;}
+  .field input{
+    width:100%; height:44px; border:1.5px solid #d7d1bd; border-radius:11px; background:#fff;
+    color:#10231d; font-family:inherit; font-size:20px; font-weight:800; padding:0 10px; outline:none; letter-spacing:-0.01em;
+  }
+  .field input::placeholder{color:#b9b3a2; font-weight:600;}
+  .field input:focus{border-color:#14795a; box-shadow:0 0 0 3px rgba(20,121,90,.16);}
+  .field.date input{font-size:16px; font-weight:700; text-align:left; padding:0 8px;}
+  .iw{position:relative; flex:1; min-width:0;}
+  .iw input{text-align:right; padding-right:30px; font-variant-numeric:tabular-nums;}
+  .wu{position:absolute; right:10px; top:50%; transform:translateY(-50%); font-size:12.5px; font-weight:700; color:#8b8473; pointer-events:none;}
+  .field.memo{margin-bottom:0;}
+  .field.memo input{font-size:15px; font-weight:600; text-align:left; height:42px;}
+
+  .save{
+    display:block; width:100%; height:54px; margin-top:9px; border:0; border-radius:14px;
+    background:linear-gradient(180deg,#17805f 0%, #0d5d45 100%); color:#fff;
+    font-family:inherit; font-size:19px; font-weight:800; letter-spacing:-0.01em;
+    box-shadow:0 4px 0 #08402f, 0 8px 16px rgba(8,64,47,.3); cursor:pointer;
+  }
+  .save:active{transform:translateY(3px); box-shadow:0 1px 0 #08402f;}
+
+  .acts{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px;}
+  .act{
+    height:46px; border-radius:12px; border:1px solid rgba(246,241,228,.3);
+    background:rgba(246,241,228,.08); color:var(--cream); font-family:inherit;
+    font-size:14px; font-weight:800; cursor:pointer; padding:0 6px; white-space:nowrap;
+  }
+  .act:active{background:rgba(246,241,228,.18);}
+  .act.flash{background:rgba(141,245,192,.2); border-color:rgba(141,245,192,.6); color:#b9ffd9;}
+
+  .hist{margin-top:10px; border-top:1px solid rgba(246,241,228,.12); padding-top:2px;}
+  .hist summary{
+    font-size:12.5px; font-weight:700; color:rgba(246,241,228,.62); padding:8px 2px;
+    cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between;
+  }
+  .hist summary::-webkit-details-marker{display:none;}
+  .hist summary::after{content:'▾'; font-size:11px; transition:transform .2s;}
+  .hist[open] summary::after{transform:rotate(180deg);}
+  .list{display:flex; flex-direction:column; gap:6px; margin-top:2px;}
+  .item{background:rgba(246,241,228,.055); border:1px solid rgba(246,241,228,.1); border-radius:12px; padding:8px 10px;}
+  .it-top{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:800;}
+  .it-top b{font-weight:800;}
+  .it-net{color:var(--mint); font-size:13px; font-variant-numeric:tabular-nums;}
+  .it-net.neg{color:#ff9a86;}
+  .it-sub{font-size:11px; color:rgba(246,241,228,.62); margin-top:3px; line-height:1.45; word-break:keep-all; font-variant-numeric:tabular-nums;}
+  .empty{font-size:12px; color:rgba(246,241,228,.6); padding:10px 2px;}
+
+  .foot{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:10px; padding:6px 2px 2px;}
+  .brand{font-size:10px; color:rgba(246,241,228,.42); letter-spacing:0.04em;}
+  .clear{
+    background:none; border:0; padding:4px 0; font-family:inherit; font-size:10.5px;
+    color:rgba(246,241,228,.5); text-decoration:underline; text-decoration-color:rgba(246,241,228,.25);
+    text-underline-offset:2px; cursor:pointer;
+  }
+  .clear.armed{color:#ffb3a3; text-decoration-color:#ffb3a3;}
+
+  .toast{
+    position:fixed; left:50%; bottom:24px; transform:translate(-50%, 16px);
+    background:#0c2b22; color:#eafff3; border:1px solid rgba(141,245,192,.45);
+    padding:11px 16px; border-radius:999px; font-size:13px; font-weight:700;
+    white-space:nowrap; opacity:0; pointer-events:none; transition:all .22s; z-index:10;
+    box-shadow:0 8px 20px rgba(0,0,0,.4); max-width:calc(100vw - 32px); overflow:hidden; text-overflow:ellipsis;
+  }
+  .toast.on{opacity:1; transform:translate(-50%,0);}
+
+  @keyframes pulseBox{0%{transform:scale(1);}35%{transform:scale(1.035); box-shadow:0 0 0 3px rgba(242,193,90,.35);}100%{transform:scale(1);}}
+  .box.month.pulse{animation:pulseBox .7s ease;}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="ball" aria-hidden="true"><span>8</span></div>
+    <div class="ttl">
+      <h1>당구장 마감 정산</h1>
+      <p id="headSub">숫자만 넣고 저장하면 끝</p>
+    </div>
+  </header>
+
+  <section class="results" aria-label="정산 결과">
+    <div class="row2">
+      <div class="box">
+        <div class="lb">오늘 매출 합계</div>
+        <div class="val"><span id="todayTotal">0</span><span class="u"> 원</span></div>
+      </div>
+      <div class="box net">
+        <div class="lb">오늘 순수익</div>
+        <div class="val"><span id="todayNet">0</span><span class="u"> 원</span></div>
+      </div>
+    </div>
+    <div class="box month" id="monthBox">
+      <div class="lb"><span id="monthLabel">이번 달 누적</span><span class="pill" id="monthDays">0일 기록</span></div>
+      <div class="row2 inner">
+        <div>
+          <div class="sl">누적 매출</div>
+          <div class="mv"><span id="monthSales">0</span><span class="u"> 원</span></div>
+        </div>
+        <div>
+          <div class="sl">누적 순수익</div>
+          <div class="mv gold"><span id="monthNet">0</span><span class="u"> 원</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="form" aria-label="오늘 마감 입력">
+    <label class="field date">
+      <span class="fl">날짜</span>
+      <input id="date" type="date" aria-label="날짜">
+    </label>
+    <label class="field">
+      <span class="fl">카드 매출</span>
+      <span class="iw"><input id="card" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="카드 매출"><span class="wu">원</span></span>
+    </label>
+    <label class="field">
+      <span class="fl">현금 매출</span>
+      <span class="iw"><input id="cash" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="현금 매출"><span class="wu">원</span></span>
+    </label>
+    <label class="field">
+      <span class="fl">음료·간식<small>선택</small></span>
+      <span class="iw"><input id="snack" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="음료·간식 매출"><span class="wu">원</span></span>
+    </label>
+    <label class="field">
+      <span class="fl">오늘 지출</span>
+      <span class="iw"><input id="expense" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="오늘 지출"><span class="wu">원</span></span>
+    </label>
+    <label class="field memo">
+      <span class="fl">지출 메모</span>
+      <input id="memo" type="text" autocomplete="off" maxlength="60" placeholder="예: 간식 발주 · 식대 · 소모품" aria-label="지출 메모">
+    </label>
+    <button id="saveBtn" class="save" type="button">오늘 마감 저장</button>
+  </section>
+
+  <div class="acts">
+    <button id="copyBtn" class="act" type="button">세무사 전송용 복사</button>
+    <button id="csvBtn" class="act" type="button">CSV(엑셀) 받기</button>
+  </div>
+
+  <details class="hist" id="hist">
+    <summary id="histSummary">이번 달 기록 보기</summary>
+    <div id="list" class="list"></div>
+  </details>
+
+  <div class="foot">
+    <span class="brand">스토리온 샘플 시안</span>
+    <button id="clearBtn" class="clear" type="button">샘플 지우고 새로 시작</button>
+  </div>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  'use strict';
+  var KEY='storyon_billiard_ledger_v1';
+  var WEEK=['일','월','화','수','목','금','토'];
+  function $(id){return document.getElementById(id);}
+
+  var dateEl=$('date'), cardEl=$('card'), cashEl=$('cash'), snackEl=$('snack'), expEl=$('expense'), memoEl=$('memo');
+  var todayTotalEl=$('todayTotal'), todayNetEl=$('todayNet');
+  var monthLabelEl=$('monthLabel'), monthDaysEl=$('monthDays'), monthSalesEl=$('monthSales'), monthNetEl=$('monthNet');
+  var monthBox=$('monthBox'), histSummary=$('histSummary'), listBox=$('list'), headSub=$('headSub');
+  var copyBtn=$('copyBtn'), csvBtn=$('csvBtn'), saveBtn=$('saveBtn'), clearBtn=$('clearBtn'), toastEl=$('toast');
+
+  var store=null, clearArmed=false, clearTimer=null, toastTimer=null;
+
+  function pad(n){return (n<10?'0':'')+n;}
+  function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+  function todayISO(){return iso(new Date());}
+  function parseISO(s){var p=String(s).split('-'); return new Date(+p[0], +p[1]-1, +p[2]);}
+  function money(n){n=Math.round(n)||0; return n.toLocaleString('ko-KR');}
+  function mdKR(s){var d=parseISO(s); return (d.getMonth()+1)+'/'+d.getDate()+'('+WEEK[d.getDay()]+')';}
+  function longKR(s){var d=parseISO(s); return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+WEEK[d.getDay()]+'요일';}
+
+  function readStore(){
+    try{
+      var raw=localStorage.getItem(KEY);
+      if(!raw) return null;
+      var o=JSON.parse(raw);
+      if(!o || !Array.isArray(o.records)) return null;
+      return o;
+    }catch(e){return null;}
+  }
+  function writeStore(){
+    try{localStorage.setItem(KEY, JSON.stringify(store));}catch(e){}
+  }
+
+  function seedSample(){
+    var seed=[
+      {card:412000, cash:185000, snack:96000, expense:120000, memo:'간식·생수 발주'},
+      {card:648000, cash:302000, snack:148000, expense:85000, memo:'커피·음료 보충'},
+      {card:872000, cash:415000, snack:212000, expense:96000, memo:'식대·소모품'},
+      {card:795000, cash:368000, snack:184000, expense:110000, memo:'초크·큐팁 구입'},
+      {card:356000, cash:142000, snack:81000, expense:64000, memo:'전기요금 일부'}
+    ];
+    var now=new Date(), out=[];
+    for(var i=0;i<seed.length;i++){
+      var d=new Date(now.getFullYear(), now.getMonth(), now.getDate()-(seed.length-i));
+      out.push({date:iso(d), card:seed[i].card, cash:seed[i].cash, snack:seed[i].snack, expense:seed[i].expense, memo:seed[i].memo});
+    }
+    return out;
+  }
+
+  function num(el){var v=(el.value||'').replace(/[^0-9]/g,''); return v?Number(v):0;}
+  function put(el,n){el.value = n ? money(n) : '';}
+  function currentRec(){
+    return {
+      date: dateEl.value || todayISO(),
+      card: num(cardEl), cash: num(cashEl), snack: num(snackEl), expense: num(expEl),
+      memo: (memoEl.value||'').trim().slice(0,60)
+    };
+  }
+
+  function formatMoney(el){
+    var digits=(el.value||'').replace(/[^0-9]/g,'').replace(/^0+(?=\d)/,'').slice(0,12);
+    el.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+  }
+
+  function setBig(el, text){
+    el.textContent=text;
+    var box=el.parentElement;
+    if(box){ box.classList.toggle('sm', text.length>=10); }
+  }
+
+  function syncToday(){
+    var r=currentRec();
+    var total=r.card+r.cash+r.snack;
+    var net=total-r.expense;
+    setBig(todayTotalEl, money(total));
+    setBig(todayNetEl, money(net));
+    todayNetEl.classList.toggle('neg', net<0);
+    headSub.textContent=longKR(dateEl.value||todayISO())+' · 숫자만 넣고 저장하면 끝';
+  }
+
+  function monthKey(){return (dateEl.value||todayISO()).slice(0,7);}
+
+  function monthRecords(){
+    var ym=monthKey();
+    return store.records.filter(function(r){return r.date && r.date.slice(0,7)===ym;})
+      .sort(function(a,b){return a.date<b.date?-1:(a.date>b.date?1:0);});
+  }
+
+  function sumRecs(recs){
+    var s={card:0,cash:0,snack:0,expense:0,sales:0,net:0};
+    recs.forEach(function(r){
+      var t=(r.card||0)+(r.cash||0)+(r.snack||0);
+      s.card+=r.card||0; s.cash+=r.cash||0; s.snack+=r.snack||0; s.expense+=r.expense||0;
+      s.sales+=t; s.net+=t-(r.expense||0);
+    });
+    return s;
+  }
+
+  function renderMonth(){
+    var recs=monthRecords(), s=sumRecs(recs), m=+monthKey().slice(5,7);
+    monthLabelEl.textContent='이번 달 누적 · '+m+'월';
+    monthDaysEl.textContent=recs.length+'일 기록';
+    setBig(monthSalesEl, money(s.sales));
+    setBig(monthNetEl, money(s.net));
+    monthNetEl.classList.toggle('neg', s.net<0);
+    histSummary.textContent='이번 달 기록 '+recs.length+'일 보기';
+    renderList(recs);
+  }
+
+  function renderList(recs){
+    listBox.innerHTML='';
+    if(!recs.length){
+      var e=document.createElement('div'); e.className='empty';
+      e.textContent='이번 달 기록이 없습니다. 오늘 숫자를 넣고 저장해 보세요.';
+      listBox.appendChild(e);
+      return;
+    }
+    recs.slice().reverse().forEach(function(r){
+      var t=(r.card||0)+(r.cash||0)+(r.snack||0), net=t-(r.expense||0);
+      var item=document.createElement('div'); item.className='item';
+      var top=document.createElement('div'); top.className='it-top';
+      var b=document.createElement('b'); b.textContent=mdKR(r.date);
+      var n=document.createElement('span'); n.className='it-net'+(net<0?' neg':'');
+      n.textContent='순수익 '+money(net)+' 원';
+      top.appendChild(b); top.appendChild(n);
+      var sub=document.createElement('div'); sub.className='it-sub';
+      var line='매출 '+money(t)+' · 카드 '+money(r.card||0)+' / 현금 '+money(r.cash||0)+' / 간식 '+money(r.snack||0)+' · 지출 '+money(r.expense||0);
+      if(r.memo) line+=' · '+r.memo;
+      sub.textContent=line;
+      item.appendChild(top); item.appendChild(sub);
+      listBox.appendChild(item);
+    });
+  }
+
+  function loadDate(){
+    var date=dateEl.value||todayISO();
+    var rec=null;
+    for(var i=0;i<store.records.length;i++){ if(store.records[i].date===date){rec=store.records[i]; break;} }
+    if(rec){
+      put(cardEl, rec.card); put(cashEl, rec.cash); put(snackEl, rec.snack); put(expEl, rec.expense);
+      memoEl.value=rec.memo||'';
+    }else{
+      cardEl.value=''; cashEl.value=''; snackEl.value=''; expEl.value=''; memoEl.value='';
+    }
+    syncToday();
+  }
+
+  function toast(msg){
+    toastEl.textContent=msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove('on');}, 2400);
+  }
+
+  function onSave(){
+    var date=dateEl.value;
+    if(!date){toast('날짜를 선택해 주세요'); return;}
+    var r=currentRec();
+    if(!r.card && !r.cash && !r.snack && !r.expense && !r.memo){toast('금액을 먼저 넣어 주세요'); return;}
+    var idx=-1;
+    for(var i=0;i<store.records.length;i++){ if(store.records[i].date===date){idx=i; break;} }
+    if(idx>=0) store.records[idx]=r; else store.records.push(r);
+    writeStore();
+    renderMonth();
+    syncToday();
+    monthBox.classList.remove('pulse'); void monthBox.offsetWidth; monthBox.classList.add('pulse');
+    toast(longKR(date)+' 마감 저장 완료');
+  }
+
+  function buildTaxText(){
+    var recs=monthRecords();
+    if(!recs.length) return '';
+    var s=sumRecs(recs), ym=monthKey(), y=ym.slice(0,4), m=+ym.slice(5,7);
+    var last=new Date(+y, m, 0).getDate();
+    var L=[];
+    L.push('[당구장 마감 정산 · '+y+'년 '+m+'월]');
+    L.push('기간: '+ym+'-01 ~ '+ym+'-'+pad(last)+' (기록 '+recs.length+'일)');
+    L.push('단위: 원');
+    L.push('');
+    L.push('■ 일별 내역');
+    recs.forEach(function(r){
+      var t=(r.card||0)+(r.cash||0)+(r.snack||0);
+      var line=mdKR(r.date)+' | 카드 '+money(r.card||0)+' | 현금 '+money(r.cash||0)+' | 간식 '+money(r.snack||0)+' | 매출 '+money(t)+' | 지출 '+money(r.expense||0)+' | 순수익 '+money(t-(r.expense||0));
+      if(r.memo) line+=' | 메모: '+r.memo;
+      L.push(line);
+    });
+    L.push('');
+    L.push('■ 월 합계 ('+m+'월 · '+recs.length+'일)');
+    L.push('카드 매출: '+money(s.card));
+    L.push('현금 매출: '+money(s.cash));
+    L.push('음료·간식: '+money(s.snack));
+    L.push('매출 합계: '+money(s.sales));
+    L.push('지출 합계: '+money(s.expense));
+    L.push('순수익: '+money(s.net));
+    return L.join('\n');
+  }
+
+  function legacyCopy(text){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.setAttribute('readonly','');
+    ta.style.position='fixed'; ta.style.top='-1000px'; ta.style.opacity='0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+    var ok=false;
+    try{ok=document.execCommand('copy');}catch(e){}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  function copyText(text){
+    if(navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text).then(function(){return true;}).catch(function(){return legacyCopy(text);});
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+
+  function flashBtn(btn, label){
+    if(!btn.dataset.orig) btn.dataset.orig=btn.textContent;
+    btn.textContent=label; btn.classList.add('flash');
+    setTimeout(function(){btn.textContent=btn.dataset.orig; btn.classList.remove('flash');}, 1500);
+  }
+
+  function onCopy(){
+    var text=buildTaxText();
+    if(!text){toast('이번 달 기록이 없습니다'); return;}
+    copyText(text).then(function(ok){
+      if(ok){ toast('세무사 전송용 내용이 복사됐습니다'); flashBtn(copyBtn,'복사 완료'); }
+      else{ toast('복사가 막혀 있습니다. 다시 한 번 눌러 주세요'); }
+    });
+  }
+
+  function csvCell(v){
+    v=String(v==null?'':v);
+    return /[",\r\n]/.test(v) ? '"'+v.replace(/"/g,'""')+'"' : v;
+  }
+
+  function onCSV(){
+    var recs=monthRecords();
+    if(!recs.length){toast('이번 달 기록이 없습니다'); return;}
+    var s=sumRecs(recs);
+    var rows=[['날짜','카드 매출','현금 매출','음료·간식','매출 합계','지출','순수익','메모']];
+    recs.forEach(function(r){
+      var t=(r.card||0)+(r.cash||0)+(r.snack||0);
+      rows.push([r.date, r.card||0, r.cash||0, r.snack||0, t, r.expense||0, t-(r.expense||0), r.memo||'']);
+    });
+    rows.push(['합계', s.card, s.cash, s.snack, s.sales, s.expense, s.net, '']);
+    var csv='\uFEFF'+rows.map(function(row){return row.map(csvCell).join(',');}).join('\r\n')+'\r\n';
+    var blob=new Blob([csv], {type:'text/csv;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url; a.download='당구장_마감정산_'+monthKey()+'.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);}, 1000);
+    toast('CSV 파일을 내려받았습니다');
+  }
+
+  function resetClearBtn(){
+    clearArmed=false;
+    clearBtn.classList.remove('armed');
+    clearBtn.textContent='샘플 지우고 새로 시작';
+    clearTimeout(clearTimer);
+  }
+
+  function onClear(){
+    if(!clearArmed){
+      clearArmed=true;
+      clearBtn.textContent='한 번 더 누르면 지워집니다';
+      clearBtn.classList.add('armed');
+      clearTimeout(clearTimer);
+      clearTimer=setTimeout(resetClearBtn, 3000);
+      return;
+    }
+    store.records=[];
+    writeStore();
+    resetClearBtn();
+    cardEl.value=''; cashEl.value=''; snackEl.value=''; expEl.value=''; memoEl.value='';
+    renderMonth(); syncToday();
+    toast('샘플을 지웠습니다. 오늘 숫자를 넣고 저장해 보세요.');
+  }
+
+  [cardEl, cashEl, snackEl, expEl].forEach(function(el){
+    el.addEventListener('input', function(){ formatMoney(el); syncToday(); });
+    el.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); onSave(); } });
+  });
+  memoEl.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); onSave(); } });
+  dateEl.addEventListener('change', function(){
+    if(!dateEl.value) dateEl.value=todayISO();
+    loadDate(); renderMonth();
+  });
+  saveBtn.addEventListener('click', onSave);
+  copyBtn.addEventListener('click', onCopy);
+  csvBtn.addEventListener('click', onCSV);
+  clearBtn.addEventListener('click', onClear);
+
+  store=readStore();
+  if(!store){ store={records:seedSample()}; writeStore(); }
+  dateEl.value=todayISO();
+  loadDate();
+  renderMonth();
+})();
+</script>
+</body>
+</html>
