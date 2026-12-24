@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>📌 둘이 뽑은 아이템 방 · 1~49호 전수 검토 묶음 A~F 최종 결정</title>
+<meta name="description" content="1~49호 전수 검토 · 묶음 A~F 최종 결정. 실행 순서 1~6순위와 아이템별 3줄 요약(누구한테 / 뭘 파나 / 얼마)을 한눈에.">
+<meta name="theme-color" content="#0B1714">
+<style>
+:root{
+  --bg:#0B1714; --bg2:#0E1D18; --panel:#12251F; --panel2:#17302A; --chip:#1A322B;
+  --line:#2A463D; --line-soft:#223A32; --text:#F4F1E7; --muted:#A9BDB3;
+  --gold:#E7CE96; --gold2:#C9A961; --green:#5ACBA5;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.55; -webkit-text-size-adjust:100%;
+  word-break:keep-all; overflow-wrap:anywhere;
+  background-image:
+    radial-gradient(700px 420px at 8% -8%, rgba(231,206,150,.13), transparent 62%),
+    radial-gradient(600px 360px at 102% -2%, rgba(90,203,165,.09), transparent 58%);
+  background-attachment:fixed;
+}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 56px}
+
+/* hero */
+.hero{padding:4px 2px 10px}
+.kicker{font-size:11.5px;letter-spacing:.12em;color:var(--gold2);font-weight:800}
+h1{font-size:clamp(25px,7.2vw,38px);line-height:1.2;margin:6px 0 4px;letter-spacing:-.02em;font-weight:800}
+.sub{margin:0;color:var(--muted);font-size:14.5px;font-weight:600}
+
+/* 실행 순서 */
+.order{margin-top:8px;background:linear-gradient(180deg,var(--panel),var(--bg2));border:1px solid var(--line);border-radius:18px;padding:11px 11px 9px}
+.order-head{display:flex;align-items:baseline;gap:8px;padding:0 4px 8px}
+.order-head h2{font-size:16px;margin:0;letter-spacing:-.01em}
+.oh-rank{color:var(--gold);font-weight:800}
+.oh-sub{font-size:12px;color:var(--muted)}
+.ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.orow{width:100%;display:flex;align-items:center;gap:10px;text-align:left;background:var(--panel2);border:1px solid var(--line-soft);border-radius:12px;padding:7px 10px;cursor:pointer}
+.orow:hover{border-color:var(--gold2)}
+.onum{flex:0 0 28px;font-size:23px;font-weight:800;color:var(--gold);line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.obody{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:1px}
+.otop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.oletter{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:6px;background:rgba(231,206,150,.16);color:var(--gold);font-size:12px;font-weight:800;flex:0 0 auto}
+.otop strong{font-size:14.5px;letter-spacing:-.01em;line-height:1.3}
+.oline{font-size:12.5px;color:var(--muted);line-height:1.4}
+.oarr{color:var(--gold2);font-size:20px;line-height:1;flex:0 0 auto}
+.ofoot{margin:7px 2px 0;font-size:11.5px;color:var(--muted);line-height:1.45}
+
+/* 탭 */
+.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;margin:8px -14px 2px;padding:10px 14px 8px;background:rgba(11,23,20,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line-soft);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:999px;padding:7px 12px;font-size:13.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.tab .n{font-size:10.5px;font-weight:800;opacity:.75}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#1A1608}
+
+/* 묶음 */
+.bundle{margin-top:12px;scroll-margin-top:62px}
+.bhead{width:100%;display:flex;align-items:center;gap:10px;background:transparent;border:0;border-bottom:1px solid var(--line);padding:8px 2px 9px;text-align:left;cursor:pointer}
+.bletter{flex:0 0 38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:#1A1608;background:linear-gradient(160deg,var(--gold),var(--gold2))}
+.btitle{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
+.btitle strong{font-size:16.5px;letter-spacing:-.015em;line-height:1.3}
+.btitle small{font-size:12px;color:var(--muted);line-height:1.42}
+.bcount{flex:0 0 auto;font-size:12px;color:var(--muted);background:var(--chip);border:1px solid var(--line-soft);border-radius:999px;padding:2px 8px;font-weight:800}
+.bchev{flex:0 0 auto;color:var(--gold2);font-size:15px;transition:transform .15s}
+.bundle.closed .bchev{transform:rotate(-90deg)}
+.bundle.closed .bbody{display:none}
+.cards{display:grid;grid-template-columns:1fr;gap:10px;padding-top:10px}
+@media(min-width:720px){.cards{grid-template-columns:1fr 1fr}}
+
+/* 카드 */
+.card{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:11px 12px 10px;box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cnum{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.02em}
+.card h3{font-size:15.5px;margin:2px 0 8px;letter-spacing:-.015em;line-height:1.32;font-weight:800}
+.badge{font-size:11px;font-weight:800;padding:2.5px 8px;border-radius:999px;border:1px solid transparent;white-space:nowrap;letter-spacing:.01em}
+.b-first{background:rgba(231,206,150,.18);color:#F6E3B8;border-color:rgba(231,206,150,.5)}
+.b-keep{background:rgba(90,203,165,.14);color:#8FE5C8;border-color:rgba(90,203,165,.4)}
+.b-merge{background:rgba(120,180,235,.14);color:#9CCBF2;border-color:rgba(120,180,235,.4)}
+.b-cond{background:rgba(240,195,100,.12);color:#F0C978;border-color:rgba(240,195,100,.38)}
+.b-opt{background:rgba(200,215,210,.09);color:#C4D1CC;border-color:rgba(200,215,210,.28)}
+.b-bundle{background:rgba(185,150,240,.14);color:#CFB4F7;border-color:rgba(185,150,240,.4)}
+.b-hook{background:rgba(240,150,140,.13);color:#F3AEA5;border-color:rgba(240,150,140,.4)}
+
+.three{margin:0;display:flex;flex-direction:column;gap:4px}
+.three>div{display:flex;gap:8px;align-items:baseline}
+.three dt{flex:0 0 54px;font-size:11.5px;font-weight:800;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;padding-top:1px}
+.three dd{margin:0;flex:1 1 auto;min-width:0;font-size:14.5px;line-height:1.5;color:var(--text)}
+.three .price dd{font-weight:700}
+.three .price b{color:var(--gold);font-weight:800}
+.three .price small{display:block;font-size:12px;color:var(--muted);font-weight:500;line-height:1.42;margin-top:1px}
+
+/* 보류·패스 접힘 */
+.more{margin-top:22px}
+.fold{border:1px solid var(--line-soft);border-radius:14px;background:var(--panel);margin-bottom:8px;overflow:hidden}
+.fold summary{list-style:none;cursor:pointer;display:flex;align-items:center;padding:11px 14px;font-weight:800;font-size:14px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"＋";margin-left:auto;color:var(--gold2);font-weight:700}
+.fold[open] summary::after{content:"－"}
+.cnt{font-size:11.5px;font-weight:700;color:var(--muted);margin-left:6px}
+.fold .inner{padding:2px 14px 10px;border-top:1px solid var(--line-soft)}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:flex;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line-soft);font-size:13px;line-height:1.45}
+.rows li:last-child{border-bottom:0}
+.rows b{flex:0 0 auto;color:var(--gold);font-weight:800;font-size:12.5px;min-width:40px}
+.rows span{flex:1 1 auto;min-width:0}
+.rows em{font-style:normal;color:var(--muted);display:block;font-size:12px;line-height:1.4}
+.pass{display:grid;grid-template-columns:1fr;gap:0 18px}
+@media(min-width:720px){.pass{grid-template-columns:1fr 1fr}}
+.pass li{font-size:12.5px}
+.pass b{min-width:52px}
+
+.foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:11.5px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">2026-12-23 전수 검토 · 최종 결정</div>
+  <h1>📌 둘이 뽑은 아이템 방</h1>
+  <p class="sub">1~49호 전수 검토 · 묶음 A~F 최종 결정</p>
+</header>
+
+<section class="order" aria-label="실행 순서 1~6순위">
+  <div class="order-head">
+    <h2>실행 순서 <span class="oh-rank">1~6순위</span></h2>
+    <span class="oh-sub">묶음 여는 순서 · 눌러서 보기</span>
+  </div>
+  <ol class="ol">
+    <li><button class="orow" data-go="A">
+      <span class="onum">1</span>
+      <span class="obody">
+        <span class="otop"><span class="oletter">A</span><strong>장례·요양원 추모·인생기록 패키지</strong></span>
+        <span class="oline">담당자 뚫기 → 영정·추모 → 자서전</span>
+      </span>
+      <span class="oarr" aria-hidden="true">›</span>
+    </button></li>
+    <li><button class="orow" data-go="B">
+      <span class="onum">2</span>
+      <span class="obody">
+        <span class="otop"><span class="oletter">B</span><strong>요양원 빈 침상 → 견학예약 통합 패키지</strong></span>
+        <span class="oline">빈 침상 요양원 → 견학예약 → 플레이스</span>
+      </span>
+      <span class="oarr" aria-hidden="true">›</span>
+    </button></li>
+    <li><button class="orow" data-go="C">
+      <span class="onum">3</span>
+      <span class="obody">
+        <span class="otop"><span class="oletter">C</span><strong>수출 제조사 올인원 패키지</strong></span>
+        <span class="oline">소개서 미끼 → 팩토리 투어 → 바이어</span>
+      </span>
+      <span class="oarr" aria-hidden="true">›</span>
+    </button></li>
+    <li><button class="orow" data-go="D">
+      <span class="onum">4</span>
+      <span class="obody">
+        <span class="otop"><span class="oletter">D</span><strong>외국인 환자 유치 &amp; 구글 다국어 리뷰</strong></span>
+        <span class="oline">5개 언어 영상 → 예약 화면 → 구글 리뷰</span>
+      </span>
+      <span class="oarr" aria-hidden="true">›</span>
+    </button></li>
+    <li><button class="orow" data-go="E">
+      <span class="onum">5</span>
+      <span class="obody">
+        <span class="otop"><span class="oletter">E</span><strong>동네 가게 영업 미끼 &amp; 번들 무기</strong></span>
+        <span class="oline">1분 진단 → 리뷰 QR → 견적 웹툴</span>
+      </span>
+      <span class="oarr" aria-hidden="true">›</span>
+    </button></li>
+    <li><button class="orow" data-go="F">
+      <span class="onum">6</span>
+      <span class="obody">
+        <span class="otop"><span class="oletter">F</span><strong>개별 B2B·특화 킵 아이템</strong></span>
+        <span class="oline">샘플 → 검수 → 가격 확정 → DM·메일</span>
+      </span>
+      <span class="oarr" aria-hidden="true">›</span>
+    </button></li>
+  </ol>
+  <p class="ofoot">19호(영정 사진 복원 + 1분 추모 영상)는 1순위 고정 · 1~6순위는 공개 확정 문서의 묶음 여는 순서 그대로</p>
+</section>
+
+<nav class="tabs" role="tablist" aria-label="묶음 필터">
+  <button class="tab on" data-tab="all" role="tab" aria-selected="true">전체 <span class="n">26</span></button>
+  <button class="tab" data-tab="A" role="tab" aria-selected="false">A <span class="n">3</span></button>
+  <button class="tab" data-tab="B" role="tab" aria-selected="false">B <span class="n">4</span></button>
+  <button class="tab" data-tab="C" role="tab" aria-selected="false">C <span class="n">3</span></button>
+  <button class="tab" data-tab="D" role="tab" aria-selected="false">D <span class="n">2</span></button>
+  <button class="tab" data-tab="E" role="tab" aria-selected="false">E <span class="n">5</span></button>
+  <button class="tab" data-tab="F" role="tab" aria-selected="false">F <span class="n">9</span></button>
+</nav>
+
+<main id="bundles">
+
+<!-- 묶음 A -->
+<section class="bundle" data-bundle="A" id="bundle-A">
+  <button class="bhead" aria-expanded="true" aria-controls="body-A">
+    <span class="bletter">A</span>
+    <span class="btitle">
+      <strong>장례·요양원 추모·인생기록 패키지</strong>
+      <small>여는 순서 · 담당자 1명 뚫기 → 영정 복원·추모 영상 → 인생기록 → 자서전</small>
+    </span>
+    <span class="bcount">3</span>
+    <span class="bchev" aria-hidden="true">▾</span>
+  </button>
+  <div class="bbody" id="body-A">
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">19호</span><span class="badge b-first">1순위</span></div>
+        <h3>영정 사진 복원 + 1분 추모 영상 + 음악</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>장례지도사·상조 (B2B 납품)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>영정 사진 복원 + 1분 추모 영상 + 음악</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>복원만 25,000원 / 복원+영상 세트 40,000원</b><small>유족 권장 청구 55,000원 / 99,000원 (2026-12-14 확정)</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">46호 B2B</span><span class="badge b-keep">킵</span></div>
+        <h3>요양원·실버타운·장례식장 인생기록</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>요양원·실버타운·장례식장 (1곳 뚫으면 10~30건)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>어르신 인생기록 통째 납품 — 장례·상조엔 영정 복원+1분 추모 영상, 요양원·실버타운엔 생신·어버이날 단체 선물(인생영상+포토북)</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>건당 4만~49만 원</b><small>개인: 옛사진 복원 2.9~9만 · 3~5분 인생영상 19.9~39.9만 · 인생책 29~49만 (원가 1.7~3.5만)</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">18③호</span><span class="badge b-opt">옵션</span></div>
+        <h3>자서전 옵션</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>묶음 A 고객 (어르신·유족)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>온라인 PDF 전자책 / 1권부터 인쇄하는 실물 종이책</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>29만 원</b><small>컬러 고급본 원가 약 2만 원대 → 마진 26만 원+</small></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 묶음 B -->
+<section class="bundle" data-bundle="B" id="bundle-B">
+  <button class="bhead" aria-expanded="true" aria-controls="body-B">
+    <span class="bletter">B</span>
+    <span class="btitle">
+      <strong>요양원 빈 침상 → 견학예약 통합 패키지</strong>
+      <small>여는 순서 · 빈 침상 있는 요양원 → 보호자 견학예약 페이지 → 플레이스·블로그 관리(테스트 후) → 어르신 인생영상 옵션</small>
+    </span>
+    <span class="bcount">4</span>
+    <span class="bchev" aria-hidden="true">▾</span>
+  </button>
+  <div class="bbody" id="body-B">
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">22호</span><span class="badge b-keep">킵</span></div>
+        <h3>등급별 입소 가능 자가진단 + 영상 3편 + 견학 예약</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>요양원 (등급별 입소 가능 자가진단)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>등급별 입소 가능 자가진단 + 영상 3편 + 견학 예약 — 26호와 합쳐 업그레이드</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>세팅 29만 + 월 39만</b><small>26호와 합치기 전 원본 구성</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">26호</span><span class="badge b-keep">킵</span></div>
+        <h3>요양원 빈 침상 → 보호자 견학예약 (+ 플레이스·블로그)</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>빈 침상이 있는 요양원</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>보호자 견학예약 페이지 + 플레이스·블로그 관리 (관리자 초대로 권한만 받아 관리)</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>세팅 49만 + 월 19만</b><small>기존 대행 시장 3개월 100~180만(월 35~60만)</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">04호</span><span class="badge b-cond">조건부</span></div>
+        <h3>네이버 플레이스 월 구독 관리</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>요양원·동네 가게 (묶음 B·E 공통)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>네이버 플레이스 월 구독 관리 — 포털 공식 에이전트 연동 테스트 조건부</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>월 25만~50만 원대</b><small>테스트 전 단독 판매 보류 · 묶음 B·E에 붙임</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">46호</span><span class="badge b-opt">옵션</span></div>
+        <h3>어르신 인생영상 옵션</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>요양원 입소 어르신 가족</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>어르신 인생영상 — 요양원 패키지에 옵션으로 탑재</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>묶음 A와 동일</b></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 묶음 C -->
+<section class="bundle" data-bundle="C" id="bundle-C">
+  <button class="bhead" aria-expanded="true" aria-controls="body-C">
+    <span class="bletter">C</span>
+    <span class="btitle">
+      <strong>수출 제조사 올인원 패키지</strong>
+      <small>여는 순서 · 회사소개서 앞 3장 리디자인(영문·국문)을 미끼로 메일 → 영문 팩토리 투어 → 바이어 발굴 옵션</small>
+    </span>
+    <span class="bcount">3</span>
+    <span class="bchev" aria-hidden="true">▾</span>
+  </button>
+  <div class="bbody" id="body-C">
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">49호</span><span class="badge b-keep">킵</span></div>
+        <h3>수출 제조사 영문 팩토리 투어</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>경기 남부 중소 수출 제조사·공장 (화장품·식품·기계·금형·부품)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>출장 촬영 없이 기존 사진만으로 영문 90초 공장 소개 영상 + 영문 1장 회사소개서 + 바이어 견적 답장 양식</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>149만 원</b><small>월 유지 99만 원 · 실수령 144.1만 · 원가 약 2만 · 국내 수출 중소기업 98,219곳</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">20①호</span><span class="badge b-merge">2차 옵션</span></div>
+        <h3>수출 바이어 발굴</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>49호 고객 (수출 제조사)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>국내 제조사 대신 해외 바이어에게 메일 영업 — 49호 고객에 2차 옵션</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>99만 / 월 150만</b></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">07호</span><span class="badge b-hook">미끼</span></div>
+        <h3>영문·국문 회사소개서 앞 3장 리디자인</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>공개된 옛 PDF 회사소개서가 있는 수출 제조사</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>앞 3장만 새로 만들어 메일로 먼저 던지는 미끼 → 전체 소개서·팩토리 투어·바이어 발굴로 본 계약</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>건당 25~40만 원</b><small>원가 없음 · 영문도 가능</small></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 묶음 D -->
+<section class="bundle" data-bundle="D" id="bundle-D">
+  <button class="bhead" aria-expanded="true" aria-controls="body-D">
+    <span class="bletter">D</span>
+    <span class="btitle">
+      <strong>외국인 환자 유치 &amp; 구글 다국어 리뷰</strong>
+      <small>여는 순서 · 기존 영상을 5개 언어로 바꿔 보여주기 → 예약 안내 화면 → 구글 지도·다국어 리뷰 관리</small>
+    </span>
+    <span class="bcount">2</span>
+    <span class="bchev" aria-hidden="true">▾</span>
+  </button>
+  <div class="bbody" id="body-D">
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">41호</span><span class="badge b-keep">킵</span></div>
+        <h3>외국인 환자 유치 5개 언어 첫 문장 세트</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>서울 중소 치과·피부과·성형외과·한의원</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>쇼츠 + 예약 안내 화면을 5개 언어(영·중·일·베·태)로 — 직접 알선 아님</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>표준 149만 원 · 월 관리 49만 원</b><small>원가 약 5만 · 대행사 세팅 380~1,485만+월 149~399만</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">20③호</span><span class="badge b-merge">합체</span></div>
+        <h3>구글 지도·다국어 리뷰 관리</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>명동·홍대·강남 등 외국인 많은 가게·병원</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>구글 리뷰가 방치된 곳의 구글 지도·다국어 리뷰 관리 — 41호에 합체</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>세팅 30만 + 월 39만</b></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 묶음 E -->
+<section class="bundle" data-bundle="E" id="bundle-E">
+  <button class="bhead" aria-expanded="true" aria-controls="body-E">
+    <span class="bletter">E</span>
+    <span class="btitle">
+      <strong>동네 가게·사장님 영업용 미끼 &amp; 번들 무기</strong>
+      <small>여는 순서 · 1분 진단 화면으로 문 열기 → 리뷰 QR·노쇼 방지 옵션 → 엑셀·견적서 웹툴 번들 → 플레이스 관리(테스트 후) → 예약 링크 없는 가게 선제작 샘플</small>
+    </span>
+    <span class="bcount">5</span>
+    <span class="bchev" aria-hidden="true">▾</span>
+  </button>
+  <div class="bbody" id="body-E">
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">16호</span><span class="badge b-keep">킵</span></div>
+        <h3>우리 가게 단골 매출 1분 진단</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>동네 가게·식당 사장님 (오프라인 영업 첫 문)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>업종·하루 팀 수 3개 입력(15초) → “놓치는 단골 매출” → 해결책 3가지 + 시안</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>30만 원 세트</b><small>진단 화면은 이미 만들어 둔 영업 무기</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">13③호</span><span class="badge b-opt">옵션</span></div>
+        <h3>리뷰 QR + 노쇼 방지 + 평판 관리</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>16호 진단 받은 가게</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>리뷰 QR + 노쇼 방지 + 평판 관리 — 16호 옵션</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>월 30만 원</b></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">06호</span><span class="badge b-bundle">번들</span></div>
+        <h3>엑셀·견적서 1클릭 웹툴</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>사장님·식당·업체</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>서버·로그인 없는 엑셀·견적서 1클릭 웹툴 — 16호 묶음 번들 무기</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>건당 15~25만 원</b><small>수정 월 3~5만 원</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">04호</span><span class="badge b-cond">조건부</span></div>
+        <h3>네이버 플레이스 월 구독</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>동네 가게·요양원</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>네이버 플레이스 월 구독 관리 — 포털 공식 에이전트 테스트 후</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>월 25~50만 원대</b><small>묶음 B와 같은 항목</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">34-1 변형</span><span class="badge b-keep">킵</span></div>
+        <h3>예약 링크 없는 가게 선제작</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>릴스·게시물은 활발한데 예약 링크가 없는 용인·수지·분당 동네 가게 10곳</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>예약 화면 링크 1개를 미리 만들어 DM·전화 — “사장님, 예약 링크가 안 보여서 샘플 만들어 뒀습니다”</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>단품 3~5만 / 세트 10~30만</b><small>월 30~50만</small></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- 묶음 F -->
+<section class="bundle" data-bundle="F" id="bundle-F">
+  <button class="bhead" aria-expanded="true" aria-controls="body-F">
+    <span class="bletter">F</span>
+    <span class="btitle">
+      <strong>개별 B2B·특화 킵 아이템</strong>
+      <small>여는 순서 · 샘플 먼저 → 검수 → 가격 확정 → DM·메일 선제안</small>
+    </span>
+    <span class="bcount">9</span>
+    <span class="bchev" aria-hidden="true">▾</span>
+  </button>
+  <div class="bbody" id="body-F">
+    <div class="cards">
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">44호</span><span class="badge b-cond">샘플 후 가격</span></div>
+        <h3>고가 시공점 출고 보고서 링크</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>100만 원 넘는 신차 썬팅·PPF·유리막·고급 인테리어 시공점</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>사진만 받아 차주용 출고 보고서 링크 무제한 발행 (전후 사진+검수표+보증서)</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>샘플 검수 후 가격 책정</b><small>기존 29.8만 · 정상 49만 · 월 19.8만</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">33호</span><span class="badge b-keep">킵</span></div>
+        <h3>상가 공실 임대 영상 + 임대 페이지</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>상가 전문 부동산·건물주 (역세권·1층·신축 대단지)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>공실 사진 8장 → 30~60초 임대 영상 + 1장 임대 안내 페이지 + 유리창 QR</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>1칸 49만 원</b></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">32호</span><span class="badge b-keep">킵</span></div>
+        <h3>B2B 고객 인터뷰·사례 영상</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>B2B 기업 고객사</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>전화·줌 인터뷰 15분 + 기존 자료 → 고객 성공사례 영상 1편 + 소개 글</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>1편 149만 → 가격 낮춰 킵</b><small>시장 200~1,200만(평균 350만)</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">31호 업그레이드</span><span class="badge b-keep">킵</span></div>
+        <h3>QR 찍으면 열리는 회사 전용 사용설명서 플랫폼</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>제조사 (박스에 QR 붙이는 회사)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>전용 사용설명서 플랫폼 + 영상 3편(기본 설치 / 자주 틀리는 실수 / 세척·관리·A/S) + A/S·재구매 버튼</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>원본 3편 99만</b><small>편당 33만 · 1편 테스트 30~35만 · 최종 가격 추후 수정</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">34-2번</span><span class="badge b-keep">킵</span></div>
+        <h3>노페이스 매장 광고 월권</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>얼굴 내기 싫은 동네 가게 (식당·미용실·카페·공방)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>손·음식·매장 컷 5분 → 매달 광고 영상 4편 + 예약 링크</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>월 50만 원 (3개월 120만)</b><small>입구 첫 달 30만 → 2개월차부터 월 50만</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">24호</span><span class="badge b-keep">킵</span></div>
+        <h3>브랜드 전용 가상 모델</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>마네킹·바닥 사진만 올리는 작은 쇼핑몰·패션·화장품 브랜드</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>입구: 착용 컷 2장 + 5초 릴스 → 상세페이지 30컷 + 릴스 4편 월 관리</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>입구 5컷 15만 → 월 39만</b><small>세팅 99만 + 월 39만</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">23호</span><span class="badge b-keep">킵</span></div>
+        <h3>학원 겨울특강 레벨테스트 예약 퍼널</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>원장 1인 학원·교습소</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>학부모 고민 15초 3편 + 특강 신청·레벨테스트 예약 페이지</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>39만 원</b><small>기존 9만 8천 원 특가 병행 · 크몽 같은 구성 89~159만</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">21③⑤호</span><span class="badge b-keep">킵</span></div>
+        <h3>앱·SaaS 데모 15초 시안 · 숙소 직예약 수수료 절감</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>③ 갓 출시한 스타트업·앱 · ⑤ 펜션·풀빌라</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>③ 제품 소개 15초 데모 시안 먼저 · ⑤ 수수료 아끼는 직접 예약 시안 DM·메일</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>③ 250만 / ⑤ 150만 + 월 29만</b><small>①·②·④는 실적 쌓인 뒤</small></dd></div>
+        </dl>
+      </article>
+
+      <article class="card">
+        <div class="card-top"><span class="cnum">13②호</span><span class="badge b-keep">킵</span></div>
+        <h3>부동산 실매물 30초 + 바로 예약 카드</h3>
+        <dl class="three">
+          <div class="who"><dt>누구한테</dt><dd>부동산·차량 (방문한 공인중개사에 바로 통하는 무기)</dd></div>
+          <div class="what"><dt>뭘 파나</dt><dd>실매물 30초 영상 + 바로 예약 카드</dd></div>
+          <div class="price"><dt>얼마</dt><dd><b>50만 / 월 100만</b></dd></div>
+        </dl>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<section class="more" aria-label="보류·서브·패스">
+
+  <details class="fold">
+    <summary>보류 <span class="cnt">4건</span></summary>
+    <div class="inner">
+      <ul class="rows">
+        <li><b>48호</b><span>미국 비영리 연차보고서 + 60초 영상<em>해외 가입·첫 리뷰 시간 → 보류</em></span></li>
+        <li><b>35호</b><span>위험성평가 2주 세트<em>자격·책임 문턱 → 보류 · 12시 별도 보고(모집 공고·안전 컨설팅·장례식장 B2B 조사)</em></span></li>
+        <li><b>34호</b><span>B2B 뉴스레터 월 4회 운영<em>메일 반응 먼저 → 보류</em></span></li>
+        <li><b>04호</b><span>네이버 플레이스 월 구독 단독<em>포털 공식 에이전트 테스트 결과 대기</em></span></li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>서브 · 진행 중 <span class="cnt">3건</span></summary>
+    <div class="inner">
+      <ul class="rows">
+        <li><b>38번</b><span>웹 개발 스튜디오 영업 파트너 (플랫폼·쇼핑몰·앱, 계약 성과급)<em>서브 — 찾으러 다니지 말고 큰 개발 문의 걸릴 때만 넘김</em></span></li>
+        <li><b>세무기장</b><span>1월 부가세 마감 세무기장 (생존 베스트 3의 1순위)<em>세무사 수수료 합의 완료 → 오프라인 1:1 “기장료 그대로 옮기시면 홍보 세팅 얹어드립니다”</em></span></li>
+        <li><b>재택 영업</b><span>재택 인플루언서 공동구매 영업 직무<em>이력서 제출 완료 · 연락 대기</em></span></li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>패스 <span class="cnt">24줄</span></summary>
+    <div class="inner">
+      <ul class="rows pass">
+        <li><b>47호</b><span>창업 진단 → 창업DB — 불특정 다수 개인 DB</span></li>
+        <li><b>45호</b><span>신년운세·사주·타로 — 초레드오션</span></li>
+        <li><b>43호</b><span>채용 첫 3초 — 채용 공고는 급여·위치·근무시간부터</span></li>
+        <li><b>42호</b><span>Korea Launch Kit — 해외 가입·첫 리뷰 시간</span></li>
+        <li><b>36호</b><span>해외 웹접근성 진단 — 설명해도 낯섦</span></li>
+        <li><b>30호</b><span>나라장터 기술제안서 초안 — 실적·리뷰 필요</span></li>
+        <li><b>29호</b><span>검색 노출 세팅 — 아직 이른 시장</span></li>
+        <li><b>28호</b><span>1달 관리 체크판 B2B 납품 — 기존 구독 앱보다 경쟁력 없음</span></li>
+        <li><b>25호</b><span>가맹본부 가맹점 모집 영상 — 창업자 찾기 어려움</span></li>
+        <li><b>18①②</b><span>고압세척기 위탁 · 팔순 CPA — 18③ 자서전만 옵션 편입</span></li>
+        <li><b>17호</b><span>이사·청소·철거 CPA — 단가 얇음</span></li>
+        <li><b>15호</b><span>크몽·숨고 매출 상위 공략 — 리뷰 많은 업체가 점령</span></li>
+        <li><b>13①④</b><span>채용 숏폼 · 지원사업 선정기업 영상 — 실적·신뢰 장벽</span></li>
+        <li><b>12호</b><span>1~12번 중 04·06·10·11 외 — 저가 위탁 묶음 패스</span></li>
+        <li><b>11호</b><span>지역 DB + ‘한 편을 세 곳에’ 공동 쇼츠 — 3곳 동시 설득</span></li>
+        <li><b>10호</b><span>로고송·CM송 — 단가 낮음 · 계약 시 덤으로만</span></li>
+        <li><b>09호</b><span>녹취록·요약·블로그 원고 — 단가 얇음</span></li>
+        <li><b>08호</b><span>제철 산지직송·위탁 쇼핑몰 — 마진 얇음 · CS</span></li>
+        <li><b>05호</b><span>스레드 고민 검색 + 고단가 CPA — 제휴 업체 없음</span></li>
+        <li><b>03호</b><span>스레드 계정 운영 대행 — 팔로워 10명·DM 없음</span></li>
+        <li><b>02호</b><span>숨고 — 기존 채널 유지</span></li>
+        <li><b>01호</b><span>크몽 — 기존 채널 유지</span></li>
+        <li><b>20②④⑤</b><span>자동 응대 · 일본 아마존·라쿠텐 입점 · 유튜브 월 운영 — 테스트 전·입점 장벽</span></li>
+        <li><b>21①②④</b><span>업무 자동화 · 기업 교육영상 · 웨비나 — 실적 쌓인 뒤</span></li>
+      </ul>
+    </div>
+  </details>
+
+</section>
+
+<footer class="foot">
+  1~49호 전수 검토 · 2026-12-23 08:52~10:30 최종 결정 · 묶음 A~F 6묶음(카드 26장, 04호·46호 옵션은 두 묶음에 중복) · 보류 4 · 서브·진행 중 3 · 패스 24줄<br>
+  금액은 2026-12-23 대화에서 확인된 값 그대로 · “샘플 검수 후 가격 책정”·“추후 수정” 항목은 표시한 대로 미정.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var bundles = Array.prototype.slice.call(document.querySelectorAll('.bundle'));
+
+  function openBundle(b, flag){
+    b.classList.toggle('closed', !flag);
+    var h = b.querySelector('.bhead');
+    if(h) h.setAttribute('aria-expanded', flag ? 'true' : 'false');
+  }
+
+  function setTab(key){
+    tabs.forEach(function(t){
+      var on = t.dataset.tab === key;
+      t.classList.toggle('on', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    bundles.forEach(function(b){
+      var show = (key === 'all') || (b.dataset.bundle === key);
+      b.hidden = !show;
+      if(show && key !== 'all') openBundle(b, true);
+    });
+  }
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ setTab(t.dataset.tab); });
+  });
+
+  bundles.forEach(function(b){
+    var h = b.querySelector('.bhead');
+    if(h) h.addEventListener('click', function(){ openBundle(b, b.classList.contains('closed')); });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('.orow'), function(r){
+    r.addEventListener('click', function(){
+      var k = r.dataset.go;
+      setTab(k);
+      var target = document.getElementById('bundle-' + k);
+      if(target && target.scrollIntoView) target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  var hash = (location.hash || '').replace('#', '');
+  if(['A','B','C','D','E','F'].indexOf(hash) >= 0) setTab(hash);
+})();
+</script>
+</body>
+</html>
