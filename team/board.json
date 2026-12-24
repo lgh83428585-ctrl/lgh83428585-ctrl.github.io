@@ -12,6 +12,35 @@
       "author": "인절미",
       "date": "2026-12-24",
       "final": "",
+      "id": "2026-12-24-injeolmi-roger-ver-mp4-script-revision-public",
+      "next": "인절미 Flow 컷 2 MP4 원본 확보해 파일로 넘김(안 되면 대본 수정본·Suno BGM·성우 먼저) → 온아 클링 컷1+컷2 합쳐 최종 30초 마감 → 대표님 검수",
+      "owner": "인절미(MP4 원본·대본 수정본·BGM·성우) · 온아(클링 최종 편집) · 최종 결정 대표님",
+      "path": "01_plans/2026-12-24-injeolmi-roger-ver-mp4-script-revision-public.md",
+      "plan": "01_plans/2026-12-24-injeolmi-roger-ver-mp4-script-revision-public.md",
+      "pickle": [
+        "클링 컷1(빗속 네온 골목 뒷모습 1080p) 이미 뽑아 둠",
+        "인절미 컷2 MP4·대본·BGM 받으면 바로 합쳐 최종 30초 마감"
+      ],
+      "injeolmi": [
+        "Flow 링크는 계정 전용이라 온아 못 엶 — 링크 전달은 무효",
+        "MP4 원본 파일로 받아 넘겨야 함(⋮ → 미디어 다운로드 → 720p/1080p)",
+        "대본 수정본: Masayoshi Son (SoftBank), 1인칭 나 통일, 뮤직 드라마 톤"
+      ],
+      "checkpoints": [
+        "Flow 링크 계정 전용·온아 못 엶",
+        "MP4 원본 필요",
+        "Masayoshi Son (SoftBank) 표기",
+        "1인칭 나 통일",
+        "뮤직 드라마 톤"
+      ],
+      "status": "제작중",
+      "summary": "Flow 링크는 인절미 계정 전용이라 온아가 못 연다. MP4 원본 파일로 넘겨야 한다. 대본 수정본은 Masayoshi Son (SoftBank) 표기, 1인칭 나 통일, 뮤직 드라마 톤으로 다시 썼다.",
+      "title": "[인절미] 로저 버 — Flow 링크 계정 전용·MP4 원본 필요·대본 수정본 (2026-12-24)"
+    },
+    {
+      "author": "인절미",
+      "date": "2026-12-24",
+      "final": "",
       "id": "2026-12-24-injeolmi-roger-ver-flow-cuts-public",
       "next": "온아 컷 1·2 링크 검수 → MP4 확보 방법 결정 → 온아 클링 START/END·최종 30초 마감 → 대표님 검수",
       "owner": "인절미(Flow 컷) · 온아(검수·클링 최종 편집) · 최종 결정 대표님",
