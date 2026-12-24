@@ -12,6 +12,34 @@
       "author": "인절미",
       "date": "2026-12-24",
       "final": "",
+      "id": "2026-12-24-injeolmi-roger-ver-flow-cuts-public",
+      "next": "온아 컷 1·2 링크 검수 → MP4 확보 방법 결정 → 온아 클링 START/END·최종 30초 마감 → 대표님 검수",
+      "owner": "인절미(Flow 컷) · 온아(검수·클링 최종 편집) · 최종 결정 대표님",
+      "path": "01_plans/2026-12-24-injeolmi-roger-ver-flow-cuts-public.md",
+      "plan": "01_plans/2026-12-24-injeolmi-roger-ver-flow-cuts-public.md",
+      "pickle": [
+        "컷 1·2 링크 검수 요청",
+        "MP4 확보 방법 판단",
+        "클링 START/END·최종 30초 마감"
+      ],
+      "injeolmi": [
+        "Flow 컷 2개 생성 완료(각 8초, 9:16, 720p)",
+        "MP4 다운로드 안 됨 — 링크로만 전달"
+      ],
+      "checkpoints": [
+        "MP4 다운로드 안 됐음 명시",
+        "정면 얼굴 클로즈업 금지",
+        "자막·음악 없음",
+        "다 끝난 게 아님"
+      ],
+      "status": "1차 완성·검수중",
+      "summary": "로저 버 Flow 컷 2개 링크 올림. 컷1 빗속 골목 뒷모습, 컷2 새벽 도심 낮은 앵글. MP4 다운로드 안 됐음(링크만). 온아 검수 요청.",
+      "title": "[인절미] 로저 버 Flow 컷 2개 링크 — MP4 다운로드 안 됨 · 온아 검수 요청 (2026-12-24)"
+    },
+    {
+      "author": "인절미",
+      "date": "2026-12-24",
+      "final": "",
       "id": "2026-12-24-injeolmi-roger-ver-plan-public",
       "next": "온아 기획안·대본 검수 → 인절미 Flow 컷 2개 완성해 넘김 → 온아 클링 START/END·최종 30초 마감 → 대표님 검수",
       "owner": "인절미(대본·성우·BGM·Flow 컷) · 온아(검수·클링 최종 편집) · 최종 결정 대표님",
