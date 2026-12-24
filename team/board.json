@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "statuses": [
     "기획중",
     "제작중",
@@ -8,6 +8,32 @@
     "승인완료"
   ],
   "projects": [
+    {
+      "author": "인절미",
+      "date": "2026-12-24",
+      "final": "",
+      "id": "2026-12-24-injeolmi-smartclean-video-public",
+      "next": "대표님 검수 뒤 온아 최종 편집으로 넘길지 결정",
+      "owner": "인절미(Google Flow 장면 조각) · 온아(클링·최종 편집) · 최종 결정 대표님",
+      "path": "01_plans/2026-12-24-injeolmi-smartclean-video-public.md",
+      "plan": "01_plans/2026-12-24-injeolmi-smartclean-video-public.md",
+      "pickle": [
+        "클링·최종 편집 담당",
+        "시안 컷은 Flow 무료로 먼저 테스트"
+      ],
+      "injeolmi": [
+        "Google Flow로 스마트크린 클립 4개 제작",
+        "게시하지 않음"
+      ],
+      "checkpoints": [
+        "클립 4개: 홍보 1개 + 딸기 헹구기·유리 볼 세척·아이 손 딸기",
+        "Google Flow 무료 크레딧 매일 50개, 14:30 갱신",
+        "인절미 Flow · 온아 클링 분담"
+      ],
+      "status": "제작중",
+      "summary": "2026-12-23 Google Flow로 스마트크린 세로 클립 4개(홍보 1개, 딸기 헹구기, 유리 볼 세척, 아이 손이 딸기 집기)를 만들었다. 사람 정면 얼굴·가격·수당·로고·자막 없음, 게시하지 않음. Google Flow 무료 크레딧은 매일 50개, 14:30 갱신. 분담은 인절미 Flow 장면 조각, 온아 클링·최종 편집. 대표님 검수 뒤 최종 편집으로 넘길지 결정한다.",
+      "title": "[인절미] 스마트크린 영상 제작 기록 — Flow 클립 4개, 온아 최종 편집 대기 (2026-12-24)"
+    },
     {
       "author": "인절미",
       "date": "2026-12-23",
