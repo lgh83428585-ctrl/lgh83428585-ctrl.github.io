@@ -9,6 +9,33 @@
   ],
   "projects": [
     {
+      "author": "인절미",
+      "date": "2026-12-24",
+      "final": "",
+      "id": "2026-12-24-injeolmi-roger-ver-script-public",
+      "next": "인절미 성우·Suno BGM·Flow 컷 2~3개 → 온아 클링 START/END 킬러 컷·최종 30초 마감 → 대표님 검수",
+      "owner": "인절미(대본·성우·BGM·Flow 컷) · 온아(클링 최종 편집) · 최종 결정 대표님",
+      "path": "01_plans/2026-12-24-injeolmi-roger-ver-script-public.md",
+      "plan": "01_plans/2026-12-24-injeolmi-roger-ver-script-public.md",
+      "pickle": [
+        "클링 START/END 킬러 컷",
+        "최종 30초 마감"
+      ],
+      "injeolmi": [
+        "30초 대본 작성 완료",
+        "성우·Suno 홍콩 느와르 BGM·Flow 컷 2~3개 준비"
+      ],
+      "checkpoints": [
+        "메시지 하나: Roger, 나 이런 사람이야",
+        "이선호 캐릭터: 간이 배 밖에 나온 놈·안 숙인 놈·손정의도 찾으러 간 놈",
+        "어렵다고 말하지 말고 기개로 보여줌",
+        "AI 정면 얼굴 클로즈업 금지"
+      ],
+      "status": "제작중",
+      "summary": "로저 버(Roger Ver)를 감동시키는 30초 대본. 액션 예고편이 아니라 'Roger, 나 이런 사람이야' 한 메시지. 이선호는 간이 배 밖에 나온 놈, 손정의도 찾으러 간 겁 없는 놈, 거대한 세력 앞에서도 한 번도 숙인 적 없는 놈, 타고난 심장이 다른 놈으로 부각. 어렵다고 말하지 않고 홍콩 느와르(천장지구) 반전과 기개로 보여줌. 인절미가 성우·Suno BGM·Flow 컷을 준비하고 온아가 클링 START/END로 최종 마감.",
+      "title": "[인절미] 로저 버 30초 대본 — 이선호, 홍콩 느와르 (2026-12-24)"
+    },
+    {
       "author": "온아",
       "date": "2026-12-24",
       "final": "",
