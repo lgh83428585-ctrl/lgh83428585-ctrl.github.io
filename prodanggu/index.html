@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프로당구장 | 오산시 대호로 131 · 대유프라자 6층</title>
+<meta name="description" content="오산 프로당구장 — 오산시 대호로 131 대유프라자 6층, 전화 031-373-8803">
+<meta name="theme-color" content="#0d2b24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="프로당구장">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<meta property="og:title" content="프로당구장 · 오산시 대호로 131 · 대유프라자 6층">
+<meta property="og:image" content="poster.png">
+<style>
+  :root{
+    --emerald:#0d2b24; --emerald2:#123a30; --emerald3:#174a3d;
+    --gold:#e8c15a; --gold-l:#f8e29c; --gold-d:#c99a2e;
+    --ink:#f3f1e6; --mut:#b9c7bf; --line:rgba(232,193,90,.28);
+  }
+  *{box-sizing:border-box; -webkit-text-size-adjust:100%;}
+  html,body{height:100%; margin:0;}
+  body{
+    height:100vh; height:100dvh; min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+    padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(120% 55% at 50% 0%, var(--emerald3) 0%, var(--emerald) 58%, #081b16 100%);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR",sans-serif;
+    overflow:hidden;
+  }
+  header{flex:0 0 auto; text-align:center;}
+  h1{
+    margin:0; font-size:clamp(28px, 8.6vw, 38px); font-weight:900; line-height:1.12; letter-spacing:1.5px;
+    background:linear-gradient(180deg, #fdf0bf 0%, var(--gold) 55%, var(--gold-d) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter:drop-shadow(0 2px 8px rgba(0,0,0,.45));
+  }
+  .addr{margin:5px 0 0; font-size:14px; letter-spacing:-.1px; color:var(--mut);}
+  .addr b{color:var(--gold-l); font-weight:700;}
+
+  .stage{flex:1 1 auto; min-height:0; width:100%; max-width:480px; display:flex; align-items:center; justify-content:center;}
+  video{display:block; height:100%; object-fit:contain; background:#000;
+    box-shadow:0 14px 36px rgba(0,0,0,.55), 0 0 0 1px var(--line);}
+
+  .call{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; max-width:480px; height:62px; border-radius:16px;
+    background:linear-gradient(180deg, #ffe680 0%, #f7c81c 55%, #e2a900 100%);
+    color:#1b1500; font-size:21px; font-weight:900; letter-spacing:-.4px; text-decoration:none;
+    box-shadow:0 8px 22px rgba(247,200,28,.34), inset 0 2px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(140,95,0,.35);
+    -webkit-tap-highlight-color:transparent; user-select:none;
+  }
+  .call:active{transform:translateY(1px); filter:brightness(.97);}
+
+  @media (max-height:680px){
+    body{gap:8px;}
+    h1{font-size:24px;}
+    .addr{font-size:12.5px; margin-top:3px;}
+    .call{height:56px; font-size:19px;}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>프로당구장</h1>
+    <p class="addr"><b>오산시 대호로 131 · 대유프라자 6층</b></p>
+  </header>
+
+  <main class="stage">
+    <video controls playsinline preload="metadata" src="video.mp4" poster="poster.png" style="width:100%;max-height:72vh;border-radius:14px;"></video>
+  </main>
+
+  <a class="call" href="tel:0313738803">☎ 031-373-8803 전화 연결</a>
+</body>
+</html>
