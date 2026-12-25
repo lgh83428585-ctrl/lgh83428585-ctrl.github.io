@@ -68,9 +68,9 @@
   }
   .tap{
     position:absolute; inset:0; border:0; padding:0; margin:0; width:100%; height:100%;
-    background:linear-gradient(180deg, rgba(2,18,14,0) 45%, rgba(2,18,14,.62) 100%);
-    color:#fff; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;
-    padding-bottom:26px; gap:10px; transition:opacity .25s ease;
+    background:linear-gradient(180deg, rgba(2,18,14,.34) 0%, rgba(2,18,14,0) 24%, rgba(2,18,14,0) 58%, rgba(2,18,14,.42) 100%);
+    color:#fff; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    padding-bottom:24%; gap:10px; transition:opacity .25s ease;
     font-family:inherit;
   }
   .tap.hide{opacity:0; pointer-events:none;}
@@ -158,8 +158,6 @@
   document.addEventListener('keydown', function(e){
     if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (v.paused || v.ended) start(); else v.pause(); }
   });
-  // load the first frame behind the poster for instant start
-  v.addEventListener('loadeddata', function(){ try { v.currentTime = 0.001; } catch(e){} }, {once:true});
 })();
 </script>
 </body>
