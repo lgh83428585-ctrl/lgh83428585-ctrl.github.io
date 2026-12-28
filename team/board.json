@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2026-12-28 13:24",
+  "updated": "2026-12-28 13:25",
   "statuses": [
     "기획중",
     "제작중",
@@ -8,6 +8,27 @@
     "승인완료"
   ],
   "projects": [
+    {
+      "date": "2026-12-28",
+      "id": "2026-12-28-injeolmi2-cash-plan-detailed-public",
+      "plan": "01_plans/2026-12-28-injeolmi2-cash-plan-detailed-public.md",
+      "status": "실전 플랜 상세",
+      "title": "이번 주 현금 1건 실전 플랜 상세 (인절미 2)",
+      "owner": "인절미 2",
+      "summary": "55선 중 채널 있는 D10 선택 이유와 뺀 항목, 실행 순서, 막히면 D1 전환, 숫자 보고 포함.",
+      "injeolmi": [
+        "원고 초안·이미지·검수"
+      ],
+      "pickle": [
+        "대표님 지원·계좌 확인·제출 승인"
+      ],
+      "checkpoints": [
+        "채널 있는 것만 선택",
+        "허위 후기 금지",
+        "선정 안 되면 D1 전환"
+      ],
+      "next": "대표님 지원 여부 결정"
+    },
     {
       "date": "2026-12-28",
       "id": "2026-12-28-online55-best5-detail-plan-public",
