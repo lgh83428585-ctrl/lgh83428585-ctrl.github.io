@@ -1,13 +1,13 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2026-12-29 06:49",
+  "updated": "2026-12-29 06:54",
   "statuses": [
     "기획중",
     "제작중",
     "1차 완성·검수중",
     "승인완료"
   ],
-  "projects": [
+  "projects": [     {       "date": "2026-12-29",       "id": "2026-12-29-injeolmi2-upwork-qa-public",       "plan": "01_plans/2026-12-29-injeolmi2-upwork-qa-public.md",       "status": "기획중",       "title": "Upwork 한국어 QA 실공고·Connect 확인 (인절미 2)",       "owner": "인절미 2",       "summary": "실존 공고 3개와 무료 Connect 조건 확인. 자막 타이밍 전담 열린 공고와 12월 21일 마감 표기 공고의 지원 가능 여부는 미검수.",       "injeolmi": [],       "pickle": [],       "checkpoints": [],       "next": "미검수 공고 지원 가능 여부 확인"     },
     {
       "date": "2026-12-29",
       "id": "2026-12-29-qr-menu-calculator-sample-public",
