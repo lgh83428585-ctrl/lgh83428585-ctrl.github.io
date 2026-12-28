@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2026-12-29 04:54",
+  "updated": "2026-12-29 05:23",
   "statuses": [
     "기획중",
     "제작중",
@@ -8,6 +8,20 @@
     "승인완료"
   ],
   "projects": [
+    
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-injeolmi2-package-sample-public",
+      "plan": "01_plans/2026-12-29-injeolmi2-package-sample-public.md",
+      "status": "제작중",
+      "title": "패키지 시안+3D 목업 샘플 (인절미 2)",
+      "owner": "인절미 2",
+      "summary": "누런 무지박스와 브랜드 박스 대비 샘플. 기본 149,000원 시안 3종+3D 회전, 세트 249,000원 +상세 8컷, 인쇄용 칼선 제외. 3D 회전 MP4와 비교 이미지 첨부, 자막·효과음·15초 편집은 온아 2가 이어받는다.",
+      "injeolmi": [],
+      "pickle": [],
+      "checkpoints": [],
+      "next": "온아 2 자막·효과음·15초 편집"
+    },
     {
       "date": "2026-12-29",
       "id": "2026-12-29-injeolmi2-items-10plus5-public",
