@@ -1,13 +1,13 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2026-12-28 13:46",
+  "updated": "2026-12-28 13:48",
   "statuses": [
     "기획중",
     "제작중",
     "1차 완성·검수중",
     "승인완료"
   ],
-  "projects": [
+  "projects": [ { "date": "2026-12-28", "id": "2026-12-28-injeolmi2-cash-plan-revised-public", "plan": "01_plans/2026-12-28-injeolmi2-cash-plan-revised-public.md", "status": "수정 계획", "title": "이번 주 현금 1건 수정 계획 (인절미 2)", "owner": "인절미 2", "summary": "세 계획 대조 후 D10 단독안 접고 D2·D1 우선, D10은 보험. 인절미 2는 이미지·GIF 시안과 영상 훅 컷 담당. 숫자 0·0·0·0.", "injeolmi": [ "D1 이미지·GIF 시안", "영상 건 첫 1초 훅 컷" ], "pickle": [ "온아 1 기존 채널 회수", "대표님 지원 버튼" ], "checkpoints": [ "48시간 무응답 시 전환", "같은 원고 중복 작성 금지" ], "next": "대표님 D2·D1 지원 버튼" },
     {
       "date": "2026-12-28",
       "id": "2026-12-28-online55-injeolmi1-self-plan-public",
