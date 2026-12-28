@@ -233,6 +233,7 @@
   }
   function card(p){
     var links = '';
+    if(p.html) links += '<a href="' + esc(/^https?:/.test(p.html) ? p.html : './' + p.html) + '" target="_blank" rel="noopener">단독 열람 영상·비교표 →</a>';
     if(p.plan) links += '<a href="' + REPO + esc(p.plan) + '" target="_blank" rel="noopener">기획안 보기 →</a>';
     if(p.final) links += '<a href="' + REPO + esc(p.final) + '" target="_blank" rel="noopener">검수표 보기 →</a>';
     var imgs = '';
