@@ -1,13 +1,13 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2026-12-29 06:59",
+  "updated": "2026-12-29 07:02",
   "statuses": [
     "기획중",
     "제작중",
     "1차 완성·검수중",
     "승인완료"
   ],
-  "projects": [{"date":"2026-12-29","id":"2026-12-29-injeolmi2-upwork-qa-public","plan":"01_plans/2026-12-29-injeolmi2-upwork-qa-public.md","status":"기획중","title":"Upwork 한국어 QA 실공고·Connect 확인 (인절미 2)","owner":"인절미 2","summary":"실존 공고 3개와 무료 Connect 조건 확인. 자막 타이밍 전담 열린 공고와 12월 21일 마감 표기 공고의 지원 가능 여부는 미검수.","injeolmi":[],"pickle":[],"checkpoints":[],"next":"미검수 공고 지원 가능 여부 확인"},{"date":"2026-12-29","id":"2026-12-29-injeolmi2-qr-hook-public","plan":"01_plans/2026-12-29-injeolmi2-qr-hook-public.md","status":"1차 완성·검수중","title":"QR 메뉴 첫 3초 훅 컷 (인절미 2)","owner":"인절미 2","summary":"8.0초·720×1280 세로 MP4. 첫 1초 메뉴판 앞 손 멈춤에서 QR 스캔, 메뉴·합계 화면, 김 나는 음식으로 이어지는 훅 컷. 오디오 트랙 있음, 소리 내용 미검수, 업스케일 필요.","injeolmi":[],"pickle":[],"checkpoints":["로고·워터마크·정면 얼굴·읽히는 글자 없음","따뜻한 앰버 색감·색보정 없음","소리 내용 미검수·업스케일 필요"],"next":"소리 내용 검수와 업스케일 후 최종 편집"},     {       "date": "2026-12-29",       "id": "2026-12-29-injeolmi2-upwork-qa-public",       "plan": "01_plans/2026-12-29-injeolmi2-upwork-qa-public.md",       "status": "기획중",       "title": "Upwork 한국어 QA 실공고·Connect 확인 (인절미 2)",       "owner": "인절미 2",       "summary": "실존 공고 3개와 무료 Connect 조건 확인. 자막 타이밍 전담 열린 공고와 12월 21일 마감 표기 공고의 지원 가능 여부는 미검수.",       "injeolmi": [],       "pickle": [],       "checkpoints": [],       "next": "미검수 공고 지원 가능 여부 확인"     },
+  "projects": [{"date":"2026-12-29","id":"2026-12-29-injeolmi2-upwork-qa-public","plan":"01_plans/2026-12-29-injeolmi2-upwork-qa-public.md","status":"기획중","title":"Upwork 한국어 QA 실공고·Connect 확인 (인절미 2)","owner":"인절미 2","summary":"실존 공고 3개와 무료 Connect 조건 확인. 자막 타이밍 전담 열린 공고와 12월 21일 마감 표기 공고의 지원 가능 여부는 미검수.","injeolmi":[],"pickle":[],"checkpoints":[],"next":"미검수 공고 지원 가능 여부 확인"},{"date":"2026-12-29","id":"2026-12-29-injeolmi2-qr-hook-public","plan":"01_plans/2026-12-29-injeolmi2-qr-hook-public.md","status":"1차 완성·검수중","title":"QR 메뉴 첫 3초 훅 컷 (인절미 2)","owner":"인절미 2","summary":"8.0초·720×1280 세로 MP4. 첫 1초 메뉴판 앞 손 멈춤에서 QR 스캔, 메뉴·합계 화면, 김 나는 음식으로 이어지는 훅 컷. 오디오 트랙 있음, 소리 내용 미검수, 업스케일 필요.","injeolmi":[],"pickle":[],"checkpoints":["로고·워터마크·정면 얼굴·읽히는 글자 없음","따뜻한 앰버 색감·색보정 없음","소리 내용 미검수·업스케일 필요"],"next":"소리 내용 검수와 업스케일 후 최종 편집"},
     {
       "date": "2026-12-29",
       "id": "2026-12-29-qr-menu-calculator-sample-public",
