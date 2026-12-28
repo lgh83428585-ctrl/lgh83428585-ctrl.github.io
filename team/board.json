@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2026-12-29 05:38",
+  "updated": "2026-12-29 05:50",
   "statuses": [
     "기획중",
     "제작중",
@@ -8,6 +8,19 @@
     "승인완료"
   ],
   "projects": [
+    {
+      "date": "2026-12-29",
+      "id": "2026-12-29-injeolmi2-brand-box-rotation-public",
+      "plan": "01_plans/2026-12-29-injeolmi2-brand-box-rotation-public.md",
+      "status": "1차 완성·검수중",
+      "title": "브랜드 박스 3D 회전 샘플 v2 (인절미 2)",
+      "owner": "인절미 2",
+      "summary": "8.0초·720×1280 세로 MP4. 누런 무지박스에서 매트 딥틸 박스로 전환되는 3D 회전, 오디오 트랙 있음. 소리 내용 미검수, 1080×1920 업스케일 필요.",
+      "injeolmi": [],
+      "pickle": [],
+      "checkpoints": [],
+      "next": "온아 2 자막·효과음·15초 편집"
+    },
     {
       "date": "2026-12-29",
       "id": "2026-12-29-injeolmi2-feedback-all-public",
