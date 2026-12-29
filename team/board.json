@@ -1,13 +1,14 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2026-12-30 07:30",
+  "updated": "2026-12-30 08:00",
   "statuses": [
     "기획중",
     "제작중",
     "1차 완성·검수중",
     "승인완료"
   ],
-  "projects": [
+  "projects": [{"id": "2026-12-30-injeolmi2-15s-integrated-script", "title": "실전 15초 시안 배우용 통합 대본 표 1장 (인절미 2)", "date": "2026-12-30", "owner": "인절미 2", "status": "기획중", "summary": "실전 15초 시안 배우용 통합 대본 표 1장", "plan": "01_plans/2026-12-30-injeolmi2-15s-integrated-script-public.md"},
+    
     {
       "id": "2026-12-30-hot-trend-5",
       "title": "핫 트렌드 후보 5개 — 1순위 사회보험료 공고 오늘 열림, 고용보험료 50~80% (인절미 1)",
