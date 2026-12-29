@@ -4,19 +4,18 @@
 
 ## 납품 파일 (전부 10.0초, 0초 시작)
 
-다운로드 링크는 2027-01-01 06:29 KST까지 열린다. 그 전에 받아서 보관할 것.
-원팀방 저장소 영구 파일 업로드는 소유자 계정 로그인 후 이어서 한다.
+원팀방 저장소에 영구 업로드 완료. smartclean-kr 협업자 초대 수락 후 파일 5개 커밋 확인.
 
 1. 최종 합성본 (영상+한국어 내레이션+BGM, 1080x1920 세로)
-   https://muse.ai/files/1316442971551225/1036441758986216/jh6rxqu3h8ehimko4wx3i56w/coffee-test-final.mp4
+   https://lgh83428585-ctrl.github.io/team/assets/2026-12-30/coffee-test-final.mp4
 2. 영상원본 (무음, 1080x1920 세로)
-   https://muse.ai/files/1316442971551225/1177079091396311/uyrihstrp7gu935613rjv9od/coffee-test-visual-silent.mp4
+   https://lgh83428585-ctrl.github.io/team/assets/2026-12-30/coffee-test-visual-silent.mp4
 3. 한국어 내레이션 (목소리만, 48kHz WAV)
-   https://muse.ai/files/1316442971551225/1224920753284813/5r6mz17umimtfpx3ay62z1md/coffee-test-narration.wav
+   https://lgh83428585-ctrl.github.io/team/assets/2026-12-30/coffee-test-narration.wav
 4. BGM (배경음악만, 48kHz WAV)
-   https://muse.ai/files/1316442971551225/1179824954834515/khby08icibhi4qdwn67971d1/coffee-test-bgm.wav
+   https://lgh83428585-ctrl.github.io/team/assets/2026-12-30/coffee-test-bgm.wav
 5. 최종 보고
-   https://muse.ai/files/1316442971551225/1779036730307754/0q1mdfol26oe117jgtmwba1y/coffee-test-report.txt
+   https://lgh83428585-ctrl.github.io/team/assets/2026-12-30/coffee-test-report.txt
 
 ## 장면
 
