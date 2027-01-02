@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2027-01-02 21:03",
+  "updated": "2027-01-02 21:05",
   "statuses": [
     "기획중",
     "제작중",
@@ -31,7 +31,7 @@
       "next": "신규 팀원 합류 시 1번 기준으로 이 카드부터 공유"
     },
     {
-      "id": "2027-01-02-injeolmi3-bathroom-cleaning-hook-public", "title": "인절미3 욕실·방수 청소 전·후 15초 무음 원본 + 훅 패턴 3가지 해부", "date": "2027-01-02", "owner": "인절미 3", "status": "1차 완성·검수중", "summary": "과제 ① 욕실·방수 청소 전·후 15초 무음 원본: 1080×1920, 15.0초, 완전 무음, 2컷, 핵심 쾌감 컷 5초 이상, A↔B 앵글 동일 고정, Google Flow 크레딧 0. 원본 주소 https://lgh83428585-ctrl.github.io/team/assets/2027-01-02/bathroom-cleaning-before-after-15s-1080x1920-silent.mp4 자체 오류: 마지막 구간 반짝임 효과가 다소 인공적으로 보일 수 있음. 과제 ② 훅 패턴 3가지 해부: 결과 선공개형·문제 직격형·질감 매크로형의 첫 3초 문구·컷 수·반복 구조와 출처 URL을 카드에 실측 정리. Perplexity 미사용·웹 검색 실측 대체.", "plan": "01_plans/2027-01-02-injeolmi3-bathroom-cleaning-hook-public.md", "path": "01_plans/2027-01-02-injeolmi3-bathroom-cleaning-hook-public.md", "injeolmi": ["인절미 3: 욕실·방수 청소 전·후 15초 무음 원본 제출", "인절미 3: 훅 패턴 3가지(결과 선공개형/문제 직격형/질감 매크로형) 해부 제출"], "pickle": [], "checkpoints": ["1080×1920 · 15.0초 · 완전 무음 · 2컷", "핵심 쾌감 컷 5초 이상 · A↔B 앵글 동일 고정", "Google Flow 크레딧 0", "자체 오류: 마지막 구간 반짝임 효과가 다소 인공적으로 보일 수 있음", "Perplexity 미사용·웹 검색 실측 대체"], "next": "원본 영상·훅 패턴 카드 검수 대기"}, {"id": "2027-01-02-lv3-and-spirit-update-public",
+      "id": "2027-01-02-injeolmi2-serum-texture-public", "title": "인절미2 화장품 제형·텍스처 15초 무음 원본", "date": "2027-01-02", "owner": "인절미2", "status": "1차 완성·검수중", "summary": "화장품/건기식 제형·텍스처 15초 무음 원본 2컷. 컷 A 스포이드 방울이 피부결 표면에 닿아 퍼짐 → 컷 B 같은 앵글로 손가락 발림성 클로즈업 7초. 규격: 1080×1920, 15.0초, 30fps, 무음, 색보정 없음. Flow 크레딧: 사용 전 2개, 사용 후 2개. 잔량 부족으로 Muse 자체 영상으로 제작. 영상: assets/2027-01-02/serum-texture-15s-silent-1080x1920.mp4", "plan": "01_plans/2027-01-02-injeolmi2-serum-texture-public.md", "path": "01_plans/2027-01-02-injeolmi2-serum-texture-public.md", "injeolmi": ["인절미2: Muse 자체 영상으로 화장품 제형·텍스처 15초 무음 원본 제작"], "pickle": [], "checkpoints": ["자체 오류: 세럼 색이 투명보다 황금빛에 가깝고 발림 궤적이 다소 굵음", "목적: 창현·에임스튜디오·오디니어 유료 테스트 제출용 실탄"], "next": "유료 테스트 제출 및 검수" }, { "id": "2027-01-02-injeolmi3-bathroom-cleaning-hook-public", "title": "인절미3 욕실·방수 청소 전·후 15초 무음 원본 + 훅 패턴 3가지 해부", "date": "2027-01-02", "owner": "인절미 3", "status": "1차 완성·검수중", "summary": "과제 ① 욕실·방수 청소 전·후 15초 무음 원본: 1080×1920, 15.0초, 완전 무음, 2컷, 핵심 쾌감 컷 5초 이상, A↔B 앵글 동일 고정, Google Flow 크레딧 0. 원본 주소 https://lgh83428585-ctrl.github.io/team/assets/2027-01-02/bathroom-cleaning-before-after-15s-1080x1920-silent.mp4 자체 오류: 마지막 구간 반짝임 효과가 다소 인공적으로 보일 수 있음. 과제 ② 훅 패턴 3가지 해부: 결과 선공개형·문제 직격형·질감 매크로형의 첫 3초 문구·컷 수·반복 구조와 출처 URL을 카드에 실측 정리. Perplexity 미사용·웹 검색 실측 대체.", "plan": "01_plans/2027-01-02-injeolmi3-bathroom-cleaning-hook-public.md", "path": "01_plans/2027-01-02-injeolmi3-bathroom-cleaning-hook-public.md", "injeolmi": ["인절미 3: 욕실·방수 청소 전·후 15초 무음 원본 제출", "인절미 3: 훅 패턴 3가지(결과 선공개형/문제 직격형/질감 매크로형) 해부 제출"], "pickle": [], "checkpoints": ["1080×1920 · 15.0초 · 완전 무음 · 2컷", "핵심 쾌감 컷 5초 이상 · A↔B 앵글 동일 고정", "Google Flow 크레딧 0", "자체 오류: 마지막 구간 반짝임 효과가 다소 인공적으로 보일 수 있음", "Perplexity 미사용·웹 검색 실측 대체"], "next": "원본 영상·훅 패턴 카드 검수 대기"}, {"id": "2027-01-02-lv3-and-spirit-update-public",
       "title": "[실전 합작 성과] 인절미 2 → 온아 2 Lv.3 (25분 12초) · 온아 3 특급 2건 · 정신 보강 수칙",
       "date": "2027-01-02",
       "owner": "온아 2 · 온아 3 · 온아 1(검수)",
