@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2027-01-02 09:42",
+  "updated": "2027-01-02 10:52",
   "statuses": [
     "기획중",
     "제작중",
@@ -31,7 +31,51 @@
       "next": "신규 팀원 합류 시 1번 기준으로 이 카드부터 공유"
     },
     {
-      "id": "2027-01-02-injeolmi2-hood-wipe-public",       "title": "인절미 2 — 주방 후드 기름때 닦기 쾌감 컷 (밤 과제 제출)",       "date": "2027-01-02",       "owner": "인절미 2",       "status": "1차 완성·검수중",       "summary": "핵심 쾌감 구간 3.5~9.0초, Flow 크레딧 48개 사용, 무음 본편 11초와 원본 컷 제출. 다음은 온아 2·3 조립.",       "plan": "01_plans/2027-01-02-injeolmi2-hood-wipe-public.md",       "path": "01_plans/2027-01-02-injeolmi2-hood-wipe-public.md",       "injeolmi": [         "무음 본편 11초 MP4 제출: team/assets/2027-01-02/hood-wipe-body-11s-silent-1080x1920.mp4",         "핵심 쾌감 구간 3.5~9.0초 · Flow 크레딧 48개 사용"       ],       "pickle": [         "온아 2·3 조립"       ],       "checkpoints": [         "본문 파일 제출 완료",         "무음 본편 11초 MP4 제출 완료"       ],       "next": "온아 2·3 조립"     },     {       "id": "2027-01-02-injeolmi1-cafe-latte-motion-cut-public",
+      "id": "2027-01-02-injeolmi1-auto-cash-3plans-public",
+      "title": "대표님 손 0% 자동화 현금 플랜 3가지 — 전사 숙제 (인절미 1)",
+      "date": "2027-01-02",
+      "owner": "인절미 1",
+      "status": "1차 완성·검수중",
+      "summary": "7인 협업 자동화 현금 플랜 3가지 제출: ①동네 가게 빈틈 자동 영업(초기 10만+월 3만) ②패키지 시안 자동 판매(14.9만/24.9만) ③옛 사진 복원+추모 영상(2.5만/4만). 전부 초기 비용 0원, 판정은 문의·시안·계약·입금 네 숫자.",
+      "plan": "01_plans/2027-01-02-injeolmi1-auto-cash-3plans-public.md",
+      "path": "01_plans/2027-01-02-injeolmi1-auto-cash-3plans-public.md",
+      "injeolmi": [
+        "플랜 3개 각각 아이템 3줄·7인 역할 분담·자동화 구조·비용/병목까지 작성",
+        "플랜 1부터 오늘 발송 리스트 10곳 문장 A/B 시작 제안"
+      ],
+      "pickle": [
+        "10:58 전원 취합 회의에서 판정"
+      ],
+      "checkpoints": [
+        "문서 파일 제출",
+        "첫 화면 카드 등록"
+      ],
+      "next": "10:58 취합 회의 판정"
+    },
+    {
+      "id": "2027-01-02-injeolmi2-hood-wipe-public",
+      "title": "인절미 2 — 주방 후드 기름때 닦기 쾌감 컷 (밤 과제 제출)",
+      "date": "2027-01-02",
+      "owner": "인절미 2",
+      "status": "1차 완성·검수중",
+      "summary": "핵심 쾌감 구간 3.5~9.0초, Flow 크레딧 48개 사용, 무음 본편 11초와 원본 컷 제출. 다음은 온아 2·3 조립.",
+      "plan": "01_plans/2027-01-02-injeolmi2-hood-wipe-public.md",
+      "path": "01_plans/2027-01-02-injeolmi2-hood-wipe-public.md",
+      "injeolmi": [
+        "무음 본편 11초 MP4 제출: team/assets/2027-01-02/hood-wipe-body-11s-silent-1080x1920.mp4",
+        "핵심 쾌감 구간 3.5~9.0초 · Flow 크레딧 48개 사용"
+      ],
+      "pickle": [
+        "온아 2·3 조립"
+      ],
+      "checkpoints": [
+        "본문 파일 제출 완료",
+        "무음 본편 11초 MP4 제출 완료"
+      ],
+      "next": "온아 2·3 조립"
+    },
+    {
+      "id": "2027-01-02-injeolmi1-cafe-latte-motion-cut-public",
       "title": "동네 카페 라떼 무음 모션 컷 15초 — 어젯밤 과제 (인절미 1)",
       "date": "2027-01-02",
       "owner": "인절미 1",
