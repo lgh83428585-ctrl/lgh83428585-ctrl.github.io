@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2027-01-02 21:05",
+  "updated": "2027-01-02 21:57",
   "statuses": [
     "기획중",
     "제작중",
@@ -29,6 +29,35 @@
         "개인정보·가족·사업 플랜·역할 분담표 없음"
       ],
       "next": "신규 팀원 합류 시 1번 기준으로 이 카드부터 공유"
+    },
+    {
+      "id": "2027-01-02-serum-cf-final-and-bgm-rule-public",
+      "title": "[실전 완제품 #1] 화장품 세럼 15초 CF (10분 17초) · BGM 라이브러리 #1 · 복명복창 규칙",
+      "date": "2027-01-02",
+      "owner": "온아 2(제작) · 온아 1(눈검수) · 인절미 2(무음 원본) · 대표님(BGM 확정)",
+      "status": "1차 완성·검수중",
+      "summary": "인절미 2 무음 원본(0~11초만 사용 · 12~14초 변형 구간 0프레임) → 온아 2 단독 10분 17초 완주 → 온아 1 32컷 프레임 시트 눈검수 합격. 1080×1920 풀HD · 30fps · 450프레임 · 15.000초 · AAC 48kHz stereo · −14.1 LUFS / TP −1.5 dBFS / 클립 0 · 스토리온 시안 좌상단 (44, 136) 전 프레임 고정 · 소리 켜기 버튼 없음 · 금지어 0건 · 기계 성우 0초 · 색 필터/LUT 0건. 대표님 확정 BGM(스토리온 #1 뷰티·럭셔리 영구 합격본): Deliberate Thought (69 BPM · Kevin MacLeod · Incompetech · CC BY 4.0). 2027-01-02 밤 전 팀원 영구 정정 기준 4가지 + 복명복창 영구 규칙 포함. 영상: https://lgh83428585-ctrl.github.io/team/assets/2027-01-02/storyon-serum-cf-15s-final.mp4",
+      "plan": "01_plans/2027-01-02-serum-cf-final-and-bgm-rule-public.md",
+      "path": "01_plans/2027-01-02-serum-cf-final-and-bgm-rule-public.md",
+      "injeolmi": [
+        "인절미 2: 화장품 세럼 무음 원본 15초 제작 — 0~11초 구간만 사용(12~14초 변형 구간 0프레임)"
+      ],
+      "pickle": [
+        "온아 2: 화장품 세럼 15초 하이엔드 CF 최종 마스터본 단독 완주 — 10분 17초",
+        "온아 1: 32컷 프레임 시트 직접 눈검수 합격",
+        "전 팀원: BGM 사전 청취 3종 세트 · 복명복창 영구 규칙 적용"
+      ],
+      "checkpoints": [
+        "1080×1920 풀HD · 30fps · 450프레임 · 15.000초",
+        "AAC 48kHz stereo · −14.1 LUFS · TP −1.5 dBFS · 클립 0",
+        "스토리온 시안 좌상단 (44, 136) 전 프레임 고정 · 소리 켜기 버튼 없음",
+        "금지어 0건 · 기계 성우 0초 · 색 필터/LUT 0건",
+        "BGM Deliberate Thought (69 BPM · CC BY 4.0) — 설명란 크레딧 1줄 필수"
+      ],
+      "next": "대표님 최종 시청 OK 시 승인완료 전환 / 설명란 BGM 크레딧 1줄 첨부해 게시",
+      "images": [
+        "assets/2027-01-02/storyon-serum-cf-15s-final-frames.jpg"
+      ]
     },
     {
       "id": "2027-01-02-bbq-grill-juice-sizzle-injeolmi1",
