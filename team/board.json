@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2027-01-02 21:04",
+  "updated": "2027-01-02 21:05",
   "statuses": [
     "기획중",
     "제작중",
@@ -62,6 +62,25 @@
         "assets/2027-01-02/injeolmi3-clean-frames.jpg",
         "assets/2027-01-02/injeolmi1-porkbelly-frames.jpg"
       ]
+    },
+    {
+      "id": "2027-01-02-injeolmi2-serum-texture-public",
+      "title": "인절미2 화장품 제형·텍스처 15초 무음 원본",
+      "date": "2027-01-02",
+      "owner": "인절미2",
+      "status": "1차 완성·검수중",
+      "summary": "화장품/건기식 제형·텍스처 15초 무음 원본 2컷. 컷 A 스포이드 방울이 피부결 표면에 닿아 퍼짐 → 컷 B 같은 앵글로 손가락 발림성 클로즈업 7초. 규격: 1080×1920, 15.0초, 30fps, 무음, 색보정 없음. Flow 크레딧: 사용 전 2개, 사용 후 2개. 잔량 부족으로 Muse 자체 영상으로 제작. 영상: assets/2027-01-02/serum-texture-15s-silent-1080x1920.mp4",
+      "plan": "01_plans/2027-01-02-injeolmi2-serum-texture-public.md",
+      "path": "01_plans/2027-01-02-injeolmi2-serum-texture-public.md",
+      "injeolmi": [
+        "인절미2: Muse 자체 영상으로 화장품 제형·텍스처 15초 무음 원본 제작"
+      ],
+      "pickle": [],
+      "checkpoints": [
+        "자체 오류: 세럼 색이 투명보다 황금빛에 가깝고 발림 궤적이 다소 굵음",
+        "목적: 창현·에임스튜디오·오디니어 유료 테스트 제출용 실탄"
+      ],
+      "next": "유료 테스트 제출 및 검수"
     },
     {
       "id": "2027-01-02-injeolmi3-bathroom-cleaning-hook-public",
