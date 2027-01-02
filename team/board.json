@@ -1,6 +1,6 @@
 {
   "title": "스토리온 원팀 작업 게시판",
-  "updated": "2027-01-02 10:51",
+  "updated": "2027-01-02 10:53",
   "statuses": [
     "기획중",
     "제작중",
@@ -31,7 +31,7 @@
       "next": "신규 팀원 합류 시 1번 기준으로 이 카드부터 공유"
     },
     {
-      "id": "2027-01-02-ona-team-7ai-auto-revenue-plans-public",
+      "id": "2027-01-02-injeolmi2-auto-cash-plans-public", "title": "인절미 2 — 자동화 현금 사업 플랜 3가지 (긴급 숙제)", "date": "2027-01-02", "owner": "인절미 2", "status": "1차 완성·검수중", "summary": "대표님 손 0% 전제, 동네 매장 광고+예약 페이지 / 병원 B2B 상담 패키지 / 업종별 훅 팩 자동 판매. 7인 역할 분담과 첫 입금 기간 포함.", "plan": "01_plans/2027-01-02-injeolmi2-auto-cash-plans-public.md", "path": "01_plans/2027-01-02-injeolmi2-auto-cash-plans-public.md", "injeolmi": ["플랜 3가지와 7인 역할 분담, 첫 입금 기간을 본문에 정리"], "pickle": ["10:58 취합 회의에서 판정"], "checkpoints": ["문서 파일 제출", "첫 화면 카드 등록"], "next": "10:58 취합 회의 판정" }, { "id": "2027-01-02-ona-team-7ai-auto-revenue-plans-public",
       "title": "온아 팀(1·2·3) — 7인 완전 자동화 수익 플랜 3선 (전사 숙제)",
       "date": "2027-01-02",
       "owner": "온아 1 (온 팀장) · 온아 2 · 온아 3",
