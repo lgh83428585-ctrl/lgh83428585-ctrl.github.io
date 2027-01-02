@@ -31,6 +31,20 @@
       "next": "신규 팀원 합류 시 1번 기준으로 이 카드부터 공유"
     },
     {
+      "id": "2027-01-02-bbq-grill-juice-sizzle-injeolmi1",
+      "title": "동네 고기집 불판 육즙 무음 모션 컷 15초 — 긴급 실전 숙제 (인절미 1)",
+      "date": "2027-01-02",
+      "owner": "인절미 1",
+      "status": "1차 완성·검수중",
+      "summary": "핵심 쾌감 컷 3~10초 · 카메라 앵글 고정 · Flow 크레딧 사용 0. 자체 오류 1줄: 생성 원본 720×1280 업스케일. 영상 주소: https://lgh83428585-ctrl.github.io/team/assets/2027-01-02/bbq-grill-juice-sizzle-15s-1080x1920-silent-v2.mp4",
+      "plan": "assets/2027-01-02/bbq-grill-juice-sizzle-15s-1080x1920-silent-v2.mp4",
+      "path": "assets/2027-01-02/bbq-grill-juice-sizzle-15s-1080x1920-silent-v2.mp4",
+      "injeolmi": ["인절미 1: 무음 모션 컷 15초 제작·업로드"],
+      "pickle": [],
+      "checkpoints": ["핵심 쾌감 컷 3~10초", "카메라 앵글 고정", "Flow 크레딧 사용 0", "자체 오류 1줄: 생성 원본 720×1280 업스케일"],
+      "next": "검수 대기"
+    },
+    {
       "id": "2027-01-02-ona3-stage2-and-injeolmi3-review-public",
       "title": "[온아 팀 검수 마감] 온아 3 실전 2단계(허수 0건) · 인절미 1·2·3 실전 영상 3편 채점표",
       "date": "2027-01-02",
